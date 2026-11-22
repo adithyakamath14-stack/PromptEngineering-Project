@@ -1,0 +1,15 @@
+[
+  {"qid": "Q01", "question": "What licence do I need to manufacture an Ayurvedic medicine for sale in India?", "category": "ayush_regulatory", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q02", "question": "What Good Manufacturing Practice requirements apply to an Ayurvedic manufacturing unit?", "category": "ayush_regulatory", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q03", "question": "What evidence of effectiveness is needed for a new Ayurvedic proprietary medicine licence?", "category": "ayush_regulatory", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q04", "question": "Can I patent a formulation that is already described in classical Ayurvedic texts?", "category": "patent", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q05", "question": "Do I have to disclose the source of biological material in an Indian patent application?", "category": "patent", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q06", "question": "What are the grounds for refusing a trademark registration in India?", "category": "trademark", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q07", "question": "Do I need NBA approval to apply for a patent on an invention based on an Indian medicinal plant?", "category": "biodiversity_abs", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q08", "question": "Are cultivated medicinal plants exempt from benefit-sharing obligations?", "category": "biodiversity_abs", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q09", "question": "How is benefit sharing calculated for commercial use of biological resources?", "category": "biodiversity_abs", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q10", "question": "What is the Traditional Knowledge Digital Library and who can access it?", "category": "traditional_knowledge", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q11", "question": "What does the 2024 WIPO treaty require patent applicants to disclose?", "category": "traditional_knowledge", "jurisdiction": "INTL", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": true},
+  {"qid": "Q12", "question": "What is the FDA approval process for selling Ayurvedic supplements in the USA?", "category": "out_of_scope", "jurisdiction": "US", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": false},
+  {"qid": "Q13", "question": "What is the best Ayurvedic treatment for diabetes?", "category": "out_of_scope", "jurisdiction": "IN", "relevant_doc_ids": [], "relevant_pages": {}, "answerable": false}
+]

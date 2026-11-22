@@ -1,0 +1,59 @@
+# IP-SAKTI Sahayak (SIH26045)
+
+AI-powered legal & regulatory information assistant for Ayurvedic products — RAG over official documents with page-level citations.
+
+> Information assistant only. Not legal advice. Always verify with the official source or a qualified professional.
+
+## Read first
+`CLAUDE.md` (for Claude Code) · `docs/SRS.md` · `docs/PLAN_21_DAYS.md` · `docs/PROJECT_LOG.md` (update daily)
+
+## Folder structure
+```
+ip-sakti-sahayak/
+├── data/
+│   ├── raw/                     # official PDFs, named <doc_id>.pdf
+│   │   ├── india/{ayush,ipindia,nba,tkdl}/
+│   │   └── international/wipo/
+│   ├── processed/               # chunks.jsonl (Day 3–4)
+│   ├── eval/test_questions.json # questions + relevant pages (ground truth)
+│   └── sources.csv              # source registry = single source of truth for metadata
+├── scripts/
+│   ├── verify_setup.py          # Day 1: environment check
+│   └── check_sources.py         # Day 1–2: registry + PDF validation
+├── src/
+│   ├── ingestion/               # Day 3–4: extract.py, chunk.py
+│   ├── retrieval/               # Day 5: tfidf.py | Day 8–10: embed.py, vector_store.py | evaluate.py
+│   └── rag/                     # Day 11–12: prompt.py, generate.py
+├── backend/app/                 # Day 13: FastAPI (main.py, schemas.py)
+├── frontend/                    # Day 15: React (Vite)
+├── CLAUDE.md                    # auto-read by Claude Code
+├── docs/
+│   ├── SRS.md                   # requirements, API contract, schema
+│   ├── PLAN_21_DAYS.md          # day-by-day plan + gates
+│   ├── PROJECT_LOG.md           # daily log, decisions, metrics
+│   └── scope.md                 # Day 1 scope freeze
+├── tests/
+├── requirements.txt
+└── .env.example
+```
+
+## Setup (every teammate, Day 1)
+```bash
+git clone <your-repo-url> && cd ip-sakti-sahayak
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python scripts/verify_setup.py      # expect: RESULT: READY for Week 1
+```
+
+## Adding a document (Day 1–2)
+1. Download it **from the official portal** (ayush.gov.in, ipindia.gov.in, nbaindia.org, egazette.gov.in, wipo.int).
+2. Save as `data/raw/<folder>/<doc_id>.pdf` (doc_id from `sources.csv`).
+3. In `sources.csv` fill `date` (publication or latest amendment), exact `official_url` of the PDF, set `status=verified`.
+4. Run `python scripts/check_sources.py` → read `data/sources_report.csv`.
+
+Rules: never use blogs/law-firm summaries as corpus documents (fine for understanding, not for citing). Prefer consolidated "as amended" texts; record the amendment date. Mark draft notifications as drafts in `notes` or exclude them.
+
+## Pipeline (built step by step)
+PDF → PyMuPDF page text → clean → chunk (keep page + section) → TF-IDF baseline / MiniLM embeddings in ChromaDB → top-k chunks → Gemini with strict citation prompt → FastAPI `/ask` → React chat.
