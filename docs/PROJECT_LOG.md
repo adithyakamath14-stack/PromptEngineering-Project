@@ -5,7 +5,8 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 2 complete · calendar day 6 (2026-11-27) → ~3 days behind |
+| Current day | Plan Day 3 code done (human spot-check pending) · calendar day 6 (2026-11-27) → ~2–3 days behind |
+| Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
 | Last gate passed | none (G1 due end of Day 7) |
 | Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
 | Chunks indexed | 0 |
@@ -44,6 +45,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-009 | Day 2 | TK-001 (TKDL pages) rejected | tkdl.res.in refused connections; no official public PDF; TKDL is described in IP-003 and IP-009 |
 | D-010 | Day 2 | LLM model `gemini-3.5-flash` (was `gemini-2.5-flash`) | 2.5-flash returns 404 "no longer available to new users"; 3.8-flash returned 503 (overloaded); 3.5-flash answered in 1.5 s, 3.5-flash-lite in 1.1 s (fallback) |
 | D-011 | Day 2 | Python lint with `ruff` (dev-only, `requirements-dev.txt`); frontend lint with oxlint from the Vite template | Basic hygiene without adding runtime dependencies |
+| D-012 | Day 3 | `page` = 1-based PDF page index (what a PDF viewer shows), not the printed page number | Citations must open the right page. Checked: AYUSH-002 index 178 = footer "Page 178 of 963" = Rule 158B; BD-004 index 3 = start of G.S.R. 295(E) |
+| D-013 | Day 3 | Hindi text removed line by line in Day 4 `clean.py`, not by dropping whole pages; `pages.jsonl` keeps every page unchanged (no schema change) | 7 pages mix Hindi and English (AYUSH-004 p.13, IP-005 p.1, IP-006 p.1, BD-002 p.1 & p.50, BD-003 p.16, BD-004 p.3). BD-004 p.3 is 63% Hindi but holds the English rule title |
+| D-014 | Day 3 | No OCR; 42 pages with no text layer are kept in pages.jsonl with `has_text_layer=false` and skipped later | 41 are IP-002 pages (40 form images between pp.152–196, plus p.26 which holds only "<<previous next>>"), 1 is IP-003 p.1 cover; Tesseract not installed; plan cut-line allows skipping OCR |
 
 ## Regulatory facts to re-verify from OFFICIAL sources before use (found via secondary sources on Day 1)
 | Item | What secondary sources say | Verify at | Result (checked 2026-11-27 against corpus PDFs) |
@@ -75,6 +79,7 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-004 | TKDL database not public; only descriptive pages usable | D1 | closed Day 2 — TK-001 rejected (D-009); TKDL covered via IP-003 / IP-009 |
 | R-005 | IP-002 and AYUSH-002 are older consolidated texts; later amendments change some rules | M1 | open — prompt (Day 11) must show source dates; eval Q21/Q22 test that amendments IP-007 are retrieved |
 | R-006 | Schedule slip: plan Day 2 finished on calendar day 6 | All | open — G1 (Day 7) needs extraction, chunking, TF-IDF, baseline metrics; do Days 3–6 back-to-back |
+| R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | open — may crowd retrieval. Decide on Day 4–6 from eval results whether to index only relevant page ranges (record as a decision) |
 
 ## Daily log
 ### TEMPLATE (copy to top)
@@ -95,6 +100,25 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 3 — 2026-11-27 — Text extraction
+Done:
+- `src/ingestion/registry.py`: reads `data/sources.csv` (verified rows only), resolves PDF paths, reads hashes from `sources_report.csv`. Reused by later stages.
+- `src/ingestion/extract.py`: PyMuPDF per-page text → `data/processed/pages.jsonl` (SRS §7 schema). Skips non-verified docs, warns if a PDF changed since `check_sources.py`, reports unreadable PDFs and keeps going, writes atomically (temp file then rename), forces UTF-8 console output (Windows cp1252 crashed on Devanagari).
+- `python -m src.ingestion.extract --sample 5` prints 5 seeded random English pages per doc for the spot-check (`--doc`, `--seed`, `--chars` options).
+- Checks: Hindi page counts match where English starts in 6 gazettes listed in sources.csv notes; 47 low-common-word pages reviewed → all are real tables/lists, not garbled text; 2 pages rendered as images and compared by eye (AYUSH-002 p.178, BD-004 p.3) → text and page index match.
+Not done / slipped:
+- Human spot-check of 5 pages per doc (90 pages) against the PDFs — run `python -m src.ingestion.extract --sample 5` and compare. Record result here.
+Numbers:
+- 18 docs, 1,704 pages, 1,662 with text, 42 empty (IP-002 41, IP-003 1), 162 mostly-Hindi pages, 591,847 words on text pages (incl. Hindi). Runtime 4–7 s.
+Problems and fixes:
+- Windows console `UnicodeEncodeError` on Hindi → `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` in `main()`.
+- Found 7 mixed Hindi/English pages → page-level Hindi dropping would lose English text (D-013).
+Decisions: D-012, D-013, D-014; new risk R-007.
+Next day first task:
+- Day 4: `src/ingestion/clean.py` (remove Hindi lines, CDSCO footer "Central Drugs Standard Control Organization… Page N of 963", gazette headers "THE GAZETTE OF INDIA : EXTRAORDINARY [PART …]", "IndiaCode" watermark, page-number lines; de-hyphenate; normalise whitespace) and `chunk.py` (150–250 words, ~30 overlap, section detection) → `chunks.jsonl`.
+Who did what:
+- Code, checks and log by Claude Code; human spot-check pending.
 
 ### Day 2 — 2026-11-23 → 2026-11-27 — Official documents, eval set, Day-1 leftovers
 Done:
