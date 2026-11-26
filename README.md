@@ -55,5 +55,21 @@ python scripts/verify_setup.py      # expect: RESULT: READY for Week 1
 
 Rules: never use blogs/law-firm summaries as corpus documents (fine for understanding, not for citing). Prefer consolidated "as amended" texts; record the amendment date. Mark draft notifications as drafts in `notes` or exclude them.
 
+## Frontend (Vite + React)
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+npm run lint       # oxlint (ships with the Vite template)
+```
+
+## Working conventions
+- **Branches:** `main` is always runnable. Work on `day-NN-<topic>` (e.g. `day-03-extract`) or `feat/<topic>` / `fix/<topic>`; merge to `main` only after the day's "Done when" check passes.
+- **Commits:** small, present tense, prefix the area: `data: verify BD-002`, `ingestion: add extract.py`, `eval: add 27 questions`, `docs: day 2 log`.
+- **Python lint:** `pip install -r requirements-dev.txt` then `ruff check .` (config in `pyproject.toml`). Fix lint errors before merging.
+- **Frontend lint:** `cd frontend && npm run lint`.
+- **Every session ends with:** run what you built → update `docs/PROJECT_LOG.md` → commit.
+- **Never commit:** `.env`, API keys, raw PDFs, `data/chroma/`, `node_modules/`.
+
 ## Pipeline (built step by step)
 PDF → PyMuPDF page text → clean → chunk (keep page + section) → TF-IDF baseline / MiniLM embeddings in ChromaDB → top-k chunks → Gemini with strict citation prompt → FastAPI `/ask` → React chat.

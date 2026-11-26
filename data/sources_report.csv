@@ -1,0 +1,22 @@
+doc_id,title,file,pages,text_layer,sha256,issues
+AYUSH-001,"Drugs and Cosmetics Act, 1940 (as amended)",data\raw\india\ayush\AYUSH-001.pdf,45,yes,0964955d32cd8306d26adc74b30dec8c542a4ed4287e654e73d76d17e2b9967e,
+AYUSH-002,"Drugs Rules, 1945 (CDSCO consolidated, as amended by G.S.R. 360(E) dt 01-07-2024) – incl. ASU Part XVI",data\raw\india\ayush\AYUSH-002.pdf,963,yes,fb5b7675a9a0e9cb539fa0131875922f1bdd290389a192aa1a67d0b9d871eeb7,
+AYUSH-003,Schedule T – Good Manufacturing Practices for ASU drugs,,,,,no publication/amendment date; PDF not downloaded yet
+AYUSH-004,Drugs (Amendment) Rules – G.S.R. 669(E) dated 28 October 2024,data\raw\india\ayush\AYUSH-004.pdf,23,yes,e9646d85cb02c50efce534add542bc20deedb781ee595c0dc44275555354ba92,
+AYUSH-005,e-Aushadhi user manual – Fresh License Application (ASU),data\raw\india\ayush\AYUSH-005.pdf,23,yes,f27aec53b59dce04acf656cf261152022d8d18162842d40672780df5d2c1dfaa,no publication/amendment date
+IP-001,"The Patents Act, 1970 (as amended)",data\raw\india\ipindia\IP-001.pdf,72,yes,583f2461d79572692d9046e5ac13bb7cff82eedb7863c565da02d9a0893cb8f6,
+IP-002,"The Patents Rules, 2003 (incorporating all amendments till 21-09-2021)",data\raw\india\ipindia\IP-002.pdf,196,yes,42ffa9be3ea6b1b1f7031ceb9456fb60569b3f7ae6cde7ae3136a07f04ffeb3b,
+IP-003,Guidelines for Processing of Patent Applications relating to Traditional Knowledge and Biological Material - 2012,data\raw\india\ipindia\IP-003.pdf,10,yes,6e4945840b00a79f97d9e5d3d42962e0e30eb343f6b0d6a9bb7f0d5971e4652c,
+IP-004,"The Trade Marks Act, 1999",data\raw\india\ipindia\IP-004.pdf,56,yes,3ee682af4ec4701a00aa27842e0add2321a6aed75808aa1c5ca33591e85d4986,
+IP-005,"The Trade Marks Rules, 2017",data\raw\india\ipindia\IP-005.pdf,97,yes,b858aa6874a4373be03b1ee3a7a926f9f7b79dc7a15dbffdc2109cf6c3a33e92,
+IP-006,"Patents (Amendment) Rules, 2025 – G.S.R. 865(E)",data\raw\india\ipindia\IP-006.pdf,8,yes,25d1dc09298090adbe893710348fc98426dcb18661f27e0890c43b2d49e34a71,
+IP-007,"Patents (Amendment) Rules, 2024 – G.S.R. 211(E)",data\raw\india\ipindia\IP-007.pdf,40,yes,2c7c546b595ce1137f08cbd977f9e17ba1668cbf78e9c2fd124ef8961158abe2,
+IP-008,"Patents (Second Amendment) Rules, 2024 – G.S.R. 215(E)",data\raw\india\ipindia\IP-008.pdf,9,yes,51af3749e334fea6fc78d5504df26d5e0eff2086e8059543f55a5322a675a8a7,
+IP-009,Guidelines for Examination of Ayush Related Inventions - 2025,data\raw\india\ipindia\IP-009.pdf,20,yes,2bab3cef1b08c07155976c089e05fc4f3f77009d4172423b145fc49da70ca082,
+BD-001,"Biological Diversity Act, 2002 (as amended by the 2023 Amendment Act)",data\raw\india\nba\BD-001.pdf,29,yes,5a323fb8fcd82af09d3aa4bdfc613dbcaa6d91d104d4f80379597072481f5b55,
+BD-002,"Biological Diversity Rules, 2024 – G.S.R. 665(E)",data\raw\india\nba\BD-002.pdf,86,yes,ef8a2bfb84d6dde43d53e1dc750d8b0701a255d4897dccfb9aa2d26ada6615a1,
+BD-003,"Biological Diversity (Access to Biological Resources and Knowledge Associated thereto and Fair and Equitable Sharing of Benefits) Regulations, 2025",data\raw\india\nba\BD-003.pdf,28,yes,fd4b6fbc1256cb3bf8cae5a1bb1f0ad524629b813bf9d9ee679840b5cb16ed76,
+BD-004,"Biological Diversity (Amendment) Rules, 2025 – G.S.R. 295(E)",data\raw\india\nba\BD-004.pdf,5,yes,77e03f0f78e7b76d86ea7c1721ddbc92bca2402e503760a2fef3151376ac9456,
+TK-001,TKDL – About / access agreement information,,,,,no publication/amendment date; PDF not downloaded yet
+WIPO-001,"WIPO Treaty on IP, Genetic Resources and Associated Traditional Knowledge (2024) – GRATK/DC/7",data\raw\international\wipo\WIPO-001.pdf,10,yes,1b898fd1a1655cd34a91060cbfa948d354eb99c0cee4a9ca83357b337c1e0f38,
+WIPO-002,Traditional Knowledge and Intellectual Property – Background Brief No. 1,data\raw\international\wipo\WIPO-002.pdf,7,yes,d06c5fd5bda330405c3b2c68b1d662f7d20b77b26b0e1c413373d0c55442393a,

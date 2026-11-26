@@ -5,15 +5,15 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | 1 / 21 |
-| Last gate passed | none |
-| Documents verified | 0 / 12–16 |
+| Current day | Plan Day 2 complete · calendar day 6 (2026-11-27) → ~3 days behind |
+| Last gate passed | none (G1 due end of Day 7) |
+| Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
 | Chunks indexed | 0 |
-| Eval questions | 13 / 40 |
+| Eval questions | 40 / 40 (7 unanswerable); doc_ids set, pages not yet annotated |
 | TF-IDF R@5 | — |
 | Embedding R@5 | — |
-| Backend | not started |
-| Frontend | not started |
+| Backend | not started (Gemini key works with `gemini-3.5-flash`) |
+| Frontend | empty Vite + React app scaffolded, builds |
 
 ## Stack and configuration (what we are using)
 | Component | Choice | Notes |
@@ -24,7 +24,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | Baseline | scikit-learn TF-IDF | cosine similarity |
 | Embeddings | sentence-transformers `all-MiniLM-L6-v2` | alt: `bge-small-en-v1.5` only if weak |
 | Vector DB | ChromaDB persistent | `data/chroma/` |
-| LLM | Gemini via `google-genai` (`GEMINI_MODEL` in .env) | one swap-able function |
+| LLM | Gemini via `google-genai` (`GEMINI_MODEL=gemini-3.5-flash` in .env) | one swap-able function; see D-010 |
 | Backend | FastAPI + Uvicorn + Pydantic | |
 | Frontend | React + Vite | |
 | VCS | Git + GitHub | branches per feature |
@@ -38,16 +38,23 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-003 | Day 1 | 12–16 official docs, page-level citations | Quality over quantity |
 | D-004 | Day 1 | Refuse when relevance below threshold | Avoid hallucinated legal claims |
 | D-005 | Day 1 | WIPO GRATK labelled international and "not yet in force until 15 ratifications" (verify current status) | Avoid presenting a treaty as binding Indian law |
+| D-006 | Day 2 | AYUSH-003 (Schedule T) rejected as a separate document | Schedule T is already inside AYUSH-002; a second copy would create duplicate chunks |
+| D-007 | Day 2 | AYUSH-005 (e-Aushadhi manual) rejected for MVP | Undated portal how-to, ~1,300 words, mostly screenshots, not law; e-Aushadhi filing is already stated in AYUSH-002 |
+| D-008 | Day 2 | IP-002 (Patents Rules 2003, to 2021) indexed as `verified`, marked "superseded in part" | Only official PDF base text; amendments IP-006/007/008 are in the corpus. Answers citing IP-002 must check them (e.g. rule 131/Form 27, rule 24B) |
+| D-009 | Day 2 | TK-001 (TKDL pages) rejected | tkdl.res.in refused connections; no official public PDF; TKDL is described in IP-003 and IP-009 |
+| D-010 | Day 2 | LLM model `gemini-3.5-flash` (was `gemini-2.5-flash`) | 2.5-flash returns 404 "no longer available to new users"; 3.8-flash returned 503 (overloaded); 3.5-flash answered in 1.5 s, 3.5-flash-lite in 1.1 s (fallback) |
+| D-011 | Day 2 | Python lint with `ruff` (dev-only, `requirements-dev.txt`); frontend lint with oxlint from the Vite template | Basic hygiene without adding runtime dependencies |
 
 ## Regulatory facts to re-verify from OFFICIAL sources before use (found via secondary sources on Day 1)
-| Item | What secondary sources say | Verify at |
-|---|---|---|
-| Biological Diversity (Amendment) Act, 2023 | in force 1 Apr 2024 | egazette.gov.in / nbaindia.org |
-| Biological Diversity Rules, 2024 | notified 22 Oct 2024, effective 22 Dec 2024 | egazette.gov.in |
-| ABS Regulations, 2025 | notified 29 Apr 2025, supersede 2014 guidelines | nbaindia.org |
-| Drugs Rules 1945 (ASU) | Rule 158B licensing; Schedule T GMP; recent amendments G.S.R. 669(E) 2024 and G.S.R. 140(E) 2025 | ayush.gov.in / egazette.gov.in |
-| WIPO GRATK | adopted 24 May 2024; needs 15 contracting parties | wipo.int |
-Status: ☐ none verified yet. Tick each when checked against the official document.
+| Item | What secondary sources say | Verify at | Result (checked 2026-11-27 against corpus PDFs) |
+|---|---|---|---|
+| Biological Diversity (Amendment) Act, 2023 | in force 1 Apr 2024 | egazette.gov.in / nbaindia.org | ☑ BD-001 footnotes: "Act 10 of 2023 … (w.e.f. 1-4-2024)" (p.6–8) |
+| Biological Diversity Rules, 2024 | notified 22 Oct 2024, effective 22 Dec 2024 | egazette.gov.in | ◐ BD-002 p.50: dated 22 Oct 2024; "come into force on expiry of sixty days from the date of their notification". The exact date "22 Dec 2024" is NOT printed — do not state it |
+| ABS Regulations, 2025 | notified 29 Apr 2025, supersede 2014 guidelines | nbaindia.org | ☑ BD-003 p.16: Chennai 29 Apr 2025, supersedes 2014 guidelines, in force on publication |
+| Drugs Rules 1945 (ASU) | Rule 158B licensing; Schedule T GMP; recent amendments G.S.R. 669(E) 2024 and G.S.R. 140(E) 2025 | ayush.gov.in / egazette.gov.in | ◐ Rule 158B at AYUSH-002 p.178; Schedule T referenced p.170–175; G.S.R. 669(E) of 28 Oct 2024 = AYUSH-004 ☑. G.S.R. 140(E) 2025 ☒ not found on official sites — do not cite |
+| WIPO GRATK | adopted 24 May 2024; needs 15 contracting parties | wipo.int | ☑ WIPO-001 p.1 dated 24 May 2024; Art. 17 (p.9): in force 3 months after 15 eligible parties deposit instruments. WIPO Lex showed 4 on 2026-11-23 |
+| BD (Amendment) Rules, 2025 (added) | — | — | ☑ BD-004 p.4: in force from 1 Nov 2025; substitutes rule 19 of BD-002 |
+Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 
 ## Metrics history
 | Day | Metric | TF-IDF | Embedding | Notes |
@@ -62,10 +69,12 @@ Status: ☐ none verified yet. Tick each when checked against the official docum
 ## Open issues / risks
 | # | Issue | Owner | Status |
 |---|---|---|---|
-| R-001 | Exact PDF links for each document not yet confirmed | D1 | open |
-| R-002 | Gemini quota/rate limits unknown | B | open |
-| R-003 | Some PDFs may be scanned (OCR needed) | D2 | open |
-| R-004 | TKDL database not public; only descriptive pages usable | D1 | open |
+| R-001 | Exact PDF links for each document not yet confirmed | D1 | closed Day 2 — every verified row has a direct official PDF URL |
+| R-002 | Gemini quota/rate limits unknown | B | open — key works (`gemini-3.5-flash`, 1.5 s); free-tier quota still unknown; newest model 3.8-flash was overloaded (503) → keep retries + retrieval-only fallback (FR-G6) |
+| R-003 | Some PDFs may be scanned (OCR needed) | D2 | closed Day 2 — all 19 PDFs have a text layer. Image-only pages exist (IP-002 pp.152–196 forms; first page of IP-003, BD-001, WIPO-002) → skip, no OCR for MVP |
+| R-004 | TKDL database not public; only descriptive pages usable | D1 | closed Day 2 — TK-001 rejected (D-009); TKDL covered via IP-003 / IP-009 |
+| R-005 | IP-002 and AYUSH-002 are older consolidated texts; later amendments change some rules | M1 | open — prompt (Day 11) must show source dates; eval Q21/Q22 test that amendments IP-007 are retrieved |
+| R-006 | Schedule slip: plan Day 2 finished on calendar day 6 | All | open — G1 (Day 7) needs extraction, chunking, TF-IDF, baseline metrics; do Days 3–6 back-to-back |
 
 ## Daily log
 ### TEMPLATE (copy to top)
@@ -86,6 +95,33 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 2 — 2026-11-23 → 2026-11-27 — Official documents, eval set, Day-1 leftovers
+Done:
+- Downloaded 19 official PDFs (India Code, CDSCO, eGazette, IP India, e-Aushadhi, WIPO) into `data/raw/**/<doc_id>.pdf`.
+- `data/sources.csv`: exact PDF URLs, dates, authorities and notes for every row; 18 `verified`, 3 `rejected` (AYUSH-003, AYUSH-005, TK-001).
+- `python scripts/check_sources.py` → 21 registered, 19 PDFs on disk, 0 need OCR, 18 verified, 0 verified-with-issues. Report in `data/sources_report.csv` (page counts + SHA-256).
+- Checked the "Regulatory facts to re-verify" table against the PDFs (table above updated, with page refs).
+- Eval set grown 13 → 40 questions (7 unanswerable: other countries, medical dosing, GST, lawyer recommendation, prompt injection). `relevant_doc_ids` filled for all 33 answerable questions by searching the PDF text; every verified doc is used at least once.
+- `python scripts/verify_setup.py` → READY for Week 1 (tesseract missing = OK, not needed).
+- Gemini key tested: `gemini-2.5-flash` 404 for new users → switched `.env` and `.env.example` to `gemini-3.5-flash` (D-010).
+- Frontend: empty Vite + React app in `frontend/` (`npm install`, `npm run lint`, `npm run build` all pass).
+- Repo conventions (branches, commits, lint) in README; `ruff` config in `pyproject.toml`, `requirements-dev.txt`; `ruff check .` passes.
+Not done / slipped:
+- `relevant_pages` in the eval set not annotated yet (planned for Day 4, against chunks).
+- Calendar is at day 6; plan Days 3–6 not started (R-006).
+Numbers:
+- Docs: 18 verified (AYUSH 3, IP 9, BD 4, WIPO 2) = 1,704 pages; 0 OCR. Eval: 40 questions (ayush 8, patent 8, trademark 5, biodiversity 7, TK 5, out-of-scope 7). Chunks: 0.
+Problems and fixes:
+- tkdl.res.in refused connections → TK-001 rejected (D-009).
+- G.S.R. 140(E) of 2025 not found on any official site → removed from AYUSH-004 row; do not cite.
+- BD Rules 2024 commencement: PDF says "sixty days from notification", no calendar date → do not state "22 Dec 2024".
+- `load_dotenv()` with no path fails inside a stdin script (`find_dotenv` assertion) → pass the path explicitly (`load_dotenv(".env")`) in scripts.
+Decisions: D-006 to D-011.
+Next day first task:
+- Day 3: `src/ingestion/extract.py` → `data/processed/pages.jsonl` for the 18 verified docs (skip image-only pages, keep `has_text_layer`).
+Who did what:
+- Documents downloaded and registry rows verified on 2026-11-23 (session not logged at the time). On 2026-11-27 Claude Code made the remaining registry decisions, wrote the eval questions, ran the Gemini check, scaffolded the frontend and wrote this entry.
 
 ### Day 1 — 2026-11-22 — Scope, skeleton, registry
 Done:
