@@ -5,7 +5,8 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 8 done (G1 passed; human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → 2 days ahead |
+| Current day | Plan Day 9 done (G1 passed; human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → 3 days ahead |
+| Vector DB | ChromaDB 1.5.9 at `data/chroma/` (39 MB, gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine |
 | Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
 | Last gate passed | G1 (Day 7, 2026-11-27) — next: G2 end of Day 10 |
 | Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
@@ -65,6 +66,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-028 | Day 7 | `scripts/rebuild.py` = single command for check_sources → extract → chunk → evaluate | Reproducibility (NFR-5) and the demo-day checklist ("built from latest chunks") |
 | D-029 | Day 8 | Embeddings: MiniLM with plain truncation (256 tokens) as default; window pooling kept as `--pooling windows` | 45% of chunks exceed 256 tokens (16% of all tokens unseen), but window pooling gave the same Hit@5 (0.636) and MRR +0.004 at +20% encode time → truncation is not the bottleneck |
 | D-030 | Day 8 | `EmbeddingRetriever` (numpy cosine over `embeddings.npy`) kept alongside ChromaDB; refuses to run if chunk ids differ from `embeddings_meta.json` | Lets `evaluate.py --mode embedding` work before Day 9, and is a fallback if ChromaDB fails on demo day |
+| D-031 | Day 9 | ChromaDB stores our precomputed vectors (no Chroma embedding function); id = chunk_id; metadata = doc_id, page, section, title, authority, jurisdiction, category, doc_type, date, url; collection metadata records model, pooling and sha256 of chunks.jsonl, and the retriever refuses a stale DB | One embedding code path (embed.py) for numpy, Chroma and queries; stale index can't silently give wrong pages |
+| D-032 | Day 9 | ChromaDB telemetry off (`anonymized_telemetry=False`) | Project data stays local; no outbound calls from the vector store |
+| D-033 | Day 9 | Rebuild = drop and recreate the collection | Idempotent: a second build still gives 3,061 records, never duplicates |
 
 ## Regulatory facts to re-verify from OFFICIAL sources before use (found via secondary sources on Day 1)
 | Item | What secondary sources say | Verify at | Result (checked 2026-11-27 against corpus PDFs) |
@@ -127,6 +131,23 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 9 — 2026-11-27 — ChromaDB
+Done:
+- `src/retrieval/vector_store.py`: `build` (drop + recreate persistent collection `ip_sakti_chunks` at `data/chroma/`, cosine, precomputed MiniLM vectors, per-chunk metadata — D-031..D-033), `check`, `query` CLI; `ChromaRetriever` with the same `search(query, k, jurisdiction, category)` interface as TF-IDF; score = 1 − cosine distance.
+- `evaluate.py --mode chroma`; `scripts/rebuild.py --embed` (adds embed → Chroma build → Chroma check).
+Checks (done-when):
+- `count()` = 3,061 = lines in chunks.jsonl ✓. Build 9 s, 39 MB on disk.
+- Metadata filters: INTL; IN + biodiversity_abs; trademark — every result matches its filter ✓.
+- Parity: Chroma (HNSW, approximate) top 5 identical to exact numpy search on all 40 eval questions; metrics identical (Hit@5 0.636, MRR 0.479) ✓.
+- Full `python scripts/rebuild.py --embed` from the PDFs: all 7 steps passed in 325 s (embedding 240 s) ✓.
+- Idempotent: second build still 3,061 records ✓. Stale DB detection: appending a newline to chunks.jsonl makes the retriever refuse ("built from an older chunks.jsonl") ✓ (file restored).
+Not done / slipped:
+- Human reads from Days 3–4 and eval annotation review (incl. Q07 / IP-003 p.9) still pending.
+Next day first task:
+- Day 10 (Gate G2): `src/retrieval/search.py` with `mode=embedding|tfidf` (+ hybrid candidate), filters, relevance threshold; compare TF-IDF vs MiniLM vs hybrid (and bge-small per D-002) → `data/eval/results_compare.json`; choose and justify the threshold (R-009).
+Who did what:
+- Code, checks and log by Claude Code.
 
 ### Day 8 — 2026-11-27 — Embeddings
 Done:

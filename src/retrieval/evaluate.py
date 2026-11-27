@@ -47,6 +47,9 @@ def get_retriever(mode: str):
     if mode == "embedding":
         from src.retrieval.embed import EmbeddingRetriever  # in-memory .npy search (ChromaDB: Day 9-10)
         return EmbeddingRetriever()
+    if mode == "chroma":
+        from src.retrieval.vector_store import ChromaRetriever  # same vectors, served by ChromaDB
+        return ChromaRetriever()
     raise ValueError(f"unknown mode {mode!r}")
 
 
@@ -160,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Evaluate retrieval on the eval set")
-    ap.add_argument("--mode", default="tfidf", choices=["tfidf", "embedding"])
+    ap.add_argument("--mode", default="tfidf", choices=["tfidf", "embedding", "chroma"])
     ap.add_argument("--filters", action="store_true", help="use each question's category/jurisdiction as filters")
     ap.add_argument("--show-failures", action="store_true")
     args = ap.parse_args(argv)

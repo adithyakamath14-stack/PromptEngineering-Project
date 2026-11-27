@@ -58,8 +58,11 @@ Rules: never use blogs/law-firm summaries as corpus documents (fine for understa
 ## Run the pipeline (built so far)
 One command rebuilds everything from the PDFs (~30 s) and prints the TF-IDF metrics:
 ```bash
-python scripts/rebuild.py
+python scripts/rebuild.py            # PDFs -> chunks -> TF-IDF metrics
+python scripts/rebuild.py --embed    # + embeddings (~5 min CPU) -> ChromaDB (data/chroma) -> checks
 ```
+Search: `python -m src.retrieval.vector_store query "…" --jurisdiction IN` (embeddings via ChromaDB) ·
+evaluate: `python -m src.retrieval.evaluate --mode tfidf|embedding|chroma`
 Or step by step:
 ```bash
 python scripts/check_sources.py                  # registry vs PDFs -> data/sources_report.csv

@@ -1,6 +1,7 @@
 """Rebuild everything derived from the PDFs, in order, stopping at the first failure.
 
     python scripts/rebuild.py            # check sources -> extract -> chunk -> evaluate TF-IDF
+    python scripts/rebuild.py --embed    # also: embeddings (~5 min on CPU) -> ChromaDB -> check
     python scripts/rebuild.py --no-eval  # skip the evaluation step
 
 Run after changing data/sources.csv, any PDF, or the ingestion code.
@@ -19,10 +20,16 @@ STEPS = [
     ("chunk", [sys.executable, "-m", "src.ingestion.chunk"]),
     ("evaluate TF-IDF", [sys.executable, "-m", "src.retrieval.evaluate"]),
 ]
+EMBED_STEPS = [
+    ("embed chunks", [sys.executable, "-m", "src.retrieval.embed"]),
+    ("build ChromaDB", [sys.executable, "-m", "src.retrieval.vector_store", "build"]),
+    ("check ChromaDB", [sys.executable, "-m", "src.retrieval.vector_store", "check"]),
+]
 
 
 def main() -> int:
-    steps = [s for s in STEPS if not ("--no-eval" in sys.argv and s[0].startswith("evaluate"))]
+    steps = STEPS + (EMBED_STEPS if "--embed" in sys.argv else [])
+    steps = [s for s in steps if not ("--no-eval" in sys.argv and s[0].startswith("evaluate"))]
     t_all = time.perf_counter()
     for name, cmd in steps:
         print(f"\n===== {name}: {' '.join(cmd[1:])}", flush=True)
