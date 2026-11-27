@@ -34,6 +34,8 @@ OUT_DIR = ROOT / "data" / "processed"
 DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 WINDOW_TOKENS = 254          # + [CLS] and [SEP] = 256, the model's limit
 BATCH = 64
+# Some retrieval models expect an instruction in front of the *query* (never the passages).
+QUERY_PREFIX = {"BAAI/bge-small-en-v1.5": "Represent this sentence for searching relevant passages: "}
 
 
 def model_name() -> str:
@@ -91,13 +93,13 @@ def file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(pooling: str, out_dir: Path = OUT_DIR) -> int:
+def build(pooling: str, out_dir: Path = OUT_DIR, name: str | None = None) -> int:
     try:
         chunks = load_chunks()
     except (FileNotFoundError, ValueError) as e:
         print(e, file=sys.stderr)
         return 1
-    name = model_name()
+    name = name or model_name()
     t0 = time.perf_counter()
     try:
         model = load_model(name)
@@ -110,7 +112,8 @@ def build(pooling: str, out_dir: Path = OUT_DIR) -> int:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     np.save(out_dir / "embeddings.npy", vecs)
-    meta = {"model": name, "pooling": pooling, "dim": int(vecs.shape[1]), "n": len(chunks),
+    meta = {"model": name, "pooling": pooling, "query_prefix": QUERY_PREFIX.get(name, ""),
+            "max_seq_length": model.max_seq_length, "dim": int(vecs.shape[1]), "n": len(chunks),
             "chunk_ids": [c["chunk_id"] for c in chunks], "chunks_sha256": file_sha256(CHUNKS),
             "created": time.strftime("%Y-%m-%d %H:%M:%S"), "encode_seconds": round(t2 - t1, 1),
             "model_load_seconds": round(t1 - t0, 1)}
@@ -150,7 +153,8 @@ class EmbeddingRetriever:
             raise ValueError(f"jurisdiction must be ALL, IN or INTL, got {jurisdiction!r}")
         if category and category not in CATEGORIES:
             raise ValueError(f"category must be one of {sorted(CATEGORIES)}, got {category!r}")
-        q = self.model.encode([query], normalize_embeddings=True, convert_to_numpy=True)[0]
+        q = self.model.encode([self.meta.get("query_prefix", "") + query], normalize_embeddings=True,
+                              convert_to_numpy=True)[0]
         scores = self.vectors @ q
         mask = np.ones(len(scores), dtype=bool)
         if jurisdiction and jurisdiction != "ALL":
@@ -168,13 +172,16 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Build or query chunk embeddings")
     ap.add_argument("--pooling", choices=["truncate", "windows"], default="truncate")
+    ap.add_argument("--model", help="override EMBEDDING_MODEL from .env (e.g. BAAI/bge-small-en-v1.5)")
+    ap.add_argument("--out-dir", type=Path, default=OUT_DIR, help="where to write/read the embeddings")
     ap.add_argument("--query", help="search the saved embeddings instead of building")
     ap.add_argument("-k", type=int, default=5)
     args = ap.parse_args(argv)
+    out_dir = args.out_dir if args.out_dir.is_absolute() else ROOT / args.out_dir
     if not args.query:
-        return build(args.pooling)
+        return build(args.pooling, out_dir, args.model)
     try:
-        r = EmbeddingRetriever()
+        r = EmbeddingRetriever(out_dir)
     except (FileNotFoundError, ValueError) as e:
         print(e, file=sys.stderr)
         return 1

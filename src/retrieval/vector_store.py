@@ -74,6 +74,7 @@ def build(path: Path | None = None) -> int:
     col = client.create_collection(
         COLLECTION, configuration={"hnsw": {"space": "cosine"}},
         metadata={"embedding_model": meta["model"], "pooling": meta["pooling"],
+                  "query_prefix": meta.get("query_prefix", ""),
                   "chunks_sha256": meta["chunks_sha256"], "built": time.strftime("%Y-%m-%d %H:%M:%S")})
     batch = min(client.get_max_batch_size(), 1000)
     for s in range(0, len(chunks), batch):
@@ -124,7 +125,8 @@ class ChromaRetriever:
         if not query:
             raise ValueError("query is empty")
         where = _where(jurisdiction, category)
-        q = self.model.encode([query], normalize_embeddings=True, convert_to_numpy=True)[0]
+        q = self.model.encode([self.info.get("query_prefix", "") + query], normalize_embeddings=True,
+                              convert_to_numpy=True)[0]
         res = self.collection.query(query_embeddings=[q.tolist()], n_results=k, where=where,
                                     include=["documents", "metadatas", "distances"])
         out = []

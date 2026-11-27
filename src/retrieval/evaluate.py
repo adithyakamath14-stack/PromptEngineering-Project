@@ -30,6 +30,7 @@ from src.retrieval.corpus import CATEGORIES, JURISDICTIONS
 EVAL = ROOT / "data" / "eval" / "test_questions.json"
 KS = (1, 3, 5)
 DEPTH = 10            # ranking depth retrieved per question (MRR@10)
+METRIC_NAMES = [f"{m}@{k}" for m in ("P", "R", "Hit") for k in KS] + ["MRR"]
 
 
 def load_questions(path: Path = EVAL) -> list[dict]:
@@ -79,16 +80,12 @@ def mean(xs: list[float]) -> float:
     return round(sum(xs) / len(xs), 3) if xs else 0.0
 
 
-def run(mode: str, use_filters: bool, show_failures: bool) -> int:
-    try:
-        questions = load_questions()
-        t0 = time.perf_counter()
-        retriever = get_retriever(mode)
-        build_s = time.perf_counter() - t0
-    except (FileNotFoundError, ValueError) as e:
-        print(e, file=sys.stderr)
-        return 1
+def evaluate_retriever(retriever, questions: list[dict], use_filters: bool = False,
+                       label: str = "") -> tuple[dict, list[dict]]:
+    """Run every question through `retriever.search` and compute the metrics. Returns (summary, per_q).
 
+    `top1_score` uses a result's `gate_score` when present (hybrid: the embedding similarity), else `score`.
+    """
     per_q, latencies = [], []
     for q in questions:
         jur = q.get("jurisdiction") if use_filters and q.get("jurisdiction") in JURISDICTIONS else None
@@ -96,8 +93,9 @@ def run(mode: str, use_filters: bool, show_failures: bool) -> int:
         t = time.perf_counter()
         results = retriever.search(q["question"], k=DEPTH, jurisdiction=jur, category=cat)
         latencies.append(1000 * (time.perf_counter() - t))
+        top1 = results[0].get("gate_score", results[0]["score"]) if results else 0.0
         rec = {"qid": q["qid"], "question": q["question"], "category": q.get("category"),
-               "answerable": q["answerable"], "top1_score": results[0]["score"] if results else 0.0,
+               "answerable": q["answerable"], "top1_score": top1,
                "top5": [{"doc_id": r["doc_id"], "page": r["page"], "section": r["section"], "score": r["score"]}
                         for r in results[:5]]}
         if q["answerable"]:
@@ -107,8 +105,7 @@ def run(mode: str, use_filters: bool, show_failures: bool) -> int:
         per_q.append(rec)
 
     ans = [r for r in per_q if r["answerable"]]
-    metric_names = [f"{m}@{k}" for m in ("P", "R", "Hit") for k in KS] + ["MRR"]
-    metrics = {tol: {m: mean([r[tol][m] for r in ans]) for m in metric_names} for tol in ("exact", "pm1")}
+    metrics = {tol: {m: mean([r[tol][m] for r in ans]) for m in METRIC_NAMES} for tol in ("exact", "pm1")}
     by_cat = {}
     for cat in sorted({r["category"] for r in ans}):
         rs = [r for r in ans if r["category"] == cat]
@@ -120,8 +117,8 @@ def run(mode: str, use_filters: bool, show_failures: bool) -> int:
                          for r in ans if r["category"] != "ayush_regulatory"])
 
     summary = {
-        "mode": mode, "filters": use_filters, "n_questions": len(per_q), "n_answerable": len(ans),
-        "n_chunks": len(retriever.chunks), "build_seconds": round(build_s, 1),
+        "mode": label, "filters": use_filters, "n_questions": len(per_q), "n_answerable": len(ans),
+        "n_chunks": len(retriever.chunks),
         "median_query_ms": round(statistics.median(latencies), 1),
         "hit_rule": "doc_id in relevant_doc_ids and page in relevant_pages[doc_id]; exact = same page, pm1 = page ±1",
         "metrics": metrics, "by_category_exact": by_cat,
@@ -131,6 +128,24 @@ def run(mode: str, use_filters: bool, show_failures: bool) -> int:
                        "unanswerable_max": round(max(unans), 3) if unans else None},
         "ayush002_share_of_top5_for_non_ayush_questions": ayush2_share,
     }
+    return summary, per_q
+
+
+def run(mode: str, use_filters: bool, show_failures: bool) -> int:
+    try:
+        questions = load_questions()
+        t0 = time.perf_counter()
+        retriever = get_retriever(mode)
+        build_s = time.perf_counter() - t0
+    except (FileNotFoundError, ValueError) as e:
+        print(e, file=sys.stderr)
+        return 1
+
+    summary, per_q = evaluate_retriever(retriever, questions, use_filters, mode)
+    summary["build_seconds"] = round(build_s, 1)
+    ans = [r for r in per_q if r["answerable"]]
+    metric_names, metrics, by_cat = METRIC_NAMES, summary["metrics"], summary["by_category_exact"]
+    ayush2_share = summary["ayush002_share_of_top5_for_non_ayush_questions"]
     out = ROOT / "data" / "eval" / f"results_{mode}{'_filtered' if use_filters else ''}.json"
     out.write_text(json.dumps({"summary": summary, "per_question": per_q}, indent=1, ensure_ascii=False),
                    encoding="utf-8")

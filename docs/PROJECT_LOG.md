@@ -5,15 +5,16 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 9 done (G1 passed; human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → 3 days ahead |
-| Vector DB | ChromaDB 1.5.9 at `data/chroma/` (39 MB, gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine |
+| Current day | Plan Day 10 done, **G2 passed** (human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → 4 days ahead |
+| Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine, **bge-small-en-v1.5** vectors |
+| Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate 0.65) |
 | Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
-| Last gate passed | G1 (Day 7, 2026-11-27) — next: G2 end of Day 10 |
+| Last gate passed | G2 (Day 10, 2026-11-27) — next: G3 end of Day 14 (`/ask` end to end) |
 | Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
 | Chunks | 3,061 chunks (avg 174 words, 98% with a section label) → `data/processed/chunks.jsonl`; not indexed yet |
 | Eval questions | 40 / 40 (7 unanswerable); doc_ids + relevant_pages annotated for all 33 answerable |
 | TF-IDF R@5 | 0.434 exact page (0.606 page±1) · Hit@5 0.727 · MRR 0.527 — 33 answerable questions, no filters |
-| Embedding R@5 | MiniLM (in-memory, Day 8): 0.389 exact (0.508 page±1) · Hit@5 0.636 · MRR 0.479 — below TF-IDF; ChromaDB + final comparison on Days 9–10 |
+| Embedding R@5 | bge-small 0.455 (MiniLM 0.389) · **hybrid TF-IDF+bge (default): R@5 0.525 · Hit@5 0.788 · Hit@3 0.758 · MRR 0.631** → `data/eval/results_compare.json` |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
 | Backend | skeleton: `GET /health` → `{"status":"ok","chunks":3061,"documents":18}` (Gemini key works with `gemini-3.5-flash`) |
 | Frontend | empty Vite + React app scaffolded, builds; wireframe in `docs/ui_wireframe.md` |
@@ -25,7 +26,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | PDF extraction | PyMuPDF (`import pymupdf`) | `import fitz` is deprecated |
 | OCR | Tesseract + pytesseract | only for scanned PDFs |
 | Baseline | scikit-learn TF-IDF | cosine similarity |
-| Embeddings | sentence-transformers `all-MiniLM-L6-v2` | alt: `bge-small-en-v1.5` only if weak |
+| Embeddings | sentence-transformers **`BAAI/bge-small-en-v1.5`** (Day 10, D-034) | MiniLM measured weaker; kept in `data/processed/minilm/` for the comparison |
 | Vector DB | ChromaDB persistent | `data/chroma/` |
 | LLM | Gemini via `google-genai` (`GEMINI_MODEL=gemini-3.5-flash` in .env) | one swap-able function; see D-010 |
 | Backend | FastAPI + Uvicorn + Pydantic | |
@@ -69,6 +70,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-031 | Day 9 | ChromaDB stores our precomputed vectors (no Chroma embedding function); id = chunk_id; metadata = doc_id, page, section, title, authority, jurisdiction, category, doc_type, date, url; collection metadata records model, pooling and sha256 of chunks.jsonl, and the retriever refuses a stale DB | One embedding code path (embed.py) for numpy, Chroma and queries; stale index can't silently give wrong pages |
 | D-032 | Day 9 | ChromaDB telemetry off (`anonymized_telemetry=False`) | Project data stays local; no outbound calls from the vector store |
 | D-033 | Day 9 | Rebuild = drop and recreate the collection | Idempotent: a second build still gives 3,061 records, never duplicates |
+| D-034 | Day 10 | Default retrieval = **hybrid**: reciprocal rank fusion (k=60, 50 results from each side, untuned) of TF-IDF + **bge-small-en-v1.5** (query instruction prefix, 512 tokens). EMBEDDING_MODEL in `.env` changed | hybrid+bge best on 6 of 7 metrics (Hit@1 0.515, Hit@3 0.758, R@5 0.525, P@5 0.333, MRR 0.631); hybrid+MiniLM has 1 more Hit@5 (0.818 vs 0.788) but fewer relevant chunks in the top 5, which is what the LLM sees. bge alone beats TF-IDF on R@5/MRR (NFR-4), MiniLM does not. Caveat: 33 questions → differences of 1–3 questions are within noise |
+| D-035 | Day 10 | Relevance gate on the best embedding similarity: **0.65** (hybrid/embedding), 0.05 (tfidf). Gate only blocks clearly off-topic queries; in-domain unanswerable questions are left to the LLM prompt (FR-G2) | bge: 8 off-topic probe queries score ≤ 0.616, weakest answerable question 0.697 → 0.65 keeps 33/33 answerable, refuses 8/8 off-topic, 0/7 in-domain unanswerable (their scores 0.68–0.75 overlap answerable ones; any cut that refuses them drops many good questions). TF-IDF cannot separate (cricket 0.120 > answerable min 0.078) |
+| D-036 | Day 10 | SRS v1.1: API `mode` = `hybrid` (default) \| `embedding` \| `tfidf` (FR-A3, §6); FR-R5 implemented | CLAUDE.md rule 6: change the SRS before the interface |
 
 ## Regulatory facts to re-verify from OFFICIAL sources before use (found via secondary sources on Day 1)
 | Item | What secondary sources say | Verify at | Result (checked 2026-11-27 against corpus PDFs) |
@@ -96,6 +100,9 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 8 | Embedding, window pooling | | Hit@5 0.636, R@5 0.379, MRR 0.483 | no gain over truncate (D-029) |
 | 8 | Top-1 score answerable vs unanswerable (median) | 0.174 vs 0.103 | 0.667 vs 0.616 | both overlap heavily → R-009 |
 | 8 | Median query latency | ~20 ms | ~21 ms (+ model load 13–41 s once) | encoding 3,061 chunks: 292 s (95 ms/chunk) truncate, 348 s windows, CPU |
+| 10 | Hit@1 / Hit@3 / Hit@5 (exact) | 0.364 / 0.636 / 0.727 | MiniLM 0.364/0.515/0.636 · bge 0.455/0.606/0.697 · hybrid+MiniLM 0.485/0.667/**0.818** · **hybrid+bge 0.515/0.758/0.788** | no filters, 33 answerable |
+| 10 | R@5 / P@5 / MRR (exact) | 0.434 / 0.261 / 0.527 | MiniLM 0.389/0.218/0.479 · bge 0.455/0.291/0.554 · hybrid+MiniLM 0.460/0.285/0.602 · **hybrid+bge 0.525/0.333/0.631** | |
+| 10 | Median query latency (CPU) | 13–23 ms | bge 52–93 ms · hybrid+bge 74–125 ms | ranges = two runs (one while bge was encoding); bge encode 421 s (137 ms/chunk) |
 | — | Citation accuracy (manual) | | | |
 | — | Correct refusals | | | |
 
@@ -110,7 +117,7 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-006 | Schedule slip: plan Day 2 finished on calendar day 6 | All | open — G1 (Day 7) needs extraction, chunking, TF-IDF, baseline metrics; do Days 3–6 back-to-back |
 | R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | watching — Day 6: AYUSH-002 is 9% of top-5 results for non-AYUSH questions; it causes 2 of 9 misses (Q04, Q27), 0% with category filter. Not worth trimming the corpus now; re-check with embeddings on Day 10 |
 | R-008 | Category filter can hide the answer: question category ≠ category of the answering doc (Q10 TKDL → IP-003/IP-009 are `patent`) | M1/F | open — UI default must be "All categories"; consider multi-category docs on Day 10 |
-| R-009 | TF-IDF scores barely separate answerable from unanswerable questions (answerable top-1 median 0.174, min 0.078; unanswerable median 0.103, max 0.160) | M1 | open — a TF-IDF score threshold would refuse many good questions; choose the refusal gate on embedding scores (Day 10) |
+| R-009 | TF-IDF scores barely separate answerable from unanswerable questions (answerable top-1 median 0.174, min 0.078; unanswerable median 0.103, max 0.160) | M1 | mitigated Day 10 — bge gate separates off-topic (≤0.616) from answerable (≥0.697) but NOT in-domain unanswerable ones (0.68–0.75) → the LLM prompt must refuse those; measure correct refusals end to end on Day 12 (NFR-3 ≥ 80%) |
 
 ## Daily log
 ### TEMPLATE (copy to top)
@@ -131,6 +138,35 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 10 — 2026-11-27 — Search modes, comparison, threshold, Gate G2
+Done:
+- Pushed Days 8–9 to GitHub (`f268cde..713d6b9`).
+- `src/retrieval/search.py`: `search(query, mode, k, jurisdiction, category)` → results + `gate_score` + `sufficient_evidence`; modes hybrid (default) / embedding (ChromaDB, numpy fallback) / tfidf; `HybridRetriever` = RRF (unit-checked on a hand-worked case); retrievers built once per process. CLI `python -m src.retrieval.search "…"`.
+- `embed.py`: `--model`, `--out-dir`, per-model query prefix (bge instruction); `evaluate.py` refactored into reusable `evaluate_retriever` (numbers unchanged); `vector_store.py` applies the query prefix.
+- `src/retrieval/compare.py` → `data/eval/results_compare.json`: 5 configurations, metrics, wins/losses vs TF-IDF per question, threshold tables.
+- Switched to bge-small (D-034): MiniLM files moved to `data/processed/minilm/`, bge = canonical embeddings, `.env`/`.env.example` updated, ChromaDB rebuilt with bge — check passed (count 3,061, filters, top-5 identical to numpy on 40 questions), `evaluate --mode chroma` = bge numbers.
+- Threshold chosen with off-topic probe queries (D-035); SRS v1.1 (D-036).
+Comparison (exact page, 33 answerable, no filters):
+
+| config | Hit@1 | Hit@3 | Hit@5 | R@5 | P@5 | MRR |
+|---|---|---|---|---|---|---|
+| TF-IDF | 0.364 | 0.636 | 0.727 | 0.434 | 0.261 | 0.527 |
+| MiniLM | 0.364 | 0.515 | 0.636 | 0.389 | 0.218 | 0.479 |
+| bge-small | 0.455 | 0.606 | 0.697 | 0.455 | 0.291 | 0.554 |
+| hybrid TF-IDF+MiniLM | 0.485 | 0.667 | 0.818 | 0.460 | 0.285 | 0.602 |
+| **hybrid TF-IDF+bge (chosen)** | **0.515** | **0.758** | 0.788 | **0.525** | **0.333** | **0.631** |
+
+Wins/losses vs TF-IDF (Hit@5): hybrid+bge gains Q18, Q19, Q24, loses Q06; bge alone gains Q14, Q21, Q24, loses Q07, Q20, Q23, Q30.
+Gate G2 checklist: ☑ embedding retrieval compared with TF-IDF (and the chosen hybrid beats it on every metric) ☑ results_compare.json saved ☑ threshold chosen and justified (D-035) → **G2 passed**.
+Problems / notes:
+- Q07 (NBA approval before patenting, a likely demo question) is still weak: hybrid top 1 is BD-002 p.73 (a form asking for NBA approval details); annotated pages not in top 3. Pending the annotation review (IP-003 p.9 looks relevant).
+- In-domain unanswerable questions (e.g. Q38 GST rate) pass the gate by design → Day 11/12 prompt must refuse them.
+- bge encode is slower (421 s vs 292 s); `scripts/rebuild.py --embed` now takes ~8 min.
+Next day first task:
+- Day 11: `src/rag/prompt.py` (system prompt per SRS §8) and `src/rag/generate.py` (single Gemini function, retries, timeout, retrieval-only fallback); script: question → search → answer, with and without evidence.
+Who did what:
+- Code, experiments, decisions and log by Claude Code; push approved by the owner.
 
 ### Day 9 — 2026-11-27 — ChromaDB
 Done:

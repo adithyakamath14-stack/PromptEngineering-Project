@@ -1,5 +1,5 @@
 # Software Requirements Specification — IP-SAKTI Sahayak
-Problem Statement: SIH26045 · Version 1.0 · Status: Draft for team freeze (Day 1)
+Problem Statement: SIH26045 · Version 1.0 · Status: Draft for team freeze (Day 1); v1.1 Day 10 — `hybrid` mode added (D-036)
 
 ## 1. Introduction
 ### 1.1 Purpose
@@ -60,7 +60,7 @@ Backend: Python 3.10+ on Linux/Windows/macOS. Frontend: modern browser. LLM: Gem
 | FR-R2 | Embedding retrieval: Sentence Transformers vectors stored in persistent ChromaDB; top-K by cosine. | Must |
 | FR-R3 | Metadata filters on jurisdiction and category. | Must |
 | FR-R4 | Return similarity score per chunk and a relevance gate (below threshold ⇒ "insufficient evidence"). | Must |
-| FR-R5 | Hybrid (TF-IDF + embedding) or reranking. | Could |
+| FR-R5 | Hybrid (TF-IDF + embedding) or reranking. Implemented Day 10 as reciprocal rank fusion; default mode (PROJECT_LOG D-034). | Could |
 ### 4.3 Answer generation (FR-G)
 | ID | Requirement | Priority |
 |---|---|---|
@@ -76,7 +76,7 @@ Backend: Python 3.10+ on Linux/Windows/macOS. Frontend: modern browser. LLM: Gem
 |---|---|---|
 | FR-A1 | `POST /ask`, `GET /health`, `GET /sources`. | Must |
 | FR-A2 | Input validation, CORS for the React origin, structured error JSON. | Must |
-| FR-A3 | Optional `mode` parameter (`tfidf` / `embedding`) for demo comparison. | Should |
+| FR-A3 | Optional `mode` parameter (`hybrid` default / `embedding` / `tfidf`) for demo comparison. | Should |
 ### 4.5 Frontend (FR-F)
 | ID | Requirement | Priority |
 |---|---|---|
@@ -114,7 +114,7 @@ Request:
   "jurisdiction": "ALL | IN | INTL",
   "category": "optional string from CR-4",
   "product": {"name": "optional", "type": "optional", "ingredients": ["optional"]},
-  "mode": "embedding | tfidf",
+  "mode": "hybrid | embedding | tfidf  (optional, default hybrid)",
   "top_k": 5
 }
 ```
@@ -130,7 +130,7 @@ Response 200:
   ],
   "disclaimer": "string",
   "latency_ms": 2340,
-  "mode": "embedding"
+  "mode": "hybrid"
 }
 ```
 Errors: `400` invalid input, `503` LLM unavailable (body still contains `citations` retrieved), `500` unexpected. Error body: `{"error": "code", "message": "..."}`.
