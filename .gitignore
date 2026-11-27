@@ -232,3 +232,5 @@ frontend/dist/
 .DS_Store
 # Raw PDFs: commit only if the team agrees and licences allow; otherwise share via Drive
 data/raw/**/*.pdf
+data/processed/*.npy
+data/processed/embeddings_meta.json

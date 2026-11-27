@@ -44,7 +44,10 @@ def get_retriever(mode: str):
     if mode == "tfidf":
         from src.retrieval.tfidf import TfidfRetriever
         return TfidfRetriever()
-    raise ValueError(f"unknown mode {mode!r} (embedding retrieval arrives on Day 10)")
+    if mode == "embedding":
+        from src.retrieval.embed import EmbeddingRetriever  # in-memory .npy search (ChromaDB: Day 9-10)
+        return EmbeddingRetriever()
+    raise ValueError(f"unknown mode {mode!r}")
 
 
 def is_hit(r: dict, relevant: dict[str, list[int]], tol: int) -> bool:
@@ -157,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Evaluate retrieval on the eval set")
-    ap.add_argument("--mode", default="tfidf", choices=["tfidf"])
+    ap.add_argument("--mode", default="tfidf", choices=["tfidf", "embedding"])
     ap.add_argument("--filters", action="store_true", help="use each question's category/jurisdiction as filters")
     ap.add_argument("--show-failures", action="store_true")
     args = ap.parse_args(argv)

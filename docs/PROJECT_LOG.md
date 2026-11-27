@@ -5,14 +5,14 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 7 done, **G1 passed** (human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → 1 day ahead |
+| Current day | Plan Day 8 done (G1 passed; human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → 2 days ahead |
 | Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
 | Last gate passed | G1 (Day 7, 2026-11-27) — next: G2 end of Day 10 |
 | Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
 | Chunks | 3,061 chunks (avg 174 words, 98% with a section label) → `data/processed/chunks.jsonl`; not indexed yet |
 | Eval questions | 40 / 40 (7 unanswerable); doc_ids + relevant_pages annotated for all 33 answerable |
 | TF-IDF R@5 | 0.434 exact page (0.606 page±1) · Hit@5 0.727 · MRR 0.527 — 33 answerable questions, no filters |
-| Embedding R@5 | — |
+| Embedding R@5 | MiniLM (in-memory, Day 8): 0.389 exact (0.508 page±1) · Hit@5 0.636 · MRR 0.479 — below TF-IDF; ChromaDB + final comparison on Days 9–10 |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
 | Backend | skeleton: `GET /health` → `{"status":"ok","chunks":3061,"documents":18}` (Gemini key works with `gemini-3.5-flash`) |
 | Frontend | empty Vite + React app scaffolded, builds; wireframe in `docs/ui_wireframe.md` |
@@ -63,6 +63,8 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-026 | Day 7 | AYUSH-004 title → "Drugs (Fifth Amendment) Rules, 2024 – G.S.R. 669(E) dated 28 October 2024" | Short title printed in the notification (p.13); the title appears in every citation |
 | D-027 | Day 7 | Registry dates may be year-only (IP-003 2012, IP-009 2025, WIPO-002 2023) when the document prints no full date; never fill in a day/month from secondary sources | CLAUDE.md rule 1; UI shows the date as given |
 | D-028 | Day 7 | `scripts/rebuild.py` = single command for check_sources → extract → chunk → evaluate | Reproducibility (NFR-5) and the demo-day checklist ("built from latest chunks") |
+| D-029 | Day 8 | Embeddings: MiniLM with plain truncation (256 tokens) as default; window pooling kept as `--pooling windows` | 45% of chunks exceed 256 tokens (16% of all tokens unseen), but window pooling gave the same Hit@5 (0.636) and MRR +0.004 at +20% encode time → truncation is not the bottleneck |
+| D-030 | Day 8 | `EmbeddingRetriever` (numpy cosine over `embeddings.npy`) kept alongside ChromaDB; refuses to run if chunk ids differ from `embeddings_meta.json` | Lets `evaluate.py --mode embedding` work before Day 9, and is a fallback if ChromaDB fails on demo day |
 
 ## Regulatory facts to re-verify from OFFICIAL sources before use (found via secondary sources on Day 1)
 | Item | What secondary sources say | Verify at | Result (checked 2026-11-27 against corpus PDFs) |
@@ -85,6 +87,11 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 6 | Median retrieval latency | 19.8 ms (index build ~5 s) | | retrieval only, no LLM |
 | 6 | Same, with question filters | Hit@5 0.697, R@5 0.429, MRR 0.528 | | Q10 lost: its answer docs are category `patent`, question is `traditional_knowledge` |
 | 6 | Before D-025 (no trade-mark normalisation) | Hit@5 0.697, R@5 0.404, MRR 0.513 | | for the record |
+| 8 | Hit@1 / Hit@3 / Hit@5 (exact) | 0.364 / 0.636 / 0.727 | 0.364 / 0.515 / 0.636 | MiniLM, truncate pooling, in-memory cosine, no filters |
+| 8 | R@5 / P@5 / MRR (exact) | 0.434 / 0.261 / 0.527 | 0.389 / 0.218 / 0.479 | page±1 embedding: R@5 0.508, MRR 0.555 |
+| 8 | Embedding, window pooling | | Hit@5 0.636, R@5 0.379, MRR 0.483 | no gain over truncate (D-029) |
+| 8 | Top-1 score answerable vs unanswerable (median) | 0.174 vs 0.103 | 0.667 vs 0.616 | both overlap heavily → R-009 |
+| 8 | Median query latency | ~20 ms | ~21 ms (+ model load 13–41 s once) | encoding 3,061 chunks: 292 s (95 ms/chunk) truncate, 348 s windows, CPU |
 | — | Citation accuracy (manual) | | | |
 | — | Correct refusals | | | |
 
@@ -120,6 +127,24 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 8 — 2026-11-27 — Embeddings
+Done:
+- Merged day-02…day-07 into `main` (fast-forward) and pushed to GitHub (`ce19b87..f268cde`); checked no secrets/PDFs/derived data in the push.
+- `src/retrieval/embed.py`: encodes all chunks with `all-MiniLM-L6-v2` (CPU, normalised), saves `data/processed/embeddings.npy` (3,061 × 384 float32, 4.7 MB) + `embeddings_meta.json` (model, pooling, chunk_ids order, sha256 of chunks.jsonl, runtimes). `--query` for a quick search. Both files gitignored.
+- Token check: chunks median 244 tokens, p90 371, max 1,130; 45% exceed MiniLM's 256-token limit. Built and evaluated both truncate and window pooling (D-029). Window pooling unit-checked (covers all text, normalised, identical to truncate for short text).
+- `evaluate.py --mode embedding` added → `data/eval/results_embedding_truncate.json`, `results_embedding_windows.json`.
+Numbers (exact page, 33 answerable): TF-IDF Hit@5 0.727 / MRR 0.527 vs MiniLM Hit@5 0.636 / MRR 0.479. Encode 292 s (95 ms/chunk); query ~21 ms after a one-off 13–41 s model load.
+Findings:
+- MiniLM is **weaker than TF-IDF** overall on this legal corpus, but fails on different questions: only embeddings hit Q14, Q21, Q24 (paraphrase); only TF-IDF hits Q03, Q06, Q07, Q20, Q23, Q30 (exact terms/section numbers). Both miss Q04, Q18, Q19, Q27, Q32, Q33 → a hybrid could reach up to 27/33 Hit@5 (0.82) if fused well (FR-R5, "Could").
+- Embedding scores separate answerable/unanswerable questions no better than TF-IDF (R-009).
+- AYUSH-002 share of top 5 for non-AYUSH questions drops to 3% with embeddings (R-007 less of a concern).
+- Annotation review item: Q07 — embeddings return IP-003 p.9 ("… then NBA permission is required"), which seems to answer Q07 but is not annotated (only IP-003 p.3). Not changed now (would be result-driven); add to the human annotation review.
+Next day first task:
+- Day 9: `src/retrieval/vector_store.py` — persistent ChromaDB at `data/chroma/` (cosine), metadata per chunk, idempotent rebuild from `embeddings.npy`; check `count()` = 3,061 and a metadata filter query.
+- For Day 10 (plan item "tune threshold", G2): compare TF-IDF vs MiniLM vs hybrid (score fusion) and, per D-002, `bge-small-en-v1.5` since MiniLM is weak.
+Who did what:
+- Merge/push (approved by the owner), code, experiments and log by Claude Code.
 
 ### Day 7 — 2026-11-27 — Dataset validation, Gate G1, week-1 summary
 Done:
