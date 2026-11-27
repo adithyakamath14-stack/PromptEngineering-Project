@@ -5,12 +5,12 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 3 code done (human spot-check pending) · calendar day 6 (2026-11-27) → ~2–3 days behind |
+| Current day | Plan Day 4 done (human reads pending for Day 3 + Day 4) · calendar day 6 (2026-11-27) → ~2 days behind |
 | Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
 | Last gate passed | none (G1 due end of Day 7) |
 | Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
-| Chunks indexed | 0 |
-| Eval questions | 40 / 40 (7 unanswerable); doc_ids set, pages not yet annotated |
+| Chunks | 3,061 chunks (avg 174 words, 98% with a section label) → `data/processed/chunks.jsonl`; not indexed yet |
+| Eval questions | 40 / 40 (7 unanswerable); doc_ids + relevant_pages annotated for all 33 answerable |
 | TF-IDF R@5 | — |
 | Embedding R@5 | — |
 | Backend | not started (Gemini key works with `gemini-3.5-flash`) |
@@ -48,6 +48,11 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-012 | Day 3 | `page` = 1-based PDF page index (what a PDF viewer shows), not the printed page number | Citations must open the right page. Checked: AYUSH-002 index 178 = footer "Page 178 of 963" = Rule 158B; BD-004 index 3 = start of G.S.R. 295(E) |
 | D-013 | Day 3 | Hindi text removed line by line in Day 4 `clean.py`, not by dropping whole pages; `pages.jsonl` keeps every page unchanged (no schema change) | 7 pages mix Hindi and English (AYUSH-004 p.13, IP-005 p.1, IP-006 p.1, BD-002 p.1 & p.50, BD-003 p.16, BD-004 p.3). BD-004 p.3 is 63% Hindi but holds the English rule title |
 | D-014 | Day 3 | No OCR; 42 pages with no text layer are kept in pages.jsonl with `has_text_layer=false` and skipped later | 41 are IP-002 pages (40 form images between pp.152–196, plus p.26 which holds only "<<previous next>>"), 1 is IP-003 p.1 cover; Tesseract not installed; plan cut-line allows skipping OCR |
+| D-015 | Day 4 | Chunks never cross a page (target 200 words, max 250, 30-word overlap; cut preferably at a section heading, else a sentence end; short leftovers merged, never dropped) | One chunk = one citable page; satisfies "no chunk crosses documents" by construction |
+| D-016 | Day 4 | Boilerplate removed with an explicit pattern list from a per-document survey (India Code watermark, CDSCO footer, gazette headers/mastheads, IP India nav, page numbers), not by generic "repeated line" detection | Generic detection would delete real headings ("Rule 21" heads every IP-002 page, "ARTICLE 3" in WIPO-001) |
+| D-017 | Day 4 | `section` = heading in force at chunk start, "" when none (not null — ChromaDB metadata cannot store null). Labels: Section/Rule/Regulation/Article/Para N by doc_type, bare number for notifications, "Schedule T", "Contents", "Amendment footnotes". Inside a schedule the schedule label is kept; rule/section numbers must move forward ≤30 (two consistent numbers resync) | Removed false labels such as "Rule 996" (a footnote) and "Rule 2" inside schedules of AYUSH-002 |
+| D-018 | Day 4 | Text with < 8 real words (3+ letters, not Roman numerals) is skipped | Drops 91 pages of Hindi-page leftovers ("(2) (3) (4)", dotted form lines, fee tables) while keeping short real pages such as IP-002 p.20 (Rule 16) |
+| D-019 | Day 4 | Ruff line length 110 → 120 | Long regex patterns read better on one line |
 
 ## Regulatory facts to re-verify from OFFICIAL sources before use (found via secondary sources on Day 1)
 | Item | What secondary sources say | Verify at | Result (checked 2026-11-27 against corpus PDFs) |
@@ -79,7 +84,7 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-004 | TKDL database not public; only descriptive pages usable | D1 | closed Day 2 — TK-001 rejected (D-009); TKDL covered via IP-003 / IP-009 |
 | R-005 | IP-002 and AYUSH-002 are older consolidated texts; later amendments change some rules | M1 | open — prompt (Day 11) must show source dates; eval Q21/Q22 test that amendments IP-007 are retrieved |
 | R-006 | Schedule slip: plan Day 2 finished on calendar day 6 | All | open — G1 (Day 7) needs extraction, chunking, TF-IDF, baseline metrics; do Days 3–6 back-to-back |
-| R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | open — may crowd retrieval. Decide on Day 4–6 from eval results whether to index only relevant page ranges (record as a decision) |
+| R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | open — Day 4: AYUSH-002 = 1,707 of 3,061 chunks (56%); 7 of 20 random chunks were non-ASU AYUSH-002 text. Decide on Day 6 from TF-IDF results whether to index only ASU-relevant ranges (rules ~pp.1–30 definitions, Part XVI pp.168–207, Schedule T pp.812–833) |
 
 ## Daily log
 ### TEMPLATE (copy to top)
@@ -100,6 +105,29 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 4 — 2026-11-27 — Cleaning, chunking, eval pages
+Done:
+- `src/ingestion/clean.py`: line-level cleaning — Hindi lines (Unicode Devanagari + Vedic extensions, and legacy Kruti Dev font text found in IP-005), boilerplate pattern list (D-016), footnote markers ("729[158B." → "[158B."), de-hyphenation, whitespace. Debug: `python -m src.ingestion.clean BD-004 3`.
+- `src/ingestion/chunk.py`: page-scoped chunks with section detection (D-015, D-017, D-018) → `data/processed/chunks.jsonl`. `python -m src.ingestion.chunk` prints the per-doc table; `--sample 20` prints random chunks.
+- Checked: section numbers never go backwards in any Act/Rules doc; AYUSH-002 rules run to Rule 169 (p.207), then Schedule A (p.209) … Schedule T (pp.812–833) … Schedule Y (p.849), footnotes from p.930. Chunk ids unique; no chunk crosses a document; no chunk > 250 words; 1 chunk with a Hindi character (a "(क)" clause letter inside English text).
+- Read 2 × 20 random chunks (seeds 11 and 3): text readable, labels correct after fixes.
+- Eval set: `relevant_pages` annotated for all 33 answerable questions by searching the text (every page has at least one chunk). Hit rule for Day 6: exact page match (decide on ±1 tolerance then, per SRS §7).
+Not done / slipped:
+- Human read of 20 random chunks (`python -m src.ingestion.chunk --sample 20`) and human check of the eval page annotations — Claude-drafted, need a second pair of eyes.
+- Day 3 human spot-check still pending.
+Numbers:
+- 3,061 chunks from 18 docs / 1,497 pages; words per chunk min 15, avg 174, max 250; 98% have a section. AYUSH-002 = 1,707 chunks (56%). 91 pages skipped as Hindi leftovers.
+Problems and fixes:
+- First version labelled AYUSH-001's table of contents "Second Schedule"; dropped chunks < 20 words (would lose short rule pages); allowed 301-word chunks → fixed (Contents label, merge-not-drop, balanced split).
+- AYUSH-002 schedules got "Rule 2", "Rule 996" labels; a "CONTENTS" line in Schedule Y (p.847) relabelled the last 115 pages "Contents"; footnote block not detected (number and text on separate lines) → fixed with SectionTracker rules (D-017).
+- Hindi in a legacy font (IP-005 headers) passed as Latin text → marker words/characters added.
+- A `sed` edit stripped regex backslashes once → caught by test, fixed with a proper edit.
+Decisions: D-015 to D-019; R-007 updated.
+Next day first task:
+- Day 5: `src/retrieval/tfidf.py` (TfidfVectorizer 1–2 grams, English stop words, cosine top-K with metadata from sources.csv) → `python -m src.retrieval.tfidf "question"`.
+Who did what:
+- Code, checks, eval page annotation and log by Claude Code; human reads pending.
 
 ### Day 3 — 2026-11-27 — Text extraction
 Done:

@@ -1,0 +1,308 @@
+"""Day 4: pages.jsonl -> cleaned, sectioned chunks -> data/processed/chunks.jsonl (SRS FR-I4, FR-I5).
+
+One JSON object per chunk (SRS section 7):
+    {"chunk_id": "BD-003_p17_c2", "doc_id": "BD-003", "page": 17, "section": "Regulation 13",
+     "text": "...", "n_words": 212}
+
+Rules:
+- A chunk never crosses a page (so every chunk has exactly one citable page) and therefore never
+  crosses a document.
+- Target ~200 words (150-250), ~30-word overlap between neighbouring chunks of the same page.
+  A cut prefers a section heading (no overlap needed there), then a sentence end.
+- `section` = the heading in force at the start of the chunk, carried across pages
+  ("" when none was detected). Label prefix comes from the registry doc_type:
+  act -> "Section 6", rules -> "Rule 158B", regulation -> "Regulation 13", treaty -> "Article 3",
+  guideline -> "Para 3.1", notification -> bare number (they mix amendment paragraphs and new rules).
+- Pages with no text layer are skipped; chunks under MIN_CHUNK_WORDS are dropped.
+
+Usage (from the project root):
+    python -m src.ingestion.chunk                # build chunks.jsonl and print the per-doc table
+    python -m src.ingestion.chunk --sample 20    # print 20 random chunks for the human quality read
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import re
+import sys
+from collections import defaultdict
+
+from src.ingestion.clean import clean_lines
+from src.ingestion.extract import OUT as PAGES
+from src.ingestion.registry import ROOT, load_registry
+
+OUT = ROOT / "data" / "processed" / "chunks.jsonl"
+SHORT_PAGES: list[str] = []   # pages skipped because they have under MIN_REAL_WORDS real words
+
+TARGET_WORDS = 200
+MAX_WORDS = 250
+MIN_SPLIT_WORDS = 100     # do not cut at a heading if the chunk would be shorter than this
+OVERLAP_WORDS = 30
+MIN_TAIL_WORDS = 80       # a leftover shorter than this is merged into the previous chunk
+MIN_CHUNK_WORDS = 20      # shorter last pieces are merged into the previous chunk of the page
+MIN_REAL_WORDS = 8        # text with fewer real words (3+ letters, not Roman numerals) is skipped
+RE_WORD = re.compile(r"\b(?![ivxlcdm]+\b|[IVXLCDM]+\b)[A-Za-z]{3,}")
+
+PREFIX = {"act": "Section", "rules": "Rule", "regulation": "Regulation", "treaty": "Article",
+          "guideline": "Para", "notification": "", "schedule": ""}
+
+ORDINALS = "FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH"
+RE_ARTICLE = re.compile(r"ARTICLE\s+(\d+[A-Z]?)")
+RE_RULE_LINE = re.compile(r"Rule\s+(\d+[A-Z]{0,3})")                       # IP-002 page headings
+# A schedule heading is a line on its own: "SCHEDULE A", "[SCHEDULE H1", "1252 [SCHEDULE P", "[SCHEDULE L-I",
+# "[SCHEDULE U (I)", "THE FIRST SCHEDULE". Lines such as "SCHEDULE X TO THE DRUGS ..." are mentions, not headings.
+RE_SCHEDULE = re.compile(rf"(?:\d+\s*)?\[?(?:THE\s+)?(?:({ORDINALS})\s+)?SCHEDULE"
+                         r"(?:[\s-]+([A-Z]{1,2}\d?(?:-[IVX]+|-\d+)?(?:\s+[IVX]+)?(?:\s*\([IVX\d]+\))?|\d+))?\]?\.?")
+RE_NUM_ONLY = re.compile(r"\[?(\d{1,3}[A-Z]{0,4})\.")                       # "30." alone on a line
+# "158B. Guidelines for issue of licence ... drugs.—"  /  "13. Procedure for access ... . –"
+RE_LEGAL = re.compile(r"\[?(\d{1,3}[A-Z]{0,4})\.\s+\[?([A-Z“\"][^—–\n]{1,180}?)\s*[.:,]?\s*(?:—|–|\.-|-(?=[\s(]|$))")
+RE_TOC = re.compile(r"(ARRANGEMENT OF (SECTIONS|RULES|REGULATIONS|CLAUSES)|CONTENTS|TABLE OF CONTENTS)\.?",
+                    re.IGNORECASE)
+RE_GUIDE = re.compile(r"(\d{1,2}(?:\.\d{1,2})*)\.?\s+([A-Z][A-Za-z ,()&/'-]{3,80})")
+# Amendment footnotes, e.g. "1205. Subs. by G.S.R. 431(E), dated 30th June, 2005, ..."
+RE_FOOTNOTE = re.compile(r"\d{1,4}\.\s*(Subs|Ins|Omitted|Added|Renumbered|Re-numbered|The words|Clause|Sub-rule)\b")
+RE_AMEND = re.compile(r"(\d{1,4}\.\s*)?(Subs|Ins|Omitted|Added|Renumbered|Re-numbered)\.?,?\s+(by|vide)\b")
+RE_FN_NUM = re.compile(r"\d{1,4}\.")
+MAX_JUMP = 30   # sections/rules move forward in small steps; bigger or backward jumps are false headings
+
+
+class SectionTracker:
+    """Detects section headings line by line and remembers where we are in the document."""
+
+    def __init__(self, doc_type: str):
+        self.doc_type = doc_type
+        self.prefix = PREFIX.get(doc_type, "")
+        self.numbered = self.prefix in ("Section", "Rule", "Regulation")
+        self.in_toc = self.in_schedule = self.in_notes = False
+        self.num: int | None = None          # last accepted section/rule number
+        self.rejected: int | None = None     # last rejected number (two in a row in order => resync)
+
+    def start_page(self, lines: list[str]) -> int | None:
+        """If this page is mostly amendment footnotes (the block at the end of AYUSH-002), return the
+        index of the first footnote line (the caller then sets `in_notes`); else None.
+
+        Footnotes look like "1205. Subs. by G.S.R. ..." or "1205." on one line and "Subs. by ..." on the next.
+        """
+        if self.in_notes or len(lines) < 5:
+            return None
+        amend = sum(bool(RE_AMEND.match(x)) for x in lines)
+        marks = sum(bool(RE_FOOTNOTE.match(x) or RE_AMEND.match(x) or RE_FN_NUM.fullmatch(x)) for x in lines)
+        if amend < 3 or marks < 0.4 * len(lines):
+            return None
+        for i, x in enumerate(lines):
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            if RE_FOOTNOTE.match(x) or RE_AMEND.match(x) or (RE_FN_NUM.fullmatch(x) and RE_AMEND.match(nxt)):
+                return i
+        return 0
+
+    def feed(self, line: str, nxt: str) -> str | None:
+        """Return a section label if `line` starts a section, else None."""
+        if self.in_notes:
+            return None
+        # A table of contents only comes before the first real provision (a "CONTENTS" line inside a
+        # schedule, e.g. AYUSH-002 p.847, must not switch it back on).
+        if self.num is None and not self.in_schedule and RE_TOC.fullmatch(line):
+            self.in_toc = True
+            return "Contents"
+        if m := RE_ARTICLE.fullmatch(line):
+            self.in_toc = False
+            return f"Article {m.group(1)}"
+        if line.isupper() and len(line) < 60 and (m := RE_SCHEDULE.fullmatch(line)):
+            if self.in_toc:                  # schedule names listed in a table of contents
+                return None
+            self.in_schedule = True
+            ordinal, letter = m.group(1), m.group(2)
+            if ordinal:
+                return f"{ordinal.title()} Schedule"
+            return f"Schedule {' '.join(letter.split())}" if letter else "Schedule"
+        if self.in_schedule:                 # numbered paragraphs inside a schedule keep the schedule label
+            return None
+        label = self._number(line, nxt)
+        if label is None:
+            return None
+        if self.numbered and not self._in_order(int(re.match(r"\d+", label).group())):
+            return None
+        self.in_toc = False
+        return f"{self.prefix} {label}".strip()
+
+    def _number(self, line: str, nxt: str) -> str | None:
+        if m := RE_RULE_LINE.fullmatch(line):
+            return m.group(1)
+        if m := RE_LEGAL.match(line):
+            return m.group(1)
+        if (m := RE_NUM_ONLY.fullmatch(line)) and RE_LEGAL.match(f"{line} {nxt}"):
+            return m.group(1)                # "30." on its own line, title on the next line
+        if len(line) < 120 and (m := RE_LEGAL.match(f"{line} {nxt}")):
+            return m.group(1)                # heading wrapped onto the next line
+        if self.doc_type == "guideline" and (m := RE_GUIDE.fullmatch(line)):
+            return m.group(1)
+        return None
+
+    def _in_order(self, n: int) -> bool:
+        ok = self.num is None or 0 <= n - self.num <= MAX_JUMP
+        if not ok and self.rejected is not None and 0 < n - self.rejected <= MAX_JUMP:
+            ok = True                        # two consistent headings in a row: we had lost track, resync
+        if ok:
+            self.num, self.rejected = n, None
+        else:
+            self.rejected = n
+        return ok
+
+
+def split_page(words: list[str], heads: dict[int, str]) -> list[tuple[int, int]]:
+    """Return (start, end) word ranges for one page. Every word of the page is in some range."""
+    n, spans, start = len(words), [], 0
+    head_pos = sorted(heads)
+    while start < n:
+        remaining = n - start
+        if remaining <= MAX_WORDS:
+            spans.append((start, n))
+            break
+        cut = next((h for h in head_pos if start + MIN_SPLIT_WORDS <= h <= start + MAX_WORDS), None)
+        if cut is not None:
+            end, nxt = cut, cut                                   # clean cut at a heading, no overlap
+        elif remaining < TARGET_WORDS + MIN_TAIL_WORDS:
+            end = start + (remaining + OVERLAP_WORDS) // 2        # avoid a tiny tail: two equal halves
+            nxt = end - OVERLAP_WORDS
+        else:
+            end = start + TARGET_WORDS
+            for i in range(start + MAX_WORDS - 20, start + 150, -1):  # prefer a sentence end
+                if words[i - 1].endswith((".", ";", ":")):
+                    end = i
+                    break
+            nxt = end - OVERLAP_WORDS
+        spans.append((start, end))
+        start = nxt
+    # A very short last piece (e.g. after a heading cut) joins the previous chunk instead of being lost.
+    if len(spans) > 1 and spans[-1][1] - spans[-1][0] < MIN_CHUNK_WORDS:
+        last = spans.pop()
+        spans[-1] = (spans[-1][0], last[1])
+    return spans
+
+
+def chunk_document(doc_id: str, doc_type: str, pages: list[dict]) -> list[dict]:
+    chunks, section = [], ""
+    tracker = SectionTracker(doc_type)
+    for page in sorted(pages, key=lambda p: p["page"]):
+        if not page["has_text_layer"]:
+            continue
+        lines = clean_lines(page["text"])
+        words: list[str] = []
+        heads: dict[int, str] = {}
+        notes_from = tracker.start_page(lines)
+        for i, line in enumerate(lines):
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            if i == notes_from:
+                tracker.in_notes = True                           # from here on: no more section headings
+                heads[len(words)] = "Amendment footnotes"
+            elif label := tracker.feed(line, nxt):
+                heads[len(words)] = label
+            words.extend(line.split())
+        if not words:
+            continue
+        k = 0
+        for start, end in split_page(words, heads):
+            # section in force at the chunk start = last heading at or before `start`
+            for pos in sorted(heads):
+                if pos <= start:
+                    section = heads[pos]
+            sec = section or next((heads[p] for p in sorted(heads) if start < p < end), "")
+            text = " ".join(words[start:end])
+            # Skip text with almost no real words: leftovers of Hindi pages such as "(2) (3) (4)",
+            # dotted form lines, fee-number tables. Short real pages (a one-rule IP-002 page) are kept.
+            if len(RE_WORD.findall(text)) < MIN_REAL_WORDS:
+                SHORT_PAGES.append(f"{doc_id} p.{page['page']}: {text[:60]}")
+                continue
+            k += 1
+            chunks.append({"chunk_id": f"{doc_id}_p{page['page']}_c{k}", "doc_id": doc_id,
+                           "page": page["page"], "section": sec,
+                           "text": text, "n_words": end - start})
+        for pos in sorted(heads):                                 # carry the last heading to the next page
+            section = heads[pos]
+    return chunks
+
+
+def load_pages() -> dict[str, list[dict]]:
+    if not PAGES.exists():
+        raise FileNotFoundError(f"{PAGES.relative_to(ROOT)} not found - run `python -m src.ingestion.extract`")
+    by_doc: dict[str, list[dict]] = defaultdict(list)
+    with PAGES.open(encoding="utf-8") as f:
+        for line in f:
+            rec = json.loads(line)
+            by_doc[rec["doc_id"]].append(rec)
+    return by_doc
+
+
+def run_chunk() -> int:
+    try:
+        registry = {r["doc_id"]: r for r in load_registry(verified_only=True)}
+        by_doc = load_pages()
+    except FileNotFoundError as e:
+        print(e, file=sys.stderr)
+        return 1
+
+    all_chunks, stats = [], []
+    for doc_id, row in registry.items():
+        if doc_id not in by_doc:
+            print(f"  [WARN] {doc_id} is verified but has no pages - re-run extract", file=sys.stderr)
+            continue
+        chunks = chunk_document(doc_id, row.get("doc_type", ""), by_doc[doc_id])
+        all_chunks.extend(chunks)
+        sizes = [c["n_words"] for c in chunks] or [0]
+        stats.append((doc_id, len({c["page"] for c in chunks}), len(chunks), min(sizes),
+                      round(sum(sizes) / len(sizes)), max(sizes),
+                      round(100 * sum(bool(c["section"]) for c in chunks) / max(len(chunks), 1))))
+    for doc_id in set(by_doc) - set(registry):
+        print(f"  [WARN] {doc_id} is in pages.jsonl but not verified - skipped", file=sys.stderr)
+
+    # Sanity checks: unique ids, ids match their doc/page, sizes in range.
+    ids = [c["chunk_id"] for c in all_chunks]
+    assert len(ids) == len(set(ids)), "duplicate chunk_id"
+    assert all(c["chunk_id"].startswith(f"{c['doc_id']}_p{c['page']}_") for c in all_chunks)
+
+    tmp = OUT.with_suffix(".jsonl.tmp")
+    with tmp.open("w", encoding="utf-8") as f:
+        for c in all_chunks:
+            f.write(json.dumps(c, ensure_ascii=False) + "\n")
+    tmp.replace(OUT)
+
+    print(f"{'doc_id':<10}{'pages':>6}{'chunks':>7}{'min':>5}{'avg':>5}{'max':>5}{'%sect':>7}")
+    for s in stats:
+        print(f"{s[0]:<10}{s[1]:>6}{s[2]:>7}{s[3]:>5}{s[4]:>5}{s[5]:>5}{s[6]:>6}%")
+    sizes = [c["n_words"] for c in all_chunks]
+    print(f"{'TOTAL':<10}{sum(s[1] for s in stats):>6}{len(all_chunks):>7}{min(sizes):>5}"
+          f"{round(sum(sizes) / len(sizes)):>5}{max(sizes):>5}"
+          f"{round(100 * sum(bool(c['section']) for c in all_chunks) / len(all_chunks)):>6}%")
+    print(f"\n{len(all_chunks)} chunks from {len(stats)} documents -> {OUT.relative_to(ROOT)}")
+    if SHORT_PAGES:
+        print(f"{len(SHORT_PAGES)} pages skipped (under {MIN_REAL_WORDS} real words after cleaning):")
+        for s in SHORT_PAGES:
+            print(f"  {s}")
+    return 0
+
+
+def run_sample(n: int, seed: int) -> int:
+    if not OUT.exists():
+        print(f"{OUT.relative_to(ROOT)} not found - run `python -m src.ingestion.chunk` first.", file=sys.stderr)
+        return 1
+    with OUT.open(encoding="utf-8") as f:
+        chunks = [json.loads(line) for line in f]
+    for c in random.Random(seed).sample(chunks, min(n, len(chunks))):
+        print(f"\n=== {c['chunk_id']}  section: {c['section'] or '-'}  ({c['n_words']} words) ===\n{c['text']}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--sample", type=int, metavar="N", help="print N random chunks instead of building")
+    ap.add_argument("--seed", type=int, default=11, help="random seed for --sample (default 11)")
+    args = ap.parse_args(argv)
+    return run_sample(args.sample, args.seed) if args.sample else run_chunk()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
