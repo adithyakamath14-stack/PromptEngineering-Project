@@ -25,12 +25,15 @@ from src.retrieval.corpus import CATEGORIES, JURISDICTIONS, load_chunks
 # A single letter is kept only after "schedule"/"form"/"part" ("Schedule T", "Form A").
 RE_TOKEN = re.compile(r"\b\w+(?:\(\w{1,4}\))+|\b\w\w+\b|(?<=schedule )[a-z]\b|(?<=form )[a-z]\b|(?<=part )[a-z]\b")
 RE_REF_PART = re.compile(r"\(\w{1,4}\)")
+# The Trade Marks Act writes "trade mark" (707x, never "trademark"); the 2017 Rules and users write "trademark".
+RE_TRADE_MARK = re.compile(r"\btrade[\s-]+mark(s?)\b")
 
 
 def tokenize(text: str) -> list[str]:
     """Lower-cased tokens; a nested reference also yields its prefixes so "10(4)" matches "10(4)(d)(ii)(d)"."""
     out: list[str] = []
-    for tok in RE_TOKEN.findall(text.lower()):
+    text = RE_TRADE_MARK.sub(r"trademark\1", text.lower())
+    for tok in RE_TOKEN.findall(text):
         if "(" in tok:
             base = tok[: tok.index("(")]
             out.append(base)

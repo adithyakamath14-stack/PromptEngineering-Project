@@ -5,15 +5,15 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 5 done (human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → ~1 day behind |
+| Current day | Plan Day 6 done (human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → on schedule |
 | Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
 | Last gate passed | none (G1 due end of Day 7) |
 | Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
 | Chunks | 3,061 chunks (avg 174 words, 98% with a section label) → `data/processed/chunks.jsonl`; not indexed yet |
 | Eval questions | 40 / 40 (7 unanswerable); doc_ids + relevant_pages annotated for all 33 answerable |
-| TF-IDF R@5 | — |
+| TF-IDF R@5 | 0.434 exact page (0.606 page±1) · Hit@5 0.727 · MRR 0.527 — 33 answerable questions, no filters |
 | Embedding R@5 | — |
-| Retrieval | TF-IDF baseline works (`python -m src.retrieval.tfidf "…"`); not evaluated yet |
+| Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
 | Backend | skeleton: `GET /health` → `{"status":"ok","chunks":3061,"documents":18}` (Gemini key works with `gemini-3.5-flash`) |
 | Frontend | empty Vite + React app scaffolded, builds; wireframe in `docs/ui_wireframe.md` |
 
@@ -57,6 +57,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-020 | Day 5 | TF-IDF: custom tokenizer keeps legal references ("3(p)", "158b", "25d") and adds prefixes of nested ones ("10(4)(d)(ii)(d)" → "10", "10(4)", …); keeps the letter in "Schedule T"/"Form A"; 1–2 grams, English stop words, sublinear tf, max_df 0.9 | The default tokenizer drops "3(p)" and "Schedule T" entirely; users ask by section numbers |
 | D-021 | Day 5 | Filters (jurisdiction, category) applied before ranking; results with score 0 are not returned; metadata joined from sources.csv at load time (`src/retrieval/corpus.py`), chunks of non-verified docs are ignored | SRS FR-R3, CR-2; one loader shared with Day 9 and the API |
 | D-022 | Day 5 | `/health` returns 503 + `{"error","message"}` when the corpus is missing (the API still starts) | Makes a missing `chunks.jsonl` obvious in the demo instead of crashing |
+| D-023 | Day 6 | Primary metrics use the **exact page**; page ±1 reported alongside. Metrics: P@K, R@K (per relevant page), Hit@K, MRR@10 over the 33 answerable questions; unanswerable questions only give top-1 scores | Citations must open the right page; ±1 shows near misses (SRS §7 asks to state the rule) |
+| D-024 | Day 6 | Annotation rule: relevant pages = every page of the answering provision (whole rule/section when the question is about the provision, only the clause's page when it is about one clause). Applied to all 33 questions → 5 fixes (Q03 +180,181; Q06 +15; Q17 +192; Q28 +15; Q29 +10) | Q17's gap was noticed from a TF-IDF result, so the rule was applied to every question rather than patching only TF-IDF misses |
+| D-025 | Day 6 | TF-IDF tokenizer maps "trade mark(s)" → "trademark(s)" (queries and chunks; chunk text itself unchanged) | Trade Marks Act uses "trade mark" 707× and "trademark" 0×; users/Rules use "trademark". Hit@5 0.697 → 0.727, R@5 0.404 → 0.434 |
 
 ## Regulatory facts to re-verify from OFFICIAL sources before use (found via secondary sources on Day 1)
 | Item | What secondary sources say | Verify at | Result (checked 2026-11-27 against corpus PDFs) |
@@ -72,10 +75,13 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 ## Metrics history
 | Day | Metric | TF-IDF | Embedding | Notes |
 |---|---|---|---|---|
-| — | P@1 / P@3 / P@5 | | | |
-| — | R@1 / R@3 / R@5 | | | |
-| — | MRR | | | |
-| — | Median latency | | | |
+| 6 | P@1 / P@3 / P@5 (exact page) | 0.364 / 0.313 / 0.261 | | 33 answerable Qs, no filters, D-023/D-025 |
+| 6 | R@1 / R@3 / R@5 (exact page) | 0.162 / 0.371 / 0.434 | | page±1: 0.318 / 0.528 / 0.606 |
+| 6 | Hit@1 / Hit@3 / Hit@5 (exact page) | 0.364 / 0.636 / 0.727 | | page±1: 0.515 / 0.697 / 0.727 |
+| 6 | MRR@10 (exact page) | 0.527 | | page±1: 0.616 |
+| 6 | Median retrieval latency | 19.8 ms (index build ~5 s) | | retrieval only, no LLM |
+| 6 | Same, with question filters | Hit@5 0.697, R@5 0.429, MRR 0.528 | | Q10 lost: its answer docs are category `patent`, question is `traditional_knowledge` |
+| 6 | Before D-025 (no trade-mark normalisation) | Hit@5 0.697, R@5 0.404, MRR 0.513 | | for the record |
 | — | Citation accuracy (manual) | | | |
 | — | Correct refusals | | | |
 
@@ -88,7 +94,9 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-004 | TKDL database not public; only descriptive pages usable | D1 | closed Day 2 — TK-001 rejected (D-009); TKDL covered via IP-003 / IP-009 |
 | R-005 | IP-002 and AYUSH-002 are older consolidated texts; later amendments change some rules | M1 | open — prompt (Day 11) must show source dates; eval Q21/Q22 test that amendments IP-007 are retrieved |
 | R-006 | Schedule slip: plan Day 2 finished on calendar day 6 | All | open — G1 (Day 7) needs extraction, chunking, TF-IDF, baseline metrics; do Days 3–6 back-to-back |
-| R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | open — Day 4: AYUSH-002 = 1,707 of 3,061 chunks (56%); 7 of 20 random chunks were non-ASU AYUSH-002 text. Decide on Day 6 from TF-IDF results whether to index only ASU-relevant ranges (rules ~pp.1–30 definitions, Part XVI pp.168–207, Schedule T pp.812–833) |
+| R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | watching — Day 6: AYUSH-002 is 9% of top-5 results for non-AYUSH questions; it causes 2 of 9 misses (Q04, Q27), 0% with category filter. Not worth trimming the corpus now; re-check with embeddings on Day 10 |
+| R-008 | Category filter can hide the answer: question category ≠ category of the answering doc (Q10 TKDL → IP-003/IP-009 are `patent`) | M1/F | open — UI default must be "All categories"; consider multi-category docs on Day 10 |
+| R-009 | TF-IDF scores barely separate answerable from unanswerable questions (answerable top-1 median 0.174, min 0.078; unanswerable median 0.103, max 0.160) | M1 | open — a TF-IDF score threshold would refuse many good questions; choose the refusal gate on embedding scores (Day 10) |
 
 ## Daily log
 ### TEMPLATE (copy to top)
@@ -109,6 +117,25 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 6 — 2026-11-27 — Baseline evaluation
+Done:
+- `src/retrieval/evaluate.py`: P@K, R@K, Hit@K (K=1,3,5), MRR@10, exact and page±1; per-category table; top-1 scores of unanswerable questions; AYUSH-002 share; `--filters`, `--show-failures`. Metric maths checked on a hand-worked case. Results → `data/eval/results_tfidf.json`, `results_tfidf_filtered.json` (per question: top 5 with scores).
+- Annotation rule written down and applied to all questions (D-024); trade-mark normalisation adopted (D-025). Numbers before and after are both in Metrics history.
+Baseline (TF-IDF, no filters, exact page): Hit@5 0.727 · R@5 0.434 · P@5 0.261 · MRR 0.527 · median 19.8 ms.
+Error analysis — 9 questions with no exact hit in the top 5:
+- Vocabulary/paraphrase mismatch (4): Q04 "classical texts" vs "traditional knowledge"; Q14 "define" vs "includes"; Q19 "patentable/parts" vs "not inventions … part"; Q24 "adjudicated" vs "adjudicating" (0 occurrences of "adjudicated" in the corpus). No stemming in TF-IDF → this is what embeddings should fix.
+- Big-document noise (2): Q04 and Q27 top 5 are all AYUSH-002 ("patent or proprietary medicine", "quality", "herbs"). With `--category` both improve (Q27 gets a ±1 hit).
+- The law's own name drowns the question (2): Q33 "WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge in force" → WIPO-001 p.1–2 (title) instead of p.9 Article 17. Q32 "penalties … Biological Diversity Act" → notification preambles and title pages that repeat "Biological Diversity Act, 2002" (BD-004 p.3, BD-002 p.50, BD-001 p.6); the answer page BD-001 p.24 (contains "Penalties" 3×) is not in the top 10.
+- Amendment vs principal text (2): Q18 (G.S.R. 669 changes) and Q21 (Form 27 frequency) retrieve the principal Drugs Rules/Patents Rules pages instead of the amending notifications AYUSH-004 p.19–20 / IP-007 p.23 → supports R-005 (prompt must surface amendments).
+- By category Hit@5: biodiversity 0.86, TK 0.80, trademark 0.80, AYUSH 0.75, patent 0.50 (weakest).
+Not done / slipped:
+- Human reads from Days 3–4 and a human check of the eval annotations are still pending.
+Decisions: D-023, D-024, D-025; risks R-007 (updated), R-008, R-009 (new).
+Next day first task:
+- Day 7 (Gate G1): re-verify registry dates/status, full pipeline re-run from scratch, week-1 summary; G1 checklist: ≥10 verified docs ✓, chunks.jsonl ✓, TF-IDF works ✓, baseline metrics ✓ (pending human checks).
+Who did what:
+- Code, evaluation, error analysis and log by Claude Code.
 
 ### Day 5 — 2026-11-27 — TF-IDF baseline, API skeleton, wireframe
 Done:
