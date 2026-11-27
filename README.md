@@ -56,6 +56,11 @@ python scripts/verify_setup.py      # expect: RESULT: READY for Week 1
 Rules: never use blogs/law-firm summaries as corpus documents (fine for understanding, not for citing). Prefer consolidated "as amended" texts; record the amendment date. Mark draft notifications as drafts in `notes` or exclude them.
 
 ## Run the pipeline (built so far)
+One command rebuilds everything from the PDFs (~30 s) and prints the TF-IDF metrics:
+```bash
+python scripts/rebuild.py
+```
+Or step by step:
 ```bash
 python scripts/check_sources.py                  # registry vs PDFs -> data/sources_report.csv
 python -m src.ingestion.extract                  # PDFs -> data/processed/pages.jsonl

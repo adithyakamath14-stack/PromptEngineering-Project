@@ -5,9 +5,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 6 done (human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → on schedule |
+| Current day | Plan Day 7 done, **G1 passed** (human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → 1 day ahead |
 | Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
-| Last gate passed | none (G1 due end of Day 7) |
+| Last gate passed | G1 (Day 7, 2026-11-27) — next: G2 end of Day 10 |
 | Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
 | Chunks | 3,061 chunks (avg 174 words, 98% with a section label) → `data/processed/chunks.jsonl`; not indexed yet |
 | Eval questions | 40 / 40 (7 unanswerable); doc_ids + relevant_pages annotated for all 33 answerable |
@@ -60,6 +60,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-023 | Day 6 | Primary metrics use the **exact page**; page ±1 reported alongside. Metrics: P@K, R@K (per relevant page), Hit@K, MRR@10 over the 33 answerable questions; unanswerable questions only give top-1 scores | Citations must open the right page; ±1 shows near misses (SRS §7 asks to state the rule) |
 | D-024 | Day 6 | Annotation rule: relevant pages = every page of the answering provision (whole rule/section when the question is about the provision, only the clause's page when it is about one clause). Applied to all 33 questions → 5 fixes (Q03 +180,181; Q06 +15; Q17 +192; Q28 +15; Q29 +10) | Q17's gap was noticed from a TF-IDF result, so the rule was applied to every question rather than patching only TF-IDF misses |
 | D-025 | Day 6 | TF-IDF tokenizer maps "trade mark(s)" → "trademark(s)" (queries and chunks; chunk text itself unchanged) | Trade Marks Act uses "trade mark" 707× and "trademark" 0×; users/Rules use "trademark". Hit@5 0.697 → 0.727, R@5 0.404 → 0.434 |
+| D-026 | Day 7 | AYUSH-004 title → "Drugs (Fifth Amendment) Rules, 2024 – G.S.R. 669(E) dated 28 October 2024" | Short title printed in the notification (p.13); the title appears in every citation |
+| D-027 | Day 7 | Registry dates may be year-only (IP-003 2012, IP-009 2025, WIPO-002 2023) when the document prints no full date; never fill in a day/month from secondary sources | CLAUDE.md rule 1; UI shows the date as given |
+| D-028 | Day 7 | `scripts/rebuild.py` = single command for check_sources → extract → chunk → evaluate | Reproducibility (NFR-5) and the demo-day checklist ("built from latest chunks") |
 
 ## Regulatory facts to re-verify from OFFICIAL sources before use (found via secondary sources on Day 1)
 | Item | What secondary sources say | Verify at | Result (checked 2026-11-27 against corpus PDFs) |
@@ -117,6 +120,30 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 7 — 2026-11-27 — Dataset validation, Gate G1, week-1 summary
+Done:
+- Re-verified all 18 verified documents against their own text: every registry date is printed in the PDF (e.g. AYUSH-001 p.1 "[As on the 1st July, 2026]", IP-007 p.1 "MARCH 15, 2024", WIPO-001 p.1 "MAY 24, 2024"); weakest: IP-003 "2012" (cover is an image; date taken from the IP India listing, "circular No. 1 of 2012" on p.9). Note claims checked: IP-001 includes Jan Vishwas (Amendment of Provisions) Act, 2026 (8 of 2026) (p.2); IP-006 p.8 confirms the principal rules were last amended by G.S.R. 215(E) of 16-03-2024 (= IP-008); BD-002 p.50 supersedes the BD Rules 2004; BD-004 p.4 substitutes rule 19 from 1 Nov 2025. No status change needed. Not re-checked online today (registry rows were checked against official sites on 2026-11-23).
+- Fixed AYUSH-004 title (D-026). Bad extractions: none found — lowest real-word chunks are AYUSH-002 amendment footnotes (real amendment history, labelled).
+- `scripts/rebuild.py` (D-028): deleted all derived files and rebuilt from the PDFs in 31 s; `chunks.jsonl` byte-identical to before; metrics identical.
+- Demo-style review (top 3, TF-IDF): good — Q09 benefit sharing, Q11 WIPO disclosure, Q25 trademark renewal; weak — Q01 manufacturing licence (only a ±1 hit at rank 3); **bad — Q07 "NBA approval before patenting"** (Schedule M, a BD-004 form, a Patents Rules page). Out-of-scope Q12 (FDA) and Q37 (Ashwagandha dose) score 0.072 / 0.064 vs 0.10–0.19 for good answers, but see R-009.
+Gate G1 checklist:
+- ☑ ≥10 verified docs — 18 (AYUSH 3, IP 9, BD 4, WIPO 2), 0 OCR.
+- ☑ chunks.jsonl — 3,061 chunks, 98% with section, page-level citations.
+- ☑ TF-IDF works — `python -m src.retrieval.tfidf "…"`, ~20 ms/query.
+- ☑ Baseline metrics — exact page Hit@5 0.727, R@5 0.434, MRR 0.527 (`data/eval/results_tfidf.json`).
+- ☐ Human checks (Day 3 page spot-check, Day 4 chunk read, eval annotation review) — not part of the G1 criteria but still owed.
+→ **G1 passed.** No cut-line needed.
+Week-1 summary:
+- Corpus: 18 official documents, 1,704 pages → 3,061 chunks; Hindi (incl. legacy-font) and page furniture removed; sections detected for 98% of chunks.
+- Eval: 40 questions (33 answerable with page annotations, 7 out-of-scope).
+- Baseline: TF-IDF finds a correct page in the top 5 for 73% of questions; weakest on paraphrased questions and patents (Hit@5 0.50).
+- Main lessons: official PDFs need per-source cleaning rules (bilingual gazettes, footers, legacy fonts); legal references need a custom tokenizer; spelling variants ("trade mark") matter; amendments live in separate notifications (R-005).
+- Open risks for week 2: R-002 (Gemini quota), R-005 (amendments vs principal text), R-007 (AYUSH-002 size), R-008 (category filter), R-009 (refusal threshold).
+Next day first task:
+- Day 8: `src/retrieval/embed.py` — encode all chunks with `all-MiniLM-L6-v2` (normalised), save `.npy` + chunk_id order, note runtime.
+Who did what:
+- Validation, rebuild, review and log by Claude Code; human checks pending.
 
 ### Day 6 — 2026-11-27 — Baseline evaluation
 Done:

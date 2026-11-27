@@ -5,8 +5,8 @@
   "n_questions": 40,
   "n_answerable": 33,
   "n_chunks": 3061,
-  "build_seconds": 9.9,
-  "median_query_ms": 20.1,
+  "build_seconds": 9.7,
+  "median_query_ms": 24.1,
   "hit_rule": "doc_id in relevant_doc_ids and page in relevant_pages[doc_id]; exact = same page, pm1 = page ±1",
   "metrics": {
    "exact": {
