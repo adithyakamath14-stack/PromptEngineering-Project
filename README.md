@@ -55,6 +55,16 @@ python scripts/verify_setup.py      # expect: RESULT: READY for Week 1
 
 Rules: never use blogs/law-firm summaries as corpus documents (fine for understanding, not for citing). Prefer consolidated "as amended" texts; record the amendment date. Mark draft notifications as drafts in `notes` or exclude them.
 
+## Run the pipeline (built so far)
+```bash
+python scripts/check_sources.py                  # registry vs PDFs -> data/sources_report.csv
+python -m src.ingestion.extract                  # PDFs -> data/processed/pages.jsonl
+python -m src.ingestion.chunk                    # pages -> data/processed/chunks.jsonl
+python -m src.retrieval.tfidf "Can I patent a traditional Ayurvedic formulation?" -k 5
+uvicorn backend.app.main:app --reload            # GET /health (Swagger at /docs)
+```
+Spot checks: `python -m src.ingestion.extract --sample 5` · `python -m src.ingestion.chunk --sample 20` · `python -m src.ingestion.clean BD-004 3`
+
 ## Frontend (Vite + React)
 ```bash
 cd frontend

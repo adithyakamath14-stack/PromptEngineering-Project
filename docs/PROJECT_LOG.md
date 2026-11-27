@@ -5,7 +5,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 4 done (human reads pending for Day 3 + Day 4) · calendar day 6 (2026-11-27) → ~2 days behind |
+| Current day | Plan Day 5 done (human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → ~1 day behind |
 | Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
 | Last gate passed | none (G1 due end of Day 7) |
 | Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
@@ -13,8 +13,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | Eval questions | 40 / 40 (7 unanswerable); doc_ids + relevant_pages annotated for all 33 answerable |
 | TF-IDF R@5 | — |
 | Embedding R@5 | — |
-| Backend | not started (Gemini key works with `gemini-3.5-flash`) |
-| Frontend | empty Vite + React app scaffolded, builds |
+| Retrieval | TF-IDF baseline works (`python -m src.retrieval.tfidf "…"`); not evaluated yet |
+| Backend | skeleton: `GET /health` → `{"status":"ok","chunks":3061,"documents":18}` (Gemini key works with `gemini-3.5-flash`) |
+| Frontend | empty Vite + React app scaffolded, builds; wireframe in `docs/ui_wireframe.md` |
 
 ## Stack and configuration (what we are using)
 | Component | Choice | Notes |
@@ -53,6 +54,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-017 | Day 4 | `section` = heading in force at chunk start, "" when none (not null — ChromaDB metadata cannot store null). Labels: Section/Rule/Regulation/Article/Para N by doc_type, bare number for notifications, "Schedule T", "Contents", "Amendment footnotes". Inside a schedule the schedule label is kept; rule/section numbers must move forward ≤30 (two consistent numbers resync) | Removed false labels such as "Rule 996" (a footnote) and "Rule 2" inside schedules of AYUSH-002 |
 | D-018 | Day 4 | Text with < 8 real words (3+ letters, not Roman numerals) is skipped | Drops 91 pages of Hindi-page leftovers ("(2) (3) (4)", dotted form lines, fee tables) while keeping short real pages such as IP-002 p.20 (Rule 16) |
 | D-019 | Day 4 | Ruff line length 110 → 120 | Long regex patterns read better on one line |
+| D-020 | Day 5 | TF-IDF: custom tokenizer keeps legal references ("3(p)", "158b", "25d") and adds prefixes of nested ones ("10(4)(d)(ii)(d)" → "10", "10(4)", …); keeps the letter in "Schedule T"/"Form A"; 1–2 grams, English stop words, sublinear tf, max_df 0.9 | The default tokenizer drops "3(p)" and "Schedule T" entirely; users ask by section numbers |
+| D-021 | Day 5 | Filters (jurisdiction, category) applied before ranking; results with score 0 are not returned; metadata joined from sources.csv at load time (`src/retrieval/corpus.py`), chunks of non-verified docs are ignored | SRS FR-R3, CR-2; one loader shared with Day 9 and the API |
+| D-022 | Day 5 | `/health` returns 503 + `{"error","message"}` when the corpus is missing (the API still starts) | Makes a missing `chunks.jsonl` obvious in the demo instead of crashing |
 
 ## Regulatory facts to re-verify from OFFICIAL sources before use (found via secondary sources on Day 1)
 | Item | What secondary sources say | Verify at | Result (checked 2026-11-27 against corpus PDFs) |
@@ -105,6 +109,26 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 5 — 2026-11-27 — TF-IDF baseline, API skeleton, wireframe
+Done:
+- `src/retrieval/corpus.py` (chunks + registry metadata) and `src/retrieval/tfidf.py` (`TfidfRetriever.search(query, k, jurisdiction, category)` → chunk + metadata + score). CLI prints top-k with `[doc_id p.N] · section`, title, authority, jurisdiction, date, snippet.
+- Index: 3,061 chunks, 139,474 terms; fit ~5 s, query ~30 ms.
+- Error handling checked: empty query (exit 2), no matching terms ("No matching chunks"), invalid category/jurisdiction (argparse error), missing chunks.jsonl (message + exit 1).
+- `backend/app/main.py`: FastAPI skeleton, `GET /health` per SRS §6 (checked with TestClient and a real uvicorn run on port 8765; server stopped afterwards). 503 path checked by moving chunks.jsonl away.
+- `docs/ui_wireframe.md`: chat layout, states (loading/refusal/400/503/500), component list. Mock answer text is a placeholder, not a legal claim.
+- README: "Run the pipeline" commands.
+First observations (not metrics — Day 6 measures):
+- Q04 "patent a formulation … classical Ayurvedic texts": all top 5 from AYUSH-002 ("patent or proprietary medicine", "classical texts" match literally); none of the relevant IP-001/IP-009/IP-003 pages. With `--category patent`: IP-001 pages, still not p.12. → vocabulary mismatch + R-007.
+- Q11 (WIPO disclosure) → WIPO-001 p.4 Article 3 at rank 2 ✓. "section 3(p) traditional knowledge" → IP-009 p.7 rank 1 ✓.
+- Q26 (trademark opposition period) → IP-004 p.17 (Section 20) rank 1; annotated page is p.18 (Section 21) → page ±1 tolerance will matter on Day 6.
+Not done / slipped:
+- Human reads from Days 3–4 still pending.
+Decisions: D-020, D-021, D-022.
+Next day first task:
+- Day 6: `src/retrieval/evaluate.py` — P@K, R@K (K=1,3,5), MRR on the 40 questions → `data/eval/results_tfidf.json`; decide and state exact-page vs ±1; error analysis incl. R-007.
+Who did what:
+- Code, checks and log by Claude Code.
 
 ### Day 4 — 2026-11-27 — Cleaning, chunking, eval pages
 Done:
