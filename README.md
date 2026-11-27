@@ -61,8 +61,13 @@ One command rebuilds everything from the PDFs (~30 s) and prints the TF-IDF metr
 python scripts/rebuild.py            # PDFs -> chunks -> TF-IDF metrics
 python scripts/rebuild.py --embed    # + embeddings (~5 min CPU) -> ChromaDB (data/chroma) -> checks
 ```
-Search: `python -m src.retrieval.vector_store query "…" --jurisdiction IN` (embeddings via ChromaDB) ·
-evaluate: `python -m src.retrieval.evaluate --mode tfidf|embedding|chroma`
+Search: `python -m src.retrieval.search "…" --mode hybrid|embedding|tfidf --jurisdiction IN` ·
+compare: `python -m src.retrieval.compare` · evaluate: `python -m src.retrieval.evaluate --mode tfidf|embedding|chroma`
+
+Ask (retrieval + Gemini answer with citations; needs `GEMINI_API_KEY` in `.env`):
+```bash
+python -m src.rag.pipeline "Do I need NBA approval before patenting an invention based on an Indian plant?"
+```
 Or step by step:
 ```bash
 python scripts/check_sources.py                  # registry vs PDFs -> data/sources_report.csv

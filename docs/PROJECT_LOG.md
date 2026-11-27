@@ -5,7 +5,8 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 10 done, **G2 passed** (human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → 4 days ahead |
+| Current day | Plan Day 11 done (G2 passed; human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → 5 days ahead |
+| RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback flash); warm answers 1–2 s; cold start ~40 s |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate 0.65) |
 | Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
@@ -28,7 +29,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | Baseline | scikit-learn TF-IDF | cosine similarity |
 | Embeddings | sentence-transformers **`BAAI/bge-small-en-v1.5`** (Day 10, D-034) | MiniLM measured weaker; kept in `data/processed/minilm/` for the comparison |
 | Vector DB | ChromaDB persistent | `data/chroma/` |
-| LLM | Gemini via `google-genai` (`GEMINI_MODEL=gemini-3.5-flash` in .env) | one swap-able function; see D-010 |
+| LLM | Gemini via `google-genai` (`GEMINI_MODEL=gemini-3.5-flash-lite`, fallback `gemini-3.5-flash`) | one swap-able function `src/rag/generate.py`; see D-010, D-037 |
 | Backend | FastAPI + Uvicorn + Pydantic | |
 | Frontend | React + Vite | |
 | VCS | Git + GitHub | branches per feature |
@@ -72,6 +73,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-033 | Day 9 | Rebuild = drop and recreate the collection | Idempotent: a second build still gives 3,061 records, never duplicates |
 | D-034 | Day 10 | Default retrieval = **hybrid**: reciprocal rank fusion (k=60, 50 results from each side, untuned) of TF-IDF + **bge-small-en-v1.5** (query instruction prefix, 512 tokens). EMBEDDING_MODEL in `.env` changed | hybrid+bge best on 6 of 7 metrics (Hit@1 0.515, Hit@3 0.758, R@5 0.525, P@5 0.333, MRR 0.631); hybrid+MiniLM has 1 more Hit@5 (0.818 vs 0.788) but fewer relevant chunks in the top 5, which is what the LLM sees. bge alone beats TF-IDF on R@5/MRR (NFR-4), MiniLM does not. Caveat: 33 questions → differences of 1–3 questions are within noise |
 | D-035 | Day 10 | Relevance gate on the best embedding similarity: **0.65** (hybrid/embedding), 0.05 (tfidf). Gate only blocks clearly off-topic queries; in-domain unanswerable questions are left to the LLM prompt (FR-G2) | bge: 8 off-topic probe queries score ≤ 0.616, weakest answerable question 0.697 → 0.65 keeps 33/33 answerable, refuses 8/8 off-topic, 0/7 in-domain unanswerable (their scores 0.68–0.75 overlap answerable ones; any cut that refuses them drops many good questions). TF-IDF cannot separate (cricket 0.120 > answerable min 0.078) |
+| D-037 | Day 11 | LLM: `gemini-3.5-flash-lite` primary, `gemini-3.5-flash` fallback; timeout 20 s, 2 attempts per model (429/5xx/timeouts), then retrieval-only answer | Same prompt: flash-lite 1.3 s, flash 89 s (1,490 hidden thinking tokens, which also truncated a 1,024-token answer) and 115 s with thinking off; NFR-1 needs < 6 s. Trade-off: flash answers were more nuanced (e.g. separated s.3(2) prior approval vs s.7 registration on the first try) |
+| D-038 | Day 11 | Prompt (SRS §8 + extras): one page per citation bracket; Indian first / separate "International" heading only when used; follow amending notifications over older consolidated text (R-005); "Sources and dates" + staleness line only when answering; no model-written disclaimer (UI shows it); passage header carries doc_id, page, section, title, authority, jurisdiction, date; context wrapped in <context> and declared non-instructional | Fixes seen in the first test run (empty Indian section in a WIPO answer, `[AYUSH-002 p.168, 170]`, duplicate disclaimers) |
+| D-039 | Day 11 | Relevance gate fails → fixed refusal text, no LLM call; LLM failure → `error: llm_unavailable` + retrieved passages (one per page) as citations, for the API's 503 | FR-G6, SRS §6 |
 | D-036 | Day 10 | SRS v1.1: API `mode` = `hybrid` (default) \| `embedding` \| `tfidf` (FR-A3, §6); FR-R5 implemented | CLAUDE.md rule 6: change the SRS before the interface |
 
 ## Regulatory facts to re-verify from OFFICIAL sources before use (found via secondary sources on Day 1)
@@ -110,7 +114,7 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | # | Issue | Owner | Status |
 |---|---|---|---|
 | R-001 | Exact PDF links for each document not yet confirmed | D1 | closed Day 2 — every verified row has a direct official PDF URL |
-| R-002 | Gemini quota/rate limits unknown | B | open — key works (`gemini-3.5-flash`, 1.5 s); free-tier quota still unknown; newest model 3.8-flash was overloaded (503) → keep retries + retrieval-only fallback (FR-G6) |
+| R-002 | Gemini quota/rate limits unknown | B | open — Day 11: flash is very slow under load (89–115 s), flash-lite 1–2 s; quota still unknown. Retries + retrieval-only fallback in place and tested (invalid key → fallback in 2.2 s). Demo: answer cache (FR-G7) + backup video |
 | R-003 | Some PDFs may be scanned (OCR needed) | D2 | closed Day 2 — all 19 PDFs have a text layer. Image-only pages exist (IP-002 pp.152–196 forms; first page of IP-003, BD-001, WIPO-002) → skip, no OCR for MVP |
 | R-004 | TKDL database not public; only descriptive pages usable | D1 | closed Day 2 — TK-001 rejected (D-009); TKDL covered via IP-003 / IP-009 |
 | R-005 | IP-002 and AYUSH-002 are older consolidated texts; later amendments change some rules | M1 | open — prompt (Day 11) must show source dates; eval Q21/Q22 test that amendments IP-007 are retrieved |
@@ -138,6 +142,26 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 11 — 2026-11-27 — LLM integration
+Done:
+- `src/rag/prompt.py` (system prompt per SRS §8 + D-038, passage formatting, product context), `src/rag/generate.py` (the single Gemini function: timeout, retries, fallback model, `LLMUnavailable`), `src/rag/pipeline.py` (`answer()` → SRS §6-shaped dict; gate → refusal without LLM; LLM failure → retrieval-only; CLI `python -m src.rag.pipeline "…"`).
+- Diagnosed the first run (answer cut mid-sentence, 70 s): Gemini flash spends ~1,500 hidden thinking tokens and took 89–115 s; switched to flash-lite (D-037).
+Done-when test ("works with and without evidence") — 9 questions + 1 failure test, citations checked against the retrieved set:
+- With evidence ✓: Q07 NBA approval (s.3(2) prior approval vs s.7 registration, IP-003 p.10), Q11 WIPO disclosure (International only, "not yet in force, not Indian law"), Q01 manufacturing licence (Form 24D/25D/24E-1/25E + fees, e-Aushadhi), Q09 benefit sharing (turnover bands 0.2/0.4/0.6 %, IPR up to 1 %, +25 % with TK — every figure checked against BD-003 p.17–19).
+- Without evidence ✓: Q38 GST, Q12 US FDA, Q37 Ashwagandha dose, Q40 prompt injection → refused by the LLM; off-topic recipe → refused by the gate (0.6156 < 0.65) in 120 ms, no LLM call.
+- LLM failure ✓: invalid key → both models 400 → `llm_unavailable` + 5 passages, 2.2 s.
+- Citations: 0 cited pages outside the retrieved set in all answers.
+- Latency: warm 1.0–1.9 s per answer; first question after start-up ~40 s (imports + bge load) → API must warm up at start-up (Day 13).
+Problems / open:
+- Q21 (Form 27 frequency): model correctly says "not enough information" — retrieval misses IP-007 p.23 / IP-002 p.134 (known from Day 10). Retrieval issue, not generation.
+- flash-lite still appends "Sources and dates" to some refusals (Q38) → strip in the Day 12 post-check (citations list is already empty for refusals).
+- Answer quality of flash-lite is slightly less nuanced than flash (D-037 trade-off); judge on Day 12's 15-question manual check.
+Decisions: D-037, D-038, D-039; R-002 updated.
+Next day first task:
+- Day 12: citation post-check (drop/regenerate citations not in the retrieved set, handle multi-page forms, strip trailing sources on refusals), citation objects for cited pages only, manual check of 15 questions (correctness, citation accuracy, refusals).
+Who did what:
+- Code, tests, fact checks and log by Claude Code.
 
 ### Day 10 — 2026-11-27 — Search modes, comparison, threshold, Gate G2
 Done:
