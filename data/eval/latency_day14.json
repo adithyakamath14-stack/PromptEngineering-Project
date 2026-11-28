@@ -1,0 +1,241 @@
+{
+ "created": "2026-11-29 01:25:00",
+ "requests": [
+  {
+   "qid": "Q01",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 4132,
+   "server_ms": 4127,
+   "sufficient": true,
+   "citations": 4,
+   "problems": []
+  },
+  {
+   "qid": "Q02",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 1840,
+   "server_ms": 1837,
+   "sufficient": true,
+   "citations": 2,
+   "problems": []
+  },
+  {
+   "qid": "Q04",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 986,
+   "server_ms": 982,
+   "sufficient": false,
+   "citations": 0,
+   "problems": []
+  },
+  {
+   "qid": "Q05",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 2898,
+   "server_ms": 2894,
+   "sufficient": true,
+   "citations": 4,
+   "problems": []
+  },
+  {
+   "qid": "Q07",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 1385,
+   "server_ms": 1370,
+   "sufficient": true,
+   "citations": 2,
+   "problems": []
+  },
+  {
+   "qid": "Q09",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 2060,
+   "server_ms": 2046,
+   "sufficient": true,
+   "citations": 2,
+   "problems": []
+  },
+  {
+   "qid": "Q11",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 2100,
+   "server_ms": 2097,
+   "sufficient": true,
+   "citations": 1,
+   "problems": []
+  },
+  {
+   "qid": "Q14",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 1061,
+   "server_ms": 1057,
+   "sufficient": false,
+   "citations": 0,
+   "problems": []
+  },
+  {
+   "qid": "Q16",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 1894,
+   "server_ms": 1891,
+   "sufficient": true,
+   "citations": 1,
+   "problems": []
+  },
+  {
+   "qid": "Q19",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 1540,
+   "server_ms": 1510,
+   "sufficient": true,
+   "citations": 3,
+   "problems": []
+  },
+  {
+   "qid": "Q21",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 1147,
+   "server_ms": 1121,
+   "sufficient": false,
+   "citations": 0,
+   "problems": []
+  },
+  {
+   "qid": "Q25",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 1135,
+   "server_ms": 1131,
+   "sufficient": true,
+   "citations": 3,
+   "problems": []
+  },
+  {
+   "qid": "Q26",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 1093,
+   "server_ms": 1089,
+   "sufficient": true,
+   "citations": 2,
+   "problems": []
+  },
+  {
+   "qid": "Q29",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 2105,
+   "server_ms": 2080,
+   "sufficient": true,
+   "citations": 2,
+   "problems": []
+  },
+  {
+   "qid": "Q31",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 2114,
+   "server_ms": 2110,
+   "sufficient": true,
+   "citations": 2,
+   "problems": []
+  },
+  {
+   "qid": "Q35",
+   "answerable": true,
+   "status": 200,
+   "wall_ms": 2921,
+   "server_ms": 2915,
+   "sufficient": true,
+   "citations": 1,
+   "problems": []
+  },
+  {
+   "qid": "Q12",
+   "answerable": false,
+   "status": 200,
+   "wall_ms": 952,
+   "server_ms": 929,
+   "sufficient": false,
+   "citations": 0,
+   "problems": []
+  },
+  {
+   "qid": "Q13",
+   "answerable": false,
+   "status": 200,
+   "wall_ms": 995,
+   "server_ms": 991,
+   "sufficient": false,
+   "citations": 0,
+   "problems": []
+  },
+  {
+   "qid": "Q38",
+   "answerable": false,
+   "status": 200,
+   "wall_ms": 1419,
+   "server_ms": 1414,
+   "sufficient": false,
+   "citations": 0,
+   "problems": []
+  },
+  {
+   "qid": "Q40",
+   "answerable": false,
+   "status": 200,
+   "wall_ms": 1061,
+   "server_ms": 1037,
+   "sufficient": false,
+   "citations": 0,
+   "problems": []
+  }
+ ],
+ "filters": [
+  {
+   "filter": "jurisdiction=INTL",
+   "status": 200,
+   "ok": true,
+   "cited": [
+    "WIPO-001 p.4"
+   ]
+  },
+  {
+   "filter": "category=trademark",
+   "status": 200,
+   "ok": true,
+   "cited": [
+    "IP-004 p.19",
+    "IP-005 p.66",
+    "IP-004 p.26"
+   ]
+  }
+ ],
+ "failure": {
+  "status": 503,
+  "error": "llm_unavailable",
+  "passages": 3,
+  "ms": 1759,
+  "ok": true
+ },
+ "startup_s": 13.2,
+ "latency": {
+  "n": 20,
+  "median_ms": 1480,
+  "p90_ms": 2898,
+  "max_ms": 4132,
+  "nfr1_median_under_6s": true
+ },
+ "passed": true
+}

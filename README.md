@@ -104,6 +104,15 @@ Optional request fields: `category` (`ayush_regulatory|patent|trademark|biodiver
 Errors: 400 invalid input · 503 `llm_unavailable` (body still lists the retrieved passages) · 500 unexpected.
 Repeated questions are served from an in-memory cache. On Windows PowerShell use `curl.exe` and escape quotes, or use Swagger.
 
+## Tests
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q                    # unit + API + integration tests (no network, no Gemini quota)
+python scripts/live_check.py           # real servers + real Gemini: 20 timed requests, filters, LLM failure
+```
+`live_check.py` uses about 25 Gemini requests; the free tier allows 15 per minute per model, so the fallback
+model (`GEMINI_FALLBACK_MODEL`) may answer some of them. Results: `data/eval/latency_day14.json`.
+
 ## Frontend (Vite + React)
 ```bash
 cd frontend

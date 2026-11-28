@@ -5,19 +5,19 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 13 done (G2 passed; human reads pending for Days 3–4 + Day 12 review) · calendar day 8 (2026-11-29) → 5 days ahead |
-| RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback flash); warm answers 1–2 s; cold start ~40 s |
+| Current day | Plan Day 14 done, **G3 passed** (human reads pending for Days 3–4 + Day 12 review) · calendar day 8 (2026-11-29) → 6 days ahead |
+| RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 1.48 s over 20 live requests |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate 0.65) |
 | Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
-| Last gate passed | G2 (Day 10, 2026-11-27) — next: G3 end of Day 14 (`/ask` end to end) |
+| Last gate passed | G3 (Day 14, 2026-11-29) — next: G4 end of Day 18 (React talks to API, filters work) |
 | Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
 | Chunks | 3,061 chunks (avg 174 words, 98% with a section label) → `data/processed/chunks.jsonl`; not indexed yet |
 | Eval questions | 40 / 40 (7 unanswerable); doc_ids + relevant_pages annotated for all 33 answerable |
 | TF-IDF R@5 | 0.434 exact page (0.606 page±1) · Hit@5 0.727 · MRR 0.527 — 33 answerable questions, no filters |
 | Embedding R@5 | bge-small 0.455 (MiniLM 0.389) · **hybrid TF-IDF+bge (default): R@5 0.525 · Hit@5 0.788 · Hit@3 0.758 · MRR 0.631** → `data/eval/results_compare.json` |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
-| Backend | FastAPI per SRS §6: `POST /ask`, `GET /health`, `GET /sources`, Swagger `/docs`; 400/503/500 error JSON, CORS, answer cache, warm-up 13–14 s; 23 API tests |
+| Backend | FastAPI per SRS §6: `POST /ask`, `GET /health`, `GET /sources`, Swagger `/docs`; 400/503/500 error JSON, CORS, answer cache, warm-up 13–14 s; 23 API tests; 79 tests in total |
 | Frontend | empty Vite + React app scaffolded, builds; wireframe in `docs/ui_wireframe.md` |
 
 ## Stack and configuration (what we are using)
@@ -29,7 +29,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | Baseline | scikit-learn TF-IDF | cosine similarity |
 | Embeddings | sentence-transformers **`BAAI/bge-small-en-v1.5`** (Day 10, D-034) | MiniLM measured weaker; kept in `data/processed/minilm/` for the comparison |
 | Vector DB | ChromaDB persistent | `data/chroma/` |
-| LLM | Gemini via `google-genai` (`GEMINI_MODEL=gemini-3.5-flash-lite`, fallback `gemini-3.5-flash`) | one swap-able function `src/rag/generate.py`; see D-010, D-037 |
+| LLM | Gemini via `google-genai` (`GEMINI_MODEL=gemini-3.5-flash-lite`, fallback `gemini-3.1-flash-lite`) | one swap-able function `src/rag/generate.py`; free tier 15 requests/min per model; D-037, D-047 |
 | Backend | FastAPI + Uvicorn + Pydantic | |
 | Frontend | React + Vite | |
 | VCS | Git + GitHub | branches per feature |
@@ -75,6 +75,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-035 | Day 10 | Relevance gate on the best embedding similarity: **0.65** (hybrid/embedding), 0.05 (tfidf). Gate only blocks clearly off-topic queries; in-domain unanswerable questions are left to the LLM prompt (FR-G2) | bge: 8 off-topic probe queries score ≤ 0.616, weakest answerable question 0.697 → 0.65 keeps 33/33 answerable, refuses 8/8 off-topic, 0/7 in-domain unanswerable (their scores 0.68–0.75 overlap answerable ones; any cut that refuses them drops many good questions). TF-IDF cannot separate (cricket 0.120 > answerable min 0.078) |
 | D-037 | Day 11 | LLM: `gemini-3.5-flash-lite` primary, `gemini-3.5-flash` fallback; timeout 20 s, 2 attempts per model (429/5xx/timeouts), then retrieval-only answer | Same prompt: flash-lite 1.3 s, flash 89 s (1,490 hidden thinking tokens, which also truncated a 1,024-token answer) and 115 s with thinking off; NFR-1 needs < 6 s. Trade-off: flash answers were more nuanced (e.g. separated s.3(2) prior approval vs s.7 registration on the first try) |
 | D-038 | Day 11 | Prompt (SRS §8 + extras): one page per citation bracket; Indian first / separate "International" heading only when used; follow amending notifications over older consolidated text (R-005); "Sources and dates" + staleness line only when answering; no model-written disclaimer (UI shows it); passage header carries doc_id, page, section, title, authority, jurisdiction, date; context wrapped in <context> and declared non-instructional | Fixes seen in the first test run (empty Indian section in a WIPO answer, `[AYUSH-002 p.168, 170]`, duplicate disclaimers) |
+| D-047 | Day 14 | LLM fallback = `gemini-3.1-flash-lite` (replaces flash from D-037); HTTP 429 is not retried on the same model, the fallback is tried at once | Live run: 429 on primary, then flash timed out twice at 20 s (it needs ~90 s) → 503 after 43 s; 3.1-flash-lite answers the same prompt in 3.2–3.5 s and has its own quota. After the change 20/20 succeeded |
+| D-048 | Day 14 | A refusal that goes on to cite pages is cut back to the fixed refusal sentence (suggestion sentences without citations are kept) | The fallback model appended cited explanations to refusals (Q40, 3/3 tries): citations in the text skipped the FR-G5 post-check while `citations` was empty |
+| D-049 | Day 14 | Every failed LLM attempt is logged (model, status, quota id and limit for 429) | A 429 rescued by the fallback was otherwise invisible |
 | D-043 | Day 13 | API validation: unknown fields rejected, `top_k` 1–10, blank question rejected; FastAPI's 422 mapped to **400** `{"error":"invalid_input","message"}`; 404 and other HTTP errors use the same shape; `jurisdiction=ALL` = no filter; response contains exactly the SRS §6 fields (debug fields `gate_score`, `citation_check` stay internal) | SRS §6 error contract; strict input = fewer surprises in the demo |
 | D-044 | Day 13 | Answer cache: in-memory LRU (256), key = all request fields with the question lower-cased and whitespace-collapsed; only 200 responses are cached (503 never) | FR-G7 demo safety; repeat question 2.9 s → 1 ms |
 | D-045 | Day 13 | Start-up warm-up: one search at start-up loads TF-IDF + bge + ChromaDB (13–14 s); `WARMUP=0` for tests; API still starts if the corpus is missing (`/health` and `/ask` return 503 `corpus_unavailable`) | Cold start was ~40 s on the first question (Day 11) |
@@ -115,13 +118,15 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 10 | R@5 / P@5 / MRR (exact) | 0.434 / 0.261 / 0.527 | MiniLM 0.389/0.218/0.479 · bge 0.455/0.291/0.554 · hybrid+MiniLM 0.460/0.285/0.602 · **hybrid+bge 0.525/0.333/0.631** | |
 | 10 | Median query latency (CPU) | 13–23 ms | bge 52–93 ms · hybrid+bge 74–125 ms | ranges = two runs (one while bge was encoding); bge encode 421 s (137 ms/chunk) |
 | 12 | Citation accuracy (manual, 15 Qs) | | 19/20 cited pages support the claim (95%); 0 fabricated | hybrid + flash-lite; after Q16 fix 19/19 |
+| 14 | `/ask` latency, live, cache off (20 requests) | | median 1.48 s · p90 2.90 s · max 4.13 s → NFR-1 (< 6 s) ✓ | start-up incl. warm-up 13.2 s; LLM-down → 503 in 1.8 s |
+| 14 | Live refusals (20 requests) | | 4/4 out-of-scope refused; 3/16 answerable refused (Q04, Q14, Q21: retrieval misses) | `data/eval/latency_day14.json` |
 | 12 | Correct refusals | | 5/5 out-of-scope/trap refused; 1 false refusal (Q06) | answerable fully correct 6/10 → 7/10 after fix |
 
 ## Open issues / risks
 | # | Issue | Owner | Status |
 |---|---|---|---|
 | R-001 | Exact PDF links for each document not yet confirmed | D1 | closed Day 2 — every verified row has a direct official PDF URL |
-| R-002 | Gemini quota/rate limits unknown | B | open — Day 11: flash is very slow under load (89–115 s), flash-lite 1–2 s; quota still unknown. Retries + retrieval-only fallback in place and tested (invalid key → fallback in 2.2 s). Demo: answer cache (FR-G7) + backup video |
+| R-002 | Gemini quota/rate limits | B | quantified Day 14: free tier **15 requests/min per model** (`GenerateRequestsPerMinutePerProjectPerModel-FreeTier`); daily limit still unknown. Fallback model absorbs bursts (≈30/min combined); demo: keep the answer cache, don't fire many questions quickly. Earlier note — Day 11: flash is very slow under load (89–115 s), flash-lite 1–2 s; quota still unknown. Retries + retrieval-only fallback in place and tested (invalid key → fallback in 2.2 s). Demo: answer cache (FR-G7) + backup video |
 | R-003 | Some PDFs may be scanned (OCR needed) | D2 | closed Day 2 — all 19 PDFs have a text layer. Image-only pages exist (IP-002 pp.152–196 forms; first page of IP-003, BD-001, WIPO-002) → skip, no OCR for MVP |
 | R-004 | TKDL database not public; only descriptive pages usable | D1 | closed Day 2 — TK-001 rejected (D-009); TKDL covered via IP-003 / IP-009 |
 | R-005 | IP-002 and AYUSH-002 are older consolidated texts; later amendments change some rules | M1 | open — prompt (Day 11) must show source dates; eval Q21/Q22 test that amendments IP-007 are retrieved |
@@ -152,6 +157,28 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 14 — 2026-11-29 — Backend testing, Gate G3, week-2 summary
+Done:
+- Pushed Day 13 to GitHub (`2878221..76c19ad`).
+- Tests: `test_generate.py` (retry/fallback/429/empty/no-key with a fake Gemini client), `test_retrieval.py` (tokenizer, filters, gate threshold, Chroma where-clause), `test_integration.py` (API + real corpus + real TF-IDF, fake LLM: filters, 503 passages, valid citation, 1000/1001 chars), 2 refusal tests. **79 tests pass** (~5 s warm; first run ~70 s).
+- `scripts/live_check.py`: starts real uvicorn servers, 20 timed `/ask` requests (cache off) with response checks, jurisdiction/category filter checks, invalid-key server → 503; writes `data/eval/latency_day14.json`; stops the servers (ports 8001/8002 confirmed free).
+Live check runs (record of failures):
+1. FAILED — Q13 → 503 after 42.8 s: 429 on flash-lite, fallback flash 504 twice → D-047.
+2. FAILED — all 20 succeeded, but Q40 refusal text carried unchecked citations → D-048; the log showed the 15/min quota (three 429s, rescued by the fallback; Q29 took 10 s).
+3. PASSED — 20/20 HTTP 200, median 1,480 ms, p90 2,898 ms, max 4,132 ms; filters OK; LLM-down → 503 with 3 passages in 1.8 s; 2 rate-limit hits handled by the fallback.
+Gate G3: ☑ `/ask` returns answer + citations end to end → **passed**; caching, hybrid and `product` field are all kept (no cut-line).
+Week-2 summary (Days 8–14):
+- Embeddings (MiniLM, then bge-small) + ChromaDB; hybrid TF-IDF + bge is the default (Hit@3 0.758, R@5 0.525, MRR 0.631 vs TF-IDF 0.636 / 0.434 / 0.527).
+- RAG: prompt, single Gemini function, citation post-check; Day 12 manual check: 0 fabricated citations, 19/20 cited pages support the claim, 5/5 refusals.
+- API per SRS §6 with validation, cache, warm-up, CORS; median 1.5 s live.
+- Lessons: measure the LLM's real latency and quota before relying on it (flash 89–115 s; 15/min); check refusals as strictly as answers; retrieval misses (R-011) are now the main quality limit.
+Not done / slipped:
+- Human checks still owed (Day 3 pages, Day 4 chunks, eval annotations, Day 12 answers).
+Next day first task:
+- Day 15: React UI with mock data (`ChatWindow`, `MessageBubble`, `FilterBar`, `SourcePanel`, `Disclaimer`) from `docs/ui_wireframe.md`.
+Who did what:
+- Code, tests, live checks and log by Claude Code; push approved by the owner.
 
 ### Day 13 — 2026-11-29 — FastAPI endpoints
 Done:

@@ -4,22 +4,27 @@
     text = generate(system_prompt, user_message)      # raises LLMUnavailable after retries/fallback
 
 Gemini via google-genai. Settings from .env: GEMINI_API_KEY, GEMINI_MODEL (default gemini-3.5-flash-lite),
-GEMINI_FALLBACK_MODEL (default gemini-3.5-flash; empty = none), LLM_TIMEOUT_S (default 20).
-Day 11 timing (PROJECT_LOG D-037): flash-lite 1.3 s, flash 89-115 s on the same prompt -> lite is primary.
-Retries transient errors (429, 500, 502, 503, 504, timeouts) with exponential back-off, then tries the
-fallback model once round. Never logs the API key.
+GEMINI_FALLBACK_MODEL (default gemini-3.1-flash-lite; empty = none), LLM_TIMEOUT_S (default 20).
+Timings (PROJECT_LOG D-037, D-047): 3.5-flash-lite 1.3 s, 3.1-flash-lite 3.3 s, 3.5-flash 89-115 s on the
+same prompt, so the slow model cannot be a fallback under a 20 s timeout.
+Transient errors (500, 502, 503, 504, timeouts) are retried once, then the fallback model is tried. A 429
+(quota / rate limit) is not retried on the same model - it will not reset in seconds - so the fallback (a
+different model, its own quota) is tried at once. Never logs the API key.
 """
 from __future__ import annotations
 
+import logging
 import os
+import re
 import time
 
 from src.ingestion.registry import ROOT
 
-RETRY_CODES = {429, 500, 502, 503, 504}
+RETRY_CODES = {500, 502, 503, 504}
 MAX_ATTEMPTS = 2          # per model (fail fast: the caller falls back to retrieval-only)
 BACKOFF_S = 1.5           # pause before the second attempt
 
+log = logging.getLogger("ip_sakti.llm")
 _client = None
 
 
@@ -35,7 +40,7 @@ def _settings() -> dict:
         pass
     return {"key": os.environ.get("GEMINI_API_KEY", "").strip(),
             "model": os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip(),
-            "fallback": os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash").strip(),
+            "fallback": os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.1-flash-lite").strip(),
             "timeout_s": float(os.environ.get("LLM_TIMEOUT_S", "20"))}
 
 
@@ -51,6 +56,13 @@ def _get_client(key: str, timeout_s: float):
 def _status(e: Exception) -> int | None:
     code = getattr(e, "code", None) or getattr(e, "status_code", None)
     return code if isinstance(code, int) else None
+
+
+def _quota_note(message: str) -> str:
+    """For 429s: which quota was hit and its limit, if the API says (kept short for the log)."""
+    ids = re.findall(r"quotaId'?:\s*'([\w-]+)'", message)
+    vals = re.findall(r"quotaValue'?:\s*'(\d+)'", message)
+    return f" [quota {ids[0]}" + (f" limit {vals[0]}" if vals else "") + "]" if ids else ""
 
 
 def generate(system: str, user: str, temperature: float = 0.1, max_output_tokens: int = 2048) -> str:
@@ -75,9 +87,11 @@ def generate(system: str, user: str, temperature: float = 0.1, max_output_tokens
             except Exception as e:  # google.genai.errors.APIError, httpx timeouts, network errors
                 code = _status(e)
                 transient = code in RETRY_CODES or code is None   # None: timeout / connection error
-                errors.append(f"{model} attempt {attempt}: {code or type(e).__name__}: {str(e)[:120]}")
+                note = _quota_note(str(e)) if code == 429 else ""
+                errors.append(f"{model} attempt {attempt}: {code or type(e).__name__}{note}: {str(e)[:120]}")
+                log.warning("LLM call failed - %s", errors[-1])
                 if not transient:
-                    break                               # 400/401/403/404: try the fallback model instead
+                    break                           # 400/401/403/404/429: try the fallback model instead
                 if attempt < MAX_ATTEMPTS:
                     time.sleep(BACKOFF_S * 2 ** (attempt - 1))
     raise LLMUnavailable("; ".join(errors))

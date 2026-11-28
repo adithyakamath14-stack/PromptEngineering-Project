@@ -11,7 +11,8 @@ retrieved passages (one per page) as citations - the API turns that into HTTP 50
 Citation post-check (FR-G5, Day 12): citations are normalised to "[DOC_ID p.N]"; any cited page that was not
 retrieved makes the pipeline regenerate once with the list of allowed citations; citations still invalid are
 removed. An answer left with no valid citation is replaced by the refusal text (nothing it says is supported).
-Refusals carry no citations and no "Sources and dates" block.
+Refusals carry no citations and no "Sources and dates" block; a refusal that goes on to cite pages is cut back to
+the fixed refusal sentence.
 
 CLI:  python -m src.rag.pipeline "question" [--mode hybrid] [--jurisdiction IN] [--category patent] [-k 5]
 """
@@ -55,6 +56,13 @@ def is_refusal(text: str) -> bool:
     return (text or "").lstrip("*_ ").startswith(INSUFFICIENT[:45])
 
 
+def clean_refusal(text: str) -> str:
+    """The refusal to show. The model may add one sentence on where to look; if it goes on to cite pages, that is
+    content outside the citation post-check, so only the fixed refusal sentence is returned (FR-G5)."""
+    body = strip_sources_block(text)
+    return INSUFFICIENT if parse_citations(body) else body
+
+
 def correction_note(invalid: list[tuple[str, int]], allowed: list[tuple[str, int]]) -> str:
     bad = ", ".join(f"[{d} p.{p}]" for d, p in invalid)
     ok = ", ".join(f"[{d} p.{p}]" for d, p in allowed)
@@ -92,7 +100,7 @@ def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: st
                         [(r["doc_id"], r["page"]) for r in one_per_page(results)], results))
 
     if is_refusal(text):
-        return done(answer=strip_sources_block(text), sufficient_evidence=False, citations=[],
+        return done(answer=clean_refusal(text), sufficient_evidence=False, citations=[],
                     citation_check={"reason": "model_refused"})
 
     # FR-G5: every cited page must be one of the retrieved passages.
@@ -105,7 +113,7 @@ def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: st
             retry = normalise_citations(generate(SYSTEM_PROMPT, user + correction_note(invalid, allowed)))
             regenerated = True
             if is_refusal(retry):
-                return done(answer=strip_sources_block(retry), sufficient_evidence=False, citations=[],
+                return done(answer=clean_refusal(retry), sufficient_evidence=False, citations=[],
                             citation_check={"reason": "model_refused_after_correction", "regenerated": True,
                                             "first_invalid": [f"{d} p.{p}" for d, p in invalid]})
             text = retry

@@ -77,6 +77,18 @@ def test_model_refusal_strips_sources(fake):
     assert out["answer"] == INSUFFICIENT and out["citations"] == [] and not out["sufficient_evidence"]
 
 
+def test_refusal_that_cites_pages_is_cut_back(fake):
+    fake["replies"] = [INSUFFICIENT + " The text only covers manufacturing licences [BD-001 p.9] [IP-001 p.99]."]
+    out = P.answer("q")
+    assert out["answer"] == INSUFFICIENT and out["citations"] == [] and not out["sufficient_evidence"]
+
+
+def test_refusal_suggestion_without_citations_is_kept(fake):
+    fake["replies"] = [INSUFFICIENT + " A tax authority source might cover it."]
+    out = P.answer("q")
+    assert out["answer"].endswith("might cover it.") and not out["sufficient_evidence"]
+
+
 def test_gate_refusal_never_calls_llm(fake):
     fake["sufficient"] = False
     out = P.answer("q")
