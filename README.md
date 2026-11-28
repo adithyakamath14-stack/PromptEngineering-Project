@@ -78,6 +78,32 @@ uvicorn backend.app.main:app --reload            # GET /health (Swagger at /docs
 ```
 Spot checks: `python -m src.ingestion.extract --sample 5` · `python -m src.ingestion.chunk --sample 20` · `python -m src.ingestion.clean BD-004 3`
 
+## API (FastAPI)
+```bash
+uvicorn backend.app.main:app --port 8000     # warm-up ~15 s (models load once); use --port 8001 if 8000 is busy
+```
+Swagger UI: http://127.0.0.1:8000/docs · contract: `docs/SRS.md` §6 · tests: `python -m pytest -q`
+
+```bash
+curl http://127.0.0.1:8000/health
+# {"status":"ok","chunks":3061,"documents":18}
+
+curl http://127.0.0.1:8000/sources            # the 18 verified official documents
+
+curl -X POST http://127.0.0.1:8000/ask -H "Content-Type: application/json" \
+  -d '{"question":"How long is a trademark registration valid in India and can it be renewed?","jurisdiction":"IN"}'
+# {"answer":"A trademark registration is valid for a period of ten years [IP-005 p.96] [IP-004 p.19]. ...",
+#  "sufficient_evidence":true,"citations":[{"doc_id":"IP-005","page":96,...}, ...],
+#  "disclaimer":"Information only. Not legal advice. ...","latency_ms":2900,"mode":"hybrid"}
+
+curl -X POST http://127.0.0.1:8000/ask -H "Content-Type: application/json" -d '{"question":""}'
+# 400 {"error":"invalid_input","message":"question: String should have at least 1 character"}
+```
+Optional request fields: `category` (`ayush_regulatory|patent|trademark|biodiversity_abs|traditional_knowledge`),
+`product` (`{"name","type","ingredients":[...]}`), `mode` (`hybrid|embedding|tfidf`), `top_k` (1–10).
+Errors: 400 invalid input · 503 `llm_unavailable` (body still lists the retrieved passages) · 500 unexpected.
+Repeated questions are served from an in-memory cache. On Windows PowerShell use `curl.exe` and escape quotes, or use Swagger.
+
 ## Frontend (Vite + React)
 ```bash
 cd frontend

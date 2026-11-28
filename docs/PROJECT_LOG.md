@@ -5,7 +5,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 12 done (G2 passed; human reads pending for Days 3–4 + Day 12 review) · calendar day 7 (2026-11-28) → 5 days ahead |
+| Current day | Plan Day 13 done (G2 passed; human reads pending for Days 3–4 + Day 12 review) · calendar day 8 (2026-11-29) → 5 days ahead |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback flash); warm answers 1–2 s; cold start ~40 s |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate 0.65) |
@@ -17,7 +17,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | TF-IDF R@5 | 0.434 exact page (0.606 page±1) · Hit@5 0.727 · MRR 0.527 — 33 answerable questions, no filters |
 | Embedding R@5 | bge-small 0.455 (MiniLM 0.389) · **hybrid TF-IDF+bge (default): R@5 0.525 · Hit@5 0.788 · Hit@3 0.758 · MRR 0.631** → `data/eval/results_compare.json` |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
-| Backend | skeleton: `GET /health` → `{"status":"ok","chunks":3061,"documents":18}` (Gemini key works with `gemini-3.5-flash`) |
+| Backend | FastAPI per SRS §6: `POST /ask`, `GET /health`, `GET /sources`, Swagger `/docs`; 400/503/500 error JSON, CORS, answer cache, warm-up 13–14 s; 23 API tests |
 | Frontend | empty Vite + React app scaffolded, builds; wireframe in `docs/ui_wireframe.md` |
 
 ## Stack and configuration (what we are using)
@@ -75,6 +75,10 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-035 | Day 10 | Relevance gate on the best embedding similarity: **0.65** (hybrid/embedding), 0.05 (tfidf). Gate only blocks clearly off-topic queries; in-domain unanswerable questions are left to the LLM prompt (FR-G2) | bge: 8 off-topic probe queries score ≤ 0.616, weakest answerable question 0.697 → 0.65 keeps 33/33 answerable, refuses 8/8 off-topic, 0/7 in-domain unanswerable (their scores 0.68–0.75 overlap answerable ones; any cut that refuses them drops many good questions). TF-IDF cannot separate (cricket 0.120 > answerable min 0.078) |
 | D-037 | Day 11 | LLM: `gemini-3.5-flash-lite` primary, `gemini-3.5-flash` fallback; timeout 20 s, 2 attempts per model (429/5xx/timeouts), then retrieval-only answer | Same prompt: flash-lite 1.3 s, flash 89 s (1,490 hidden thinking tokens, which also truncated a 1,024-token answer) and 115 s with thinking off; NFR-1 needs < 6 s. Trade-off: flash answers were more nuanced (e.g. separated s.3(2) prior approval vs s.7 registration on the first try) |
 | D-038 | Day 11 | Prompt (SRS §8 + extras): one page per citation bracket; Indian first / separate "International" heading only when used; follow amending notifications over older consolidated text (R-005); "Sources and dates" + staleness line only when answering; no model-written disclaimer (UI shows it); passage header carries doc_id, page, section, title, authority, jurisdiction, date; context wrapped in <context> and declared non-instructional | Fixes seen in the first test run (empty Indian section in a WIPO answer, `[AYUSH-002 p.168, 170]`, duplicate disclaimers) |
+| D-043 | Day 13 | API validation: unknown fields rejected, `top_k` 1–10, blank question rejected; FastAPI's 422 mapped to **400** `{"error":"invalid_input","message"}`; 404 and other HTTP errors use the same shape; `jurisdiction=ALL` = no filter; response contains exactly the SRS §6 fields (debug fields `gate_score`, `citation_check` stay internal) | SRS §6 error contract; strict input = fewer surprises in the demo |
+| D-044 | Day 13 | Answer cache: in-memory LRU (256), key = all request fields with the question lower-cased and whitespace-collapsed; only 200 responses are cached (503 never) | FR-G7 demo safety; repeat question 2.9 s → 1 ms |
+| D-045 | Day 13 | Start-up warm-up: one search at start-up loads TF-IDF + bge + ChromaDB (13–14 s); `WARMUP=0` for tests; API still starts if the corpus is missing (`/health` and `/ask` return 503 `corpus_unavailable`) | Cold start was ~40 s on the first question (Day 11) |
+| D-046 | Day 13 | CORS allows only `FRONTEND_ORIGINS` (default Vite dev server http://localhost:5173 and 127.0.0.1:5173), methods GET/POST | NFR-6; checked: Vite origin allowed, other origin not |
 | D-040 | Day 12 | Citation post-check (FR-G5): normalise to one-page `[DOC p.N]` brackets; any cited page not retrieved → regenerate once with the allowed list; still invalid → removed; answer with no valid citation (incl. uncited answers) → refusal text; refusals drop the "Sources and dates" block; citation objects only for cited pages (best-ranked chunk's snippet) | Citation-first design: an unsupported answer is worse than a refusal |
 | D-041 | Day 12 | Prompt rule 9: a provision applies only to what it names; verified example s.33A (Chapter IV of the Drugs and Cosmetics Act does not apply to ASU drugs) | Q16 first answer applied s.27 penalties (10 years–life) to Ayurvedic drugs; after the rule, two re-runs cite only s.33-I |
 | D-042 | Day 12 | pytest added (dev-only); `tests/test_citations.py` (6) + `tests/test_pipeline.py` (12, fake retriever + scripted fake LLM, no network) | Branches like regeneration/stripping can't be reached reliably with the real LLM |
@@ -124,6 +128,7 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-006 | Schedule slip: plan Day 2 finished on calendar day 6 | All | open — G1 (Day 7) needs extraction, chunking, TF-IDF, baseline metrics; do Days 3–6 back-to-back |
 | R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | watching — Day 6: AYUSH-002 is 9% of top-5 results for non-AYUSH questions; it causes 2 of 9 misses (Q04, Q27), 0% with category filter. Not worth trimming the corpus now; re-check with embeddings on Day 10 |
 | R-008 | Category filter can hide the answer: question category ≠ category of the answering doc (Q10 TKDL → IP-003/IP-009 are `patent`) | M1/F | open — UI default must be "All categories"; consider multi-category docs on Day 10 |
+| R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | open — API tested on port 8001; frontend must read the API URL from an env var (Day 17); owner to check that process |
 | R-010 | A valid page ID does not guarantee the page supports the claim (Q16 cited a real retrieved page but applied it to the wrong drug category) | M1/M2 | open — only human/manual review catches this; Day 20 manual evaluation of ≥ 20 answers must check claim support, not just citation IDs |
 | R-011 | Retrieval misses remain the main cause of bad answers (Q06 false refusal, Q08 superseded rule cited, Q33 Article 17 missed, Q21 Form 27) | M1 | open — candidates: include doc title/section in the embedded text, add amending notifications when a principal rule is retrieved, k > 5 |
 | R-009 | TF-IDF scores barely separate answerable from unanswerable questions (answerable top-1 median 0.174, min 0.078; unanswerable median 0.103, max 0.160) | M1 | mitigated Day 10 — bge gate separates off-topic (≤0.616) from answerable (≥0.697) but NOT in-domain unanswerable ones (0.68–0.75) → the LLM prompt must refuse those; measure correct refusals end to end on Day 12 (NFR-3 ≥ 80%) |
@@ -147,6 +152,21 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 13 — 2026-11-29 — FastAPI endpoints
+Done:
+- `backend/app/schemas.py` (Pydantic models one-to-one with SRS §6) and `backend/app/main.py`: `POST /ask`, `GET /health`, `GET /sources`, error handlers (400/404/500 + 503 with passages), CORS, LRU answer cache, start-up warm-up (D-043..D-046). `.env.example`: FRONTEND_ORIGINS, ANSWER_CACHE_SIZE, WARMUP, optional HF_HUB_OFFLINE.
+- `tests/test_api.py`: 23 tests with fake corpus + fake pipeline (shape of 200, every 400 case incl. malformed JSON, 503 with citations, 500 without internals, cache hit/miss and 503-not-cached, CORS allow/deny, 404 shape, missing corpus). All 41 tests pass.
+- README: API section with run command and curl examples (done-when).
+Live check (uvicorn on port 8001 — port 8000 is taken by an unrelated process, R-012):
+- start-up 13.4 s incl. warm-up; `/health` → `{"status":"ok","chunks":3061,"documents":18}`; `/sources` → 18 rows; `/docs` → 200.
+- `/ask` trademark question → 200 in 2.9 s, correct answer, 3 dated citations; same question re-typed in lower case → 1 ms (cache); off-topic → refusal in 73 ms; `""`, `jurisdiction=US`, `top_k=99`, malformed JSON → 400 with clear messages; unknown route → 404 same shape; CORS preflight from http://localhost:5173 allowed. Server stopped afterwards (only our PID).
+Notes:
+- Each start-up makes a few metadata requests to huggingface.co for the cached bge model; `HF_HUB_OFFLINE=1` (documented in .env.example) avoids them once the model is downloaded — useful for demo day.
+Next day first task:
+- Day 14 (Gate G3): more backend tests (LLM failure live, filters), time 20 `/ask` requests for median latency, week-2 summary.
+Who did what:
+- Code, tests, live checks and log by Claude Code.
 
 ### Day 12 — 2026-11-28 — Citations and safety
 Done:
