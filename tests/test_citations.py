@@ -32,6 +32,15 @@ def test_normalise():
         "x [AYUSH-002 p.168] [AYUSH-002 p.170] y [BD-001 p.9]"
 
 
+def test_repeated_citation_written_once():
+    doubled = "a [BD-001 p.9] [BD-001 p.9]. b [BD-001 p.9, 9][BD-001 p.9]."
+    assert normalise_citations(doubled) == "a [BD-001 p.9]. b [BD-001 p.9]."
+    mixed = "[BD-001 p.9] [IP-001 p.9] [BD-001 p.9]"
+    assert normalise_citations(mixed) == mixed
+    apart = "x [BD-001 p.9] y [BD-001 p.9]"
+    assert normalise_citations(apart) == apart
+
+
 def test_check_and_strip_invalid():
     text = normalise_citations("Real [BD-001 p.9]. Wrong page [BD-001 p.10]. Unknown doc [IP-001 p.12].")
     valid, invalid = check(text, RETRIEVED)

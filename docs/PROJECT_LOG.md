@@ -5,7 +5,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 14 done, **G3 passed** (human reads pending for Days 3–4 + Day 12 review) · calendar day 8 (2026-11-29) → 6 days ahead |
+| Current day | Plan Day 15 done (G3 passed; human reads pending for Days 3–4 + Day 12 review) · calendar day 8 (2026-11-29) → 7 days ahead |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 1.48 s over 20 live requests |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate 0.65) |
@@ -18,7 +18,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | Embedding R@5 | bge-small 0.455 (MiniLM 0.389) · **hybrid TF-IDF+bge (default): R@5 0.525 · Hit@5 0.788 · Hit@3 0.758 · MRR 0.631** → `data/eval/results_compare.json` |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
 | Backend | FastAPI per SRS §6: `POST /ask`, `GET /health`, `GET /sources`, Swagger `/docs`; 400/503/500 error JSON, CORS, answer cache, warm-up 13–14 s; 23 API tests; 79 tests in total |
-| Frontend | empty Vite + React app scaffolded, builds; wireframe in `docs/ui_wireframe.md` |
+| Frontend | Day 15: chat page renders saved real API responses (answer, citations, refusal, 503 fallback, source panel); lint + build pass; checked at 1280 px and 375 px. Not interactive yet |
 
 ## Stack and configuration (what we are using)
 | Component | Choice | Notes |
@@ -75,6 +75,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-035 | Day 10 | Relevance gate on the best embedding similarity: **0.65** (hybrid/embedding), 0.05 (tfidf). Gate only blocks clearly off-topic queries; in-domain unanswerable questions are left to the LLM prompt (FR-G2) | bge: 8 off-topic probe queries score ≤ 0.616, weakest answerable question 0.697 → 0.65 keeps 33/33 answerable, refuses 8/8 off-topic, 0/7 in-domain unanswerable (their scores 0.68–0.75 overlap answerable ones; any cut that refuses them drops many good questions). TF-IDF cannot separate (cricket 0.120 > answerable min 0.078) |
 | D-037 | Day 11 | LLM: `gemini-3.5-flash-lite` primary, `gemini-3.5-flash` fallback; timeout 20 s, 2 attempts per model (429/5xx/timeouts), then retrieval-only answer | Same prompt: flash-lite 1.3 s, flash 89 s (1,490 hidden thinking tokens, which also truncated a 1,024-token answer) and 115 s with thinking off; NFR-1 needs < 6 s. Trade-off: flash answers were more nuanced (e.g. separated s.3(2) prior approval vs s.7 registration on the first try) |
 | D-038 | Day 11 | Prompt (SRS §8 + extras): one page per citation bracket; Indian first / separate "International" heading only when used; follow amending notifications over older consolidated text (R-005); "Sources and dates" + staleness line only when answering; no model-written disclaimer (UI shows it); passage header carries doc_id, page, section, title, authority, jurisdiction, date; context wrapped in <context> and declared non-instructional | Fixes seen in the first test run (empty Indian section in a WIPO answer, `[AYUSH-002 p.168, 170]`, duplicate disclaimers) |
+| D-050 | Day 15 | Mock data = real `/ask` responses captured on 2026-11-29 (`frontend/src/mock/conversation.json`): answer, International answer, refusal, 503 fallback | CLAUDE.md rule 1: no invented legal text; exact API shapes |
+| D-051 | Day 15 | UI has no extra libraries: plain CSS; own small answer parser (`src/lib/answer.js`: bullets, bold, "International" heading, citation chips, sources block) rendering React elements, no raw HTML | CLAUDE.md stack; model output can't inject markup |
+| D-052 | Day 15 | The same citation repeated back to back is written once (`normalise_citations`) | UI showed `[WIPO-001 p.4] [WIPO-001 p.4]` |
 | D-047 | Day 14 | LLM fallback = `gemini-3.1-flash-lite` (replaces flash from D-037); HTTP 429 is not retried on the same model, the fallback is tried at once | Live run: 429 on primary, then flash timed out twice at 20 s (it needs ~90 s) → 503 after 43 s; 3.1-flash-lite answers the same prompt in 3.2–3.5 s and has its own quota. After the change 20/20 succeeded |
 | D-048 | Day 14 | A refusal that goes on to cite pages is cut back to the fixed refusal sentence (suggestion sentences without citations are kept) | The fallback model appended cited explanations to refusals (Q40, 3/3 tries): citations in the text skipped the FR-G5 post-check while `citations` was empty |
 | D-049 | Day 14 | Every failed LLM attempt is logged (model, status, quota id and limit for 429) | A 429 rescued by the fallback was otherwise invisible |
@@ -133,6 +136,7 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-006 | Schedule slip: plan Day 2 finished on calendar day 6 | All | open — G1 (Day 7) needs extraction, chunking, TF-IDF, baseline metrics; do Days 3–6 back-to-back |
 | R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | watching — Day 6: AYUSH-002 is 9% of top-5 results for non-AYUSH questions; it causes 2 of 9 misses (Q04, Q27), 0% with category filter. Not worth trimming the corpus now; re-check with embeddings on Day 10 |
 | R-008 | Category filter can hide the answer: question category ≠ category of the answering doc (Q10 TKDL → IP-003/IP-009 are `patent`) | M1/F | open — UI default must be "All categories"; consider multi-category docs on Day 10 |
+| R-013 | Port 5173 is held by another project's Vite server (hostelhub, running since 2026-11-18); Vite would move to 5174, which the API's CORS list does not allow | F | open — Day 17: stop that server or add the port to `FRONTEND_ORIGINS` / fix the Vite port |
 | R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | open — API tested on port 8001; frontend must read the API URL from an env var (Day 17); owner to check that process |
 | R-010 | A valid page ID does not guarantee the page supports the claim (Q16 cited a real retrieved page but applied it to the wrong drug category) | M1/M2 | open — only human/manual review catches this; Day 20 manual evaluation of ≥ 20 answers must check claim support, not just citation IDs |
 | R-011 | Retrieval misses remain the main cause of bad answers (Q06 false refusal, Q08 superseded rule cited, Q33 Article 17 missed, Q21 Form 27) | M1 | open — candidates: include doc title/section in the embedded text, add amending notifications when a principal rule is retrieved, k > 5 |
@@ -157,6 +161,24 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 15 — 2026-11-29 — React interface (static)
+Done:
+- Pushed Day 14 to GitHub (`76c19ad..e6fd67e`).
+- Removed the Vite template; built `App`, `Disclaimer`, `FilterBar` (jurisdiction, category, optional product details), `ChatWindow`, `MessageBubble`, `AnswerText`, `CitationChip`, `SourcePanel`; `lib/answer.js`, `lib/labels.js`, `styles.css`; new favicon and page title. Layout pattern: chat with source side panel (stacks below 860 px).
+- Sample data captured from the real API (D-050).
+Checks:
+- `npm run lint` and `npm run build` pass.
+- Parser tested with Node on the sample answers: citation chips equal the API citation list, no words lost; edge cases (unmatched `**`, HTML in text stays text, lists, headings).
+- Browser (headless Chrome, own dev server on port 5188, stopped afterwards): 1280 px and 375 px — no horizontal overflow, controls ≥ 40 px high, no console errors or warnings. Screenshots reviewed.
+- Fixed repeated citation chips (D-052); 80 Python tests pass.
+Not done (planned later):
+- Input box, loading/error/empty states, clickable chips (Day 16); real API calls (Day 17); filters sent to the API (Day 18). The source panel shows the first citation only.
+- Keyboard/screen-reader pass on the interactive version (after Day 16).
+Next day first task:
+- Day 16: message state, question input (1–1000 chars), loading and error states, empty state with example questions, chips as buttons that open the source panel.
+Who did what:
+- Code, checks and log by Claude Code; push approved by the owner.
 
 ### Day 14 — 2026-11-29 — Backend testing, Gate G3, week-2 summary
 Done:

@@ -17,6 +17,7 @@ _DOC = r"[A-Z]{2,6}-\d{3}"
 # A bracket that starts with a doc id: [AYUSH-002 p.168, 170] / [BD-001, p. 9] / [IP-001 pp.23-24; IP-003 p.3]
 RE_BRACKET = re.compile(rf"\[\s*({_DOC}[^\]]*)\]")
 RE_PART = re.compile(rf"({_DOC})\s*,?\s*(?:pp?\.?|pages?)\s*([\d\s,–\-and]+)", re.IGNORECASE)
+RE_REPEAT = re.compile(rf"(\[{_DOC} p\.\d+\])(?:\s*\1)+")
 RE_SOURCES = re.compile(r"\n\s*\**\s*Sources and dates\s*:?.*\Z", re.IGNORECASE | re.DOTALL)
 
 
@@ -58,11 +59,12 @@ def parse_citations(text: str) -> list[tuple[str, int]]:
 
 
 def normalise_citations(text: str) -> str:
-    """Rewrite each citation bracket into canonical one-page brackets: '[A p.1, 2]' -> '[A p.1] [A p.2]'."""
+    """Rewrite each citation bracket into canonical one-page brackets: '[A p.1, 2]' -> '[A p.1] [A p.2]'.
+    The same citation repeated back to back is written once."""
     def repl(m: re.Match) -> str:
         pairs = _bracket_pages(m.group(1))
         return " ".join(f"[{d} p.{p}]" for d, p in pairs) if pairs else m.group(0)
-    return RE_BRACKET.sub(repl, text or "")
+    return RE_REPEAT.sub(r"\1", RE_BRACKET.sub(repl, text or ""))
 
 
 def check(text: str, retrieved: list[dict]) -> tuple[list[tuple[str, int]], list[tuple[str, int]]]:
