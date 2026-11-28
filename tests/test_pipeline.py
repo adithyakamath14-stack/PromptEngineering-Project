@@ -1,0 +1,102 @@
+"""Pipeline branch tests with a fake retriever and a scripted fake LLM (no network, no models).
+Run: python -m pytest -q
+"""
+import pytest
+
+import src.rag.pipeline as P
+from src.rag.generate import LLMUnavailable
+from src.rag.prompt import INSUFFICIENT
+
+RESULTS = [
+    {"doc_id": "BD-001", "page": 9, "section": "Section 6", "text": "prior approval of the NBA", "title": "BD Act",
+     "authority": "NBA", "jurisdiction": "IN", "date": "2025-07-27", "url": "u", "score": 0.03},
+    {"doc_id": "IP-003", "page": 10, "section": "", "text": "examiners ensure NBA approval", "title": "TK guide",
+     "authority": "CGPDTM", "jurisdiction": "IN", "date": "2012", "url": "u", "score": 0.02},
+]
+
+
+@pytest.fixture
+def fake(monkeypatch):
+    """Returns a function to script the LLM replies; records the prompts it received."""
+    state = {"replies": [], "prompts": [], "sufficient": True}
+
+    def fake_search(q, mode, k, jurisdiction, category):
+        return {"results": RESULTS, "gate_score": 0.75 if state["sufficient"] else 0.5,
+                "sufficient_evidence": state["sufficient"]}
+
+    def fake_generate(system, user):
+        state["prompts"].append(user)
+        reply = state["replies"].pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    monkeypatch.setattr(P, "search", fake_search)
+    monkeypatch.setattr(P, "generate", fake_generate)
+    return state
+
+
+def test_valid_answer(fake):
+    fake["replies"] = ["NBA approval is needed [BD-001 p.9] and examiners check it [IP-003, p. 10]."]
+    out = P.answer("q")
+    assert out["sufficient_evidence"] and out["citation_check"] == {"regenerated": False, "removed": [], "valid": 2}
+    assert "[IP-003 p.10]" in out["answer"]                       # normalised
+    assert [(c["doc_id"], c["page"]) for c in out["citations"]] == [("BD-001", 9), ("IP-003", 10)]
+
+
+def test_invalid_citation_regenerated(fake):
+    fake["replies"] = ["Needed [BD-001 p.99].", "Needed [BD-001 p.9]."]
+    out = P.answer("q")
+    assert out["citation_check"]["regenerated"] and out["citation_check"]["removed"] == []
+    assert "CORRECTION" in fake["prompts"][1] and "[BD-001 p.99]" in fake["prompts"][1]
+    assert out["answer"] == "Needed [BD-001 p.9]."
+
+
+def test_invalid_twice_stripped_but_valid_kept(fake):
+    fake["replies"] = ["A [BD-001 p.9]. B [IP-001 p.12].", "A [BD-001 p.9]. B [IP-001 p.12]."]
+    out = P.answer("q")
+    assert out["citation_check"]["removed"] == ["IP-001 p.12"]
+    assert "IP-001" not in out["answer"] and out["sufficient_evidence"]
+
+
+def test_no_valid_citation_becomes_refusal(fake):
+    fake["replies"] = ["Made up [IP-001 p.12].", "Still made up [IP-001 p.13]."]
+    out = P.answer("q")
+    assert out["answer"] == INSUFFICIENT and not out["sufficient_evidence"] and out["citations"] == []
+
+
+def test_uncited_answer_becomes_refusal(fake):
+    fake["replies"] = ["Yes you need approval."]
+    out = P.answer("q")
+    assert out["answer"] == INSUFFICIENT and out["citation_check"]["reason"] == "no_valid_citations"
+
+
+def test_model_refusal_strips_sources(fake):
+    fake["replies"] = [INSUFFICIENT + "\n\nSources and dates:\nAYUSH-002 (2024-07-01)"]
+    out = P.answer("q")
+    assert out["answer"] == INSUFFICIENT and out["citations"] == [] and not out["sufficient_evidence"]
+
+
+def test_gate_refusal_never_calls_llm(fake):
+    fake["sufficient"] = False
+    out = P.answer("q")
+    assert out["answer"] == INSUFFICIENT and fake["prompts"] == []
+
+
+def test_llm_unavailable_returns_passages(fake):
+    fake["replies"] = [LLMUnavailable("503")]
+    out = P.answer("q")
+    assert out["error"] == "llm_unavailable" and out["answer"] is None
+    assert [(c["doc_id"], c["page"]) for c in out["citations"]] == [("BD-001", 9), ("IP-003", 10)]
+
+
+def test_llm_fails_during_regeneration_keeps_valid_part(fake):
+    fake["replies"] = ["A [BD-001 p.9]. B [IP-001 p.12].", LLMUnavailable("timeout")]
+    out = P.answer("q")
+    assert out["citation_check"] == {"regenerated": False, "removed": ["IP-001 p.12"], "valid": 1}
+
+
+@pytest.mark.parametrize("q", ["", "   ", "x" * 1001])
+def test_question_validation(fake, q):
+    with pytest.raises(ValueError):
+        P.answer(q)

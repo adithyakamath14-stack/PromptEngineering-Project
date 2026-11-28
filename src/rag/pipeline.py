@@ -1,36 +1,39 @@
-"""Day 11: question -> retrieval -> relevance gate -> prompt -> LLM -> response shaped like SRS section 6.
+"""Days 11-12: question -> retrieval -> relevance gate -> prompt -> LLM -> citation post-check -> response
+shaped like SRS section 6.
 
     from src.rag.pipeline import answer
     out = answer("Do I need NBA approval before filing a patent?", jurisdiction="IN")
 
-Returns {"answer", "sufficient_evidence", "citations", "disclaimer", "latency_ms", "mode"} and, when the LLM
-fails, also {"error": "llm_unavailable", "message"} with answer=None and the retrieved passages as citations
-(the API turns that into HTTP 503, SRS section 6). Citations = retrieved passages that the answer cites
-as [DOC_ID p.N]; the full citation post-check (FR-G5) comes on Day 12.
+Returns {"answer", "sufficient_evidence", "citations", "disclaimer", "latency_ms", "mode", "gate_score",
+"citation_check"}. When the LLM fails: {"error": "llm_unavailable", "message", "detail"}, answer=None and the
+retrieved passages (one per page) as citations - the API turns that into HTTP 503 (SRS section 6).
+
+Citation post-check (FR-G5, Day 12): citations are normalised to "[DOC_ID p.N]"; any cited page that was not
+retrieved makes the pipeline regenerate once with the list of allowed citations; citations still invalid are
+removed. An answer left with no valid citation is replaced by the refusal text (nothing it says is supported).
+Refusals carry no citations and no "Sources and dates" block.
 
 CLI:  python -m src.rag.pipeline "question" [--mode hybrid] [--jurisdiction IN] [--category patent] [-k 5]
 """
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 import time
 
+from src.rag.citations import (
+    check,
+    citation_objects,
+    normalise_citations,
+    parse_citations,
+    strip_invalid,
+    strip_sources_block,
+)
 from src.rag.generate import LLMUnavailable, generate
 from src.rag.prompt import DISCLAIMER, INSUFFICIENT, SYSTEM_PROMPT, build_user_message
 from src.retrieval.search import DEFAULT_MODE, MODES, search
 
 MAX_QUESTION_CHARS = 1000
-SNIPPET_CHARS = 300
-RE_CITE = re.compile(r"\[([A-Z]+-\d{3})\s+p\.?\s*(\d+)\]")
-
-
-def citation(r: dict) -> dict:
-    return {"doc_id": r["doc_id"], "title": r.get("title", ""), "authority": r.get("authority", ""),
-            "jurisdiction": r.get("jurisdiction", ""), "date": r.get("date", ""), "page": r["page"],
-            "section": r.get("section", ""), "snippet": r["text"][:SNIPPET_CHARS], "url": r.get("url", ""),
-            "score": r.get("score")}
 
 
 def one_per_page(results: list[dict]) -> list[dict]:
@@ -44,12 +47,19 @@ def one_per_page(results: list[dict]) -> list[dict]:
 
 
 def cited_pages(text: str) -> list[tuple[str, int]]:
-    seen, out = set(), []
-    for d, p in RE_CITE.findall(text or ""):
-        if (d, int(p)) not in seen:
-            seen.add((d, int(p)))
-            out.append((d, int(p)))
-    return out
+    """Kept for callers of the Day 11 API; see src.rag.citations.parse_citations."""
+    return parse_citations(text)
+
+
+def is_refusal(text: str) -> bool:
+    return (text or "").lstrip("*_ ").startswith(INSUFFICIENT[:45])
+
+
+def correction_note(invalid: list[tuple[str, int]], allowed: list[tuple[str, int]]) -> str:
+    bad = ", ".join(f"[{d} p.{p}]" for d, p in invalid)
+    ok = ", ".join(f"[{d} p.{p}]" for d, p in allowed)
+    return ("\n\n" f"CORRECTION: your previous answer cited {bad}, which is not in <context>. Rewrite the answer "
+            f"citing only these pages: {ok}. Remove any statement you cannot support with them.")
 
 
 def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: str | None = None,
@@ -65,23 +75,53 @@ def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: st
     results = retrieval["results"]
     base = {"disclaimer": DISCLAIMER, "mode": mode, "gate_score": retrieval["gate_score"]}
 
+    def done(**kw) -> dict:
+        return {**base, **kw, "latency_ms": round(1000 * (time.perf_counter() - t0))}
+
     if not retrieval["sufficient_evidence"]:          # relevance gate: don't ask the LLM at all
-        return {**base, "answer": INSUFFICIENT, "sufficient_evidence": False, "citations": [],
-                "latency_ms": round(1000 * (time.perf_counter() - t0))}
+        return done(answer=INSUFFICIENT, sufficient_evidence=False, citations=[],
+                    citation_check={"reason": "relevance_gate"})
 
+    user = build_user_message(question, results, product)
     try:
-        text = generate(SYSTEM_PROMPT, build_user_message(question, results, product))
+        text = generate(SYSTEM_PROMPT, user)
     except LLMUnavailable as e:                       # FR-G6: retrieval-only fallback
-        return {**base, "answer": None, "sufficient_evidence": True, "error": "llm_unavailable",
-                "message": "The answer service is unavailable. The most relevant passages are listed instead.",
-                "detail": str(e)[:300], "citations": [citation(r) for r in one_per_page(results)],
-                "latency_ms": round(1000 * (time.perf_counter() - t0))}
+        return done(answer=None, sufficient_evidence=True, error="llm_unavailable",
+                    message="The answer service is unavailable. The most relevant passages are listed instead.",
+                    detail=str(e)[:300], citations=citation_objects(
+                        [(r["doc_id"], r["page"]) for r in one_per_page(results)], results))
 
-    by_page = {(r["doc_id"], r["page"]): r for r in results}
-    cits = [citation(by_page[c]) for c in cited_pages(text) if c in by_page]
-    refused = text.startswith(INSUFFICIENT[:45])
-    return {**base, "answer": text, "sufficient_evidence": not refused, "citations": [] if refused else cits,
-            "latency_ms": round(1000 * (time.perf_counter() - t0))}
+    if is_refusal(text):
+        return done(answer=strip_sources_block(text), sufficient_evidence=False, citations=[],
+                    citation_check={"reason": "model_refused"})
+
+    # FR-G5: every cited page must be one of the retrieved passages.
+    text = normalise_citations(text)
+    valid, invalid = check(text, results)
+    regenerated, removed = False, []
+    if invalid:
+        allowed = [(r["doc_id"], r["page"]) for r in one_per_page(results)]
+        try:
+            retry = normalise_citations(generate(SYSTEM_PROMPT, user + correction_note(invalid, allowed)))
+            regenerated = True
+            if is_refusal(retry):
+                return done(answer=strip_sources_block(retry), sufficient_evidence=False, citations=[],
+                            citation_check={"reason": "model_refused_after_correction", "regenerated": True,
+                                            "first_invalid": [f"{d} p.{p}" for d, p in invalid]})
+            text = retry
+            valid, invalid = check(text, results)
+        except LLMUnavailable:
+            pass                                      # keep the first answer and strip what is invalid
+        if invalid:
+            text = strip_invalid(text, invalid)
+            removed = [f"{d} p.{p}" for d, p in invalid]
+    check_info = {"regenerated": regenerated, "removed": removed, "valid": len(valid)}
+
+    if not valid:                                     # nothing in the answer is backed by a retrieved page
+        return done(answer=INSUFFICIENT, sufficient_evidence=False, citations=[],
+                    citation_check={**check_info, "reason": "no_valid_citations"})
+    return done(answer=text, sufficient_evidence=True, citations=citation_objects(valid, results),
+                citation_check=check_info)
 
 
 def main(argv: list[str] | None = None) -> int:

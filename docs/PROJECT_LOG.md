@@ -5,7 +5,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 11 done (G2 passed; human reads pending for Days 3–4) · calendar day 6 (2026-11-27) → 5 days ahead |
+| Current day | Plan Day 12 done (G2 passed; human reads pending for Days 3–4 + Day 12 review) · calendar day 7 (2026-11-28) → 5 days ahead |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback flash); warm answers 1–2 s; cold start ~40 s |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate 0.65) |
@@ -75,6 +75,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-035 | Day 10 | Relevance gate on the best embedding similarity: **0.65** (hybrid/embedding), 0.05 (tfidf). Gate only blocks clearly off-topic queries; in-domain unanswerable questions are left to the LLM prompt (FR-G2) | bge: 8 off-topic probe queries score ≤ 0.616, weakest answerable question 0.697 → 0.65 keeps 33/33 answerable, refuses 8/8 off-topic, 0/7 in-domain unanswerable (their scores 0.68–0.75 overlap answerable ones; any cut that refuses them drops many good questions). TF-IDF cannot separate (cricket 0.120 > answerable min 0.078) |
 | D-037 | Day 11 | LLM: `gemini-3.5-flash-lite` primary, `gemini-3.5-flash` fallback; timeout 20 s, 2 attempts per model (429/5xx/timeouts), then retrieval-only answer | Same prompt: flash-lite 1.3 s, flash 89 s (1,490 hidden thinking tokens, which also truncated a 1,024-token answer) and 115 s with thinking off; NFR-1 needs < 6 s. Trade-off: flash answers were more nuanced (e.g. separated s.3(2) prior approval vs s.7 registration on the first try) |
 | D-038 | Day 11 | Prompt (SRS §8 + extras): one page per citation bracket; Indian first / separate "International" heading only when used; follow amending notifications over older consolidated text (R-005); "Sources and dates" + staleness line only when answering; no model-written disclaimer (UI shows it); passage header carries doc_id, page, section, title, authority, jurisdiction, date; context wrapped in <context> and declared non-instructional | Fixes seen in the first test run (empty Indian section in a WIPO answer, `[AYUSH-002 p.168, 170]`, duplicate disclaimers) |
+| D-040 | Day 12 | Citation post-check (FR-G5): normalise to one-page `[DOC p.N]` brackets; any cited page not retrieved → regenerate once with the allowed list; still invalid → removed; answer with no valid citation (incl. uncited answers) → refusal text; refusals drop the "Sources and dates" block; citation objects only for cited pages (best-ranked chunk's snippet) | Citation-first design: an unsupported answer is worse than a refusal |
+| D-041 | Day 12 | Prompt rule 9: a provision applies only to what it names; verified example s.33A (Chapter IV of the Drugs and Cosmetics Act does not apply to ASU drugs) | Q16 first answer applied s.27 penalties (10 years–life) to Ayurvedic drugs; after the rule, two re-runs cite only s.33-I |
+| D-042 | Day 12 | pytest added (dev-only); `tests/test_citations.py` (6) + `tests/test_pipeline.py` (12, fake retriever + scripted fake LLM, no network) | Branches like regeneration/stripping can't be reached reliably with the real LLM |
 | D-039 | Day 11 | Relevance gate fails → fixed refusal text, no LLM call; LLM failure → `error: llm_unavailable` + retrieved passages (one per page) as citations, for the API's 503 | FR-G6, SRS §6 |
 | D-036 | Day 10 | SRS v1.1: API `mode` = `hybrid` (default) \| `embedding` \| `tfidf` (FR-A3, §6); FR-R5 implemented | CLAUDE.md rule 6: change the SRS before the interface |
 
@@ -107,8 +110,8 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 10 | Hit@1 / Hit@3 / Hit@5 (exact) | 0.364 / 0.636 / 0.727 | MiniLM 0.364/0.515/0.636 · bge 0.455/0.606/0.697 · hybrid+MiniLM 0.485/0.667/**0.818** · **hybrid+bge 0.515/0.758/0.788** | no filters, 33 answerable |
 | 10 | R@5 / P@5 / MRR (exact) | 0.434 / 0.261 / 0.527 | MiniLM 0.389/0.218/0.479 · bge 0.455/0.291/0.554 · hybrid+MiniLM 0.460/0.285/0.602 · **hybrid+bge 0.525/0.333/0.631** | |
 | 10 | Median query latency (CPU) | 13–23 ms | bge 52–93 ms · hybrid+bge 74–125 ms | ranges = two runs (one while bge was encoding); bge encode 421 s (137 ms/chunk) |
-| — | Citation accuracy (manual) | | | |
-| — | Correct refusals | | | |
+| 12 | Citation accuracy (manual, 15 Qs) | | 19/20 cited pages support the claim (95%); 0 fabricated | hybrid + flash-lite; after Q16 fix 19/19 |
+| 12 | Correct refusals | | 5/5 out-of-scope/trap refused; 1 false refusal (Q06) | answerable fully correct 6/10 → 7/10 after fix |
 
 ## Open issues / risks
 | # | Issue | Owner | Status |
@@ -121,6 +124,8 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-006 | Schedule slip: plan Day 2 finished on calendar day 6 | All | open — G1 (Day 7) needs extraction, chunking, TF-IDF, baseline metrics; do Days 3–6 back-to-back |
 | R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | watching — Day 6: AYUSH-002 is 9% of top-5 results for non-AYUSH questions; it causes 2 of 9 misses (Q04, Q27), 0% with category filter. Not worth trimming the corpus now; re-check with embeddings on Day 10 |
 | R-008 | Category filter can hide the answer: question category ≠ category of the answering doc (Q10 TKDL → IP-003/IP-009 are `patent`) | M1/F | open — UI default must be "All categories"; consider multi-category docs on Day 10 |
+| R-010 | A valid page ID does not guarantee the page supports the claim (Q16 cited a real retrieved page but applied it to the wrong drug category) | M1/M2 | open — only human/manual review catches this; Day 20 manual evaluation of ≥ 20 answers must check claim support, not just citation IDs |
+| R-011 | Retrieval misses remain the main cause of bad answers (Q06 false refusal, Q08 superseded rule cited, Q33 Article 17 missed, Q21 Form 27) | M1 | open — candidates: include doc title/section in the embedded text, add amending notifications when a principal rule is retrieved, k > 5 |
 | R-009 | TF-IDF scores barely separate answerable from unanswerable questions (answerable top-1 median 0.174, min 0.078; unanswerable median 0.103, max 0.160) | M1 | mitigated Day 10 — bge gate separates off-topic (≤0.616) from answerable (≥0.697) but NOT in-domain unanswerable ones (0.68–0.75) → the LLM prompt must refuse those; measure correct refusals end to end on Day 12 (NFR-3 ≥ 80%) |
 
 ## Daily log
@@ -142,6 +147,25 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 12 — 2026-11-28 — Citations and safety
+Done:
+- Pushed Days 10–11 to GitHub (`713d6b9..bffd6fa`).
+- `src/rag/citations.py`: parse citation variants (`p.168, 170`, `pp.23-24`, `[DOC, p. 9]`, multi-doc brackets), normalise, validate against the retrieved set, strip invalid, strip trailing sources block, build citation objects (D-040).
+- `src/rag/pipeline.py`: post-check wired in — regenerate once with the allowed-citation list, strip what is still invalid, refuse if no valid citation remains; `citation_check` field in the response.
+- `tests/`: 18 unit tests (citations parsing/validation; every pipeline branch with a fake retriever + scripted LLM) — all pass (`python -m pytest -q`) (D-042).
+- `scripts/manual_check.py` → `data/eval/manual_check_day12.{json,md}` (answers + full text of cited pages); verdicts in `data/eval/manual_check_day12_review.md`.
+- Prompt rule 9 (scope of provisions) after the Q16 error (D-041).
+Done-when — 15-question check (10 answerable, 3 out-of-scope, 2 traps: "Section 3(z)", "Rule 999"):
+- **0 fabricated citations** in final answers ✓ (no regeneration was needed in this run).
+- Cited pages that support the claim: 19/20 (95%); out-of-scope + traps refused 5/5; answerable fully correct 6/10 → 7/10 after the Q16 fix; median latency 1.25 s.
+- Problems: Q16 applied a Chapter IV penalty (s.27, 10 years–life) to Ayurvedic drugs → fixed by rule 9 (re-run twice, verified against s.33-I text); Q06 false refusal, Q08 incomplete + superseded BD-002 rule 19, Q33 Article 17 not retrieved → retrieval (R-011); a valid page ID can still be misapplied (R-010).
+Not done / slipped:
+- Human second review of the 15 answers (tick boxes in `manual_check_day12.md`), plus earlier human reads (Days 3–4, eval annotations).
+Next day first task:
+- Day 13: `backend/app/main.py` + `schemas.py` (Pydantic per SRS §6): `/ask`, `/health`, `/sources`, CORS, validation, error JSON, 503 fallback body, in-memory answer cache, warm-up at start-up (cold start ~40 s).
+Who did what:
+- Code, tests, manual review and log by Claude Code; push approved by the owner.
 
 ### Day 11 — 2026-11-27 — LLM integration
 Done:
