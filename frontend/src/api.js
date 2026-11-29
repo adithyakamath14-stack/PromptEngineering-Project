@@ -40,6 +40,34 @@ export async function guided(path, answers) {
   return { status: response.status, body: await readJson(response) }
 }
 
+/** The privacy notice (GET /privacy), or null if it cannot be read. */
+export async function getNotice() {
+  try {
+    const response = await fetch(`${API_URL}/privacy`, { signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS) })
+    const body = await readJson(response)
+    return response.ok && body?.version && body.text?.en && body.text?.hi ? body : null
+  } catch {
+    return null
+  }
+}
+
+/** Delete stored question texts; resolves to the number deleted, rejects if the server did not confirm. */
+export async function eraseStored(ids) {
+  let erased = 0
+  for (let i = 0; i < ids.length; i += 100) {
+    const response = await fetch(`${API_URL}/privacy/erase`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids: ids.slice(i, i + 100) }),
+      signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS * 4),
+    })
+    const body = await readJson(response)
+    if (!response.ok || typeof body?.erased !== 'number') throw new Error('not erased')
+    erased += body.erased
+  }
+  return erased
+}
+
 /** The /health body when the service is ready, otherwise null. */
 export async function getHealth() {
   try {

@@ -1,48 +1,11 @@
 """API tests (SRS section 6) with fake corpus data and a fake pipeline: no models, no network.
 Run: python -m pytest -q
 """
-import os
+import pytest
+from fastapi.testclient import TestClient
 
-os.environ["WARMUP"] = "0"           # must be set before the app module is imported
-
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-
-import backend.app.main as M  # noqa: E402
-
-CHUNKS = [{"chunk_id": "BD-001_p9_c1", "doc_id": "BD-001"}, {"chunk_id": "BD-001_p9_c2", "doc_id": "BD-001"},
-          {"chunk_id": "IP-003_p10_c1", "doc_id": "IP-003"}]
-REGISTRY = [{"doc_id": "BD-001", "title": "BD Act", "authority": "NBA", "jurisdiction": "IN",
-             "category": "biodiversity_abs", "doc_type": "act", "date": "2025-07-27", "official_url": "https://x",
-             "local_path": "data/raw/india/nba/", "status": "verified", "notes": "n"}]
-CIT = {"doc_id": "BD-001", "title": "BD Act", "authority": "NBA", "jurisdiction": "IN", "date": "2025-07-27",
-       "page": 9, "section": "Section 6", "snippet": "prior approval", "url": "https://x", "score": 0.03}
-
-
-@pytest.fixture
-def client(monkeypatch):
-    monkeypatch.setattr(M, "load_chunks", lambda: CHUNKS)
-    monkeypatch.setattr(M, "load_registry", lambda verified_only=True: REGISTRY)
-    monkeypatch.setattr(M, "CACHE", M.AnswerCache(16))
-    M.STATE.update(chunks=[], sources=[], error=None, warmup=None)
-    calls = []
-
-    def fake_answer(question, mode, k, jurisdiction, category, product, language):
-        calls.append({"question": question, "mode": mode, "k": k, "jurisdiction": jurisdiction,
-                      "category": category, "product": product, "language": language})
-        if "outage" in question:
-            return {"answer": None, "error": "llm_unavailable", "message": "unavailable", "detail": "503",
-                    "citations": [CIT], "sufficient_evidence": True, "disclaimer": "d", "mode": mode,
-                    "latency_ms": 5}
-        if "crash" in question:
-            raise RuntimeError("boom with secret details")
-        return {"answer": "Approval is needed [BD-001 p.9].", "sufficient_evidence": True, "citations": [CIT],
-                "disclaimer": "d", "latency_ms": 1234, "mode": mode, "gate_score": 0.8, "citation_check": {}}
-
-    monkeypatch.setattr(M.pipeline, "answer", fake_answer)
-    with TestClient(M.app, raise_server_exceptions=False) as c:
-        c.calls = calls
-        yield c
+import backend.app.main as M
+from tests.conftest import isolate
 
 
 def test_health(client):
@@ -61,7 +24,7 @@ def test_ask_ok_matches_srs_shape(client):
     body = r.json()
     assert set(body) == {"answer", "sufficient_evidence", "citations", "disclaimer", "latency_ms", "mode",
                          "confidence", "escalation", "pointers", "language", "question_en", "answer_en",
-                         "translation_notice"}
+                         "translation_notice", "audit_id"}
     assert body["mode"] == "hybrid" and body["citations"][0]["page"] == 9
     assert client.calls[0] == {"question": "Do I need NBA approval?", "mode": "hybrid", "k": 5,
                                "jurisdiction": "IN", "category": None,
@@ -139,14 +102,16 @@ def test_unknown_route_uses_error_shape(client):
     assert r.status_code == 404 and r.json()["error"] == "http_404"
 
 
-def test_missing_corpus_gives_503(monkeypatch):
+def test_missing_corpus_gives_503(monkeypatch, tmp_path):
+    isolate(monkeypatch, tmp_path)
+
     def missing():
         raise FileNotFoundError("chunks.jsonl not found")
     monkeypatch.setattr(M, "load_chunks", missing)
     M.STATE.update(chunks=[], sources=[], error=None, warmup=None)
     with TestClient(M.app) as c:
         assert c.get("/health").status_code == 503
-        r = c.post("/ask", json={"question": "q"})
+        r = c.post("/ask", json={"question": "q", "consent_version": M.PRIVACY["version"]})
         assert r.status_code == 503 and r.json()["error"] == "corpus_unavailable"
     M.STATE.update(error=None)
 

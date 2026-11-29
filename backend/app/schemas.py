@@ -1,7 +1,7 @@
 """Pydantic request/response models — one-to-one with SRS section 6 (v1.1). Change the SRS first."""
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -10,19 +10,23 @@ Category = Literal["ayush_regulatory", "patent", "trademark", "biodiversity_abs"
                    "drug_regulation", "food_cosmetic", "geographical_indication", "copyright", "design",
                    "plant_variety", "advertising_labelling", "international_ip"]
 Mode = Literal["hybrid", "embedding", "tfidf"]
+Ingredient = Annotated[str, Field(max_length=100)]
+AnswerKey = Annotated[str, Field(max_length=40)]
+AuditId = Annotated[str, Field(pattern=r"^[0-9a-f]{32}$")]
 
 
 class Product(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str | None = Field(None, max_length=200)
     type: str | None = Field(None, max_length=200)
-    ingredients: list[str] | None = Field(None, max_length=30)
+    ingredients: list[Ingredient] | None = Field(None, max_length=30)
 
 
 class AskRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", json_schema_extra={"examples": [
         {"question": "Do I need NBA approval before patenting an invention based on an Indian medicinal plant?",
-         "jurisdiction": "IN", "mode": "hybrid", "top_k": 5}]})
+         "jurisdiction": "IN", "mode": "hybrid", "top_k": 5,
+         "consent_version": "the version returned by GET /privacy"}]})
     question: str = Field(..., min_length=1, max_length=1000)
     jurisdiction: Jurisdiction = "ALL"
     category: Category | None = None
@@ -30,6 +34,8 @@ class AskRequest(BaseModel):
     mode: Mode = "hybrid"
     top_k: int = Field(5, ge=1, le=10)
     language: Literal["en", "hi"] = "en"
+    consent_version: str | None = Field(None, max_length=40)
+    store_question: bool = False
 
     @field_validator("question")
     @classmethod
@@ -85,12 +91,13 @@ class AskResponse(BaseModel):
     question_en: str | None = None
     answer_en: str | None = None
     translation_notice: str | None = None
+    audit_id: str | None = None
 
 
 class ClassifyRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", json_schema_extra={"examples": [
         {"answers": {"use": "treat", "route": "no", "basis": "fraction"}}]})
-    answers: dict[str, str] = Field(default_factory=dict, max_length=20)
+    answers: dict[AnswerKey, AnswerKey] = Field(default_factory=dict, max_length=20)
 
 
 class Option(BaseModel):
@@ -137,6 +144,41 @@ class LLMUnavailableResponse(ErrorResponse):
     disclaimer: str
     escalation: Escalation | None = None
     pointers: list[Link] = []
+    audit_id: str | None = None
+
+
+class NoticeSection(BaseModel):
+    heading: str
+    items: list[str]
+
+
+class NoticeText(BaseModel):
+    title: str
+    sections: list[NoticeSection]
+    consent: str
+    store: str
+
+
+class NoticeLink(BaseModel):
+    title: str
+    url: str
+
+
+class PrivacyNotice(BaseModel):
+    version: str
+    retention_days: int
+    contact: str
+    links: list[NoticeLink]
+    text: dict[Literal["en", "hi"], NoticeText]
+
+
+class EraseRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    ids: list[AuditId] = Field(..., min_length=1, max_length=100)
+
+
+class Erased(BaseModel):
+    erased: int
 
 
 class Health(BaseModel):

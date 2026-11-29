@@ -140,7 +140,8 @@ Translation uses Gemini because the project has no Bhashini access (FR-M2: one f
 | FR-M3 | Show that translated answers are machine translations and that the English source text is authoritative. | Must |
 | FR-M4 | Further Indian languages; voice input and output. | Roadmap |
 
-### 4.12 Privacy, audit and security (FR-P) — planned, plan Day 24
+### 4.12 Privacy, audit and security (FR-P) — FR-P1..P3 built Day 24
+Method, sources and open points: `docs/PRIVACY.md`. The Act's text was checked on an official copy; the Rules made under it and the dates on which provisions come into force are to_verify.
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-P1 | Privacy notice and consent: what is collected, why, retention, and that questions are sent to a third-party LLM service. Align with the Digital Personal Data Protection regime (obligations to_verify against the official Act and Rules). | Must |
@@ -171,7 +172,9 @@ Request:
   "product": {"name": "optional", "type": "optional", "ingredients": ["optional"]},
   "mode": "hybrid | embedding | tfidf  (optional, default hybrid)",
   "top_k": 5,
-  "language": "en | hi  (answer language, optional, default en)"
+  "language": "en | hi  (answer language, optional, default en)",
+  "consent_version": "string, required: the `version` of GET /privacy that the user accepted",
+  "store_question": "optional boolean, default false: also keep the question text in the audit log"
 }
 ```
 Response 200:
@@ -193,9 +196,18 @@ Response 200:
 }
 ```
 Trust fields (Day 22): `confidence` is null for refusals; it measures search support, not legal correctness (method in `src/rag/trust.py`). `escalation` is present on refusals, low confidence and 503, otherwise null. `pointers` are verified official search and registry links (`data/links.csv`), possibly empty.
+Privacy (Day 24): without the current `consent_version` the reply is `403` `consent_required` and nothing is searched or sent to the LLM. The response (and the `503` body) has `audit_id`: a reference to the stored question text, null unless `store_question` was true.
+
+Limits (Day 24), for every POST: `411` no Content-Length, `413` body over 16 KB, `429` `rate_limited` with a `Retry-After` header (per client address, per minute; default 20 for `/ask`, 60 for the other POSTs). Product ingredients are at most 100 characters each.
+
 Errors: `400` invalid input, `503` LLM unavailable (body still contains `citations` retrieved), `500` unexpected. Error body: `{"error": "code", "message": "..."}`.
 
 Languages (Day 23, FR-M): a question in Devanagari is first translated to English (retrieval and the answer are English), whatever `language` says. The response also has `language`, `question_en` (the English question used, null if not translated), `answer_en` (the authoritative English answer when `language` is `hi`, else null) and `translation_notice` (machine-translation warning, or why English is shown; null for `en`). With `hi`, citations, document titles, passages and status-note prefixes stay as in the source; a translation that fails the checks of `src/rag/translate.py` is replaced by the English answer. If the question itself cannot be translated the reply is `503` with no citations.
+
+### GET /privacy, POST /privacy/erase (Day 24, FR-P)
+`GET /privacy` → `{"version", "retention_days", "contact", "links": [{"title", "url"}], "text": {"en": T, "hi": T}}` with `T = {"title", "sections": [{"heading", "items": ["..."]}], "consent", "store"}`. `version` changes whenever the text changes.
+
+`POST /privacy/erase` `{"ids": ["audit_id", ...]}` (1-100) → `{"erased": n}`: removes the stored question text of those audit entries.
 
 ### POST /classify (Day 21, FR-C)
 Stateless: the client sends every answer given so far; the server returns the next question or the result. No language model is used.

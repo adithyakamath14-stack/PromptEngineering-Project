@@ -30,6 +30,9 @@ export default function QuestionInput({ value, error, busy, onChange, onSubmit, 
           Ask
         </button>
       </div>
+      <p className="composer-warning">
+        Sent to Google&apos;s Gemini service. Do not include personal details or unpublished inventions.
+      </p>
       <p id="question-help" className={error ? 'composer-help error-text' : 'composer-help muted'}>
         <span>{error || 'Enter sends, Shift+Enter adds a line.'}</span>
         <span className={value.length > MAX_QUESTION ? 'error-text' : undefined}>

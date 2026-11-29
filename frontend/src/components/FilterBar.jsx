@@ -55,6 +55,9 @@ export default function FilterBar({ filters, onChange }) {
 
       <details className="product">
         <summary>Product details (optional)</summary>
+        <p className="composer-warning">
+          Sent to Google&apos;s Gemini service with your question. Leave out formulations that are not yet public.
+        </p>
         <div className="product-fields">
           <label className="field">
             <span>Product name</span>

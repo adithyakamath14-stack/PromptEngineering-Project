@@ -83,6 +83,7 @@ Spot checks: `python -m src.ingestion.extract --sample 5` · `python -m src.inge
 uvicorn backend.app.main:app --port 8001      # 1. API - wait for "Application startup complete"
 cd frontend && npm install && npm run dev     # 2. web page -> http://localhost:5180
 ```
+The first visit shows the privacy notice; questions can be asked after the consent box is ticked.
 The page shows "Ready" once the API is up. With jurisdiction "Both" each question is asked twice
 (India and International), so answers stay separate. The API address is `VITE_API_URL` (see `frontend/.env.example`);
 allowed page origins are `FRONTEND_ORIGINS` (see `.env.example`).
@@ -99,8 +100,11 @@ curl http://127.0.0.1:8001/health
 
 curl http://127.0.0.1:8001/sources            # the verified official documents
 
+curl http://127.0.0.1:8001/privacy            # the privacy notice; /ask needs its "version"
+
 curl -X POST http://127.0.0.1:8001/ask -H "Content-Type: application/json" \
-  -d '{"question":"How long is a trademark registration valid in India and can it be renewed?","jurisdiction":"IN"}'
+  -d '{"question":"How long is a trademark registration valid in India and can it be renewed?",
+       "jurisdiction":"IN","consent_version":"<version from /privacy>"}'
 # {"answer":"A trademark registration is valid for a period of ten years [IP-005 p.96] [IP-004 p.19]. ...",
 #  "sufficient_evidence":true,"citations":[{"doc_id":"IP-005","page":96,...}, ...],
 #  "disclaimer":"Information only. Not legal advice. ...","latency_ms":2900,"mode":"hybrid"}
@@ -141,14 +145,22 @@ python scripts/eval_confidence.py      # all test questions with the real LLM, a
 
 Optional request fields of `/ask`: `category` (the codes in `docs/SRS.md` CR-4),
 `product` (`{"name","type","ingredients":[...]}`), `mode` (`hybrid|embedding|tfidf`), `top_k` (1–10).
-Errors: 400 invalid input · 503 `llm_unavailable` (body still lists the retrieved passages) · 500 unexpected.
+Errors: 400 invalid input · 403 `consent_required` · 411/413 body size · 429 `rate_limited` · 503 `llm_unavailable`
+(body still lists the retrieved passages) · 500 unexpected.
 Repeated questions are served from an in-memory cache. On Windows PowerShell use `curl.exe` and escape quotes, or use Swagger.
+
+## Privacy and security
+What is collected, where it goes, the LLM provider's terms and the open legal points: `docs/PRIVACY.md`.
+Settings (`.env.example`): `PRIVACY_CONTACT` (**set it before anyone else uses the app**), `AUDIT_LOG`,
+`AUDIT_RETENTION_DAYS`, `ASK_RATE_PER_MIN`, `RATE_PER_MIN`. The audit log is `data/audit/audit.jsonl`
+(gitignored). The free Gemini tier lets Google use and read what is sent: do not enter personal or unpublished
+information.
 
 ## Tests
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest -q                    # unit + API + integration tests (no network, no Gemini quota)
-python scripts/live_check.py           # real servers + real Gemini: 20 timed requests, filters, LLM failure
+python scripts/live_check.py           # real servers + real Gemini: 20 timed requests, filters, failure, privacy
 ```
 `live_check.py` uses about 25 Gemini requests; the free tier allows 15 per minute per model, so the fallback
 model (`GEMINI_FALLBACK_MODEL`) may answer some of them. Results: `data/eval/latency_day14.json`.

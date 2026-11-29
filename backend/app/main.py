@@ -1,4 +1,4 @@
-"""FastAPI backend — SRS section 6: POST /ask, /classify, /abs; GET /health, /sources.
+"""FastAPI backend — SRS section 6: POST /ask, /classify, /abs, /privacy/erase; GET /health, /sources, /privacy.
 
 Run from the project root:
     uvicorn backend.app.main:app --port 8001          # start-up warms the models (about 15-60 s on CPU)
@@ -6,17 +6,24 @@ Run from the project root:
 
 Settings (.env): FRONTEND_ORIGINS (comma-separated CORS origins, default the Vite dev server),
 ANSWER_CACHE_SIZE (default 256; 0 disables), WARMUP (default 1; 0 skips model warm-up, used by tests).
-Errors use {"error": code, "message": text}: 400 invalid input, 503 LLM unavailable (body also carries the
-retrieved passages as citations), 500 unexpected. No stack traces or keys are sent to the client.
+Privacy and security (Day 24, docs/PRIVACY.md): AUDIT_LOG (default 1), AUDIT_PATH, AUDIT_RETENTION_DAYS (30),
+PRIVACY_CONTACT, ASK_RATE_PER_MIN (20), RATE_PER_MIN (60); 0 switches a limit off.
+Errors use {"error": code, "message": text}: 400 invalid input, 403 consent required, 411/413 body size,
+429 rate limited, 503 LLM unavailable (body also carries the retrieved passages as citations), 500 unexpected.
+No stack traces or keys are sent to the client. The server log holds no question text and no client address:
+uvicorn's access log is switched off and an unexpected error is logged without its message.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
 import time
+import traceback
 from collections import OrderedDict
 from contextlib import asynccontextmanager
+from pathlib import Path
 from threading import Lock
 
 from fastapi import FastAPI, Request
@@ -25,14 +32,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from backend.app import audit, privacy
+from backend.app.ratelimit import RateLimiter
 from backend.app.schemas import (
     AskRequest,
     AskResponse,
     ClassifyRequest,
+    Erased,
+    EraseRequest,
     ErrorResponse,
     GuidedResponse,
     Health,
     LLMUnavailableResponse,
+    PrivacyNotice,
     Source,
 )
 from src.ingestion.registry import ROOT, load_registry
@@ -54,6 +66,15 @@ except ImportError:
 STATE: dict = {"chunks": [], "sources": [], "rules": {}, "abs_rules": {}, "error": None, "warmup": None}
 SOURCE_FIELDS = ("doc_id", "title", "authority", "jurisdiction", "category", "doc_type", "date", "official_url",
                  "notes")
+MAX_BODY_BYTES = 16 * 1024
+AUDIT_ON = os.environ.get("AUDIT_LOG", "1") != "0"
+RETENTION_DAYS = max(1, int(os.environ.get("AUDIT_RETENTION_DAYS", "30")))
+AUDIT = audit.AuditLog(
+    Path(os.environ.get("AUDIT_PATH") or ROOT / "data" / "audit" / "audit.jsonl") if AUDIT_ON else None,
+    RETENTION_DAYS)
+PRIVACY = privacy.notice(RETENTION_DAYS, os.environ.get("PRIVACY_CONTACT", ""), AUDIT_ON)
+LIMITS = {"/ask": RateLimiter(int(os.environ.get("ASK_RATE_PER_MIN", "20"))),
+          "other": RateLimiter(int(os.environ.get("RATE_PER_MIN", "60")))}
 
 
 class AnswerCache:
@@ -65,9 +86,10 @@ class AnswerCache:
 
     @staticmethod
     def key(req: AskRequest) -> str:
-        d = req.model_dump()
+        """A digest, so the question text is not kept as a key."""
+        d = req.model_dump(exclude={"consent_version", "store_question"})
         d["question"] = " ".join(d["question"].lower().split())
-        return json.dumps(d, sort_keys=True)
+        return hashlib.sha256(json.dumps(d, sort_keys=True).encode("utf-8")).hexdigest()
 
     def get(self, k: str) -> dict | None:
         with self._lock:
@@ -94,6 +116,10 @@ CACHE = AnswerCache(int(os.environ.get("ANSWER_CACHE_SIZE", "256")))
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     t0 = time.perf_counter()
+    logging.getLogger("uvicorn.access").disabled = True      # it would record client addresses (FR-P3)
+    AUDIT.purge()
+    if AUDIT_ON and not PRIVACY["contact"]:
+        log.warning("PRIVACY_CONTACT is not set: the privacy notice names no contact")
     try:
         STATE["chunks"] = load_chunks()
         STATE["sources"] = [{k: (r.get(k) or "").strip() for k in SOURCE_FIELDS}
@@ -126,15 +152,38 @@ def error(status: int, code: str, message: str, **extra) -> JSONResponse:
     return JSONResponse(status_code=status, content={"error": code, "message": message, **extra})
 
 
+def refuse_early(request: Request) -> JSONResponse | None:
+    """Rate and size limits for POST requests, applied before the body is read (FR-P3)."""
+    if request.method != "POST":
+        return None
+    limiter = LIMITS["/ask" if request.url.path == "/ask" else "other"]
+    wait = limiter.check(request.client.host if request.client else "unknown")
+    if wait:
+        reply = error(429, "rate_limited", f"Too many requests. Please wait {wait} seconds and try again.")
+        reply.headers["Retry-After"] = str(wait)
+        return reply
+    length = request.headers.get("content-length", "")
+    if not length.isdigit():
+        return error(411, "length_required", "The request must state its Content-Length.")
+    if int(length) > MAX_BODY_BYTES:
+        return error(413, "too_large", f"The request is larger than {MAX_BODY_BYTES // 1024} KB.")
+    return None
+
+
 @app.middleware("http")
-async def unexpected(request: Request, call_next):
-    """Turn crashes into the SRS 500 body. Registered before CORS so that CORS wraps it: an app-level
+async def guard(request: Request, call_next):
+    """Limits, security headers and the SRS 500 body. Registered before CORS so that CORS wraps it: an app-level
     Exception handler runs outside CORS and the browser would report the 500 as a network failure."""
     try:
-        return await call_next(request)
-    except Exception:
-        log.exception("unexpected error on %s", request.url.path)
-        return error(500, "internal_error", "Unexpected server error. Please try again.")
+        response = refuse_early(request) or await call_next(request)
+    except Exception as e:      # the message may quote the question, so only the type and the code path are logged
+        log.error("unexpected %s on %s\n%s", type(e).__name__, request.url.path,
+                  "".join(traceback.format_tb(e.__traceback__)))
+        AUDIT.write(endpoint=request.url.path, status=500, outcome="error")
+        response = error(500, "internal_error", "Unexpected server error. Please try again.")
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 app.add_middleware(
@@ -173,43 +222,87 @@ def sources():
     return STATE["sources"]
 
 
+@app.get("/privacy", response_model=PrivacyNotice)
+def privacy_notice():
+    """FR-P1: what is collected, why, for how long and who receives it."""
+    return PRIVACY
+
+
+@app.post("/privacy/erase", response_model=Erased, responses={400: {"model": ErrorResponse}})
+def erase(req: EraseRequest):
+    """Remove the stored text of these questions from the audit log."""
+    try:
+        count = AUDIT.erase(req.ids)
+    except OSError:
+        return error(503, "erase_failed", "The stored questions could not be deleted. Please try again.")
+    AUDIT.write(endpoint="/privacy/erase", status=200, outcome="erased", erased=count)
+    return {"erased": count}
+
+
+def guided(endpoint: str, run, answers: dict, rule_set: dict):
+    """One step of a guided flow, with its audit entry (the answers themselves are not logged)."""
+    if STATE["error"]:
+        return error(503, "corpus_unavailable", STATE["error"])
+    t0 = time.perf_counter()
+    try:
+        out = run(answers, rule_set)
+    except ValueError as e:
+        return error(400, "invalid_input", str(e))
+    AUDIT.write(endpoint=endpoint, status=200, outcome=out["status"],
+                cited=[f"{c['doc_id']} p.{c['page']}" for c in out["citations"]],
+                latency_ms=round(1000 * (time.perf_counter() - t0)))
+    return out
+
+
 @app.post("/classify", response_model=GuidedResponse,
           responses={400: {"model": ErrorResponse}, 503: {"model": ErrorResponse}})
 def classify(req: ClassifyRequest):
     """FR-C: the next clarifying question, or the product category with cited statements. No LLM."""
-    if STATE["error"]:
-        return error(503, "corpus_unavailable", STATE["error"])
-    try:
-        return classification.classify(req.answers, STATE["rules"])
-    except ValueError as e:
-        return error(400, "invalid_input", str(e))
+    return guided("/classify", classification.classify, req.answers, STATE["rules"])
 
 
 @app.post("/abs", response_model=GuidedResponse,
           responses={400: {"model": ErrorResponse}, 503: {"model": ErrorResponse}})
 def benefit_sharing(req: ClassifyRequest):
     """FR-H1: the next question, or a cited access-and-benefit-sharing checklist. No LLM."""
-    if STATE["error"]:
-        return error(503, "corpus_unavailable", STATE["error"])
-    try:
-        return abs_helper.checklist(req.answers, STATE["abs_rules"])
-    except ValueError as e:
-        return error(400, "invalid_input", str(e))
+    return guided("/abs", abs_helper.checklist, req.answers, STATE["abs_rules"])
+
+
+def record_ask(req: AskRequest, status: int, outcome: str, t0: float, **fields) -> str | None:
+    """Audit entry of one /ask request; returns its id only if the question text was stored (consent)."""
+    consented = req.consent_version == PRIVACY["version"]
+    return AUDIT.write(req.question if consented and req.store_question else None, endpoint="/ask", status=status,
+                       outcome=outcome, mode=req.mode, jurisdiction=req.jurisdiction, category=req.category,
+                       language=req.language, notice_version=req.consent_version if consented else None,
+                       latency_ms=round(1000 * (time.perf_counter() - t0)), **fields)
+
+
+def answered_fields(body: dict, cache_hit: bool) -> dict:
+    return {"cited": [f"{c['doc_id']} p.{c['page']}" for c in body["citations"]], "cache_hit": cache_hit,
+            "confidence": (body.get("confidence") or {}).get("level")}
 
 
 @app.post("/ask", response_model=AskResponse,
-          responses={400: {"model": ErrorResponse}, 503: {"model": LLMUnavailableResponse},
+          responses={400: {"model": ErrorResponse}, 403: {"model": ErrorResponse},
+                     429: {"model": ErrorResponse}, 503: {"model": LLMUnavailableResponse},
                      500: {"model": ErrorResponse}})
 def ask(req: AskRequest):
     """Answer a question from the official documents, with [DOC_ID p.N] citations (or a refusal)."""
     t0 = time.perf_counter()
+    if req.consent_version != PRIVACY["version"]:          # nothing is searched or sent without consent
+        record_ask(req, 403, "consent_required", t0)
+        return error(403, "consent_required",
+                     "Please read and accept the privacy notice (GET /privacy) before asking a question.")
     if STATE["error"]:
+        record_ask(req, 503, "corpus_unavailable", t0)
         return error(503, "corpus_unavailable", STATE["error"], citations=[], disclaimer=DISCLAIMER)
     key = CACHE.key(req)
     hit = CACHE.get(key)
     if hit is not None:
         log.info("ask cache-hit mode=%s", req.mode)
-        return {**hit, "latency_ms": round(1000 * (time.perf_counter() - t0))}
+        stored = record_ask(req, 200, "answered" if hit["sufficient_evidence"] else "refused", t0,
+                            **answered_fields(hit, True))
+        return {**hit, "latency_ms": round(1000 * (time.perf_counter() - t0)), "audit_id": stored}
     try:
         out = pipeline.answer(req.question, mode=req.mode, k=req.top_k,
                               jurisdiction=None if req.jurisdiction == "ALL" else req.jurisdiction,
@@ -217,10 +310,12 @@ def ask(req: AskRequest):
                               product=req.product.model_dump(exclude_none=True) if req.product else None,
                               language=req.language)
     except ValueError as e:
+        record_ask(req, 400, "invalid_input", t0)
         return error(400, "invalid_input", str(e))
     if out.get("error"):
         log.warning("ask llm_unavailable: %s", out.get("detail", "")[:200])
-        return error(503, out["error"], out["message"], citations=out["citations"],
+        stored = record_ask(req, 503, out["error"], t0, **answered_fields(out, False))
+        return error(503, out["error"], out["message"], citations=out["citations"], audit_id=stored,
                      disclaimer=out.get("disclaimer", DISCLAIMER),
                      escalation=out.get("escalation") or trust.escalation("unavailable"),
                      pointers=out.get("pointers", []))
@@ -234,4 +329,6 @@ def ask(req: AskRequest):
         CACHE.put(key, body)
     log.info("ask mode=%s sufficient=%s citations=%d latency=%dms", out["mode"], out["sufficient_evidence"],
              len(out["citations"]), out["latency_ms"])
-    return body
+    stored = record_ask(req, 200, "answered" if body["sufficient_evidence"] else "refused", t0,
+                        **answered_fields(body, False))
+    return {**body, "audit_id": stored}

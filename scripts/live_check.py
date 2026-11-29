@@ -6,7 +6,9 @@
 It starts its own uvicorn servers and stops them afterwards:
  1. normal server, answer cache OFF: 20 /ask requests timed (median, p90, max), each response checked
     (shape, citations match the answer text, official URLs), then jurisdiction/category filter checks;
- 2. server with an invalid GEMINI_API_KEY: /ask must return 503 "llm_unavailable" with passages.
+ 2. server with an invalid GEMINI_API_KEY: /ask must return 503 "llm_unavailable" with passages;
+ 3. privacy (Day 24): /ask without consent is refused; the audit log of this run has one entry per request and
+    no question text; the server log has no question, API key or access line.
 Writes data/eval/latency_day14.json. Uses about 25 Gemini requests. Exit code 0 only if every check passes.
 """
 from __future__ import annotations
@@ -32,6 +34,7 @@ TIMED = ["Q01", "Q02", "Q04", "Q05", "Q07", "Q09", "Q11", "Q14", "Q16", "Q19",
          "Q21", "Q25", "Q26", "Q29", "Q31", "Q35", "Q12", "Q13", "Q38", "Q40"]
 OUT = ROOT / "data" / "eval" / "latency_day14.json"
 LOG = ROOT / "data" / "processed" / "live_check_server.log"
+AUDIT = ROOT / "data" / "processed" / "live_check_audit.jsonl"       # this run only, not the real audit log
 
 
 def port_busy(port: int) -> bool:
@@ -50,14 +53,20 @@ def call(base: str, path: str, body: dict | None = None, timeout: float = 240) -
         return e.code, json.loads(e.read().decode("utf-8"))
 
 
+def ask(server: "Server", body: dict) -> tuple[int, dict]:
+    return call(server.base, "/ask", {"consent_version": server.consent, **body})
+
+
 class Server:
     def __init__(self, port: int, env: dict, log):
         if port_busy(port):
             raise RuntimeError(f"port {port} is already in use - pass another --port / --fail-port")
         self.base = f"http://127.0.0.1:{port}"
-        self.port = port
+        self.port, self.consent = port, ""
         self.proc = subprocess.Popen([sys.executable, "-m", "uvicorn", "backend.app.main:app", "--port", str(port)],
-                                     cwd=ROOT, env={**os.environ, "PYTHONIOENCODING": "utf-8", **env},
+                                     cwd=ROOT, env={**os.environ, "PYTHONIOENCODING": "utf-8",
+                                                    "AUDIT_LOG": "1", "AUDIT_PATH": str(AUDIT),
+                                                    "ASK_RATE_PER_MIN": "0", **env},
                                      stdout=log, stderr=subprocess.STDOUT)
 
     def wait(self, seconds: int = 240) -> float:
@@ -67,6 +76,7 @@ class Server:
                 raise RuntimeError(f"server on port {self.port} exited; see {LOG}")
             try:
                 if call(self.base, "/health", timeout=3)[0] == 200:
+                    self.consent = call(self.base, "/privacy", timeout=10)[1]["version"]
                     return time.perf_counter() - t0
             except (urllib.error.URLError, OSError):
                 pass
@@ -99,6 +109,26 @@ def check_response(status: int, body: dict) -> list[str]:
     return problems
 
 
+def privacy_problems(questions: list[str], requests: int) -> list[str]:
+    """FR-P2/P3 on what this run wrote."""
+    audit = AUDIT.read_text(encoding="utf-8") if AUDIT.exists() else ""
+    server_log = LOG.read_text(encoding="utf-8", errors="replace")
+    entries = [json.loads(x) for x in audit.splitlines()]
+    problems = []
+    if len(entries) != requests:
+        problems.append(f"{len(entries)} audit entries for {requests} requests")
+    if any("question" in e for e in entries):
+        problems.append("question stored without consent")
+    if any(q in audit or q in server_log for q in questions):
+        problems.append("question text found in the audit or server log")
+    key = os.environ.get("GEMINI_API_KEY", "")
+    if (key and (key in audit or key in server_log)) or "AIza" in server_log + audit:
+        problems.append("API key found in a log")
+    if '"POST /ask' in server_log:
+        problems.append("access log with client addresses is on")
+    return problems
+
+
 def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -110,7 +140,14 @@ def main() -> int:
     evalq = {q["qid"]: q for q in json.loads((ROOT / "data/eval/test_questions.json").read_text(encoding="utf-8"))}
     report: dict = {"created": time.strftime("%Y-%m-%d %H:%M:%S"), "requests": [], "filters": [], "failure": {}}
     ok = True
+    sent: list[str] = []
     LOG.parent.mkdir(parents=True, exist_ok=True)
+    AUDIT.unlink(missing_ok=True)
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(ROOT / ".env")
+    except ImportError:
+        pass
     with LOG.open("w", encoding="utf-8") as log:
         servers: list[Server] = []
         try:
@@ -120,7 +157,8 @@ def main() -> int:
             print(f"server ready in {report['startup_s']}s; timing {len(TIMED)} requests (cache off)")
             for qid in TIMED:
                 t = time.perf_counter()
-                status, body = call(main_srv.base, "/ask", {"question": evalq[qid]["question"]})
+                sent.append(evalq[qid]["question"])
+                status, body = ask(main_srv, {"question": sent[-1]})
                 wall = round(1000 * (time.perf_counter() - t))
                 problems = check_response(status, body)
                 ok &= not problems
@@ -136,7 +174,8 @@ def main() -> int:
                       "jurisdiction": "INTL"}, lambda c: c["jurisdiction"] == "INTL", "jurisdiction=INTL"),
                     ({"question": "How long is a trademark registration valid and can it be renewed?",
                       "category": "trademark"}, lambda c: c["doc_id"] in ("IP-004", "IP-005"), "category=trademark")):
-                status, resp = call(main_srv.base, "/ask", body)
+                sent.append(body["question"])
+                status, resp = ask(main_srv, body)
                 good = status == 200 and bool(resp["citations"]) and all(rule(c) for c in resp["citations"])
                 ok &= good
                 report["filters"].append({"filter": label, "status": status, "ok": good,
@@ -147,7 +186,8 @@ def main() -> int:
             servers.append(bad)
             bad.wait()
             t = time.perf_counter()
-            status, resp = call(bad.base, "/ask", {"question": evalq["Q25"]["question"]})
+            sent.append(evalq["Q25"]["question"])
+            status, resp = ask(bad, {"question": sent[-1]})
             good = (status == 503 and resp.get("error") == "llm_unavailable" and bool(resp.get("citations"))
                     and "disclaimer" in resp and "invalid-key" not in json.dumps(resp))
             ok &= good
@@ -155,6 +195,12 @@ def main() -> int:
                                  "passages": len(resp.get("citations", [])),
                                  "ms": round(1000 * (time.perf_counter() - t)), "ok": good}
             print(f"LLM failure: {'OK' if good else 'FAIL'} {report['failure']}")
+            status, resp = call(bad.base, "/ask", {"question": sent[-1], "store_question": True})
+            good = status == 403 and resp.get("error") == "consent_required"
+            ok &= good
+            report["no_consent"] = {"status": status, "ok": good}
+            sent.append(sent[-1])
+            print(f"without consent: {'OK' if good else 'FAIL'} (HTTP {status})")
         except RuntimeError as e:
             print(f"[FAIL] {e}", file=sys.stderr)
             ok = False
@@ -173,6 +219,9 @@ def main() -> int:
     for p in (args.port, args.fail_port):
         if port_busy(p):
             print(f"[WARN] port {p} still in use after stopping the server", file=sys.stderr)
+    report["privacy_problems"] = privacy_problems(sent, len(sent))
+    ok &= not report["privacy_problems"]
+    print(f"privacy checks on {len(sent)} requests: {report['privacy_problems'] or 'OK'}")
     report["passed"] = bool(ok)
     OUT.write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"LIVE CHECK {'PASSED' if ok else 'FAILED'} -> {OUT.relative_to(ROOT)}")

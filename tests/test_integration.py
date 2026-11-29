@@ -1,25 +1,24 @@
 """API + real corpus + real TF-IDF retrieval, with the LLM replaced (no network, no embedding model).
 Skipped when data/processed/chunks.jsonl has not been built. Run: python -m pytest -q
 """
-import os
+import pytest
+from fastapi.testclient import TestClient
 
-os.environ["WARMUP"] = "0"
-
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-
-import backend.app.main as M  # noqa: E402
-import src.rag.pipeline as P  # noqa: E402
-from src.rag.generate import LLMUnavailable  # noqa: E402
-from src.retrieval.corpus import CHUNKS  # noqa: E402
+import backend.app.main as M
+import src.rag.pipeline as P
+from src.rag.generate import LLMUnavailable
+from src.retrieval.corpus import CHUNKS
+from tests.conftest import isolate
 
 pytestmark = pytest.mark.skipif(not CHUNKS.exists(), reason="corpus not built (python scripts/rebuild.py)")
 
 
 @pytest.fixture(scope="module")
-def client():
-    with TestClient(M.app) as c:
-        yield c
+def client(tmp_path_factory):
+    with pytest.MonkeyPatch.context() as patch:
+        isolate(patch, tmp_path_factory.mktemp("audit"))
+        with TestClient(M.app) as c:
+            yield c
 
 
 @pytest.fixture
@@ -31,7 +30,7 @@ def outage(monkeypatch):
 
 
 def ask(client, **body):
-    return client.post("/ask", json={"mode": "tfidf", **body})
+    return client.post("/ask", json={"mode": "tfidf", "consent_version": M.PRIVACY["version"], **body})
 
 
 def test_health_and_sources(client):

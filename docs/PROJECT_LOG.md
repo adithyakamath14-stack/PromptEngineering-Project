@@ -5,8 +5,8 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 23 of 26 done (Hindi; a Hindi reader's check pending) · calendar day 8 of 21 (2026-11-29) |
-| RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 1.48 s over 20 live requests |
+| Current day | Plan Day 24 of 26 done (privacy, audit, security; contact and DPDP Rules still open) · calendar day 9 of 21 (2026-11-30) |
+| RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 2.4 s over 20 live requests (2026-11-30) |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 4,439 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate **0.63**, D-066) |
 | Pages extracted | 2,475 pages (2,430 with text, 45 empty, 176 mostly Hindi) → `data/processed/pages.jsonl` |
@@ -17,8 +17,8 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | TF-IDF R@5 | 0.505 exact page (0.732 Hit@5 page±1) · Hit@5 0.704 · MRR 0.493 — 71 answerable questions, no filters (Day 20) |
 | Embedding R@5 | bge-small 0.561 · **hybrid TF-IDF+bge (default): R@5 0.654 · Hit@5 0.859 · Hit@3 0.732 · MRR 0.652** → `data/eval/results_compare.json` |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
-| Backend | FastAPI per SRS §6: `POST /ask` (language en/hi, confidence, escalation, pointers), `/classify`, `/abs`, `GET /health`, `/sources`; 163 Python tests |
-| Frontend | Three views (ask, classify, benefit-sharing checklist); answer language English or Hindi with the English source text; checked in a headless browser against the real API |
+| Backend | FastAPI per SRS §6: `POST /ask` (consent, language, confidence, escalation, pointers), `/classify`, `/abs`, `/privacy/erase`, `GET /health`, `/sources`, `/privacy`; audit log, rate and size limits; 189 Python tests |
+| Frontend | Privacy notice and consent, then three views (ask, classify, benefit-sharing checklist); English or Hindi answers; checked in a headless browser against the real API |
 
 ## Stack and configuration (what we are using)
 | Component | Choice | Notes |
@@ -101,6 +101,11 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-081 | Day 23 | A Hindi answer is shown only if every citation marker and every number survived and the text is Devanagari; one retry, else the English answer with a notice (not cached). Refusals and trust messages are fixed Hindi sentences | A translation must not change a citation, section, fee or period |
 | D-082 | Day 23 | Guided flows and interface labels stay English | Time; the 65 flow rules would need a reviewed translation |
 | D-083 | Day 23 | Chapter IV of the Drugs and Cosmetics Act: passages (AYUSH-001 pp.17–30) carry a scope note, and for questions only about Ayurvedic, Siddha or Unani drugs pp.17–19 and 24–30 are not given to the model (sections 22–25 apply through section 33H) | The fallback model applied the Chapter IV grievous-hurt penalty to Ayurvedic drugs in 12 of 12 runs; note alone: 6 of 12; note and exclusion: 0 of 12 (7 answered correctly, 4 refused, 1 timeout) |
+| D-084 | Day 24 | `/ask` needs `consent_version`, checked by the server (403 before any search or LLM call). The notice (English, Hindi) is served by `GET /privacy`; its version is a digest of the text, so any change asks again. Two unticked boxes: sending to Gemini and 18+ (required), storing question text (optional) | FR-P1; consent that only the web page enforces would not cover other callers |
+| D-085 | Day 24 | Audit log = JSON Lines, no address, product details or question; question text only with the optional consent, masked, erasable through a random id kept in the browser; 30 days. No database | FR-P2; erasure without accounts |
+| D-086 | Day 24 | In-memory rate limit per address (20 `/ask`, 60 other POSTs per minute), 16 KB body limit, field length limits, uvicorn access log off, unexpected errors logged without their message | FR-P3; the access log would record addresses; single-process demo |
+| D-087 | Day 24 | Stay on the free Gemini tier for now and say plainly what Google does with the input; adults only; notice says not offered in the EEA, Switzerland or UK | No paid key; Google's terms (docs/PRIVACY.md §2). The owner can revisit |
+| D-088 | Day 24 | DPDP Act sections checked on the Gazette copy published by TRAI; Rules and commencement dates stay to_verify; the Act is not added to the answer corpus | MeitY, PIB and India Code refused automated access; e-Gazette certificate error not bypassed |
 | D-056 | Day 17 | The app uses its own ports: API **8001**, web **5180** (`strictPort`); API URL from `VITE_API_URL`; CORS default `FRONTEND_ORIGINS` = localhost/127.0.0.1:5180. Resolves R-012, R-013 | 8000 and 5173 are held by other processes on the dev machine |
 | D-057 | Day 17 | Unexpected-error handling moved into a middleware inside CORS | An app-level `Exception` handler runs outside CORS: the browser showed a 500 as a network failure (test added first, failed, then fixed) |
 | D-058 | Day 17 | Browser client: 100 s timeout on `/ask`; a 200 without the expected fields is treated as an error; `/health` polled until ready | Backend worst case is about 80 s of LLM retries; another program could answer on the address |
@@ -159,6 +164,7 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 20 | Hit@1 / Hit@3 / Hit@5 / R@5 / MRR (exact) | 0.338 / 0.577 / 0.704 / 0.505 / 0.493 | bge 0.563/0.704/0.775/0.561/0.646 · **hybrid 0.521/0.732/0.859/0.650/0.652** | 71 answerable, 4,443 chunks |
 | 20 | Real answers, all 81 questions | | 59/71 answerable answered (all with a right document), 10/10 unanswerable refused | |
 | 21 | Classification test products | | 20/20 expected outcome (14 categories, 6 "cannot determine") | fixed rules, no LLM |
+| 24 | Live check, 20 requests | | passed: median 2.4 s, p90 10.9 s; privacy checks passed | after privacy changes |
 | 23 | Hindi, 14 questions, real LLM | | 12/12 answered with a right document, 2/2 refused, 12/12 translations passed checks | backup model; wording unreviewed |
 | 22 | Real answers, all 81 questions | | 61/71 answerable answered, 10/10 unanswerable refused | |
 | 22 | Confidence level: all cited pages annotated | | high 16/21 · medium 4/23 · low 8/17 | any page annotated: high 21/21 · medium 23/23 · low 16/17 |
@@ -178,6 +184,10 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-013 | Port 5173 is held by another project's Vite server (hostelhub, running since 2026-11-18); Vite would move to 5174, which the API's CORS list does not allow | F | closed Day 17 — the app uses port 5180 (D-056) |
 | R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | closed Day 17 — API runs on 8001 (D-056); the process on 8000 is unrelated |
 | R-014 | Product-detail questions give weak answers: retrieval ignores the product, so passages for non-ASU licences (e.g. AYUSH-002 p.61, p.296) can be listed for a herbal product | M1 | open — the Day 21 wizard classifies products with fixed rules; free-text product questions to `/ask` are unchanged, so demo products through the wizard |
+| R-020 | The privacy notice names no contact (DPDP s.6(3), s.8(9); no grievance route) | owner | open — set `PRIVACY_CONTACT` before others use the app |
+| R-021 | DPDP Rules and commencement dates not checked against an official copy; the notice may miss prescribed content | owner | open — download from MeitY or e-Gazette in a browser, then review docs/PRIVACY.md §3 |
+| R-022 | Free Gemini tier: Google may use and read questions; terms bar sensitive input, under-18s and (unpaid) users in EEA/CH/UK, and describe the API as for developers' professional or business purposes, not consumer use. Nothing technical enforces age or region | owner | open — read the terms; decide on a paid key before any public deployment (Day 26) |
+| R-023 | Rate limit is per address and in memory: behind a proxy all users share it, and it does not protect the daily Gemini quota from many users | B | open — set proxy headers at deployment (Day 26) |
 | R-018 | Hindi wording (translated answers, question translations, fixed sentences) has not been read by a Hindi speaker. The automatic checks cannot see a changed meaning | M2 | open — have a Hindi reader check `data/eval/hindi_day23.json` before the demo |
 | R-019 | The same kind of error as D-083 can occur wherever an Act limits provisions to some products; only this case is guarded. The fallback model is weaker than the primary at following the scope rule | M1/M2 | open — manual penalty and eligibility questions on Day 25, on both models |
 | R-017 | Confidence is weak evidence: only the "high" level is clearly better; medium scores below low on the stricter measure; almost every answer cites at least one annotated page; the set is small and was used to choose the method | M1/M2 | open — re-check on new questions (Day 25); never present it as correctness |
@@ -206,6 +216,26 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 24 — 2026-11-30 — Privacy, audit, security
+Done:
+- Privacy notice in English and Hindi and server-checked consent (FR-P1, D-084); delete and withdraw.
+- Audit log without personal data (FR-P2, D-085); rate, size and length limits, key redaction, no addresses or questions in the server log (FR-P3, D-086). SRS §6 updated first.
+- Gemini terms read and quoted; DPDP Act sections mapped to what the app does (`docs/PRIVACY.md`, D-087, D-088).
+Numbers:
+- 189 Python tests (26 new); ruff, lint and build pass.
+- `scripts/live_check.py`: **passed**, 20/20; median 2.4 s, p90 10.9 s, max 16.9 s; LLM-failure and no-consent checks passed; no question or key in the audit or server log over 24 requests.
+- Browser (real API, ports 8021/5181, out-of-scope questions only): consent gate, Hindi notice, store/delete/withdraw, changed notice, rate-limit message, 375 px, no console errors.
+Problems and fixes:
+- The integration tests wrote into the real audit log on the first run; the file (test entries only) was deleted and all API tests now use a temporary one.
+- Hugging Face was unreachable for a few minutes; model loading retried for over 5 minutes. `HF_HUB_OFFLINE=1` avoids this once the model is downloaded: use it for the demo.
+- Pushing Day 23 failed: the GitHub sign-in window was cancelled and no saved sign-in was available.
+Not done:
+- Contact (R-020), DPDP Rules (R-021), age and region enforcement (R-022), HTTPS (Day 26), FR-P4. Hindi notice unreviewed (R-018).
+Next day first task:
+- Day 25: English evaluation (not re-run since D-083), manual answer check (≥20) including penalty questions on both models (R-019), R-015, classification, Hindi, latency, browser bug bash, feature freeze (G7).
+Who did what:
+- Claude Code: code, tests, source reading, log.
 
 ### Day 23 — 2026-11-29 — Hindi
 Done:

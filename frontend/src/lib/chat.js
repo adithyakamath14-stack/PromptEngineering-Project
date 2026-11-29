@@ -18,6 +18,8 @@ export function classifyResponse(status, body) {
       ? { kind: 'done' }
       : { kind: 'error', message: 'The server sent a reply this page does not understand.' }
   }
+  // The privacy notice changed since it was accepted (e.g. the server was restarted with new settings).
+  if (status === 403 && body?.error === 'consent_required') return { kind: 'consent', message: body.message }
   // 503 llm_unavailable still carries the retrieved passages: show them.
   if (status === 503 && body?.citations?.length) return { kind: 'done' }
   if (status === 400) return { kind: 'invalid', message: body?.message || 'That question could not be sent.' }

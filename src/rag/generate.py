@@ -23,6 +23,7 @@ from src.ingestion.registry import ROOT
 RETRY_CODES = {500, 502, 503, 504}
 MAX_ATTEMPTS = 2          # per model (fail fast: the caller falls back to retrieval-only)
 BACKOFF_S = 1.5           # pause before the second attempt
+RE_API_KEY = re.compile(r"AIza[0-9A-Za-z_-]{20,}")
 
 log = logging.getLogger("ip_sakti.llm")
 _client = None
@@ -51,6 +52,14 @@ def _get_client(key: str, timeout_s: float):
         from google.genai import types
         _client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=int(timeout_s * 1000)))
     return _client
+
+
+def redact(text: str) -> str:
+    """Remove the API key from a message before it is logged or passed on (FR-P3)."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if key:
+        text = text.replace(key, "[key]")
+    return RE_API_KEY.sub("[key]", text)
 
 
 def _status(e: Exception) -> int | None:
@@ -88,7 +97,8 @@ def generate(system: str, user: str, temperature: float = 0.1, max_output_tokens
                 code = _status(e)
                 transient = code in RETRY_CODES or code is None   # None: timeout / connection error
                 note = _quota_note(str(e)) if code == 429 else ""
-                errors.append(f"{model} attempt {attempt}: {code or type(e).__name__}{note}: {str(e)[:120]}")
+                errors.append(f"{model} attempt {attempt}: {code or type(e).__name__}{note}: "
+                              f"{redact(str(e))[:120]}")
                 log.warning("LLM call failed - %s", errors[-1])
                 if not transient:
                     break                           # 400/401/403/404/429: try the fallback model instead

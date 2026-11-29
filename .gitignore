@@ -234,3 +234,5 @@ frontend/dist/
 data/raw/**/*.pdf
 data/processed/**/*.npy
 data/processed/**/embeddings_meta.json
+# request audit log (Day 24)
+data/audit/
