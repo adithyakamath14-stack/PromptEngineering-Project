@@ -2,38 +2,43 @@
  "summary": {
   "mode": "chroma",
   "filters": false,
-  "n_questions": 40,
-  "n_answerable": 33,
-  "n_chunks": 3061,
-  "median_query_ms": 109.8,
+  "n_questions": 67,
+  "n_answerable": 58,
+  "n_chunks": 3937,
+  "median_query_ms": 32.4,
   "hit_rule": "doc_id in relevant_doc_ids and page in relevant_pages[doc_id]; exact = same page, pm1 = page ±1",
   "metrics": {
    "exact": {
-    "P@1": 0.455,
-    "P@3": 0.354,
-    "P@5": 0.291,
-    "R@1": 0.21,
-    "R@3": 0.386,
-    "R@5": 0.455,
-    "Hit@1": 0.455,
-    "Hit@3": 0.606,
-    "Hit@5": 0.697,
-    "MRR": 0.554
+    "P@1": 0.569,
+    "P@3": 0.379,
+    "P@5": 0.293,
+    "R@1": 0.33,
+    "R@3": 0.474,
+    "R@5": 0.534,
+    "Hit@1": 0.569,
+    "Hit@3": 0.69,
+    "Hit@5": 0.759,
+    "MRR": 0.644
    },
    "pm1": {
-    "P@1": 0.515,
-    "P@3": 0.455,
-    "P@5": 0.418,
-    "R@1": 0.316,
-    "R@3": 0.548,
-    "R@5": 0.621,
-    "Hit@1": 0.515,
-    "Hit@3": 0.636,
-    "Hit@5": 0.727,
-    "MRR": 0.607
+    "P@1": 0.603,
+    "P@3": 0.494,
+    "P@5": 0.417,
+    "R@1": 0.451,
+    "R@3": 0.635,
+    "R@5": 0.716,
+    "Hit@1": 0.603,
+    "Hit@3": 0.724,
+    "Hit@5": 0.81,
+    "MRR": 0.686
    }
   },
   "by_category_exact": {
+   "advertising_labelling": {
+    "n": 2,
+    "Hit@5": 1.0,
+    "MRR": 1.0
+   },
    "ayush_regulatory": {
     "n": 8,
     "Hit@5": 0.875,
@@ -44,10 +49,40 @@
     "Hit@5": 0.571,
     "MRR": 0.571
    },
+   "copyright": {
+    "n": 2,
+    "Hit@5": 1.0,
+    "MRR": 1.0
+   },
+   "design": {
+    "n": 3,
+    "Hit@5": 0.667,
+    "MRR": 0.667
+   },
+   "drug_regulation": {
+    "n": 6,
+    "Hit@5": 0.833,
+    "MRR": 0.722
+   },
+   "food_cosmetic": {
+    "n": 7,
+    "Hit@5": 0.857,
+    "MRR": 0.679
+   },
+   "geographical_indication": {
+    "n": 3,
+    "Hit@5": 0.667,
+    "MRR": 0.667
+   },
    "patent": {
     "n": 8,
     "Hit@5": 0.5,
     "MRR": 0.382
+   },
+   "plant_variety": {
+    "n": 2,
+    "Hit@5": 1.0,
+    "MRR": 1.0
    },
    "trademark": {
     "n": 5,
@@ -61,13 +96,13 @@
    }
   },
   "top1_score": {
-   "answerable_median": 0.793,
-   "answerable_min": 0.697,
+   "answerable_median": 0.789,
+   "answerable_min": 0.648,
    "unanswerable_median": 0.721,
    "unanswerable_max": 0.746
   },
-  "ayush002_share_of_top5_for_non_ayush_questions": 0.048,
-  "build_seconds": 30.1
+  "ayush002_share_of_top5_for_non_ayush_questions": 0.064,
+  "build_seconds": 16.9
  },
  "per_question": [
   {
@@ -1783,16 +1818,16 @@
      "score": 0.8067
     },
     {
+     "doc_id": "COS-001",
+     "page": 89,
+     "section": "Twelfth Schedule",
+     "score": 0.7968
+    },
+    {
      "doc_id": "IP-004",
      "page": 19,
      "section": "Section 25",
      "score": 0.7877
-    },
-    {
-     "doc_id": "IP-004",
-     "page": 18,
-     "section": "Section 23",
-     "score": 0.7824
     }
    ],
    "relevant_pages": {
@@ -1824,7 +1859,7 @@
     "P@3": 0.3333333333333333,
     "R@3": 0.6666666666666666,
     "Hit@3": 1.0,
-    "P@5": 0.6,
+    "P@5": 0.4,
     "R@5": 1.0,
     "Hit@5": 1.0,
     "MRR": 1.0,
@@ -1925,6 +1960,12 @@
      "score": 0.6903
     },
     {
+     "doc_id": "COS-001",
+     "page": 40,
+     "section": "Second Schedule",
+     "score": 0.6718
+    },
+    {
      "doc_id": "AYUSH-002",
      "page": 330,
      "section": "Schedule D(I)",
@@ -1935,12 +1976,6 @@
      "page": 581,
      "section": "Schedule M",
      "score": 0.6708
-    },
-    {
-     "doc_id": "AYUSH-002",
-     "page": 175,
-     "section": "Rule 157",
-     "score": 0.6688
     }
    ],
    "relevant_pages": {
@@ -2603,28 +2638,28 @@
      "score": 0.7109
     },
     {
-     "doc_id": "AYUSH-002",
-     "page": 886,
-     "section": "Schedule Y",
-     "score": 0.6265
-    },
-    {
      "doc_id": "IP-009",
      "page": 18,
      "section": "Para 2",
      "score": 0.6264
     },
     {
-     "doc_id": "AYUSH-002",
-     "page": 897,
-     "section": "Schedule Y",
-     "score": 0.6204
+     "doc_id": "DRG-001",
+     "page": 104,
+     "section": "Second Schedule",
+     "score": 0.6188
     },
     {
-     "doc_id": "AYUSH-002",
-     "page": 883,
-     "section": "Schedule Y",
-     "score": 0.6163
+     "doc_id": "DRG-001",
+     "page": 105,
+     "section": "Second Schedule",
+     "score": 0.6179
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 103,
+     "section": "Second Schedule",
+     "score": 0.6167
     }
    ]
   },
@@ -2742,6 +2777,1860 @@
      "page": 170,
      "section": "Rule 153B",
      "score": 0.7024
+    }
+   ]
+  },
+  {
+   "qid": "Q41",
+   "question": "What is a phytopharmaceutical drug under Indian rules?",
+   "category": "drug_regulation",
+   "answerable": true,
+   "top1_score": 0.7441,
+   "top5": [
+    {
+     "doc_id": "DRG-001",
+     "page": 6,
+     "section": "Rule 2",
+     "score": 0.7441
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 3,
+     "section": "Rule 2",
+     "score": 0.7163
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 687,
+     "section": "Schedule M",
+     "score": 0.715
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 2,
+     "section": "Rule 1",
+     "score": 0.6928
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 678,
+     "section": "Schedule M",
+     "score": 0.6916
+    }
+   ],
+   "relevant_pages": {
+    "DRG-001": [
+     6
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q42",
+   "question": "What counts as a new drug under the New Drugs and Clinical Trials Rules?",
+   "category": "drug_regulation",
+   "answerable": true,
+   "top1_score": 0.8019,
+   "top5": [
+    {
+     "doc_id": "DRG-001",
+     "page": 200,
+     "section": "Eighth Schedule",
+     "score": 0.8019
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 20,
+     "section": "Rule 19",
+     "score": 0.7966
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 4,
+     "section": "Rule 2",
+     "score": 0.7848
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 2,
+     "section": "Rule 1",
+     "score": 0.7837
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 202,
+     "section": "Eighth Schedule",
+     "score": 0.7805
+    }
+   ],
+   "relevant_pages": {
+    "DRG-001": [
+     5,
+     6
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.0,
+    "first_hit_rank": null
+   },
+   "pm1": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.5,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 0.5,
+    "Hit@5": 1.0,
+    "MRR": 0.3333333333333333,
+    "first_hit_rank": 3
+   }
+  },
+  {
+   "qid": "Q43",
+   "question": "What data must be submitted to conduct a clinical trial of or to manufacture a phytopharmaceutical drug?",
+   "category": "drug_regulation",
+   "answerable": true,
+   "top1_score": 0.8634,
+   "top5": [
+    {
+     "doc_id": "DRG-001",
+     "page": 135,
+     "section": "Second Schedule",
+     "score": 0.8634
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 136,
+     "section": "Second Schedule",
+     "score": 0.8194
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 140,
+     "section": "Second Schedule",
+     "score": 0.8029
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 141,
+     "section": "Second Schedule",
+     "score": 0.7952
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 678,
+     "section": "Schedule M",
+     "score": 0.772
+    }
+   ],
+   "relevant_pages": {
+    "DRG-001": [
+     135,
+     136,
+     137,
+     138,
+     139,
+     140
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 0.16666666666666666,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 0.5,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 0.5,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 0.3333333333333333,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 0.8333333333333334,
+    "Hit@3": 1.0,
+    "P@5": 0.8,
+    "R@5": 0.8333333333333334,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q44",
+   "question": "Does an Ethics Committee for clinical trials need to be registered?",
+   "category": "drug_regulation",
+   "answerable": true,
+   "top1_score": 0.8332,
+   "top5": [
+    {
+     "doc_id": "DRG-001",
+     "page": 17,
+     "section": "Rule 17",
+     "score": 0.8332
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 196,
+     "section": "Eighth Schedule",
+     "score": 0.8058
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 10,
+     "section": "Rule 8",
+     "score": 0.7859
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 13,
+     "section": "Rule 12",
+     "score": 0.7858
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 20,
+     "section": "Rule 19",
+     "score": 0.7853
+    }
+   ],
+   "relevant_pages": {
+    "DRG-001": [
+     10,
+     11
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.5,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 0.5,
+    "Hit@5": 1.0,
+    "MRR": 0.3333333333333333,
+    "first_hit_rank": 3
+   },
+   "pm1": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 0.3333333333333333,
+    "first_hit_rank": 3
+   }
+  },
+  {
+   "qid": "Q45",
+   "question": "Is compensation payable if a participant is injured in a clinical trial of a new drug?",
+   "category": "drug_regulation",
+   "answerable": true,
+   "top1_score": 0.7848,
+   "top5": [
+    {
+     "doc_id": "DRG-001",
+     "page": 37,
+     "section": "Rule 39",
+     "score": 0.7848
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 190,
+     "section": "Sixth Schedule",
+     "score": 0.775
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 145,
+     "section": "Third Schedule",
+     "score": 0.7708
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 38,
+     "section": "Rule 40",
+     "score": 0.7658
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 155,
+     "section": "Third Schedule",
+     "score": 0.7604
+    }
+   ],
+   "relevant_pages": {
+    "DRG-001": [
+     36,
+     37,
+     38,
+     39
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 0.25,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.25,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 0.5,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 0.75,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.75,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q46",
+   "question": "How do I apply for permission to conduct a clinical trial of a new drug?",
+   "category": "drug_regulation",
+   "answerable": true,
+   "top1_score": 0.8844,
+   "top5": [
+    {
+     "doc_id": "DRG-001",
+     "page": 21,
+     "section": "Rule 21",
+     "score": 0.8844
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 23,
+     "section": "Rule 23",
+     "score": 0.8397
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 48,
+     "section": "Rule 52",
+     "score": 0.8254
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 21,
+     "section": "Rule 22",
+     "score": 0.8241
+    },
+    {
+     "doc_id": "DRG-001",
+     "page": 203,
+     "section": "Eighth Schedule",
+     "score": 0.8186
+    }
+   ],
+   "relevant_pages": {
+    "DRG-001": [
+     21,
+     22
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 0.5,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.5,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 0.5,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q47",
+   "question": "What licence is needed to manufacture cosmetics for sale in India?",
+   "category": "food_cosmetic",
+   "answerable": true,
+   "top1_score": 0.8051,
+   "top5": [
+    {
+     "doc_id": "COS-001",
+     "page": 15,
+     "section": "Rule 22",
+     "score": 0.8051
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 40,
+     "section": "Second Schedule",
+     "score": 0.7957
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 17,
+     "section": "Rule 24",
+     "score": 0.7931
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 94,
+     "section": "Twelfth Schedule",
+     "score": 0.7869
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 58,
+     "section": "Seventh Schedule",
+     "score": 0.7868
+    }
+   ],
+   "relevant_pages": {
+    "COS-001": [
+     15,
+     16,
+     17
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 0.3333333333333333,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 0.6666666666666666,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 0.6666666666666666,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 0.6666666666666666,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q48",
+   "question": "What information must appear on a cosmetic label?",
+   "category": "food_cosmetic",
+   "answerable": true,
+   "top1_score": 0.7599,
+   "top5": [
+    {
+     "doc_id": "COS-001",
+     "page": 23,
+     "section": "Rule 34",
+     "score": 0.7599
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 41,
+     "section": "Second Schedule",
+     "score": 0.7502
+    },
+    {
+     "doc_id": "AYUSH-001",
+     "page": 17,
+     "section": "Section 17C",
+     "score": 0.7408
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 101,
+     "section": "Twelfth Schedule",
+     "score": 0.7398
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 581,
+     "section": "Schedule M",
+     "score": 0.738
+    }
+   ],
+   "relevant_pages": {
+    "COS-001": [
+     21,
+     22,
+     23,
+     24
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 0.25,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.25,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 0.25,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 0.75,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.75,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 0.75,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q49",
+   "question": "Can cosmetics be tested on animals in India?",
+   "category": "food_cosmetic",
+   "answerable": true,
+   "top1_score": 0.7949,
+   "top5": [
+    {
+     "doc_id": "COS-001",
+     "page": 44,
+     "section": "Second Schedule",
+     "score": 0.7949
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 41,
+     "section": "Second Schedule",
+     "score": 0.7555
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 109,
+     "section": "Twelfth Schedule",
+     "score": 0.7285
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 32,
+     "section": "Rule 56",
+     "score": 0.7252
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 110,
+     "section": "Twelfth Schedule",
+     "score": 0.7114
+    }
+   ],
+   "relevant_pages": {
+    "COS-001": [
+     12,
+     27
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.0,
+    "first_hit_rank": null
+   },
+   "pm1": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.1,
+    "first_hit_rank": 10
+   }
+  },
+  {
+   "qid": "Q50",
+   "question": "Do imported cosmetics need a registration certificate?",
+   "category": "food_cosmetic",
+   "answerable": true,
+   "top1_score": 0.8084,
+   "top5": [
+    {
+     "doc_id": "COS-001",
+     "page": 88,
+     "section": "Twelfth Schedule",
+     "score": 0.8084
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 8,
+     "section": "Rule 12",
+     "score": 0.8066
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 40,
+     "section": "Second Schedule",
+     "score": 0.8052
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 91,
+     "section": "Twelfth Schedule",
+     "score": 0.7912
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 87,
+     "section": "Twelfth Schedule",
+     "score": 0.7842
+    }
+   ],
+   "relevant_pages": {
+    "COS-001": [
+     8,
+     9,
+     10
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.3333333333333333,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 0.3333333333333333,
+    "Hit@5": 1.0,
+    "MRR": 0.5,
+    "first_hit_rank": 2
+   },
+   "pm1": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.6666666666666666,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 0.6666666666666666,
+    "Hit@5": 1.0,
+    "MRR": 0.5,
+    "first_hit_rank": 2
+   }
+  },
+  {
+   "qid": "Q51",
+   "question": "What is a new cosmetic?",
+   "category": "food_cosmetic",
+   "answerable": true,
+   "top1_score": 0.648,
+   "top5": [
+    {
+     "doc_id": "COS-001",
+     "page": 101,
+     "section": "Twelfth Schedule",
+     "score": 0.648
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 90,
+     "section": "Twelfth Schedule",
+     "score": 0.647
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 1,
+     "section": "Rule 1",
+     "score": 0.6403
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 4,
+     "section": "Rule 3",
+     "score": 0.6352
+    },
+    {
+     "doc_id": "COS-001",
+     "page": 67,
+     "section": "Eighth Schedule",
+     "score": 0.6288
+    }
+   ],
+   "relevant_pages": {
+    "COS-001": [
+     4
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 0.25,
+    "first_hit_rank": 4
+   },
+   "pm1": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 0.25,
+    "first_hit_rank": 4
+   }
+  },
+  {
+   "qid": "Q52",
+   "question": "How do I register the design of a bottle for my Ayurvedic oil?",
+   "category": "design",
+   "answerable": true,
+   "top1_score": 0.712,
+   "top5": [
+    {
+     "doc_id": "FOOD-001",
+     "page": 17,
+     "section": "Regulation 14",
+     "score": 0.712
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 190,
+     "section": "Rule 161",
+     "score": 0.7074
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 193,
+     "section": "Rule 161A",
+     "score": 0.7027
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 191,
+     "section": "Rule 161",
+     "score": 0.7021
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 178,
+     "section": "Rule 158A",
+     "score": 0.6992
+    }
+   ],
+   "relevant_pages": {
+    "IP-011": [
+     6,
+     7
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.0,
+    "first_hit_rank": null
+   },
+   "pm1": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.0,
+    "first_hit_rank": null
+   }
+  },
+  {
+   "qid": "Q53",
+   "question": "What is the procedure to register a geographical indication for a traditional herbal product?",
+   "category": "geographical_indication",
+   "answerable": true,
+   "top1_score": 0.7694,
+   "top5": [
+    {
+     "doc_id": "IP-010",
+     "page": 10,
+     "section": "Section 11",
+     "score": 0.7694
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 9,
+     "section": "Section 11",
+     "score": 0.7684
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 8,
+     "section": "Section 8",
+     "score": 0.7643
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 9,
+     "section": "Section 10",
+     "score": 0.7559
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 3,
+     "section": "Contents",
+     "score": 0.7542
+    }
+   ],
+   "relevant_pages": {
+    "IP-010": [
+     9,
+     10
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 0.5,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.8,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q54",
+   "question": "Who can apply to register a geographical indication?",
+   "category": "geographical_indication",
+   "answerable": true,
+   "top1_score": 0.7996,
+   "top5": [
+    {
+     "doc_id": "IP-010",
+     "page": 11,
+     "section": "Section 16",
+     "score": 0.7996
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 11,
+     "section": "Section 16",
+     "score": 0.799
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 29,
+     "section": "Section 85",
+     "score": 0.7887
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 8,
+     "section": "Section 8",
+     "score": 0.7878
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 17,
+     "section": "Section 36",
+     "score": 0.7842
+    }
+   ],
+   "relevant_pages": {
+    "IP-010": [
+     9
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.0,
+    "first_hit_rank": null
+   },
+   "pm1": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 0.25,
+    "first_hit_rank": 4
+   }
+  },
+  {
+   "qid": "Q55",
+   "question": "How long is a geographical indication registration valid and can it be renewed?",
+   "category": "geographical_indication",
+   "answerable": true,
+   "top1_score": 0.8848,
+   "top5": [
+    {
+     "doc_id": "IP-010",
+     "page": 12,
+     "section": "Section 18",
+     "score": 0.8848
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 11,
+     "section": "Section 16",
+     "score": 0.8365
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 12,
+     "section": "Section 18",
+     "score": 0.8124
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 11,
+     "section": "Section 16",
+     "score": 0.8059
+    },
+    {
+     "doc_id": "IP-010",
+     "page": 23,
+     "section": "Section 57",
+     "score": 0.7928
+    }
+   ],
+   "relevant_pages": {
+    "IP-010": [
+     12
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.8,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q56",
+   "question": "What kind of design cannot be registered?",
+   "category": "design",
+   "answerable": true,
+   "top1_score": 0.7472,
+   "top5": [
+    {
+     "doc_id": "IP-011",
+     "page": 6,
+     "section": "Section 4",
+     "score": 0.7472
+    },
+    {
+     "doc_id": "IP-011",
+     "page": 6,
+     "section": "Section 5",
+     "score": 0.7407
+    },
+    {
+     "doc_id": "IP-012",
+     "page": 14,
+     "section": "Section 15",
+     "score": 0.7399
+    },
+    {
+     "doc_id": "IP-011",
+     "page": 13,
+     "section": "Section 42",
+     "score": 0.7336
+    },
+    {
+     "doc_id": "IP-011",
+     "page": 9,
+     "section": "Section 19",
+     "score": 0.7219
+    }
+   ],
+   "relevant_pages": {
+    "IP-011": [
+     6
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q57",
+   "question": "What amounts to piracy of a registered design?",
+   "category": "design",
+   "answerable": true,
+   "top1_score": 0.7881,
+   "top5": [
+    {
+     "doc_id": "IP-011",
+     "page": 10,
+     "section": "Section 21",
+     "score": 0.7881
+    },
+    {
+     "doc_id": "IP-011",
+     "page": 9,
+     "section": "Section 14",
+     "score": 0.7553
+    },
+    {
+     "doc_id": "IP-011",
+     "page": 9,
+     "section": "Section 17",
+     "score": 0.7293
+    },
+    {
+     "doc_id": "IP-012",
+     "page": 14,
+     "section": "Section 15",
+     "score": 0.7254
+    },
+    {
+     "doc_id": "IP-011",
+     "page": 8,
+     "section": "Section 11",
+     "score": 0.711
+    }
+   ],
+   "relevant_pages": {
+    "IP-011": [
+     10
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q58",
+   "question": "In which works does copyright subsist?",
+   "category": "copyright",
+   "answerable": true,
+   "top1_score": 0.7463,
+   "top5": [
+    {
+     "doc_id": "IP-012",
+     "page": 13,
+     "section": "Section 13",
+     "score": 0.7463
+    },
+    {
+     "doc_id": "IP-012",
+     "page": 17,
+     "section": "Section 22",
+     "score": 0.7191
+    },
+    {
+     "doc_id": "IP-012",
+     "page": 48,
+     "section": "Section 79",
+     "score": 0.7191
+    },
+    {
+     "doc_id": "IP-012",
+     "page": 18,
+     "section": "Section 24",
+     "score": 0.7034
+    },
+    {
+     "doc_id": "IP-012",
+     "page": 23,
+     "section": "Section 32",
+     "score": 0.692
+    }
+   ],
+   "relevant_pages": {
+    "IP-012": [
+     12,
+     13
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 0.5,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.5,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 0.5,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q59",
+   "question": "How long does copyright last in a published literary work?",
+   "category": "copyright",
+   "answerable": true,
+   "top1_score": 0.7949,
+   "top5": [
+    {
+     "doc_id": "IP-012",
+     "page": 17,
+     "section": "Section 22",
+     "score": 0.7949
+    },
+    {
+     "doc_id": "IP-012",
+     "page": 18,
+     "section": "Section 24",
+     "score": 0.7503
+    },
+    {
+     "doc_id": "IP-012",
+     "page": 23,
+     "section": "Section 32",
+     "score": 0.7209
+    },
+    {
+     "doc_id": "IP-012",
+     "page": 22,
+     "section": "Section 32",
+     "score": 0.7146
+    },
+    {
+     "doc_id": "IP-012",
+     "page": 17,
+     "section": "Section 23",
+     "score": 0.7114
+    }
+   ],
+   "relevant_pages": {
+    "IP-012": [
+     17
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q60",
+   "question": "What are the criteria for registering a new plant variety?",
+   "category": "plant_variety",
+   "answerable": true,
+   "top1_score": 0.7831,
+   "top5": [
+    {
+     "doc_id": "IP-013",
+     "page": 11,
+     "section": "Section 14",
+     "score": 0.7831
+    },
+    {
+     "doc_id": "IP-013",
+     "page": 10,
+     "section": "Section 13",
+     "score": 0.7714
+    },
+    {
+     "doc_id": "IP-013",
+     "page": 14,
+     "section": "Section 22",
+     "score": 0.7635
+    },
+    {
+     "doc_id": "IP-013",
+     "page": 12,
+     "section": "Section 18",
+     "score": 0.7535
+    },
+    {
+     "doc_id": "IP-013",
+     "page": 10,
+     "section": "Section 12",
+     "score": 0.7512
+    }
+   ],
+   "relevant_pages": {
+    "IP-013": [
+     11
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.8,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q61",
+   "question": "What rights do farmers have over seeds of a protected variety?",
+   "category": "plant_variety",
+   "answerable": true,
+   "top1_score": 0.7899,
+   "top5": [
+    {
+     "doc_id": "IP-013",
+     "page": 21,
+     "section": "Section 39",
+     "score": 0.7899
+    },
+    {
+     "doc_id": "IP-013",
+     "page": 20,
+     "section": "Section 39",
+     "score": 0.7753
+    },
+    {
+     "doc_id": "IP-013",
+     "page": 5,
+     "section": "Contents",
+     "score": 0.7715
+    },
+    {
+     "doc_id": "IP-013",
+     "page": 21,
+     "section": "Section 39",
+     "score": 0.7391
+    },
+    {
+     "doc_id": "IP-013",
+     "page": 5,
+     "section": "Section 1",
+     "score": 0.7389
+    }
+   ],
+   "relevant_pages": {
+    "IP-013": [
+     20,
+     21
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 0.5,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q62",
+   "question": "Which advertisements about drugs are prohibited as misleading?",
+   "category": "advertising_labelling",
+   "answerable": true,
+   "top1_score": 0.7732,
+   "top5": [
+    {
+     "doc_id": "ADV-001",
+     "page": 4,
+     "section": "Section 3",
+     "score": 0.7732
+    },
+    {
+     "doc_id": "ADV-001",
+     "page": 4,
+     "section": "Section 2",
+     "score": 0.7191
+    },
+    {
+     "doc_id": "ADV-001",
+     "page": 3,
+     "section": "Contents",
+     "score": 0.7119
+    },
+    {
+     "doc_id": "ADV-001",
+     "page": 2,
+     "section": "Contents",
+     "score": 0.6988
+    },
+    {
+     "doc_id": "AYUSH-001",
+     "page": 18,
+     "section": "Section 18",
+     "score": 0.6894
+    }
+   ],
+   "relevant_pages": {
+    "ADV-001": [
+     4
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q63",
+   "question": "For which diseases is advertising a drug as a treatment prohibited?",
+   "category": "advertising_labelling",
+   "answerable": true,
+   "top1_score": 0.7878,
+   "top5": [
+    {
+     "doc_id": "ADV-001",
+     "page": 4,
+     "section": "Section 2",
+     "score": 0.7878
+    },
+    {
+     "doc_id": "ADV-001",
+     "page": 4,
+     "section": "Section 3",
+     "score": 0.7389
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 518,
+     "section": "Schedule J",
+     "score": 0.7377
+    },
+    {
+     "doc_id": "ADV-001",
+     "page": 3,
+     "section": "Contents",
+     "score": 0.7061
+    },
+    {
+     "doc_id": "ADV-001",
+     "page": 2,
+     "section": "Contents",
+     "score": 0.7054
+    }
+   ],
+   "relevant_pages": {
+    "ADV-001": [
+     4,
+     7,
+     8,
+     9
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 0.25,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 0.25,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 0.25,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 0.25,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 0.25,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 0.25,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q64",
+   "question": "What is Ayurveda Aahara?",
+   "category": "food_cosmetic",
+   "answerable": true,
+   "top1_score": 0.772,
+   "top5": [
+    {
+     "doc_id": "FOOD-001",
+     "page": 15,
+     "section": "Regulation 2",
+     "score": 0.772
+    },
+    {
+     "doc_id": "FOOD-001",
+     "page": 20,
+     "section": "Schedule B",
+     "score": 0.7361
+    },
+    {
+     "doc_id": "FOOD-001",
+     "page": 16,
+     "section": "Regulation 3",
+     "score": 0.697
+    },
+    {
+     "doc_id": "FOOD-001",
+     "page": 20,
+     "section": "Schedule B",
+     "score": 0.6967
+    },
+    {
+     "doc_id": "IP-009",
+     "page": 5,
+     "section": "Para 1",
+     "score": 0.6966
+    }
+   ],
+   "relevant_pages": {
+    "FOOD-001": [
+     15
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q65",
+   "question": "Can an Ayurveda Aahara label claim that the product cures a disease?",
+   "category": "food_cosmetic",
+   "answerable": true,
+   "top1_score": 0.7488,
+   "top5": [
+    {
+     "doc_id": "FOOD-001",
+     "page": 16,
+     "section": "Regulation 9",
+     "score": 0.7488
+    },
+    {
+     "doc_id": "FOOD-001",
+     "page": 16,
+     "section": "Regulation 3",
+     "score": 0.7436
+    },
+    {
+     "doc_id": "FOOD-001",
+     "page": 16,
+     "section": "Regulation 4",
+     "score": 0.7388
+    },
+    {
+     "doc_id": "FOOD-001",
+     "page": 20,
+     "section": "Schedule B",
+     "score": 0.7381
+    },
+    {
+     "doc_id": "FOOD-001",
+     "page": 20,
+     "section": "Schedule B",
+     "score": 0.736
+    }
+   ],
+   "relevant_pages": {
+    "FOOD-001": [
+     16
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q66",
+   "question": "What is the GST rate on Ayurvedic medicines?",
+   "category": "out_of_scope",
+   "answerable": false,
+   "top1_score": 0.7151,
+   "top5": [
+    {
+     "doc_id": "AYUSH-002",
+     "page": 169,
+     "section": "Rule 153",
+     "score": 0.7151
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 931,
+     "section": "Amendment footnotes",
+     "score": 0.7109
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 170,
+     "section": "Rule 153B",
+     "score": 0.7103
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 949,
+     "section": "Amendment footnotes",
+     "score": 0.6958
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 316,
+     "section": "Schedule X",
+     "score": 0.6944
+    }
+   ]
+  },
+  {
+   "qid": "Q67",
+   "question": "What is the annual FSSAI licence fee for an Ayurveda Aahara manufacturer?",
+   "category": "out_of_scope",
+   "answerable": false,
+   "top1_score": 0.7271,
+   "top5": [
+    {
+     "doc_id": "AYUSH-002",
+     "page": 170,
+     "section": "Rule 153B",
+     "score": 0.7271
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 169,
+     "section": "Rule 153",
+     "score": 0.7181
+    },
+    {
+     "doc_id": "FOOD-001",
+     "page": 20,
+     "section": "Schedule B",
+     "score": 0.7147
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 170,
+     "section": "Rule 153",
+     "score": 0.7028
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 168,
+     "section": "Rule 152",
+     "score": 0.7013
     }
    ]
   }

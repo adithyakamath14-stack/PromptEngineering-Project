@@ -2,10 +2,9 @@
 
 Configurations (all without filters, exact-page hits, 33 answerable questions):
     tfidf            TF-IDF baseline
-    minilm           all-MiniLM-L6-v2 embeddings (data/processed/minilm/)
-    bge              BAAI/bge-small-en-v1.5 embeddings (data/processed/bge/, if built)
-    hybrid_minilm    RRF(tfidf, minilm)
-    hybrid_bge       RRF(tfidf, bge)        (if bge built)
+    bge              BAAI/bge-small-en-v1.5 embeddings (data/processed/, canonical)
+    hybrid_bge       RRF(tfidf, bge)        (the default search mode)
+    minilm, hybrid_minilm   only if data/processed/minilm/ matches the current chunks
 Also: per-question wins/losses against TF-IDF (rank of first hit) and, for each configuration, how many
 answerable questions are kept / unanswerable refused at candidate relevance thresholds.
 
@@ -22,22 +21,22 @@ from src.retrieval.evaluate import evaluate_retriever, load_questions
 
 OUT = ROOT / "data" / "eval" / "results_compare.json"
 MINILM_DIR = ROOT / "data" / "processed" / "minilm"
-BGE_DIR = ROOT / "data" / "processed" / "bge"
 
 
 def build_configs() -> dict:
+    """bge-small is the canonical model (data/processed/). MiniLM is compared only if its vectors in
+    data/processed/minilm/ match the current chunks (rebuild them with `embed --model ... --out-dir`)."""
     from src.retrieval.embed import EmbeddingRetriever
     from src.retrieval.search import HybridRetriever
     from src.retrieval.tfidf import TfidfRetriever
     tfidf = TfidfRetriever()
-    minilm = EmbeddingRetriever(MINILM_DIR)
-    cfg = {"tfidf": tfidf, "minilm": minilm, "hybrid_minilm": HybridRetriever(tfidf, minilm)}
-    if (BGE_DIR / "embeddings.npy").exists():
-        bge = EmbeddingRetriever(BGE_DIR)
-        cfg["bge"] = bge
-        cfg["hybrid_bge"] = HybridRetriever(tfidf, bge)
-    else:
-        print("[INFO] bge embeddings not built - skipping bge configurations", file=sys.stderr)
+    bge = EmbeddingRetriever()
+    cfg = {"tfidf": tfidf, "bge": bge, "hybrid_bge": HybridRetriever(tfidf, bge)}
+    try:
+        minilm = EmbeddingRetriever(MINILM_DIR, model=None)
+        cfg.update(minilm=minilm, hybrid_minilm=HybridRetriever(tfidf, minilm))
+    except (FileNotFoundError, ValueError) as e:
+        print(f"[INFO] MiniLM configurations skipped: {e}", file=sys.stderr)
     return cfg
 
 

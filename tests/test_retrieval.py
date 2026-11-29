@@ -76,7 +76,7 @@ class Scripted:
         return [{"chunk_id": "x", "doc_id": "D", "page": 1, "score": 0.01, "gate_score": self.gate}]
 
 
-@pytest.mark.parametrize("gate,expected", [(0.66, True), (0.65, True), (0.64, False)])
+@pytest.mark.parametrize("gate,expected", [(0.64, True), (0.63, True), (0.62, False)])
 def test_relevance_gate_threshold(monkeypatch, gate, expected):
     monkeypatch.setattr(S, "get_retriever", lambda mode: Scripted(gate))
     out = S.search("q", mode="hybrid")

@@ -27,10 +27,11 @@ MODES = ("hybrid", "embedding", "tfidf")
 DEFAULT_MODE = "hybrid"
 RRF_K = 60          # standard RRF constant (Cormack et al. 2009); not tuned on our eval set
 FUSE_DEPTH = 50     # how many results each retriever contributes to the fusion
-# Day 10 (D-035), bge-small: 0.65 lies between off-topic queries (max 0.616) and the weakest answerable
-# question (0.697); in-domain but unanswerable questions pass the gate and are refused by the LLM prompt (FR-G2).
-# TF-IDF scores cannot separate them at all (R-009), so tfidf only gets a minimal gate.
-THRESHOLD = {"hybrid": 0.65, "embedding": 0.65, "tfidf": 0.05}
+# bge-small (D-035, re-measured Day 19, D-066): 0.63 lies between off-topic queries (max 0.619 over 12 probes)
+# and the weakest answerable question (0.648; 0.638 with the India filter). In-domain but unanswerable questions
+# pass the gate and are refused by the LLM prompt (FR-G2). TF-IDF scores cannot separate them (R-009): minimal
+# gate only.
+THRESHOLD = {"hybrid": 0.63, "embedding": 0.63, "tfidf": 0.05}
 
 _cache: dict[str, object] = {}
 

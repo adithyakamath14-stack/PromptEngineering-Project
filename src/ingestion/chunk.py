@@ -64,14 +64,33 @@ RE_GUIDE = re.compile(r"(\d{1,2}(?:\.\d{1,2})*)\.?\s+([A-Z][A-Za-z ,()&/'-]{3,80
 RE_FOOTNOTE = re.compile(r"\d{1,4}\.\s*(Subs|Ins|Omitted|Added|Renumbered|Re-numbered|The words|Clause|Sub-rule)\b")
 RE_AMEND = re.compile(r"(\d{1,4}\.\s*)?(Subs|Ins|Omitted|Added|Renumbered|Re-numbered)\.?,?\s+(by|vide)\b")
 RE_FN_NUM = re.compile(r"\d{1,4}\.")
+# Documents whose rule headings have no dash ("21. Application for permission ..."): a plain "N. Title" line
+# counts only if N follows the previous rule closely, so numbered lists are not mistaken for rules.
+PLAIN_HEADING_DOCS = {"DRG-001"}
+RE_PLAIN = re.compile(r"(\d{1,3}[A-Z]?)\. [A-Z].{3,}")
+PLAIN_JUMP = 3
+# Documents whose schedule headings are mixed case: "Schedule A" alone on a line, followed by "[See ...".
+# The second condition rejects "Schedule A" wrapped inside a table cell.
+MIXED_SCHEDULE_DOCS = {"FOOD-001"}
+RE_MIXED_SCHEDULE = re.compile(r"Schedule ([A-Z])")
+# The appendix printed after an Act explains the original Bill. It is not law (and can be outdated), so it
+# is not indexed.
+OBJECTS = "Statement of Objects and Reasons"
+# Superseded provisions inside a document that is otherwise current (SRS CR-3): not indexed.
+# AYUSH-002 Part XA and Schedule Y no longer apply to new drugs for human use: rule 122DAA inserted by
+# rule 97 of the New Drugs and Clinical Trials Rules, 2019 (DRG-001 p.81).
+SUPERSEDED = {"AYUSH-002": {"Schedule Y", "Rule 122A", "Rule 122B", "Rule 122D", "Rule 122DA", "Rule 122DAB",
+                            "Rule 122DAC", "Rule 122DC", "Rule 122DD", "Rule 122E"}}
 MAX_JUMP = 30   # sections/rules move forward in small steps; bigger or backward jumps are false headings
 
 
 class SectionTracker:
     """Detects section headings line by line and remembers where we are in the document."""
 
-    def __init__(self, doc_type: str):
+    def __init__(self, doc_type: str, plain_headings: bool = False, mixed_schedules: bool = False):
         self.doc_type = doc_type
+        self.plain_headings = plain_headings
+        self.mixed_schedules = mixed_schedules
         self.prefix = PREFIX.get(doc_type, "")
         self.numbered = self.prefix in ("Section", "Rule", "Regulation")
         self.in_toc = self.in_schedule = self.in_notes = False
@@ -100,6 +119,9 @@ class SectionTracker:
         """Return a section label if `line` starts a section, else None."""
         if self.in_notes:
             return None
+        if line == OBJECTS.upper():
+            self.in_notes = True             # nothing after it is a provision
+            return OBJECTS
         # A table of contents only comes before the first real provision (a "CONTENTS" line inside a
         # schedule, e.g. AYUSH-002 p.847, must not switch it back on).
         if self.num is None and not self.in_schedule and RE_TOC.fullmatch(line):
@@ -116,11 +138,14 @@ class SectionTracker:
             if ordinal:
                 return f"{ordinal.title()} Schedule"
             return f"Schedule {' '.join(letter.split())}" if letter else "Schedule"
+        if self.mixed_schedules and nxt.startswith("[See") and (m := RE_MIXED_SCHEDULE.fullmatch(line)):
+            self.in_schedule = True
+            return f"Schedule {m.group(1)}"
         if self.in_schedule:                 # numbered paragraphs inside a schedule keep the schedule label
             return None
         label = self._number(line, nxt)
         if label is None:
-            return None
+            return self._plain(line)
         if self.numbered and not self._in_order(int(re.match(r"\d+", label).group())):
             return None
         self.in_toc = False
@@ -138,6 +163,15 @@ class SectionTracker:
         if self.doc_type == "guideline" and (m := RE_GUIDE.fullmatch(line)):
             return m.group(1)
         return None
+
+    def _plain(self, line: str) -> str | None:
+        if not self.plain_headings or not (m := RE_PLAIN.fullmatch(line)):
+            return None
+        n = int(re.match(r"\d+", m.group(1)).group())
+        if not 0 < n - (self.num or 0) <= PLAIN_JUMP:
+            return None
+        self.num, self.rejected, self.in_toc = n, None, False
+        return f"{self.prefix} {m.group(1)}".strip()
 
     def _in_order(self, n: int) -> bool:
         ok = self.num is None or 0 <= n - self.num <= MAX_JUMP
@@ -183,7 +217,8 @@ def split_page(words: list[str], heads: dict[int, str]) -> list[tuple[int, int]]
 
 def chunk_document(doc_id: str, doc_type: str, pages: list[dict]) -> list[dict]:
     chunks, section = [], ""
-    tracker = SectionTracker(doc_type)
+    tracker = SectionTracker(doc_type, plain_headings=doc_id in PLAIN_HEADING_DOCS,
+                             mixed_schedules=doc_id in MIXED_SCHEDULE_DOCS)
     for page in sorted(pages, key=lambda p: p["page"]):
         if not page["has_text_layer"]:
             continue
@@ -248,6 +283,12 @@ def run_chunk() -> int:
             print(f"  [WARN] {doc_id} is verified but has no pages - re-run extract", file=sys.stderr)
             continue
         chunks = chunk_document(doc_id, row.get("doc_type", ""), by_doc[doc_id])
+        skip = SUPERSEDED.get(doc_id, set()) | {OBJECTS}
+        dropped = [c for c in chunks if c["section"] in skip]
+        if dropped:
+            chunks = [c for c in chunks if c["section"] not in skip]
+            print(f"{doc_id}: {len(dropped)} chunks not indexed (superseded provisions or objects-and-reasons "
+                  f"appendix; pages {min(c['page'] for c in dropped)}-{max(c['page'] for c in dropped)})")
         all_chunks.extend(chunks)
         sizes = [c["n_words"] for c in chunks] or [0]
         stats.append((doc_id, len({c["page"] for c in chunks}), len(chunks), min(sizes),

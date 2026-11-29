@@ -43,12 +43,12 @@ Backend: Python 3.10+ on Linux/Windows/macOS. Frontend: modern browser. LLM: Gem
 | CR-1 | Each document has a row in `data/sources.csv` with doc_id, title, authority, jurisdiction (IN/INTL), category, doc_type, date (publication or latest amendment), official_url, local_path, status; optional `notes` and `notice` (a status warning, e.g. "not yet in force", that the system adds to every answer citing the document). |
 | CR-2 | Only documents with `status=verified` are indexed. |
 | CR-3 | Draft/superseded instruments are excluded or clearly marked in `notes`. |
-| CR-4 | Categories: `ayush_regulatory`, `patent`, `trademark`, `biodiversity_abs`, `traditional_knowledge`. |
+| CR-4 | Categories: `ayush_regulatory`, `patent`, `trademark`, `biodiversity_abs`, `traditional_knowledge`, `drug_regulation`, `food_cosmetic`, `geographical_indication`, `copyright`, `design`, `plant_variety`, `advertising_labelling` (all after `traditional_knowledge` added Day 19). |
 | CR-5 | Planned documents (see sources.csv): Drugs and Cosmetics Act 1940 / Drugs Rules 1945 (ASU provisions, Rule 158B, Schedule T) and recent AYUSH amendments; Patents Act 1970 + Rules 2003 + TK/biological-material examination guidelines; Trade Marks Act 1999 + Rules 2017; Biological Diversity Act 2002 (as amended 2023), BD Rules 2024, ABS Regulations 2025; TKDL public pages; WIPO GRATK treaty. Every date/status must be verified from the official source before marking `verified`. |
 | CR-6 | **Version tracking:** every document keeps its date, official URL and file SHA-256 (`sources_report.csv`); a changed file or newer amendment is recorded in `notes`; a documented update procedure re-checks sources and rebuilds the index. |
 | CR-7 | **Planned corpus extension** (plan Days 19–20). All names and years below are `to_verify` until the official text is downloaded; no row is added without an official source. India: geographical indications, copyright, designs and plant-variety laws with their rules; Drugs and Magic Remedies (Objectionable Advertisements) Act; FSSAI Ayurveda-Aahar regulations; rules governing new drugs, phytopharmaceuticals and cosmetics. International (kept as `INTL`): TRIPS, Convention on Biological Diversity, Nagoya Protocol, PCT, Madrid and Hague systems, Budapest Treaty, herbal-product rules of selected export markets. Trade secrets: confirm whether any dedicated instrument applies. |
 | CR-8 | Pharmacopoeial standards, registry records and case law: roadmap; only freely and lawfully usable official material. |
-| CR-9 | Planned new categories (SRS, API and UI change together, plan Day 19): `geographical_indication`, `copyright`, `design`, `plant_variety`, `advertising_labelling`, `food_cosmetic`, `international_ip`. |
+| CR-9 | Category still to add, together with its first document (SRS, API and UI change together): `international_ip`. |
 
 ## 4. Functional requirements
 ### 4.1 Ingestion (FR-I)

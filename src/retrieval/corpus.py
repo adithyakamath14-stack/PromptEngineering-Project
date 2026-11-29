@@ -12,7 +12,9 @@ from src.ingestion.registry import ROOT, load_registry
 CHUNKS = ROOT / "data" / "processed" / "chunks.jsonl"
 META_FIELDS = ("title", "authority", "jurisdiction", "category", "doc_type", "date", "official_url")
 JURISDICTIONS = {"IN", "INTL"}
-CATEGORIES = {"ayush_regulatory", "patent", "trademark", "biodiversity_abs", "traditional_knowledge"}
+CATEGORIES = {"ayush_regulatory", "patent", "trademark", "biodiversity_abs", "traditional_knowledge",
+              "drug_regulation", "food_cosmetic", "geographical_indication", "copyright", "design",
+              "plant_variety", "advertising_labelling"}
 
 
 def load_chunks(path: Path = CHUNKS) -> list[dict]:

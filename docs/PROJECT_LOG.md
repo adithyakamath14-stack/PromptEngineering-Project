@@ -5,17 +5,17 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 18 of 26 done (**G4 passed**; human reads pending) · calendar day 8 of 21 (2026-11-29) |
+| Current day | Plan Day 19 of 26 done (corpus batch A; human reads pending) · calendar day 8 of 21 (2026-11-29) |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 1.48 s over 20 live requests |
-| Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine, **bge-small-en-v1.5** vectors |
-| Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate 0.65) |
-| Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
+| Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,937 records, cosine, **bge-small-en-v1.5** vectors |
+| Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate **0.63**, D-066) |
+| Pages extracted | 2,227 pages (2,185 with text, 42 empty, 176 mostly Hindi) → `data/processed/pages.jsonl` |
 | Last gate passed | G4 (Day 18, 2026-11-29) — next: G5 end of Day 20 (corpus covers the statement's IP types and instruments) |
-| Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
-| Chunks | 3,061 chunks (avg 174 words, 98% with a section label) → `data/processed/chunks.jsonl`; not indexed yet |
-| Eval questions | 40 / 40 (7 unanswerable); doc_ids + relevant_pages annotated for all 33 answerable |
-| TF-IDF R@5 | 0.434 exact page (0.606 page±1) · Hit@5 0.727 · MRR 0.527 — 33 answerable questions, no filters |
-| Embedding R@5 | bge-small 0.455 (MiniLM 0.389) · **hybrid TF-IDF+bge (default): R@5 0.525 · Hit@5 0.788 · Hit@3 0.758 · MRR 0.631** → `data/eval/results_compare.json` |
+| Documents verified | **26 verified** / 29 registered (3 rejected), 0 need OCR |
+| Chunks | 3,937 chunks (avg 173 words, 98% with a section label) → `data/processed/chunks.jsonl`, all indexed |
+| Eval questions | 67 (9 unanswerable); doc_ids + relevant_pages annotated for all 58 answerable |
+| TF-IDF R@5 | 0.455 exact page (0.619 page±1) · Hit@5 0.672 · MRR 0.465 — 58 answerable questions, no filters (Day 19) |
+| Embedding R@5 | bge-small 0.534 · **hybrid TF-IDF+bge (default): R@5 0.622 · Hit@5 0.879 · Hit@3 0.759 · MRR 0.652** → `data/eval/results_compare.json` (before Day 19, 33 questions: Hit@5 0.788, MRR 0.631) |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
 | Backend | FastAPI per SRS §6: `POST /ask`, `GET /health`, `GET /sources`, Swagger `/docs`; 400/503/500 error JSON, CORS, answer cache, warm-up 13–14 s; 23 API tests; 79 tests in total |
 | Frontend | Day 17: connected to the real API (`src/api.js`, port 5180 → API 8001); service status banner; real answers, citations, refusal and 500/400/503 handling checked in the browser. Day 18: jurisdiction, category and product filters applied; "Both" shows separate India and International answers |
@@ -80,6 +80,11 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-060 | Day 18 | "Both" = two `/ask` requests (IN, INTL), shown as separate labelled sections (India first), each retrying and citing on its own; no API change | FR-J2: answers can never be merged. Cost: 2 LLM calls per question (free tier 15/min per model) |
 | D-061 | Day 18 | `sources.csv` column `notice`; the pipeline puts "Status note: …" on top of every answer citing that document (set for WIPO-001: not yet in force when checked 2026-11-23; Art. 17 needs 15 parties) | A live International answer described the treaty's duties without saying it is not in force, because Art. 17 was not retrieved (D-005 depended on retrieval and the model). Re-check the status before the demo |
 | D-062 | Day 18 | Product guidance is attached to the product line in the user message, not to the system prompt | A new general system rule about products made Q11 be refused 5/5 (old prompt answered 5/5); caught by the live check |
+| D-063 | Day 19 | Six owner-supplied documents indexed after checking each: IP-010/011/012 (indiacode.gov.in download record), IP-013 (WIPO Lex), ADV-001 (SHA-256 equal to the thc.nic.in copy; its download record said claude.ai), FOOD-001 (fssai.gov.in). DRG-001 and COS-001 downloaded from cdsco.gov.in. Known gaps are shown to users through `notice` | Official sources only; an old or lagging copy must say so in the answer |
+| D-064 | Day 19 | IP-003 category `patent` → `traditional_knowledge`; new categories `drug_regulation`, `food_cosmetic`, `geographical_indication`, `copyright`, `design`, `plant_variety`, `advertising_labelling` (SRS, API, UI) | Fixes R-008 for India + traditional knowledge |
+| D-065 | Day 19 | Not indexed: AYUSH-002 Part XA / Schedule Y (154 chunks; superseded by rule 122DAA, see DRG-001 p.81) and every "Statement of Objects and Reasons" appendix. DRG-001 uses a plain-heading rule; FOOD-001 uses mixed-case schedule headings | CR-3: superseded or non-operative text must not be cited as law |
+| D-066 | Day 19 | Relevance gate 0.65 → **0.63** | Weakest answerable question 0.648 (0.638 with India filter); 12 off-topic probes ≤ 0.619 |
+| D-067 | Day 19 | Passage header keeps `section=` unchanged, although removing it was tested | A/B on 67 questions: without the label 48/58 answered (with: 45/58), unanswerable refused 9/9 both, but Q16 then applied a Chapter IV penalty (s.27 text on AYUSH-001 p.24) to ASU drugs. A wrong answer is worse than a refusal |
 | D-056 | Day 17 | The app uses its own ports: API **8001**, web **5180** (`strictPort`); API URL from `VITE_API_URL`; CORS default `FRONTEND_ORIGINS` = localhost/127.0.0.1:5180. Resolves R-012, R-013 | 8000 and 5173 are held by other processes on the dev machine |
 | D-057 | Day 17 | Unexpected-error handling moved into a middleware inside CORS | An app-level `Exception` handler runs outside CORS: the browser showed a 500 as a network failure (test added first, failed, then fixed) |
 | D-058 | Day 17 | Browser client: 100 s timeout on `/ask`; a 200 without the expected fields is treated as an error; `/health` polled until ready | Backend worst case is about 80 s of LLM retries; another program could answer on the address |
@@ -133,6 +138,8 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 12 | Citation accuracy (manual, 15 Qs) | | 19/20 cited pages support the claim (95%); 0 fabricated | hybrid + flash-lite; after Q16 fix 19/19 |
 | 14 | `/ask` latency, live, cache off (20 requests) | | median 1.48 s · p90 2.90 s · max 4.13 s → NFR-1 (< 6 s) ✓ | start-up incl. warm-up 13.2 s; LLM-down → 503 in 1.8 s |
 | 14 | Live refusals (20 requests) | | 4/4 out-of-scope refused; 3/16 answerable refused (Q04, Q14, Q21: retrieval misses) | `data/eval/latency_day14.json` |
+| 19 | Hit@1 / Hit@3 / Hit@5 / R@5 / MRR (exact) | 0.293 / 0.586 / 0.672 / 0.455 / 0.465 | bge 0.569/0.690/0.759/0.534/0.644 · **hybrid 0.517/0.759/0.879/0.622/0.652** | 58 answerable, 3,937 chunks |
+| 19 | Real answers, all 67 questions | | 45/58 answerable answered, 9/9 unanswerable refused | D-067 |
 | 12 | Correct refusals | | 5/5 out-of-scope/trap refused; 1 false refusal (Q06) | answerable fully correct 6/10 → 7/10 after fix |
 
 ## Open issues / risks
@@ -145,10 +152,11 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-005 | IP-002 and AYUSH-002 are older consolidated texts; later amendments change some rules | M1 | open — prompt (Day 11) must show source dates; eval Q21/Q22 test that amendments IP-007 are retrieved |
 | R-006 | Schedule slip: plan Day 2 finished on calendar day 6 | All | open — G1 (Day 7) needs extraction, chunking, TF-IDF, baseline metrics; do Days 3–6 back-to-back |
 | R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | watching — Day 6: AYUSH-002 is 9% of top-5 results for non-AYUSH questions; it causes 2 of 9 misses (Q04, Q27), 0% with category filter. Not worth trimming the corpus now; re-check with embeddings on Day 10 |
-| R-008 | Category filter can hide the answer: question category ≠ category of the answering doc (Q10 TKDL → IP-003/IP-009 are `patent`) | M1/F | open — UI default is "All categories" and a refusal under a category filter says so (Day 18). No Indian document has category `traditional_knowledge`, so India + that category always refuses: fix categories on Day 19 |
+| R-008 | Category filter can hide the answer: question category ≠ category of the answering doc (Q10 TKDL → IP-003/IP-009 are `patent`) | M1/F | open — UI default is "All categories" and a refusal under a category filter says so (Day 18). Day 19: IP-003 is now `traditional_knowledge` (D-064); a category filter can still hide answers held in other categories |
 | R-013 | Port 5173 is held by another project's Vite server (hostelhub, running since 2026-11-18); Vite would move to 5174, which the API's CORS list does not allow | F | closed Day 17 — the app uses port 5180 (D-056) |
 | R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | closed Day 17 — API runs on 8001 (D-056); the process on 8000 is unrelated |
 | R-014 | Product-detail questions give weak answers: retrieval ignores the product, so passages for non-ASU licences (e.g. AYUSH-002 p.61, p.296) can be listed for a herbal product | M1 | open — do not demo product questions yet; the Day 21 classification flow should pick the product category before retrieval |
+| R-015 | False refusals because a chunk is labelled with the section it starts in (e.g. design piracy on IP-011 p.10 labelled "Section 21"; copyright s.31 labelled "Section 30A"). Some labels are wrong: AYUSH-001 p.24 text of section 27 is labelled "Section 26B" (heading split over lines) | M1 | open — fix in the chunker (detect split headings, cut chunks at headings), then re-run the A/B of D-067; Day 25 |
 | R-010 | A valid page ID does not guarantee the page supports the claim (Q16 cited a real retrieved page but applied it to the wrong drug category) | M1/M2 | open — only human/manual review catches this; Day 20 manual evaluation of ≥ 20 answers must check claim support, not just citation IDs |
 | R-011 | Retrieval misses remain the main cause of bad answers (Q06 false refusal, Q08 superseded rule cited, Q33 Article 17 missed, Q21 Form 27) | M1 | open — candidates: include doc title/section in the embedded text, add amending notifications when a principal rule is retrieved, k > 5 |
 | R-009 | TF-IDF scores barely separate answerable from unanswerable questions (answerable top-1 median 0.174, min 0.078; unanswerable median 0.103, max 0.160) | M1 | mitigated Day 10 — bge gate separates off-topic (≤0.616) from answerable (≥0.697) but NOT in-domain unanswerable ones (0.68–0.75) → the LLM prompt must refuse those; measure correct refusals end to end on Day 12 (NFR-3 ≥ 80%) |
@@ -172,6 +180,31 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 19 — 2026-11-29 — Corpus batch A: Indian IP, food, cosmetics, new drugs, advertising
+Done:
+- Added 8 documents (26 verified): DRG-001 New Drugs and Clinical Trials Rules 2019, COS-001 Cosmetics Rules 2020, IP-010 GI Act, IP-011 Designs Act, IP-012 Copyright Act, IP-013 PPV&FR Act, ADV-001 Drugs and Magic Remedies Act, FOOD-001 Ayurveda Aahara Regulations 2022 (D-063).
+- Seven new categories in SRS, API and UI (D-064). Chunker: superseded provisions and appendices left out, two new heading rules (D-065).
+- 27 new eval questions (Q41–Q67; Q52/Q53 became answerable); gate 0.63 (D-066).
+Numbers:
+- 3,937 chunks; ChromaDB check passed (top-5 identical to numpy on 67 questions). Encode 646 s.
+- Hybrid, no filters, 58 answerable: Hit@1 0.517 · Hit@3 0.759 · Hit@5 0.879 · R@5 0.622 · MRR 0.652. Original Q01–Q40 (33): Hit@5 0.788 → 0.818, Hit@3 0.758 → 0.727, MRR 0.631 → 0.606 (more documents compete). New Q52–Q65: Hit@5 1.000.
+- Live check: 20/20, median 1.5 s, filters and LLM-down OK; answerable refused Q04, Q21.
+- All 67 questions through the real LLM: 45/58 answerable answered (all citing a right document), 9/9 unanswerable refused.
+- 88 Python tests pass; ruff, frontend lint and build pass.
+Problems and fixes:
+- India Code was under maintenance / refuses automated downloads: the owner downloaded the files.
+- First "FOOD-001" file was a 2025 FSSAI licensing order, not the regulations; replaced.
+- ADV-001 download record pointed to claude.ai: verified by identical hash with a government copy.
+- IP-012 (marked "as on 15 June 2026") still says "Appellate Board" although Act 33 of 2021, s.10 replaced it: warning added to every answer citing it.
+- 13 answerable questions refused; 3 of them are answered without the section label, but that caused a wrong penalty answer (D-067, R-015).
+Not done:
+- Rules under the GI, design, copyright and plant-variety Acts (CR-7) are not in the corpus.
+- Human read of the new answers and page annotations.
+Next day first task:
+- Day 20: international instruments (INTL) with India's participation status from official sources; Gate G5.
+Who did what:
+- Owner: downloaded six documents. Claude Code: verification, code, tests, log; pushes approved by the owner.
 
 ### Day 18 — 2026-11-29 — Filters, separate jurisdictions, Gate G4
 Done:

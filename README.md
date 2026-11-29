@@ -95,9 +95,9 @@ Swagger UI: http://127.0.0.1:8001/docs · contract: `docs/SRS.md` §6 · tests: 
 
 ```bash
 curl http://127.0.0.1:8001/health
-# {"status":"ok","chunks":3061,"documents":18}
+# {"status":"ok","chunks":3937,"documents":26}
 
-curl http://127.0.0.1:8001/sources            # the 18 verified official documents
+curl http://127.0.0.1:8001/sources            # the verified official documents
 
 curl -X POST http://127.0.0.1:8001/ask -H "Content-Type: application/json" \
   -d '{"question":"How long is a trademark registration valid in India and can it be renewed?","jurisdiction":"IN"}'
