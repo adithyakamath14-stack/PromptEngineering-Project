@@ -26,6 +26,17 @@ export async function ask(request) {
   return { status: response.status, body: await readJson(response) }
 }
 
+/** POST /classify with the answers given so far; resolves like ask(). */
+export async function classify(answers) {
+  const response = await fetch(`${API_URL}/classify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ answers }),
+    signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS * 4),
+  })
+  return { status: response.status, body: await readJson(response) }
+}
+
 /** The /health body when the service is ready, otherwise null. */
 export async function getHealth() {
   try {

@@ -147,3 +147,32 @@ def test_missing_corpus_gives_503(monkeypatch):
         r = c.post("/ask", json={"question": "q"})
         assert r.status_code == 503 and r.json()["error"] == "corpus_unavailable"
     M.STATE.update(error=None)
+
+
+def test_classify_starts_with_the_first_question(client):
+    r = client.post("/classify", json={})
+    assert r.status_code == 200
+    assert r.json()["status"] == "need_more" and r.json()["next_question"]["id"] == "use"
+
+
+def test_classify_gives_a_cited_category(client, monkeypatch):
+    from tests.test_classify import VERIFIED
+    monkeypatch.setitem(M.STATE, "rules", VERIFIED)
+    r = client.post("/classify", json={"answers": {"use": "treat", "route": "no", "basis": "fraction"}})
+    body = r.json()
+    assert r.status_code == 200 and body["category"]["id"] == "phytopharmaceutical"
+    assert {(s["doc_id"], s["page"]) for s in body["statements"]} == {
+        (c["doc_id"], c["page"]) for c in body["citations"]}
+    assert body["disclaimer"]
+
+
+def test_classify_without_verified_sources_cannot_determine(client):
+    r = client.post("/classify", json={"answers": {"use": "treat", "route": "no", "basis": "fraction"}})
+    assert r.status_code == 200 and r.json()["status"] == "cannot_determine"
+
+
+@pytest.mark.parametrize("body", [{"answers": {"use": "sell"}}, {"answers": {"x": "y"}}, {"answers": []},
+                                  {"extra": 1}])
+def test_classify_rejects_bad_input(client, body):
+    r = client.post("/classify", json=body)
+    assert r.status_code == 400 and r.json()["error"] == "invalid_input"

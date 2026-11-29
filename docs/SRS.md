@@ -100,7 +100,8 @@ Backend: Python 3.10+ on Linux/Windows/macOS. Frontend: modern browser. LLM: Gem
 | FR-E3 | Manual answer evaluation sheet: correctness, citation accuracy, refusal correctness, latency on ≥20 answers. | Must |
 | FR-E4 | Extend the eval set with each corpus batch; add classification test cases and Hindi questions; report answer accuracy, citation correctness, safe abstention and multilingual quality. | Must |
 
-### 4.7 Formulation classification (FR-C) — planned, plan Day 21
+### 4.7 Formulation classification (FR-C) — built Day 21
+Fixed rules, no language model (`src/rag/classify.py`, contract in §6). Limits: no verified nutraceutical rules are in the corpus, so such products get "cannot determine" (FR-C4); so do health-only products that fit no verified definition. The rules have not yet been reviewed by a regulatory expert.
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-C1 | Guided flow that asks the minimum clarifying questions and places a product in one of: classical/generic ASU medicine; patent-or-proprietary medicine; new or non-classical drug; phytopharmaceutical; Ayurveda-Aahar / nutraceutical; cosmetic. | Must |
@@ -187,7 +188,26 @@ Response 200:
 ```
 Errors: `400` invalid input, `503` LLM unavailable (body still contains `citations` retrieved), `500` unexpected. Error body: `{"error": "code", "message": "..."}`.
 
-*Planned additions (finalise here before implementing):* `confidence` on the `/ask` response (FR-T2); `language` on the request (FR-M1); new `category` values (CR-9); `POST /classify` for the classification flow (FR-C).
+*Planned additions (finalise here before implementing):* `confidence` on the `/ask` response (FR-T2); `language` on the request (FR-M1).
+
+### POST /classify (Day 21, FR-C)
+Stateless: the client sends every answer given so far; the server returns the next question or the result. No language model is used.
+Request: `{"answers": {"use": "treat", "route": "no"}}` (question id → option id; `{}` starts the flow).
+Response 200:
+```json
+{
+  "status": "need_more | classified | cannot_determine",
+  "next_question": {"id": "basis", "text": "...", "help": "", "options": [{"id": "exact", "label": "..."}]},
+  "category": {"id": "phytopharmaceutical", "label": "..."},
+  "statements": [{"topic": "definition | requirements | ip | abs", "text": "...", "doc_id": "DRG-001", "page": 6}],
+  "citations": ["same objects as /ask, one per cited page"],
+  "notices": ["status notices of the cited documents"],
+  "reason": "why it cannot be determined, with where to turn",
+  "disclaimer": "string"
+}
+```
+`next_question` is null unless `need_more`; `category` is null unless `classified`. Category ids: `classical_asu`, `patent_proprietary`, `new_drug`, `phytopharmaceutical`, `ayurveda_aahara`, `cosmetic`. Errors: `400` unknown question or option id, `503` corpus unavailable.
+Each statement is tied to a verbatim quote on the cited page; a statement whose quote is not found in the index is `to_verify` and is not returned, and a category without a verified definition is not given.
 ### GET /health → `{"status":"ok","chunks":1234,"documents":14}`
 ### GET /sources → list of registry rows with `status=verified`.
 

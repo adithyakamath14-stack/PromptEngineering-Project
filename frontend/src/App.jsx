@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import ChatWindow from './components/ChatWindow.jsx'
+import ClassifyPanel from './components/ClassifyPanel.jsx'
 import Disclaimer from './components/Disclaimer.jsx'
 import FilterBar from './components/FilterBar.jsx'
 import QuestionInput from './components/QuestionInput.jsx'
@@ -12,12 +13,19 @@ import { EXAMPLES } from './lib/examples.js'
 import { buildRequests, describeFilters, validateFilters } from './lib/request.js'
 
 // Questions go to /ask with the chosen filters; "Both" asks India and International separately.
+const MODES = [
+  { value: 'ask', label: 'Ask a question' },
+  { value: 'classify', label: 'Classify a product' },
+]
 const NO_FILTERS = { jurisdiction: 'ALL', category: '', productName: '', productType: '', ingredients: '' }
 const NETWORK_ERROR = 'Could not reach the server. Check that it is running and try again.'
 const TIMEOUT_ERROR = 'The answer is taking too long. Please try again.'
 const ANNOUNCE = { loading: 'Searching official documents', done: 'Reply received', error: 'No answer received' }
 
 export default function App() {
+  const [mode, setMode] = useState('ask')
+  const [visitedClassify, setVisitedClassify] = useState(false) // load the wizard only when first opened
+  if (mode === 'classify' && !visitedClassify) setVisitedClassify(true)
   const [filters, setFilters] = useState(NO_FILTERS)
   const [exchanges, dispatch] = useReducer(chatReducer, [])
   const [draft, setDraft] = useState('')
@@ -87,12 +95,12 @@ export default function App() {
 
   // Move focus into the panel when a citation is opened; Escape closes it.
   useEffect(() => {
-    if (!selected) return undefined
+    if (!selected || mode !== 'ask') return undefined
     panelHeading.current?.focus({ preventScroll: true })
     const onKey = (event) => event.key === 'Escape' && close()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [selected, close])
+  }, [selected, close, mode])
 
   const citation =
     selected &&
@@ -102,14 +110,30 @@ export default function App() {
       ?.body?.citations.find((c) => citationKey(c.doc_id, c.page) === selected.key)
 
   return (
-    <div className={citation ? 'app app-sheet-open' : 'app'}>
+    <div className={citation && mode === 'ask' ? 'app app-sheet-open' : 'app'}>
       <header className="app-header">
         <h1>IP-SAKTI Sahayak</h1>
         <p>Ayurveda licensing, patents, trade marks and biodiversity rules, answered from official documents.</p>
       </header>
       <Disclaimer />
-      <FilterBar filters={filters} onChange={setFilters} />
+      <fieldset className="segmented mode-switch">
+        <legend className="visually-hidden">What do you want to do?</legend>
+        <div>
+          {MODES.map((m) => (
+            <label key={m.value}>
+              <input type="radio" name="mode" value={m.value} checked={mode === m.value} onChange={() => setMode(m.value)} />
+              <span>{m.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <ServiceStatus />
+      {/* Both views stay mounted, so switching keeps the conversation and the wizard answers. */}
+      <div hidden={mode !== 'classify'}>
+        {mode === 'classify' || visitedClassify ? <ClassifyPanel active={mode === 'classify'} /> : null}
+      </div>
+      <div className="ask-view" hidden={mode !== 'ask'}>
+      <FilterBar filters={filters} onChange={setFilters} />
       <p className="filter-note">Filters apply to your next question.</p>
       <main className="layout">
         <div className="conversation">
@@ -136,6 +160,7 @@ export default function App() {
         </div>
         <SourcePanel citation={citation} onClose={close} headingRef={panelHeading} />
       </main>
+      </div>
       <p className="visually-hidden" role="status">
         {ANNOUNCE[exchangePhase(exchanges.at(-1))] ?? ''}
       </p>

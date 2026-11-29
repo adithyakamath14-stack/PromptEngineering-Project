@@ -1,4 +1,4 @@
-"""FastAPI backend — SRS section 6 (v1.1): POST /ask, GET /health, GET /sources.
+"""FastAPI backend — SRS section 6: POST /ask, POST /classify, GET /health, GET /sources.
 
 Run from the project root:
     uvicorn backend.app.main:app --port 8001          # start-up warms the models (about 15-60 s on CPU)
@@ -28,12 +28,15 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from backend.app.schemas import (
     AskRequest,
     AskResponse,
+    ClassifyRequest,
+    ClassifyResponse,
     ErrorResponse,
     Health,
     LLMUnavailableResponse,
     Source,
 )
 from src.ingestion.registry import ROOT, load_registry
+from src.rag import classify as classification
 from src.rag import pipeline
 from src.rag.prompt import DISCLAIMER
 from src.retrieval.corpus import load_chunks
@@ -47,7 +50,7 @@ try:
 except ImportError:
     pass
 
-STATE: dict = {"chunks": [], "sources": [], "error": None, "warmup": None}
+STATE: dict = {"chunks": [], "sources": [], "rules": {}, "error": None, "warmup": None}
 SOURCE_FIELDS = ("doc_id", "title", "authority", "jurisdiction", "category", "doc_type", "date", "official_url",
                  "notes")
 
@@ -94,6 +97,9 @@ async def lifespan(app: FastAPI):
         STATE["chunks"] = load_chunks()
         STATE["sources"] = [{k: (r.get(k) or "").strip() for k in SOURCE_FIELDS}
                             for r in load_registry(verified_only=True)]
+        STATE["rules"] = classification.verify_rules(STATE["chunks"])
+        if unverified := sorted(set(classification.R) - set(STATE["rules"])):
+            log.warning("classification rules to_verify (not shown to users): %s", ", ".join(unverified))
     except (FileNotFoundError, ValueError) as e:      # API still starts so /health can explain the problem
         STATE["error"] = str(e)
     if not STATE["error"] and os.environ.get("WARMUP", "1") != "0":
@@ -161,6 +167,18 @@ def health():
 def sources():
     """Registry rows with status=verified (title, authority, jurisdiction, category, date, official URL)."""
     return STATE["sources"]
+
+
+@app.post("/classify", response_model=ClassifyResponse,
+          responses={400: {"model": ErrorResponse}, 503: {"model": ErrorResponse}})
+def classify(req: ClassifyRequest):
+    """FR-C: the next clarifying question, or the product category with cited statements. No LLM."""
+    if STATE["error"]:
+        return error(503, "corpus_unavailable", STATE["error"])
+    try:
+        return classification.classify(req.answers, STATE["rules"])
+    except ValueError as e:
+        return error(400, "invalid_input", str(e))
 
 
 @app.post("/ask", response_model=AskResponse,

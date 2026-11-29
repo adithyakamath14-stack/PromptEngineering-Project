@@ -108,7 +108,16 @@ curl -X POST http://127.0.0.1:8001/ask -H "Content-Type: application/json" \
 curl -X POST http://127.0.0.1:8001/ask -H "Content-Type: application/json" -d '{"question":""}'
 # 400 {"error":"invalid_input","message":"question: String should have at least 1 character"}
 ```
-Optional request fields: `category` (`ayush_regulatory|patent|trademark|biodiversity_abs|traditional_knowledge`),
+Product classification (no language model; send the answers so far, get the next question or the result):
+```bash
+curl -X POST http://127.0.0.1:8001/classify -H "Content-Type: application/json" \
+  -d '{"answers":{"use":"treat","route":"no","basis":"fraction"}}'
+# {"status":"classified","category":{"id":"phytopharmaceutical",...},"statements":[...],"citations":[...]}
+python -m src.rag.classify --check     # every rule's quote must be found on its cited page
+```
+Rules live in `src/rag/classify.py`; 20 test products in `data/eval/classification_cases.json`.
+
+Optional request fields of `/ask`: `category` (the codes in `docs/SRS.md` CR-4),
 `product` (`{"name","type","ingredients":[...]}`), `mode` (`hybrid|embedding|tfidf`), `top_k` (1–10).
 Errors: 400 invalid input · 503 `llm_unavailable` (body still lists the retrieved passages) · 500 unexpected.
 Repeated questions are served from an in-memory cache. On Windows PowerShell use `curl.exe` and escape quotes, or use Swagger.

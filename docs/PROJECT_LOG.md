@@ -5,7 +5,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 20 of 26 done (**G5 passed**; human reads pending) · calendar day 8 of 21 (2026-11-29) |
+| Current day | Plan Day 21 of 26 done (classification flow; expert review of its rules pending) · calendar day 8 of 21 (2026-11-29) |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 1.48 s over 20 live requests |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 4,443 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate **0.63**, D-066) |
@@ -17,8 +17,8 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | TF-IDF R@5 | 0.505 exact page (0.732 Hit@5 page±1) · Hit@5 0.704 · MRR 0.493 — 71 answerable questions, no filters (Day 20) |
 | Embedding R@5 | bge-small 0.561 · **hybrid TF-IDF+bge (default): R@5 0.650 · Hit@5 0.859 · Hit@3 0.732 · MRR 0.652** → `data/eval/results_compare.json` (before Day 20, 58 questions: Hit@5 0.879, MRR 0.652) |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
-| Backend | FastAPI per SRS §6: `POST /ask`, `GET /health`, `GET /sources`, Swagger `/docs`; 400/503/500 error JSON, CORS, answer cache, warm-up 13–14 s; 23 API tests; 79 tests in total |
-| Frontend | Day 17: connected to the real API (`src/api.js`, port 5180 → API 8001); service status banner; real answers, citations, refusal and 500/400/503 handling checked in the browser. Day 18: jurisdiction, category and product filters applied; "Both" shows separate India and International answers |
+| Backend | FastAPI per SRS §6: `POST /ask`, `POST /classify`, `GET /health`, `GET /sources`; 400/503/500 error JSON, CORS, answer cache; 114 Python tests in total |
+| Frontend | Two views: "Ask a question" (filters, separate India/International answers, citations) and "Classify a product" (Day 21 wizard); checked in a headless browser against the real API |
 
 ## Stack and configuration (what we are using)
 | Component | Choice | Notes |
@@ -89,6 +89,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-069 | Day 20 | Prompt rule 3: another country's rules may be answered only from that jurisdiction's official document in the context (was: always refuse EU/US) | The corpus now holds EU and US documents; Q36 became answerable |
 | D-070 | Day 20 | Embedding build reuses the vectors of unchanged chunk texts (`--full` re-encodes all) | A corpus addition took 57 s to encode instead of ~12 min |
 | D-071 | Day 20 | Chunker: "Article N" headings for treaties and directives, annex labels, two-page-per-sheet extraction for the Nagoya booklet, contents/cover pages skipped | Correct section labels on international documents; earlier chunks unchanged (checked: 0 differences) |
+| D-072 | Day 21 | Classification uses fixed rules, not the LLM. Each statement = our sentence + doc_id + page + verbatim quote; a quote not found in the index makes the statement `to_verify` and it is not shown; a category without a verified definition is not given | FR-C3: criteria only from verified documents; testable and repeatable |
+| D-073 | Day 21 | Outcomes are "cannot determine" for: unknown use, route or basis; non-Aahara food (no nutraceutical rules); injectable book formulation; health-only product that is a plant fraction, has an unlisted ingredient or is injected | The definitions found are about disease or about specific food/cosmetic kinds (FR-C4) |
+| D-074 | Day 21 | `POST /classify` is stateless (all answers sent each time); the source panel passage starts at the supporting quote | Simple back/restart; the user sees the sentence that supports the statement |
 | D-056 | Day 17 | The app uses its own ports: API **8001**, web **5180** (`strictPort`); API URL from `VITE_API_URL`; CORS default `FRONTEND_ORIGINS` = localhost/127.0.0.1:5180. Resolves R-012, R-013 | 8000 and 5173 are held by other processes on the dev machine |
 | D-057 | Day 17 | Unexpected-error handling moved into a middleware inside CORS | An app-level `Exception` handler runs outside CORS: the browser showed a 500 as a network failure (test added first, failed, then fixed) |
 | D-058 | Day 17 | Browser client: 100 s timeout on `/ask`; a 200 without the expected fields is treated as an error; `/health` polled until ready | Backend worst case is about 80 s of LLM retries; another program could answer on the address |
@@ -146,6 +149,7 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 19 | Real answers, all 67 questions | | 45/58 answerable answered, 9/9 unanswerable refused | D-067 |
 | 20 | Hit@1 / Hit@3 / Hit@5 / R@5 / MRR (exact) | 0.338 / 0.577 / 0.704 / 0.505 / 0.493 | bge 0.563/0.704/0.775/0.561/0.646 · **hybrid 0.521/0.732/0.859/0.650/0.652** | 71 answerable, 4,443 chunks |
 | 20 | Real answers, all 81 questions | | 59/71 answerable answered (all with a right document), 10/10 unanswerable refused | |
+| 21 | Classification test products | | 20/20 expected outcome (14 categories, 6 "cannot determine") | fixed rules, no LLM |
 | 12 | Correct refusals | | 5/5 out-of-scope/trap refused; 1 false refusal (Q06) | answerable fully correct 6/10 → 7/10 after fix |
 
 ## Open issues / risks
@@ -161,7 +165,8 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-008 | Category filter can hide the answer: question category ≠ category of the answering doc (Q10 TKDL → IP-003/IP-009 are `patent`) | M1/F | open — UI default is "All categories" and a refusal under a category filter says so (Day 18). Day 19: IP-003 is now `traditional_knowledge` (D-064); a category filter can still hide answers held in other categories |
 | R-013 | Port 5173 is held by another project's Vite server (hostelhub, running since 2026-11-18); Vite would move to 5174, which the API's CORS list does not allow | F | closed Day 17 — the app uses port 5180 (D-056) |
 | R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | closed Day 17 — API runs on 8001 (D-056); the process on 8000 is unrelated |
-| R-014 | Product-detail questions give weak answers: retrieval ignores the product, so passages for non-ASU licences (e.g. AYUSH-002 p.61, p.296) can be listed for a herbal product | M1 | open — do not demo product questions yet; the Day 21 classification flow should pick the product category before retrieval |
+| R-014 | Product-detail questions give weak answers: retrieval ignores the product, so passages for non-ASU licences (e.g. AYUSH-002 p.61, p.296) can be listed for a herbal product | M1 | open — the Day 21 wizard classifies products with fixed rules; free-text product questions to `/ask` are unchanged, so demo products through the wizard |
+| R-016 | Classification rules and question wording are our reading of the quoted provisions; no regulatory expert has reviewed them. AYUSH-002 (Rule 158B, Forms 24D/25D) is an older consolidated text | M1/M2 | open — have a teammate or mentor check every rule in `src/rag/classify.py` against the cited page before the demo |
 | R-015 | False refusals because a chunk is labelled with the section it starts in (e.g. design piracy on IP-011 p.10 labelled "Section 21"; copyright s.31 labelled "Section 30A"). Some labels are wrong: AYUSH-001 p.24 text of section 27 is labelled "Section 26B" (heading split over lines) | M1 | open — fix in the chunker (detect split headings, cut chunks at headings), then re-run the A/B of D-067; Day 25 |
 | R-010 | A valid page ID does not guarantee the page supports the claim (Q16 cited a real retrieved page but applied it to the wrong drug category) | M1/M2 | open — only human/manual review catches this; Day 20 manual evaluation of ≥ 20 answers must check claim support, not just citation IDs |
 | R-011 | Retrieval misses remain the main cause of bad answers (Q06 false refusal, Q08 superseded rule cited, Q33 Article 17 missed, Q21 Form 27) | M1 | open — candidates: include doc title/section in the embedded text, add amending notifications when a principal rule is retrieved, k > 5 |
@@ -186,6 +191,25 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 21 — 2026-11-29 — Formulation classification flow
+Done:
+- `src/rag/classify.py`: question tree (use → route → basis → …), 6 categories, 40 rules, each with page and quote; 40/40 verified against the index (D-072, D-073).
+- `POST /classify` (SRS §6 written first), wizard view in the UI with cited result, status notes, source panel, back and restart (D-074).
+- 20 test products (`data/eval/classification_cases.json`); tests for every path, unverified rules, API input.
+Numbers:
+- 20/20 products give the expected cited category (14) or "cannot determine" (6), in the Python tests and in the browser against the real API.
+- 114 Python tests; ruff, frontend lint and build pass. Browser: validation, citations on every statement, source panel and focus, back, view switching keeps state, 375 px without overflow, no console errors, server-down message.
+- Live check of `/ask` after the change: passed, 20/20, median 1.46 s; refused answerable Q04, Q14, Q21 as on Day 20. Classification itself makes no LLM call.
+Problems and fixes:
+- Source panel showed the start of the chunk, not the supporting sentence: passage now starts at the quote.
+- A health-only product with an unlisted ingredient came out as "new drug": now "cannot determine".
+Not done:
+- Expert review of the rules (R-016). Nutraceutical rules. Escalation contact (Day 22).
+Next day first task:
+- Day 22: confidence indicator, escalation path, ABS checklist, TKDL / registry pointers (Gate G6).
+Who did what:
+- Claude Code: rules, code, tests, log; pushes approved by the owner.
 
 ### Day 20 — 2026-11-29 — Corpus batch B: international instruments, Gate G5
 Done:

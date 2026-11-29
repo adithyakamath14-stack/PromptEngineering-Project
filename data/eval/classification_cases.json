@@ -1,0 +1,22 @@
+[
+  {"case": "C01", "product": "Chyawanprash made exactly to a book formula, sold for health", "answers": {"use": "health", "route": "no", "basis": "exact", "change": "as_text"}, "expected": "classical_asu"},
+  {"case": "C02", "product": "Book formula churna turned into tablets", "answers": {"use": "treat", "route": "no", "basis": "exact", "change": "new_form"}, "expected": "classical_asu"},
+  {"case": "C03", "product": "Book formula promoted for a new indication", "answers": {"use": "treat", "route": "no", "basis": "exact", "change": "new_use"}, "expected": "classical_asu"},
+  {"case": "C04", "product": "New combination of herbs that all appear in book formulae, for joint pain", "answers": {"use": "treat", "route": "no", "basis": "ingredients", "schedule_e1": "no"}, "expected": "patent_proprietary"},
+  {"case": "C05", "product": "New combination containing a Schedule E(1) ingredient", "answers": {"use": "treat", "route": "no", "basis": "ingredients", "schedule_e1": "yes"}, "expected": "patent_proprietary"},
+  {"case": "C06", "product": "Immunity tonic from listed ingredients", "answers": {"use": "health", "route": "no", "basis": "ingredients", "schedule_e1": "no"}, "expected": "patent_proprietary"},
+  {"case": "C07", "product": "Aqueous ashwagandha extract capsules", "answers": {"use": "health", "route": "no", "basis": "extract"}, "expected": "patent_proprietary"},
+  {"case": "C08", "product": "Standardised fraction with four measured compounds", "answers": {"use": "treat", "route": "no", "basis": "fraction"}, "expected": "phytopharmaceutical"},
+  {"case": "C09", "product": "Herbal tablet with a plant not in the books", "answers": {"use": "treat", "route": "no", "basis": "other"}, "expected": "new_drug"},
+  {"case": "C10", "product": "Injectable plant preparation", "answers": {"use": "treat", "route": "yes", "basis": "fraction"}, "expected": "new_drug"},
+  {"case": "C11", "product": "Pathya porridge prepared as in Schedule A books", "answers": {"use": "food", "food_basis": "yes", "food_excluded": "no"}, "expected": "ayurveda_aahara"},
+  {"case": "C12", "product": "Food containing bhasma", "answers": {"use": "food", "food_basis": "yes", "food_excluded": "yes"}, "expected": null},
+  {"case": "C13", "product": "Modern protein nutraceutical", "answers": {"use": "food", "food_basis": "no"}, "expected": null},
+  {"case": "C14", "product": "Hair oil from First Schedule ingredients", "answers": {"use": "beauty", "cos_basis": "yes"}, "expected": "patent_proprietary"},
+  {"case": "C15", "product": "Aloe face cream with synthetic base", "answers": {"use": "beauty", "cos_basis": "no"}, "expected": "cosmetic"},
+  {"case": "C16", "product": "User does not know what the formula is based on", "answers": {"use": "treat", "route": "no", "basis": "unsure"}, "expected": null},
+  {"case": "C17", "product": "Injectable form of a book formulation", "answers": {"use": "treat", "route": "yes", "basis": "exact"}, "expected": null},
+  {"case": "C18", "product": "Intended use unknown", "answers": {"use": "unsure"}, "expected": null},
+  {"case": "C19", "product": "Wellness capsule with a plant not in the books", "answers": {"use": "health", "route": "no", "basis": "other"}, "expected": null},
+  {"case": "C20", "product": "Standardised fraction sold only for general wellness", "answers": {"use": "health", "route": "no", "basis": "fraction"}, "expected": null}
+]

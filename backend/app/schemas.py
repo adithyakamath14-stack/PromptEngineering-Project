@@ -60,6 +60,42 @@ class AskResponse(BaseModel):
     mode: Mode
 
 
+class ClassifyRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", json_schema_extra={"examples": [
+        {"answers": {"use": "treat", "route": "no", "basis": "fraction"}}]})
+    answers: dict[str, str] = Field(default_factory=dict, max_length=20)
+
+
+class Option(BaseModel):
+    id: str
+    label: str
+
+
+class Question(BaseModel):
+    id: str
+    text: str
+    help: str
+    options: list[Option]
+
+
+class Statement(BaseModel):
+    topic: Literal["definition", "requirements", "ip", "abs"]
+    text: str
+    doc_id: str
+    page: int
+
+
+class ClassifyResponse(BaseModel):
+    status: Literal["need_more", "classified", "cannot_determine"]
+    next_question: Question | None
+    category: Option | None
+    statements: list[Statement]
+    citations: list[Citation]
+    notices: list[str]
+    reason: str
+    disclaimer: str
+
+
 class ErrorResponse(BaseModel):
     error: str
     message: str
