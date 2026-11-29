@@ -1,4 +1,4 @@
-"""FastAPI backend — SRS section 6: POST /ask, POST /classify, GET /health, GET /sources.
+"""FastAPI backend — SRS section 6: POST /ask, /classify, /abs; GET /health, /sources.
 
 Run from the project root:
     uvicorn backend.app.main:app --port 8001          # start-up warms the models (about 15-60 s on CPU)
@@ -29,15 +29,15 @@ from backend.app.schemas import (
     AskRequest,
     AskResponse,
     ClassifyRequest,
-    ClassifyResponse,
     ErrorResponse,
+    GuidedResponse,
     Health,
     LLMUnavailableResponse,
     Source,
 )
 from src.ingestion.registry import ROOT, load_registry
+from src.rag import abs_helper, pipeline, rules, trust
 from src.rag import classify as classification
-from src.rag import pipeline
 from src.rag.prompt import DISCLAIMER
 from src.retrieval.corpus import load_chunks
 
@@ -50,7 +50,7 @@ try:
 except ImportError:
     pass
 
-STATE: dict = {"chunks": [], "sources": [], "rules": {}, "error": None, "warmup": None}
+STATE: dict = {"chunks": [], "sources": [], "rules": {}, "abs_rules": {}, "error": None, "warmup": None}
 SOURCE_FIELDS = ("doc_id", "title", "authority", "jurisdiction", "category", "doc_type", "date", "official_url",
                  "notes")
 
@@ -98,8 +98,11 @@ async def lifespan(app: FastAPI):
         STATE["sources"] = [{k: (r.get(k) or "").strip() for k in SOURCE_FIELDS}
                             for r in load_registry(verified_only=True)]
         STATE["rules"] = classification.verify_rules(STATE["chunks"])
-        if unverified := sorted(set(classification.R) - set(STATE["rules"])):
-            log.warning("classification rules to_verify (not shown to users): %s", ", ".join(unverified))
+        STATE["abs_rules"] = rules.verify_rules(STATE["chunks"], abs_helper.R)
+        unverified = sorted((set(classification.R) - set(STATE["rules"]))
+                            | (set(abs_helper.R) - set(STATE["abs_rules"])))
+        if unverified:
+            log.warning("guided-flow rules to_verify (not shown to users): %s", ", ".join(unverified))
     except (FileNotFoundError, ValueError) as e:      # API still starts so /health can explain the problem
         STATE["error"] = str(e)
     if not STATE["error"] and os.environ.get("WARMUP", "1") != "0":
@@ -169,7 +172,7 @@ def sources():
     return STATE["sources"]
 
 
-@app.post("/classify", response_model=ClassifyResponse,
+@app.post("/classify", response_model=GuidedResponse,
           responses={400: {"model": ErrorResponse}, 503: {"model": ErrorResponse}})
 def classify(req: ClassifyRequest):
     """FR-C: the next clarifying question, or the product category with cited statements. No LLM."""
@@ -177,6 +180,18 @@ def classify(req: ClassifyRequest):
         return error(503, "corpus_unavailable", STATE["error"])
     try:
         return classification.classify(req.answers, STATE["rules"])
+    except ValueError as e:
+        return error(400, "invalid_input", str(e))
+
+
+@app.post("/abs", response_model=GuidedResponse,
+          responses={400: {"model": ErrorResponse}, 503: {"model": ErrorResponse}})
+def benefit_sharing(req: ClassifyRequest):
+    """FR-H1: the next question, or a cited access-and-benefit-sharing checklist. No LLM."""
+    if STATE["error"]:
+        return error(503, "corpus_unavailable", STATE["error"])
+    try:
+        return abs_helper.checklist(req.answers, STATE["abs_rules"])
     except ValueError as e:
         return error(400, "invalid_input", str(e))
 
@@ -203,10 +218,13 @@ def ask(req: AskRequest):
         return error(400, "invalid_input", str(e))
     if out.get("error"):
         log.warning("ask llm_unavailable: %s", out.get("detail", "")[:200])
-        return error(503, out["error"], out["message"], citations=out["citations"], disclaimer=DISCLAIMER)
+        return error(503, out["error"], out["message"], citations=out["citations"], disclaimer=DISCLAIMER,
+                     escalation=out.get("escalation") or trust.escalation("unavailable"),
+                     pointers=out.get("pointers", []))
     body = AskResponse(answer=out["answer"], sufficient_evidence=out["sufficient_evidence"],
                        citations=out["citations"], disclaimer=out["disclaimer"], latency_ms=out["latency_ms"],
-                       mode=out["mode"]).model_dump()
+                       mode=out["mode"], confidence=out.get("confidence"), escalation=out.get("escalation"),
+                       pointers=out.get("pointers", [])).model_dump()
     CACHE.put(key, body)
     log.info("ask mode=%s sufficient=%s citations=%d latency=%dms", out["mode"], out["sufficient_evidence"],
              len(out["citations"]), out["latency_ms"])

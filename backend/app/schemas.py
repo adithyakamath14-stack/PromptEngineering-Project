@@ -51,6 +51,25 @@ class Citation(BaseModel):
     score: float | None = None
 
 
+class Link(BaseModel):
+    link_id: str
+    title: str
+    authority: str
+    url: str
+    note: str
+
+
+class Confidence(BaseModel):
+    level: Literal["high", "medium", "low"]
+    reason: str
+    note: str
+
+
+class Escalation(BaseModel):
+    message: str
+    links: list[Link]
+
+
 class AskResponse(BaseModel):
     answer: str
     sufficient_evidence: bool
@@ -58,6 +77,9 @@ class AskResponse(BaseModel):
     disclaimer: str
     latency_ms: int
     mode: Mode
+    confidence: Confidence | None = None
+    escalation: Escalation | None = None
+    pointers: list[Link] = []
 
 
 class ClassifyRequest(BaseModel):
@@ -79,14 +101,15 @@ class Question(BaseModel):
 
 
 class Statement(BaseModel):
-    topic: Literal["definition", "requirements", "ip", "abs"]
+    topic: Literal["definition", "requirements", "ip", "abs", "duty", "form", "benefit"]
     text: str
     doc_id: str
     page: int
 
 
-class ClassifyResponse(BaseModel):
-    status: Literal["need_more", "classified", "cannot_determine"]
+class GuidedResponse(BaseModel):
+    """Reply of /classify and /abs."""
+    status: Literal["need_more", "classified", "checklist", "cannot_determine"]
     next_question: Question | None
     category: Option | None
     statements: list[Statement]
@@ -94,6 +117,8 @@ class ClassifyResponse(BaseModel):
     notices: list[str]
     reason: str
     disclaimer: str
+    escalation: "Escalation | None" = None
+    pointers: "list[Link]" = []
 
 
 class ErrorResponse(BaseModel):
@@ -105,6 +130,8 @@ class LLMUnavailableResponse(ErrorResponse):
     """503: the answer could not be generated, but the retrieved passages are still returned (SRS section 6)."""
     citations: list[Citation]
     disclaimer: str
+    escalation: Escalation | None = None
+    pointers: list[Link] = []
 
 
 class Health(BaseModel):

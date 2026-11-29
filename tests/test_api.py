@@ -59,7 +59,8 @@ def test_ask_ok_matches_srs_shape(client):
                                   "product": {"name": "Herbal X", "ingredients": ["Ashwagandha"]}})
     assert r.status_code == 200
     body = r.json()
-    assert set(body) == {"answer", "sufficient_evidence", "citations", "disclaimer", "latency_ms", "mode"}
+    assert set(body) == {"answer", "sufficient_evidence", "citations", "disclaimer", "latency_ms", "mode",
+                         "confidence", "escalation", "pointers"}
     assert body["mode"] == "hybrid" and body["citations"][0]["page"] == 9
     assert client.calls[0] == {"question": "Do I need NBA approval?", "mode": "hybrid", "k": 5,
                                "jurisdiction": "IN", "category": None,
@@ -176,3 +177,19 @@ def test_classify_without_verified_sources_cannot_determine(client):
 def test_classify_rejects_bad_input(client, body):
     r = client.post("/classify", json=body)
     assert r.status_code == 400 and r.json()["error"] == "invalid_input"
+
+
+def test_abs_starts_with_the_first_question_and_rejects_bad_input(client):
+    r = client.post("/abs", json={})
+    assert r.status_code == 200 and r.json()["next_question"]["id"] == "who"
+    assert client.post("/abs", json={"answers": {"who": "alien"}}).status_code == 400
+
+
+def test_abs_gives_a_cited_checklist(client, monkeypatch):
+    from tests.test_abs import VERIFIED as ABS_VERIFIED
+    monkeypatch.setitem(M.STATE, "abs_rules", ABS_VERIFIED)
+    r = client.post("/abs", json={"answers": {"who": "foreign", "purpose": "commercial"}})
+    body = r.json()
+    assert r.status_code == 200 and body["status"] == "checklist" and body["category"] is None
+    assert {(s["doc_id"], s["page"]) for s in body["statements"]} == {
+        (c["doc_id"], c["page"]) for c in body["citations"]}

@@ -147,10 +147,25 @@ textarea[aria-invalid='true'] { border-color: #b3261e; }
 .classify-result section { display: grid; gap: 6px; }
 .classify-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* trust and helpers (Day 22) */
+.mode-switch div { flex-wrap: wrap; }
+.confidence { font-size: 0.875rem; border-top: 1px solid var(--line); padding-top: 8px; }
+.level { display: inline-block; font-weight: 700; padding: 0 8px; border-radius: 999px; border: 1px solid currentColor; }
+.level-high { color: var(--accent); }
+.level-medium { color: #7a5200; }
+.level-low { color: #b3261e; }
+.escalation { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: 10px 12px; display: grid; gap: 6px; }
+.pointers { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
+.escalation h3, .pointers h3 { font-size: 0.875rem; }
+.link-list { font-size: 0.875rem; display: grid; gap: 4px; }
+.link-list .muted { font-size: 0.8125rem; }
+
 @media (max-width: 860px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .source-panel { position: fixed; z-index: 10; inset: auto 0 0 0; max-height: 70vh; border-radius: 16px 16px 0 0; box-shadow: 0 -8px 24px rgb(0 0 0 / 18%); }
   .source-panel-empty { display: none; }
   .app-sheet-open { padding-bottom: 72vh; }
   .bubble-question { max-width: 100%; }
+  .mode-switch div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mode-switch span { justify-content: center; text-align: center; padding: 4px 6px; font-size: 0.875rem; line-height: 1.25; min-height: 48px; }
 }

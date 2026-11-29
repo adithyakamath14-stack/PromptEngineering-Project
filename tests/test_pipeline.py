@@ -137,3 +137,13 @@ def test_status_note_added_when_a_noted_document_is_cited(fake, monkeypatch):
 def test_registry_carries_the_wipo_treaty_notice():
     from src.ingestion.registry import document_notices
     assert "not yet in force" in document_notices()["WIPO-001"]
+
+
+def test_answer_carries_confidence_and_refusal_carries_escalation(fake):
+    fake["replies"] = ["Approval is needed [BD-001 p.9]."]
+    out = P.answer("Do I need approval?")
+    assert out["confidence"]["level"] == "low"          # the fake passages carry no search ranks
+    assert out["escalation"]["links"] and out["pointers"] == []
+    fake["sufficient"] = False
+    refused = P.answer("Unrelated question")
+    assert refused["confidence"] is None and refused["escalation"]["links"]

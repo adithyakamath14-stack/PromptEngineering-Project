@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import ChatWindow from './components/ChatWindow.jsx'
-import ClassifyPanel from './components/ClassifyPanel.jsx'
 import Disclaimer from './components/Disclaimer.jsx'
 import FilterBar from './components/FilterBar.jsx'
+import GuidedPanel from './components/GuidedPanel.jsx'
 import QuestionInput from './components/QuestionInput.jsx'
 import ServiceStatus from './components/ServiceStatus.jsx'
 import SourcePanel from './components/SourcePanel.jsx'
@@ -10,13 +10,11 @@ import { ask } from './api.js'
 import { citationKey } from './lib/answer.js'
 import { chatReducer, classifyResponse, exchangePhase, validateQuestion } from './lib/chat.js'
 import { EXAMPLES } from './lib/examples.js'
+import { FLOWS } from './lib/guided.js'
 import { buildRequests, describeFilters, validateFilters } from './lib/request.js'
 
 // Questions go to /ask with the chosen filters; "Both" asks India and International separately.
-const MODES = [
-  { value: 'ask', label: 'Ask a question' },
-  { value: 'classify', label: 'Classify a product' },
-]
+const MODES = [{ value: 'ask', label: 'Ask a question' }, ...FLOWS.map((f) => ({ value: f.path, label: f.label }))]
 const NO_FILTERS = { jurisdiction: 'ALL', category: '', productName: '', productType: '', ingredients: '' }
 const NETWORK_ERROR = 'Could not reach the server. Check that it is running and try again.'
 const TIMEOUT_ERROR = 'The answer is taking too long. Please try again.'
@@ -24,8 +22,8 @@ const ANNOUNCE = { loading: 'Searching official documents', done: 'Reply receive
 
 export default function App() {
   const [mode, setMode] = useState('ask')
-  const [visitedClassify, setVisitedClassify] = useState(false) // load the wizard only when first opened
-  if (mode === 'classify' && !visitedClassify) setVisitedClassify(true)
+  const [visited, setVisited] = useState([]) // a guided flow is loaded when it is first opened
+  if (mode !== 'ask' && !visited.includes(mode)) setVisited([...visited, mode])
   const [filters, setFilters] = useState(NO_FILTERS)
   const [exchanges, dispatch] = useReducer(chatReducer, [])
   const [draft, setDraft] = useState('')
@@ -128,10 +126,12 @@ export default function App() {
         </div>
       </fieldset>
       <ServiceStatus />
-      {/* Both views stay mounted, so switching keeps the conversation and the wizard answers. */}
-      <div hidden={mode !== 'classify'}>
-        {mode === 'classify' || visitedClassify ? <ClassifyPanel active={mode === 'classify'} /> : null}
-      </div>
+      {/* Views stay mounted, so switching keeps the conversation and the answers given in each flow. */}
+      {FLOWS.filter((f) => visited.includes(f.path)).map((flow) => (
+        <div key={flow.path} hidden={mode !== flow.path}>
+          <GuidedPanel flow={flow} active={mode === flow.path} />
+        </div>
+      ))}
       <div className="ask-view" hidden={mode !== 'ask'}>
       <FilterBar filters={filters} onChange={setFilters} />
       <p className="filter-note">Filters apply to your next question.</p>

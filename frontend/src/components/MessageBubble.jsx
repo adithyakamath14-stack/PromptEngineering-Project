@@ -2,6 +2,7 @@ import { citationKey } from '../lib/answer.js'
 import { dateText, jurisdictionName } from '../lib/labels.js'
 import AnswerText from './AnswerText.jsx'
 import CitationChip from './CitationChip.jsx'
+import TrustBlock from './TrustBlock.jsx'
 
 function CitationList({ citations, activeKey, onSelect, heading }) {
   return (
@@ -113,6 +114,7 @@ export default function MessageBubble({ reply, activeKey, onSelect, onRetry, bus
           )}
         </>
       )}
+      <TrustBlock confidence={body.confidence} escalation={body.escalation} pointers={body.pointers} />
       <p className="bubble-disclaimer">{body.disclaimer}</p>
     </Reply>
   )

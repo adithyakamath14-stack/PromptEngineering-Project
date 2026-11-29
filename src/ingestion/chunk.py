@@ -98,7 +98,10 @@ OBJECTS = "Statement of Objects and Reasons"
 # Superseded provisions inside a document that is otherwise current (SRS CR-3): not indexed.
 # AYUSH-002 Part XA and Schedule Y no longer apply to new drugs for human use: rule 122DAA inserted by
 # rule 97 of the New Drugs and Clinical Trials Rules, 2019 (DRG-001 p.81).
-SUPERSEDED = {"AYUSH-002": {"Schedule Y", "Rule 122A", "Rule 122B", "Rule 122D", "Rule 122DA", "Rule 122DAB",
+# BD-002 rule 19 and the old Forms 11 and 12 (its page 80) were substituted by BD-004 from 1 November 2025.
+SUPERSEDED_PAGES = {"BD-002": {80}}
+SUPERSEDED = {"BD-002": {"Rule 19"},
+              "AYUSH-002": {"Schedule Y", "Rule 122A", "Rule 122B", "Rule 122D", "Rule 122DA", "Rule 122DAB",
                             "Rule 122DAC", "Rule 122DC", "Rule 122DD", "Rule 122E"}}
 MAX_JUMP = 30   # sections/rules move forward in small steps; bigger or backward jumps are false headings
 
@@ -320,9 +323,10 @@ def run_chunk() -> int:
             continue
         chunks = chunk_document(doc_id, row.get("doc_type", ""), by_doc[doc_id])
         skip = SUPERSEDED.get(doc_id, set()) | {OBJECTS}
-        dropped = [c for c in chunks if c["section"] in skip]
+        old_pages = SUPERSEDED_PAGES.get(doc_id, set())
+        dropped = [c for c in chunks if c["section"] in skip or c["page"] in old_pages]
         if dropped:
-            chunks = [c for c in chunks if c["section"] not in skip]
+            chunks = [c for c in chunks if c["section"] not in skip and c["page"] not in old_pages]
             print(f"{doc_id}: {len(dropped)} chunks not indexed (superseded provisions or objects-and-reasons "
                   f"appendix; pages {min(c['page'] for c in dropped)}-{max(c['page'] for c in dropped)})")
         all_chunks.extend(chunks)

@@ -1,34 +1,21 @@
 """Day 21: formulation classification (SRS FR-C1..C4). Fixed decision rules, no LLM.
 
-Every statement shown to the user is a `Rule`: our plain-English sentence, plus the document, PDF page and a
-short verbatim quote it rests on. A rule is used only if its quote is found in a chunk of that page (FR-C3);
-otherwise it is `to_verify` and left out, and a category whose definition cannot be verified is not given.
+Every statement shown to the user is a `Rule` quoting a document page; see rules.py.
 
     python -m src.rag.classify --check                       # verify every rule against chunks.jsonl
     python -m src.rag.classify use=treat route=no basis=fraction
 """
 from __future__ import annotations
 
-import argparse
-import re
 import sys
 from dataclasses import dataclass
 
-from src.ingestion.registry import document_notices
-from src.rag.citations import citation_objects
-from src.rag.prompt import DISCLAIMER
+from src.rag import rules as engine
+from src.rag import trust
+from src.rag.rules import NeedAnswer, Rule, opt
 
-LEAD_CHARS = 60    # characters of context shown before the supporting quote
 CANNOT = ("The category cannot be determined from these answers and the documents in this system. Check with the "
           "relevant licensing authority or a qualified regulatory professional.")
-
-
-@dataclass(frozen=True)
-class Rule:
-    text: str
-    doc_id: str
-    page: int
-    quote: str
 
 
 R = {
@@ -189,6 +176,10 @@ R = {
         "products, local people and communities, or vaids, hakims and registered AYUSH practitioners practising for "
         "sustenance and livelihood.", "BD-001", 9,
         "shall not apply to the codified traditional knowledge, cultivated medicinal plants"),
+    "abs_cert": Rule(
+        "For cultivated medicinal plants that exemption is available only with a certificate of origin from the "
+        "Biodiversity Management Committee.", "BD-001", 10,
+        "the exemption under sub-section (1) shall be available only if a certificate of origin is obtained"),
     "abs_ip": Rule(
         "Before an intellectual property right is granted for an invention based on an Indian biological resource, "
         "persons in the first group need the Authority's prior approval and others covered by section 7 must register "
@@ -196,12 +187,8 @@ R = {
         "shall register with the National Biodiversity Authority before grant of such intellectual property rights"),
 }
 
-ABS = ["abs_foreign", "abs_indian", "abs_exempt", "abs_ip"]
+ABS = ["abs_foreign", "abs_indian", "abs_exempt", "abs_cert", "abs_ip"]
 IP_MEDICINE = ["ip_tk", "ip_admixture", "ip_source", "ip_trademark"]
-
-
-def opt(value: str, label: str) -> dict:
-    return {"id": value, "label": label}
 
 
 YES_NO = [opt("yes", "Yes"), opt("no", "No"), opt("unsure", "Not sure")]
@@ -247,6 +234,15 @@ CATEGORIES = {
     "cosmetic": "Cosmetic",
 }
 
+LINK_TOPICS = {
+    "classical_asu": ("ayush_regulatory", "prior_art", "trademark", "biodiversity_abs"),
+    "patent_proprietary": ("ayush_regulatory", "prior_art", "trademark", "biodiversity_abs"),
+    "new_drug": ("drug_regulation", "prior_art", "trademark", "biodiversity_abs"),
+    "phytopharmaceutical": ("drug_regulation", "prior_art", "trademark", "biodiversity_abs"),
+    "ayurveda_aahara": ("food_cosmetic", "trademark", "biodiversity_abs"),
+    "cosmetic": ("drug_regulation", "trademark", "biodiversity_abs"),
+}
+
 
 @dataclass
 class Outcome:
@@ -257,18 +253,9 @@ class Outcome:
     reason: str = ""
 
 
-class NeedAnswer(Exception):
-    def __init__(self, question: str):
-        super().__init__(question)
-        self.question = question
-
-
 def decide(answers: dict[str, str]) -> Outcome:
     """Walk the question tree. Raises NeedAnswer for the next question that is still open."""
-    def ask(q: str) -> str:
-        if q not in answers:
-            raise NeedAnswer(q)
-        return answers[q]
+    ask = engine.asker(answers)
 
     def cannot(reason: str) -> Outcome:
         return Outcome(reason=reason)
@@ -335,119 +322,34 @@ def decide(answers: dict[str, str]) -> Outcome:
                    tuple(IP_MEDICINE))
 
 
-def passage_around(chunk: dict, quote: str) -> dict:
-    """The chunk with its text starting shortly before the quote, so the source panel shows the supporting
-    sentence rather than whatever the chunk begins with."""
-    text = " ".join(chunk["text"].split())
-    at = normalise(text).find(normalise(quote))
-    if at <= LEAD_CHARS:
-        return {**chunk, "text": text}
-    start = text.rfind(" ", 0, at - LEAD_CHARS) + 1
-    return {**chunk, "text": "… " + text[start:]}
-
-
-def normalise(text: str) -> str:
-    text = text.translate(str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'"}))
-    return re.sub(r"\s+", " ", text).strip().lower()
-
-
 def verify_rules(chunks: list[dict], rules: dict[str, Rule] = R) -> dict[str, dict]:
-    """rule id -> the chunk that contains its quote on its page. Rules without one are to_verify (FR-C3)."""
-    by_page: dict[tuple[str, int], list[dict]] = {}
-    for c in chunks:
-        by_page.setdefault((c.get("doc_id"), c.get("page")), []).append(c)
-    found = {}
-    for rule_id, rule in rules.items():
-        wanted = normalise(rule.quote)
-        hit = next((c for c in by_page.get((rule.doc_id, rule.page), []) if wanted in normalise(c["text"])), None)
-        if hit is not None:
-            found[rule_id] = hit
-    return found
-
-
-def check_answers(answers: dict) -> dict[str, str]:
-    for key, value in answers.items():
-        if key not in QUESTIONS:
-            raise ValueError(f"unknown question {key!r}")
-        allowed = [o["id"] for o in QUESTIONS[key]["options"]]
-        if value not in allowed:
-            raise ValueError(f"answer to {key!r} must be one of {allowed}")
-    return dict(answers)
+    return engine.verify_rules(chunks, rules)
 
 
 def classify(answers: dict, verified: dict[str, dict]) -> dict:
     """The /classify response (SRS section 6). `verified` comes from verify_rules()."""
-    answers = check_answers(answers)
-    base = {"next_question": None, "category": None, "statements": [], "citations": [], "notices": [],
-            "reason": "", "disclaimer": DISCLAIMER}
+    answers = engine.check_answers(answers, QUESTIONS)
     try:
         outcome = decide(answers)
     except NeedAnswer as need:
-        return {**base, "status": "need_more", "next_question": {"id": need.question, **QUESTIONS[need.question]}}
-    if outcome.category is None:
-        return {**base, "status": "cannot_determine", "reason": f"{outcome.reason} {CANNOT}"}
-    if not all(r in verified for r in outcome.definition):
-        return {**base, "status": "cannot_determine",
-                "reason": f"The source text for this category could not be verified in the current index. {CANNOT}"}
+        return engine.need_more(need.question, QUESTIONS)
 
-    statements, cited, chunks = [], [], []
+    def cannot(reason: str) -> dict:
+        return engine.empty_reply("cannot_determine", reason=f"{reason} {CANNOT}",
+                                  escalation=trust.escalation("cannot_determine"))
+
+    if outcome.category is None:
+        return cannot(outcome.reason)
+    if not all(r in verified for r in outcome.definition):
+        return cannot("The source text for this category could not be verified in the current index.")
     sections = (("definition", outcome.definition), ("requirements", outcome.requirements), ("ip", outcome.ip),
                 ("abs", tuple(ABS)))
-    for topic, ids in sections:
-        for rule_id in ids:
-            if rule_id not in verified:
-                continue                                   # to_verify: never shown
-            rule = R[rule_id]
-            statements.append({"topic": topic, "text": rule.text, "doc_id": rule.doc_id, "page": rule.page})
-            key = (rule.doc_id, rule.page)
-            if key not in cited:
-                cited.append(key)
-                chunks.append(passage_around(verified[rule_id], rule.quote))
-    notices = document_notices()
-    docs = dict.fromkeys(d for d, _ in cited)
-    return {**base, "status": "classified",
-            "category": {"id": outcome.category, "label": CATEGORIES[outcome.category]}, "statements": statements,
-            "citations": citation_objects(cited, chunks), "notices": [notices[d] for d in docs if d in notices]}
-
-
-def main(argv: list[str] | None = None) -> int:
-    for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8", errors="replace")
-    ap = argparse.ArgumentParser(description="Classify a product from answers such as use=treat basis=exact")
-    ap.add_argument("answers", nargs="*", help="question=answer pairs")
-    ap.add_argument("--check", action="store_true", help="verify every rule against the indexed text")
-    args = ap.parse_args(argv)
-    from src.retrieval.corpus import load_chunks
-    try:
-        verified = verify_rules(load_chunks())
-    except (FileNotFoundError, ValueError) as e:
-        print(e, file=sys.stderr)
-        return 1
-    if args.check:
-        missing = [k for k in R if k not in verified]
-        for k in missing:
-            print(f"to_verify  {k}: {R[k].doc_id} p.{R[k].page}  {R[k].quote!r}")
-        print(f"{len(R) - len(missing)}/{len(R)} rules verified")
-        return 1 if missing else 0
-    try:
-        out = classify(dict(a.split("=", 1) for a in args.answers), verified)
-    except ValueError as e:
-        print(f"error: {e}", file=sys.stderr)
-        return 2
-    if out["status"] == "need_more":
-        q = out["next_question"]
-        print(f"Next question ({q['id']}): {q['text']}")
-        for o in q["options"]:
-            print(f"  {q['id']}={o['id']}: {o['label']}")
-        return 0
-    print(out["category"]["label"] if out["category"] else f"Cannot determine: {out['reason']}")
-    for s in out["statements"]:
-        print(f"  [{s['topic']}] {s['text']} [{s['doc_id']} p.{s['page']}]")
-    for n in out["notices"]:
-        print(f"  Status note: {n}")
-    return 0
+    return engine.cited_reply(
+        "classified", sections, R, verified,
+        category={"id": outcome.category, "label": CATEGORIES[outcome.category]},
+        pointers=trust.links_for(LINK_TOPICS[outcome.category]))
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from src.rag.guided_cli import run
+    sys.exit(run(R, QUESTIONS, classify))

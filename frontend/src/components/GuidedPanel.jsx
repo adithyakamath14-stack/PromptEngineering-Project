@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import CitationChip from './CitationChip.jsx'
 import SourcePanel from './SourcePanel.jsx'
-import { classify } from '../api.js'
+import TrustBlock from './TrustBlock.jsx'
+import { guided } from '../api.js'
 import { citationKey } from '../lib/answer.js'
-import { TOPICS, byTopic } from '../lib/classify.js'
+import { TOPICS, byTopic, resultTitle } from '../lib/guided.js'
 
 const NETWORK_ERROR = 'Could not reach the server. Check that it is running and try again.'
 
-// FR-C: one question at a time; every statement of the result cites a document page.
-export default function ClassifyPanel({ active }) {
+// FR-C and FR-H1: one question at a time; every statement of the result cites a document page.
+export default function GuidedPanel({ flow, active }) {
   const [steps, setSteps] = useState([]) // answered questions, oldest first: { id, value }
   const [reply, setReply] = useState(null)
   const [choice, setChoice] = useState('')
@@ -24,7 +25,7 @@ export default function ClassifyPanel({ active }) {
   const send = useCallback((nextSteps) => {
     const mine = ++request.current
     const latest = () => mine === request.current
-    classify(Object.fromEntries(nextSteps.map((s) => [s.id, s.value])))
+    guided(flow.path, Object.fromEntries(nextSteps.map((s) => [s.id, s.value])))
       .then((result) => {
         if (!latest()) return
         if (result.status === 200 && result.body?.status) {
@@ -37,7 +38,7 @@ export default function ClassifyPanel({ active }) {
       })
       .catch(() => latest() && setError(NETWORK_ERROR))
       .finally(() => latest() && setBusy(false))
-  }, [])
+  }, [flow.path])
 
   useEffect(() => {
     send([])
@@ -82,7 +83,7 @@ export default function ClassifyPanel({ active }) {
 
   return (
     <main className={citation ? 'layout app-sheet-open' : 'layout'}>
-      <section className="classify bubble" aria-label="Product classification" aria-busy={busy}>
+      <section className={`classify bubble guided-${flow.path}`} aria-label={flow.title} aria-busy={busy}>
         {!reply && busy && <p className="loading">Loading the first question</p>}
 
         {question && (
@@ -119,7 +120,7 @@ export default function ClassifyPanel({ active }) {
           <div className="classify-result">
             <p className="who">Result</p>
             <h2 ref={heading} tabIndex={-1}>
-              {reply.category ? reply.category.label : 'Cannot determine'}
+              {resultTitle(reply)}
             </h2>
             {reply.notices.map((note) => (
               <p className="status-note" key={note}>
@@ -152,6 +153,7 @@ export default function ClassifyPanel({ active }) {
                 </section>
               )
             })}
+            <TrustBlock escalation={reply.escalation} pointers={reply.pointers} />
             <p className="bubble-disclaimer">{reply.disclaimer}</p>
           </div>
         )}

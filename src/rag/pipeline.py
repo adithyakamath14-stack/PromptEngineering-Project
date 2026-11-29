@@ -5,8 +5,9 @@ shaped like SRS section 6.
     out = answer("Do I need NBA approval before filing a patent?", jurisdiction="IN")
 
 Returns {"answer", "sufficient_evidence", "citations", "disclaimer", "latency_ms", "mode", "gate_score",
-"citation_check"}. When the LLM fails: {"error": "llm_unavailable", "message", "detail"}, answer=None and the
-retrieved passages (one per page) as citations - the API turns that into HTTP 503 (SRS section 6).
+"citation_check", "confidence", "escalation", "pointers"} (the last three: src/rag/trust.py).
+When the LLM fails: {"error": "llm_unavailable", "message", "detail"}, answer=None and the retrieved passages
+(one per page) as citations - the API turns that into HTTP 503 (SRS section 6).
 
 Citation post-check (FR-G5, Day 12): citations are normalised to "[DOC_ID p.N]"; any cited page that was not
 retrieved makes the pipeline regenerate once with the list of allowed citations; citations still invalid are
@@ -23,6 +24,7 @@ import sys
 import time
 
 from src.ingestion.registry import document_notices
+from src.rag import trust
 from src.rag.citations import (
     check,
     citation_objects,
@@ -92,25 +94,29 @@ def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: st
     retrieval = search(question, mode=mode, k=k, jurisdiction=jurisdiction, category=category)
     results = retrieval["results"]
     base = {"disclaimer": DISCLAIMER, "mode": mode, "gate_score": retrieval["gate_score"]}
+    categories = {r["doc_id"]: r.get("category", "") for r in results}
 
-    def done(**kw) -> dict:
-        return {**base, **kw, "latency_ms": round(1000 * (time.perf_counter() - t0))}
+    def done(escalate: str | None = None, **kw) -> dict:
+        return {**base, "confidence": None, **kw,
+                "escalation": trust.escalation(escalate) if escalate else None,
+                "pointers": trust.pointers(question, kw.get("citations", []), categories),
+                "latency_ms": round(1000 * (time.perf_counter() - t0))}
 
     if not retrieval["sufficient_evidence"]:          # relevance gate: don't ask the LLM at all
-        return done(answer=INSUFFICIENT, sufficient_evidence=False, citations=[],
+        return done("refused", answer=INSUFFICIENT, sufficient_evidence=False, citations=[],
                     citation_check={"reason": "relevance_gate"})
 
     user = build_user_message(question, results, product)
     try:
         text = generate(SYSTEM_PROMPT, user)
     except LLMUnavailable as e:                       # FR-G6: retrieval-only fallback
-        return done(answer=None, sufficient_evidence=True, error="llm_unavailable",
+        return done("unavailable", answer=None, sufficient_evidence=True, error="llm_unavailable",
                     message="The answer service is unavailable. The most relevant passages are listed instead.",
                     detail=str(e)[:300], citations=citation_objects(
                         [(r["doc_id"], r["page"]) for r in one_per_page(results)], results))
 
     if is_refusal(text):
-        return done(answer=clean_refusal(text), sufficient_evidence=False, citations=[],
+        return done("refused", answer=clean_refusal(text), sufficient_evidence=False, citations=[],
                     citation_check={"reason": "model_refused"})
 
     # FR-G5: every cited page must be one of the retrieved passages.
@@ -123,7 +129,7 @@ def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: st
             retry = normalise_citations(generate(SYSTEM_PROMPT, user + correction_note(invalid, allowed)))
             regenerated = True
             if is_refusal(retry):
-                return done(answer=clean_refusal(retry), sufficient_evidence=False, citations=[],
+                return done("refused", answer=clean_refusal(retry), sufficient_evidence=False, citations=[],
                             citation_check={"reason": "model_refused_after_correction", "regenerated": True,
                                             "first_invalid": [f"{d} p.{p}" for d, p in invalid]})
             text = retry
@@ -136,10 +142,12 @@ def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: st
     check_info = {"regenerated": regenerated, "removed": removed, "valid": len(valid)}
 
     if not valid:                                     # nothing in the answer is backed by a retrieved page
-        return done(answer=INSUFFICIENT, sufficient_evidence=False, citations=[],
+        return done("refused", answer=INSUFFICIENT, sufficient_evidence=False, citations=[],
                     citation_check={**check_info, "reason": "no_valid_citations"})
-    return done(answer=with_status_notes(text, valid), sufficient_evidence=True,
-                citations=citation_objects(valid, results), citation_check=check_info)
+    confidence = trust.confidence(valid, results, regenerated, bool(removed))
+    return done("low_confidence" if confidence["level"] == "low" else None,
+                answer=with_status_notes(text, valid), sufficient_evidence=True,
+                citations=citation_objects(valid, results), citation_check=check_info, confidence=confidence)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -167,6 +175,12 @@ def main(argv: list[str] | None = None) -> int:
           f"latency={out['latency_ms']} ms  mode={out['mode']}")
     for c in out["citations"]:
         print(f"  [{c['doc_id']} p.{c['page']}] {c['section'] or '-'} · {c['title'][:70]} ({c['date']})")
+    if out["confidence"]:
+        print(f"confidence: {out['confidence']['level']} - {out['confidence']['reason']}")
+    if out["escalation"]:
+        print(out["escalation"]["message"])
+    for p in out["pointers"] + (out["escalation"] or {}).get("links", []):
+        print(f"  link: {p['title']} - {p['url']}")
     print(f"\n{out['disclaimer']}")
     return 0
 

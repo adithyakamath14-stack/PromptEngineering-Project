@@ -4,15 +4,15 @@
   "filters": false,
   "n_questions": 81,
   "n_answerable": 71,
-  "n_chunks": 4443,
-  "median_query_ms": 30.1,
+  "n_chunks": 4439,
+  "median_query_ms": 30.5,
   "hit_rule": "doc_id in relevant_doc_ids and page in relevant_pages[doc_id]; exact = same page, pm1 = page ±1",
   "metrics": {
    "exact": {
     "P@1": 0.563,
     "P@3": 0.362,
-    "P@5": 0.276,
-    "R@1": 0.369,
+    "P@5": 0.27,
+    "R@1": 0.376,
     "R@3": 0.505,
     "R@5": 0.561,
     "Hit@1": 0.563,
@@ -22,9 +22,9 @@
    },
    "pm1": {
     "P@1": 0.62,
-    "P@3": 0.479,
-    "P@5": 0.414,
-    "R@1": 0.479,
+    "P@3": 0.484,
+    "P@5": 0.411,
+    "R@1": 0.486,
     "R@3": 0.66,
     "R@5": 0.739,
     "Hit@1": 0.62,
@@ -107,7 +107,7 @@
    "unanswerable_max": 0.746
   },
   "ayush002_share_of_top5_for_non_ayush_questions": 0.041,
-  "build_seconds": 20.8
+  "build_seconds": 12.3
  },
  "per_question": [
   {
@@ -2239,14 +2239,8 @@
    "question": "How do I obtain a certificate of origin for cultivated medicinal plants?",
    "category": "biodiversity_abs",
    "answerable": true,
-   "top1_score": 0.8573,
+   "top1_score": 0.815,
    "top5": [
-    {
-     "doc_id": "BD-002",
-     "page": 57,
-     "section": "Rule 19",
-     "score": 0.8573
-    },
     {
      "doc_id": "BD-004",
      "page": 4,
@@ -2254,40 +2248,43 @@
      "score": 0.815
     },
     {
-     "doc_id": "BD-002",
-     "page": 80,
-     "section": "First Schedule",
-     "score": 0.7734
-    },
-    {
-     "doc_id": "BD-002",
-     "page": 57,
-     "section": "Rule 19",
-     "score": 0.7553
-    },
-    {
      "doc_id": "BD-004",
      "page": 4,
      "section": "3",
      "score": 0.7547
+    },
+    {
+     "doc_id": "BD-004",
+     "page": 5,
+     "section": "4",
+     "score": 0.7309
+    },
+    {
+     "doc_id": "BD-002",
+     "page": 79,
+     "section": "First Schedule",
+     "score": 0.7297
+    },
+    {
+     "doc_id": "BD-001",
+     "page": 10,
+     "section": "Section 7",
+     "score": 0.7292
     }
    ],
    "relevant_pages": {
     "BD-004": [
      4
-    ],
-    "BD-002": [
-     57
     ]
    },
    "exact": {
     "P@1": 1.0,
-    "R@1": 0.5,
+    "R@1": 1.0,
     "Hit@1": 1.0,
     "P@3": 0.6666666666666666,
     "R@3": 1.0,
     "Hit@3": 1.0,
-    "P@5": 0.8,
+    "P@5": 0.4,
     "R@5": 1.0,
     "Hit@5": 1.0,
     "MRR": 1.0,
@@ -2295,12 +2292,12 @@
    },
    "pm1": {
     "P@1": 1.0,
-    "R@1": 0.5,
+    "R@1": 1.0,
     "Hit@1": 1.0,
-    "P@3": 0.6666666666666666,
+    "P@3": 1.0,
     "R@3": 1.0,
     "Hit@3": 1.0,
-    "P@5": 0.8,
+    "P@5": 0.6,
     "R@5": 1.0,
     "Hit@5": 1.0,
     "MRR": 1.0,

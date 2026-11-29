@@ -115,7 +115,7 @@ Fixed rules, no language model (`src/rag/classify.py`, contract in §6). Limits:
 | FR-J1 | Explicit India / International switch in the UI, applied to retrieval (plan Day 18). | Must |
 | FR-J2 | When both are requested, the two answer sets are shown as visibly separate sections, each with its own citations; they are never merged into one statement. Implemented in the UI by sending one `/ask` request per jurisdiction (D-060); an API client sending `ALL` still gets one answer with headings. | Must |
 
-### 4.9 Guidance helpers (FR-H) — planned, plan Day 22
+### 4.9 Guidance helpers (FR-H) — built Day 22
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-H1 | Access-and-Benefit-Sharing helper: a cited checklist of approvals, intimations and forms that may apply, from the user's answers. | Should |
@@ -123,7 +123,8 @@ Fixed rules, no language model (`src/rag/classify.py`, contract in §6). Limits:
 | FR-H3 | Question-to-registry pointers: official free database, registry or form links, kept in a verified registry file. | Should |
 | FR-H4 | The user's own paid subscriptions only with explicit, logged permission. | Roadmap |
 
-### 4.10 Trust (FR-T) — planned, plan Day 22
+### 4.10 Trust (FR-T) — built Day 22
+No named facilitator contact is configured, so escalation is described generically with a verified official page (FR-T3).
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-T1 | Mandatory citations and abstention (FR-G1, FR-G2, FR-G5) apply to every feature that produces text. | Must |
@@ -183,12 +184,16 @@ Response 200:
   ],
   "disclaimer": "string",
   "latency_ms": 2340,
-  "mode": "hybrid"
+  "mode": "hybrid",
+  "confidence": {"level": "high | medium | low", "reason": "...", "note": "..."},
+  "escalation": {"message": "...", "links": [{"link_id": "facilitators", "title": "...", "authority": "...", "url": "https://...", "note": "..."}]},
+  "pointers": ["link objects as in escalation.links"]
 }
 ```
+Trust fields (Day 22): `confidence` is null for refusals; it measures search support, not legal correctness (method in `src/rag/trust.py`). `escalation` is present on refusals, low confidence and 503, otherwise null. `pointers` are verified official search and registry links (`data/links.csv`), possibly empty.
 Errors: `400` invalid input, `503` LLM unavailable (body still contains `citations` retrieved), `500` unexpected. Error body: `{"error": "code", "message": "..."}`.
 
-*Planned additions (finalise here before implementing):* `confidence` on the `/ask` response (FR-T2); `language` on the request (FR-M1).
+*Planned additions (finalise here before implementing):* `language` on the request (FR-M1).
 
 ### POST /classify (Day 21, FR-C)
 Stateless: the client sends every answer given so far; the server returns the next question or the result. No language model is used.
@@ -206,7 +211,10 @@ Response 200:
   "disclaimer": "string"
 }
 ```
-`next_question` is null unless `need_more`; `category` is null unless `classified`. Category ids: `classical_asu`, `patent_proprietary`, `new_drug`, `phytopharmaceutical`, `ayurveda_aahara`, `cosmetic`. Errors: `400` unknown question or option id, `503` corpus unavailable.
+`next_question` is null unless `need_more`; `category` is null unless `classified`. Category ids: `classical_asu`, `patent_proprietary`, `new_drug`, `phytopharmaceutical`, `ayurveda_aahara`, `cosmetic`. Errors: `400` unknown question or option id, `503` corpus unavailable. Since Day 22 the response also has `escalation` (set for `cannot_determine`) and `pointers` (links for the category).
+
+### POST /abs (Day 22, FR-H1)
+Access-and-benefit-sharing checklist. Same request and response shape as `/classify`, with status `need_more | checklist | cannot_determine`, statement topics `duty | form | benefit`, `category` always null, and `reason` carrying a caveat on some checklists. No language model.
 Each statement is tied to a verbatim quote on the cited page; a statement whose quote is not found in the index is `to_verify` and is not returned, and a category without a verified definition is not given.
 ### GET /health → `{"status":"ok","chunks":1234,"documents":14}`
 ### GET /sources → list of registry rows with `status=verified`.

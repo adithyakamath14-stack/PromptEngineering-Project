@@ -26,9 +26,9 @@ export async function ask(request) {
   return { status: response.status, body: await readJson(response) }
 }
 
-/** POST /classify with the answers given so far; resolves like ask(). */
-export async function classify(answers) {
-  const response = await fetch(`${API_URL}/classify`, {
+/** POST /classify or /abs with the answers given so far; resolves like ask(). */
+export async function guided(path, answers) {
+  const response = await fetch(`${API_URL}/${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ answers }),
