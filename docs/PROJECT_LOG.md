@@ -5,20 +5,20 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 21 of 26 done (classification flow; expert review of its rules pending) · calendar day 8 of 21 (2026-11-29) |
+| Current day | Plan Day 22 of 26 done (**G6 passed**; expert review of flow rules pending) · calendar day 8 of 21 (2026-11-29) |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 1.48 s over 20 live requests |
-| Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 4,443 records, cosine, **bge-small-en-v1.5** vectors |
+| Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 4,439 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate **0.63**, D-066) |
 | Pages extracted | 2,475 pages (2,430 with text, 45 empty, 176 mostly Hindi) → `data/processed/pages.jsonl` |
-| Last gate passed | G5 (Day 20, 2026-11-29) — next: G6 end of Day 22 (classification and trust features end to end) |
+| Last gate passed | G6 (Day 22, 2026-11-29) — next: G7 end of Day 25 (final evaluation, no known crashers) |
 | Documents verified | **35 verified** (26 India, 9 International) / 38 registered (3 rejected), 0 need OCR |
-| Chunks | 4,443 chunks (avg 174 words, 97% with a section label) → `data/processed/chunks.jsonl`, all indexed |
+| Chunks | 4,439 chunks (avg 174 words, 97% with a section label) → `data/processed/chunks.jsonl`, all indexed |
 | Eval questions | 81 (10 unanswerable); doc_ids + relevant_pages annotated for all 71 answerable |
 | TF-IDF R@5 | 0.505 exact page (0.732 Hit@5 page±1) · Hit@5 0.704 · MRR 0.493 — 71 answerable questions, no filters (Day 20) |
-| Embedding R@5 | bge-small 0.561 · **hybrid TF-IDF+bge (default): R@5 0.650 · Hit@5 0.859 · Hit@3 0.732 · MRR 0.652** → `data/eval/results_compare.json` (before Day 20, 58 questions: Hit@5 0.879, MRR 0.652) |
+| Embedding R@5 | bge-small 0.561 · **hybrid TF-IDF+bge (default): R@5 0.654 · Hit@5 0.859 · Hit@3 0.732 · MRR 0.652** → `data/eval/results_compare.json` |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
-| Backend | FastAPI per SRS §6: `POST /ask`, `POST /classify`, `GET /health`, `GET /sources`; 400/503/500 error JSON, CORS, answer cache; 114 Python tests in total |
-| Frontend | Two views: "Ask a question" (filters, separate India/International answers, citations) and "Classify a product" (Day 21 wizard); checked in a headless browser against the real API |
+| Backend | FastAPI per SRS §6: `POST /ask` (with confidence, escalation, pointers), `/classify`, `/abs`, `GET /health`, `/sources`; 144 Python tests |
+| Frontend | Three views: "Ask a question", "Classify a product", "Benefit-sharing checklist"; checked in a headless browser against the real API |
 
 ## Stack and configuration (what we are using)
 | Component | Choice | Notes |
@@ -92,6 +92,11 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-072 | Day 21 | Classification uses fixed rules, not the LLM. Each statement = our sentence + doc_id + page + verbatim quote; a quote not found in the index makes the statement `to_verify` and it is not shown; a category without a verified definition is not given | FR-C3: criteria only from verified documents; testable and repeatable |
 | D-073 | Day 21 | Outcomes are "cannot determine" for: unknown use, route or basis; non-Aahara food (no nutraceutical rules); injectable book formulation; health-only product that is a plant fraction, has an unlisted ingredient or is injected | The definitions found are about disease or about specific food/cosmetic kinds (FR-C4) |
 | D-074 | Day 21 | `POST /classify` is stateless (all answers sent each time); the source panel passage starts at the supporting quote | Simple back/restart; the user sees the sentence that supports the statement |
+| D-075 | Day 22 | Official links in `data/links.csv`, each opened once on 2026-11-29; only rows that answered 200 with the expected page are `verified` and shown. tkdl.res.in timed out → `to_verify`; the CSIR TKDL unit page is used instead | FR-H2/H3: no unchecked links |
+| D-076 | Day 22 | Confidence = agreement of the two search methods on the cited pages (high: all in both top 5; medium: some, or regenerated; low: none, or a citation removed). The similarity score is not used | On Day 20 answers the score did not separate right from wrong citations. In the Day 22 run only "high" stands out; "medium" scores below "low" on the stricter measure. Day 22 run, any cited page annotated: high 21/21 · medium 23/23 · low 16/17; all cited pages annotated: high 16/21 · medium 4/23 · low 8/17 |
+| D-077 | Day 22 | Escalation is generic (facilitator / agent / authority) with the official IP India SIPP page; no named person | No verified contact was given (FR-T3) |
+| D-078 | Day 22 | ABS checklist uses the rules engine of the classifier (`src/rag/rules.py`), 24 rules, `POST /abs` | FR-H1 with a citation on every item |
+| D-079 | Day 22 | BD-002 rule 19 and page 80 (old Forms 11/12) removed from the index; Q31 now expects BD-004 only | Substituted by BD-004 from 1 November 2025 (CR-3) |
 | D-056 | Day 17 | The app uses its own ports: API **8001**, web **5180** (`strictPort`); API URL from `VITE_API_URL`; CORS default `FRONTEND_ORIGINS` = localhost/127.0.0.1:5180. Resolves R-012, R-013 | 8000 and 5173 are held by other processes on the dev machine |
 | D-057 | Day 17 | Unexpected-error handling moved into a middleware inside CORS | An app-level `Exception` handler runs outside CORS: the browser showed a 500 as a network failure (test added first, failed, then fixed) |
 | D-058 | Day 17 | Browser client: 100 s timeout on `/ask`; a 200 without the expected fields is treated as an error; `/health` polled until ready | Backend worst case is about 80 s of LLM retries; another program could answer on the address |
@@ -150,13 +155,15 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 20 | Hit@1 / Hit@3 / Hit@5 / R@5 / MRR (exact) | 0.338 / 0.577 / 0.704 / 0.505 / 0.493 | bge 0.563/0.704/0.775/0.561/0.646 · **hybrid 0.521/0.732/0.859/0.650/0.652** | 71 answerable, 4,443 chunks |
 | 20 | Real answers, all 81 questions | | 59/71 answerable answered (all with a right document), 10/10 unanswerable refused | |
 | 21 | Classification test products | | 20/20 expected outcome (14 categories, 6 "cannot determine") | fixed rules, no LLM |
+| 22 | Real answers, all 81 questions | | 61/71 answerable answered, 10/10 unanswerable refused | |
+| 22 | Confidence level: all cited pages annotated | | high 16/21 · medium 4/23 · low 8/17 | any page annotated: high 21/21 · medium 23/23 · low 16/17 |
 | 12 | Correct refusals | | 5/5 out-of-scope/trap refused; 1 false refusal (Q06) | answerable fully correct 6/10 → 7/10 after fix |
 
 ## Open issues / risks
 | # | Issue | Owner | Status |
 |---|---|---|---|
 | R-001 | Exact PDF links for each document not yet confirmed | D1 | closed Day 2 — every verified row has a direct official PDF URL |
-| R-002 | Gemini quota/rate limits | B | quantified Day 14: free tier **15 requests/min per model** (`GenerateRequestsPerMinutePerProjectPerModel-FreeTier`); daily limit still unknown. Fallback model absorbs bursts (≈30/min combined); demo: keep the answer cache, don't fire many questions quickly. Earlier note — Day 11: flash is very slow under load (89–115 s), flash-lite 1–2 s; quota still unknown. Retries + retrieval-only fallback in place and tested (invalid key → fallback in 2.2 s). Demo: answer cache (FR-G7) + backup video |
+| R-002 | Gemini quota/rate limits | B | open — **daily limit 500 requests per model on the free tier** (hit on 2026-11-29 during testing); the fallback then answers, slower and with timeouts. For the demo: prime the cache, do not run evaluations that day, or use a paid key |
 | R-003 | Some PDFs may be scanned (OCR needed) | D2 | closed Day 2 — all 19 PDFs have a text layer. Image-only pages exist (IP-002 pp.152–196 forms; first page of IP-003, BD-001, WIPO-002) → skip, no OCR for MVP |
 | R-004 | TKDL database not public; only descriptive pages usable | D1 | closed Day 2 — TK-001 rejected (D-009); TKDL covered via IP-003 / IP-009 |
 | R-005 | IP-002 and AYUSH-002 are older consolidated texts; later amendments change some rules | M1 | open — prompt (Day 11) must show source dates; eval Q21/Q22 test that amendments IP-007 are retrieved |
@@ -166,7 +173,8 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-013 | Port 5173 is held by another project's Vite server (hostelhub, running since 2026-11-18); Vite would move to 5174, which the API's CORS list does not allow | F | closed Day 17 — the app uses port 5180 (D-056) |
 | R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | closed Day 17 — API runs on 8001 (D-056); the process on 8000 is unrelated |
 | R-014 | Product-detail questions give weak answers: retrieval ignores the product, so passages for non-ASU licences (e.g. AYUSH-002 p.61, p.296) can be listed for a herbal product | M1 | open — the Day 21 wizard classifies products with fixed rules; free-text product questions to `/ask` are unchanged, so demo products through the wizard |
-| R-016 | Classification rules and question wording are our reading of the quoted provisions; no regulatory expert has reviewed them. AYUSH-002 (Rule 158B, Forms 24D/25D) is an older consolidated text | M1/M2 | open — have a teammate or mentor check every rule in `src/rag/classify.py` against the cited page before the demo |
+| R-017 | Confidence is weak evidence: only the "high" level is clearly better; medium scores below low on the stricter measure; almost every answer cites at least one annotated page; the set is small and was used to choose the method | M1/M2 | open — re-check on new questions (Day 25); never present it as correctness |
+| R-016 | Classification and ABS checklist rules and question wording are our reading of the quoted provisions; no regulatory expert has reviewed them. AYUSH-002 (Rule 158B, Forms 24D/25D) is an older consolidated text | M1/M2 | open — have a teammate or mentor check every rule in `src/rag/classify.py` against the cited page before the demo |
 | R-015 | False refusals because a chunk is labelled with the section it starts in (e.g. design piracy on IP-011 p.10 labelled "Section 21"; copyright s.31 labelled "Section 30A"). Some labels are wrong: AYUSH-001 p.24 text of section 27 is labelled "Section 26B" (heading split over lines) | M1 | open — fix in the chunker (detect split headings, cut chunks at headings), then re-run the A/B of D-067; Day 25 |
 | R-010 | A valid page ID does not guarantee the page supports the claim (Q16 cited a real retrieved page but applied it to the wrong drug category) | M1/M2 | open — only human/manual review catches this; Day 20 manual evaluation of ≥ 20 answers must check claim support, not just citation IDs |
 | R-011 | Retrieval misses remain the main cause of bad answers (Q06 false refusal, Q08 superseded rule cited, Q33 Article 17 missed, Q21 Form 27) | M1 | open — candidates: include doc title/section in the embedded text, add amending notifications when a principal rule is retrieved, k > 5 |
@@ -191,6 +199,29 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 22 — 2026-11-29 — Trust features and helpers, Gate G6
+Done:
+- Confidence indicator (D-076), escalation on refusal / low support / cannot determine / outage (D-077), TKDL and patent-search pointers and registry links from a checked link file (D-075).
+- Benefit-sharing checklist: `POST /abs` and third view, 24 cited rules (D-078). Rules engine shared with the classifier.
+- UI: trust block under each answer and guided result.
+Numbers:
+- 4,439 chunks (4 superseded removed, 0 re-encoded). Hybrid Hit@5 0.859, R@5 0.654, MRR 0.652 (71 answerable).
+- All 81 questions, real LLM: 61/71 answerable answered, 10/10 unanswerable refused. By confidence level, any cited page annotated: high 21/21 · medium 23/23 · low 16/17; all cited pages annotated: high 16/21 · medium 4/23 · low 8/17 (`data/eval/confidence_day22.json`).
+- 41/41 classification rules and 24/24 checklist rules verified; 14 of 15 links verified; 144 Python tests; ruff, lint, build pass.
+- Browser (real API, test ports 8021/5181 because the owner's app was running): 7 checklists cited, TKDL pointers, escalation on refusal, three views keep state, 375 px, no console errors → **G6 passed**.
+Problems and fixes:
+- Day 21 classification said cultivated medicinal plants are exempt from prior intimation without the condition in section 7(2): added the certificate-of-origin statement (BD-001 p.10).
+- Substituted BD-002 rule 19 was still searchable (D-079).
+- The primary model hit its free-tier daily limit during the evaluation (500 requests per day); the fallback model answered the rest, with several 504 timeouts; 3 questions were re-run with a 45 s timeout.
+- `scripts/live_check.py` was not re-run for Day 22 (daily quota); `/ask` was checked live in the browser test.
+- Seen in testing (R-010): an answer to a patenting question stated the section 6(1B) commercialisation approval without saying it applies to section 7 persons.
+Not done:
+- A real facilitator contact; expert review of the 65 flow rules; tkdl.res.in link.
+Next day first task:
+- Day 23: Hindi (Bhashini access if available, else a fallback behind one function).
+Who did what:
+- Claude Code: links, rules, code, tests, log.
 
 ### Day 21 — 2026-11-29 — Formulation classification flow
 Done:

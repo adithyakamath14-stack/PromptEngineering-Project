@@ -95,7 +95,7 @@ Swagger UI: http://127.0.0.1:8001/docs · contract: `docs/SRS.md` §6 · tests: 
 
 ```bash
 curl http://127.0.0.1:8001/health
-# {"status":"ok","chunks":4443,"documents":35}
+# {"status":"ok","chunks":4439,"documents":35}
 
 curl http://127.0.0.1:8001/sources            # the verified official documents
 
@@ -116,6 +116,20 @@ curl -X POST http://127.0.0.1:8001/classify -H "Content-Type: application/json" 
 python -m src.rag.classify --check     # every rule's quote must be found on its cited page
 ```
 Rules live in `src/rag/classify.py`; 20 test products in `data/eval/classification_cases.json`.
+
+Access-and-benefit-sharing checklist (same request and reply shape):
+```bash
+curl -X POST http://127.0.0.1:8001/abs -H "Content-Type: application/json" \
+  -d '{"answers":{"who":"indian","purpose":"commercial","resource":"wild"}}'
+python -m src.rag.abs_helper --check
+```
+Trust features: each `/ask` answer carries `confidence` (search support, not legal correctness; method in
+`src/rag/trust.py`), refusals and low support carry `escalation`, and `pointers` list official search and
+registry pages from `data/links.csv` (only `verified` rows are shown).
+```bash
+python scripts/check_links.py          # opens each link once
+python scripts/eval_confidence.py      # all test questions with the real LLM, about 6 minutes
+```
 
 Optional request fields of `/ask`: `category` (the codes in `docs/SRS.md` CR-4),
 `product` (`{"name","type","ingredients":[...]}`), `mode` (`hybrid|embedding|tfidf`), `top_k` (1–10).
