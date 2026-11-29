@@ -15,7 +15,7 @@ import { buildRequests, describeFilters, validateFilters } from './lib/request.j
 
 // Questions go to /ask with the chosen filters; "Both" asks India and International separately.
 const MODES = [{ value: 'ask', label: 'Ask a question' }, ...FLOWS.map((f) => ({ value: f.path, label: f.label }))]
-const NO_FILTERS = { jurisdiction: 'ALL', category: '', productName: '', productType: '', ingredients: '' }
+const NO_FILTERS = { jurisdiction: 'ALL', language: 'en', category: '', productName: '', productType: '', ingredients: '' }
 const NETWORK_ERROR = 'Could not reach the server. Check that it is running and try again.'
 const TIMEOUT_ERROR = 'The answer is taking too long. Please try again.'
 const ANNOUNCE = { loading: 'Searching official documents', done: 'Reply received', error: 'No answer received' }

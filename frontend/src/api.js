@@ -6,6 +6,8 @@ export const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8001')
 
 // The backend may try two models twice with a 20 s limit each before giving up, so wait a little longer.
 const ASK_TIMEOUT_MS = 100_000
+// A Hindi question needs up to three model calls (translate, answer, translate back).
+const TRANSLATED_TIMEOUT_MS = 200_000
 const HEALTH_TIMEOUT_MS = 5_000
 
 async function readJson(response) {
@@ -17,11 +19,12 @@ async function readJson(response) {
 }
 
 export async function ask(request) {
+  const translated = request.language === 'hi' || /[\u0900-\u097F]/.test(request.question)
   const response = await fetch(`${API_URL}/ask`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(request),
-    signal: AbortSignal.timeout(ASK_TIMEOUT_MS),
+    signal: AbortSignal.timeout(translated ? TRANSLATED_TIMEOUT_MS : ASK_TIMEOUT_MS),
   })
   return { status: response.status, body: await readJson(response) }
 }

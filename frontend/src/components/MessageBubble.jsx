@@ -101,7 +101,23 @@ export default function MessageBubble({ reply, activeKey, onSelect, onRetry, bus
         </>
       ) : (
         <>
-          <AnswerText text={body.answer} sectionName={jurisdictionName(jurisdiction)} known={known} {...chips} />
+          {body.translation_notice && (
+            <p className="status-note" lang="hi">
+              {body.translation_notice}
+            </p>
+          )}
+          {body.question_en && <p className="muted">Searched in English as: {body.question_en}</p>}
+          <div className="answer" lang={body.language === 'hi' ? 'hi' : 'en'}>
+            <AnswerText text={body.answer} sectionName={jurisdictionName(jurisdiction)} known={known} {...chips} />
+          </div>
+          {body.answer_en && body.answer_en !== body.answer && (
+            <details className="source-text" lang="en">
+              <summary>English source text (authoritative)</summary>
+              <div className="answer">
+                <AnswerText text={body.answer_en} sectionName={jurisdictionName(jurisdiction)} known={known} {...chips} />
+              </div>
+            </details>
+          )}
           {refused && (
             <p className="muted">
               {request.category

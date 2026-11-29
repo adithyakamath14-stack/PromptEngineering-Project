@@ -29,6 +29,7 @@ class AskRequest(BaseModel):
     product: Product | None = None
     mode: Mode = "hybrid"
     top_k: int = Field(5, ge=1, le=10)
+    language: Literal["en", "hi"] = "en"
 
     @field_validator("question")
     @classmethod
@@ -80,6 +81,10 @@ class AskResponse(BaseModel):
     confidence: Confidence | None = None
     escalation: Escalation | None = None
     pointers: list[Link] = []
+    language: Literal["en", "hi"] = "en"
+    question_en: str | None = None
+    answer_en: str | None = None
+    translation_notice: str | None = None
 
 
 class ClassifyRequest(BaseModel):

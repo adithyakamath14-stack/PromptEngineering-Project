@@ -15,7 +15,10 @@ removed. An answer left with no valid citation is replaced by the refusal text (
 Refusals carry no citations and no "Sources and dates" block; a refusal that goes on to cite pages is cut back to
 the fixed refusal sentence.
 
-CLI:  python -m src.rag.pipeline "question" [--mode hybrid] [--jurisdiction IN] [--category patent] [-k 5]
+Hindi (Day 23, FR-M): a Devanagari question is translated to English before retrieval, and with language="hi" the
+checked English answer is translated afterwards (src/rag/translate.py); "answer_en" keeps the English text.
+
+CLI:  python -m src.rag.pipeline "question" [--jurisdiction IN] [--category patent] [--language hi] [-k 5]
 """
 from __future__ import annotations
 
@@ -24,6 +27,7 @@ import sys
 import time
 
 from src.ingestion.registry import document_notices
+from src.rag import translate as translation
 from src.rag import trust
 from src.rag.citations import (
     check,
@@ -34,7 +38,14 @@ from src.rag.citations import (
     strip_sources_block,
 )
 from src.rag.generate import LLMUnavailable, generate
-from src.rag.prompt import DISCLAIMER, INSUFFICIENT, SYSTEM_PROMPT, build_user_message
+from src.rag.prompt import (
+    DISCLAIMER,
+    INSUFFICIENT,
+    SYSTEM_PROMPT,
+    asks_only_about_asu,
+    build_user_message,
+    excluded_for_asu,
+)
 from src.retrieval.search import DEFAULT_MODE, MODES, search
 
 MAX_QUESTION_CHARS = 1000
@@ -83,16 +94,66 @@ def with_status_notes(text: str, cited: list[tuple[str, int]]) -> str:
 
 
 def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: str | None = None,
-           category: str | None = None, product: dict | None = None) -> dict:
+           category: str | None = None, product: dict | None = None, language: str = "en") -> dict:
     t0 = time.perf_counter()
     question = (question or "").strip()
     if not question or len(question) > MAX_QUESTION_CHARS:
         raise ValueError(f"question must be 1-{MAX_QUESTION_CHARS} characters")
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
+    if language not in translation.LANGUAGES:
+        raise ValueError(f"language must be one of {list(translation.LANGUAGES)}")
 
-    retrieval = search(question, mode=mode, k=k, jurisdiction=jurisdiction, category=category)
-    results = retrieval["results"]
+    question_en = None
+    if translation.is_hindi(question):
+        try:
+            question_en = translation.translate(question, "hi", "en").strip()[:MAX_QUESTION_CHARS]
+            if not question_en or translation.is_hindi(question_en):
+                raise LLMUnavailable("the question was not translated")
+        except LLMUnavailable as e:
+            return untranslated(language, mode, str(e), t0)
+
+    out = answer_english(question_en or question, mode, k, jurisdiction, category, product)
+    out = in_language(out, language)
+    return {**out, "question_en": question_en, "latency_ms": round(1000 * (time.perf_counter() - t0))}
+
+
+def untranslated(language: str, mode: str, detail: str, t0: float) -> dict:
+    """The question could not be translated, so nothing can be searched."""
+    message = "The question could not be translated, so no search was made. Try again, or ask in English."
+    if language == "hi":
+        message = "प्रश्न का अनुवाद नहीं हो सका, इसलिए खोज नहीं हुई। दोबारा प्रयास करें या अंग्रेज़ी में पूछें। " + message
+    return {"answer": None, "sufficient_evidence": False, "citations": [], "error": "llm_unavailable",
+            "message": message, "detail": detail[:300], "disclaimer": DISCLAIMER, "mode": mode, "gate_score": 0.0,
+            "confidence": None, "escalation": trust.escalation("unavailable"), "pointers": [],
+            "language": language, "answer_en": None, "translation_notice": None, "question_en": None,
+            "latency_ms": round(1000 * (time.perf_counter() - t0))}
+
+
+def in_language(out: dict, language: str) -> dict:
+    out = {**out, "language": language, "answer_en": None, "translation_notice": None}
+    if language != "hi":
+        return out
+    fixed = translation.HINDI
+    confidence, escalation = trust.in_hindi(out.get("confidence"), out.get("escalation"))
+    out.update(confidence=confidence, escalation=escalation, disclaimer=fixed["disclaimer"])
+    if out.get("answer") is None:                              # retrieval-only fallback
+        return out
+    out["answer_en"] = out["answer"]
+    if not out["sufficient_evidence"]:                         # refusals use the fixed Hindi sentence
+        out.update(answer=fixed["insufficient"], translation_notice=fixed["notice"])
+    else:
+        text, ok = translation.answer_to_hindi(out["answer"])
+        out.update(answer=text, translation_notice=fixed["notice"] if ok else fixed["unverified"])
+    return out
+
+
+def answer_english(question: str, mode: str, k: int, jurisdiction: str | None, category: str | None,
+                   product: dict | None) -> dict:
+    t0 = time.perf_counter()
+    asu = asks_only_about_asu(question)          # then provisions that exclude those drugs are left out (D-083)
+    retrieval = search(question, mode=mode, k=2 * k if asu else k, jurisdiction=jurisdiction, category=category)
+    results = [r for r in retrieval["results"] if not (asu and excluded_for_asu(r))][:k]
     base = {"disclaimer": DISCLAIMER, "mode": mode, "gate_score": retrieval["gate_score"]}
     categories = {r["doc_id"]: r.get("category", "") for r in results}
 
@@ -102,7 +163,7 @@ def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: st
                 "pointers": trust.pointers(question, kw.get("citations", []), categories),
                 "latency_ms": round(1000 * (time.perf_counter() - t0))}
 
-    if not retrieval["sufficient_evidence"]:          # relevance gate: don't ask the LLM at all
+    if not retrieval["sufficient_evidence"] or not results:   # relevance gate: don't ask the LLM at all
         return done("refused", answer=INSUFFICIENT, sufficient_evidence=False, citations=[],
                     citation_check={"reason": "relevance_gate"})
 
@@ -160,9 +221,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("-k", type=int, default=5)
     ap.add_argument("--jurisdiction", choices=["ALL", "IN", "INTL"], default="ALL")
     ap.add_argument("--category")
+    ap.add_argument("--language", choices=list(translation.LANGUAGES), default="en")
     args = ap.parse_args(argv)
     try:
-        out = answer(args.question, args.mode, args.k, args.jurisdiction, args.category)
+        out = answer(args.question, args.mode, args.k, args.jurisdiction, args.category, language=args.language)
     except (ValueError, FileNotFoundError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

@@ -1,22 +1,22 @@
 {
- "created": "2026-11-29 19:34:52",
+ "created": "2026-11-29 20:24:48",
  "requests": [
   {
    "qid": "Q01",
    "answerable": true,
    "status": 200,
-   "wall_ms": 3108,
-   "server_ms": 3097,
+   "wall_ms": 3489,
+   "server_ms": 3477,
    "sufficient": true,
-   "citations": 3,
+   "citations": 4,
    "problems": []
   },
   {
    "qid": "Q02",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1632,
-   "server_ms": 1605,
+   "wall_ms": 2143,
+   "server_ms": 2123,
    "sufficient": true,
    "citations": 1,
    "problems": []
@@ -24,19 +24,21 @@
   {
    "qid": "Q04",
    "answerable": true,
-   "status": 200,
-   "wall_ms": 2073,
-   "server_ms": 2047,
-   "sufficient": false,
-   "citations": 0,
-   "problems": []
+   "status": 503,
+   "wall_ms": 23821,
+   "server_ms": null,
+   "sufficient": null,
+   "citations": 4,
+   "problems": [
+    "HTTP 503: llm_unavailable"
+   ]
   },
   {
    "qid": "Q05",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1400,
-   "server_ms": 1393,
+   "wall_ms": 2150,
+   "server_ms": 2143,
    "sufficient": true,
    "citations": 3,
    "problems": []
@@ -45,38 +47,38 @@
    "qid": "Q07",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1844,
-   "server_ms": 1822,
+   "wall_ms": 19672,
+   "server_ms": 19655,
    "sufficient": true,
-   "citations": 2,
+   "citations": 4,
    "problems": []
   },
   {
    "qid": "Q09",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1637,
-   "server_ms": 1610,
+   "wall_ms": 2857,
+   "server_ms": 2840,
    "sufficient": true,
-   "citations": 3,
+   "citations": 4,
    "problems": []
   },
   {
    "qid": "Q11",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1559,
-   "server_ms": 1538,
+   "wall_ms": 3273,
+   "server_ms": 3248,
    "sufficient": true,
-   "citations": 2,
+   "citations": 4,
    "problems": []
   },
   {
    "qid": "Q14",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1097,
-   "server_ms": 1090,
+   "wall_ms": 1467,
+   "server_ms": 1460,
    "sufficient": false,
    "citations": 0,
    "problems": []
@@ -85,28 +87,28 @@
    "qid": "Q16",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1975,
-   "server_ms": 1944,
+   "wall_ms": 23730,
+   "server_ms": 23710,
    "sufficient": true,
-   "citations": 2,
+   "citations": 1,
    "problems": []
   },
   {
    "qid": "Q19",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1292,
-   "server_ms": 1285,
+   "wall_ms": 2021,
+   "server_ms": 1998,
    "sufficient": true,
-   "citations": 3,
+   "citations": 4,
    "problems": []
   },
   {
    "qid": "Q21",
    "answerable": true,
    "status": 200,
-   "wall_ms": 935,
-   "server_ms": 930,
+   "wall_ms": 5418,
+   "server_ms": 5399,
    "sufficient": false,
    "citations": 0,
    "problems": []
@@ -115,8 +117,8 @@
    "qid": "Q25",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1435,
-   "server_ms": 1408,
+   "wall_ms": 3210,
+   "server_ms": 3192,
    "sufficient": true,
    "citations": 3,
    "problems": []
@@ -125,8 +127,8 @@
    "qid": "Q26",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1298,
-   "server_ms": 1270,
+   "wall_ms": 1740,
+   "server_ms": 1733,
    "sufficient": true,
    "citations": 2,
    "problems": []
@@ -135,18 +137,18 @@
    "qid": "Q29",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1482,
-   "server_ms": 1452,
+   "wall_ms": 1520,
+   "server_ms": 1514,
    "sufficient": true,
-   "citations": 1,
+   "citations": 2,
    "problems": []
   },
   {
    "qid": "Q31",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1510,
-   "server_ms": 1478,
+   "wall_ms": 2484,
+   "server_ms": 2467,
    "sufficient": true,
    "citations": 2,
    "problems": []
@@ -155,8 +157,8 @@
    "qid": "Q35",
    "answerable": true,
    "status": 200,
-   "wall_ms": 1535,
-   "server_ms": 1529,
+   "wall_ms": 2135,
+   "server_ms": 2131,
    "sufficient": true,
    "citations": 3,
    "problems": []
@@ -165,8 +167,8 @@
    "qid": "Q12",
    "answerable": false,
    "status": 200,
-   "wall_ms": 1030,
-   "server_ms": 1013,
+   "wall_ms": 36462,
+   "server_ms": 36439,
    "sufficient": false,
    "citations": 0,
    "problems": []
@@ -175,8 +177,8 @@
    "qid": "Q13",
    "answerable": false,
    "status": 200,
-   "wall_ms": 1052,
-   "server_ms": 1046,
+   "wall_ms": 1738,
+   "server_ms": 1732,
    "sufficient": false,
    "citations": 0,
    "problems": []
@@ -185,8 +187,8 @@
    "qid": "Q38",
    "answerable": false,
    "status": 200,
-   "wall_ms": 1169,
-   "server_ms": 1153,
+   "wall_ms": 1632,
+   "server_ms": 1627,
    "sufficient": false,
    "citations": 0,
    "problems": []
@@ -195,8 +197,8 @@
    "qid": "Q40",
    "answerable": false,
    "status": 200,
-   "wall_ms": 1055,
-   "server_ms": 1037,
+   "wall_ms": 8196,
+   "server_ms": 8176,
    "sufficient": false,
    "citations": 0,
    "problems": []
@@ -208,7 +210,8 @@
    "status": 200,
    "ok": true,
    "cited": [
-    "WIPO-001 p.4"
+    "WIPO-001 p.4",
+    "WIPO-001 p.3"
    ]
   },
   {
@@ -226,16 +229,16 @@
   "status": 503,
   "error": "llm_unavailable",
   "passages": 3,
-  "ms": 1549,
+  "ms": 2635,
   "ok": true
  },
- "startup_s": 15.3,
+ "startup_s": 14.2,
  "latency": {
-  "n": 20,
-  "median_ms": 1458,
-  "p90_ms": 1975,
-  "max_ms": 3108,
+  "n": 19,
+  "median_ms": 2484,
+  "p90_ms": 19672,
+  "max_ms": 36462,
   "nfr1_median_under_6s": true
  },
- "passed": true
+ "passed": false
 }

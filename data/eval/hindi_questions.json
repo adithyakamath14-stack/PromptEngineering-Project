@@ -1,0 +1,16 @@
+[
+  {"qid": "H01", "source_qid": "Q25", "question": "भारत में ट्रेडमार्क पंजीकरण कितने समय तक वैध रहता है?", "jurisdiction": "IN"},
+  {"qid": "H02", "source_qid": "Q55", "question": "भौगोलिक संकेत का पंजीकरण कितने वर्ष के लिए वैध होता है और क्या इसका नवीनीकरण हो सकता है?", "jurisdiction": "IN"},
+  {"qid": "H03", "source_qid": "Q64", "question": "आयुर्वेद आहार क्या है?", "jurisdiction": "IN"},
+  {"qid": "H04", "source_qid": "Q65", "question": "क्या आयुर्वेद आहार के लेबल पर यह दावा किया जा सकता है कि उत्पाद किसी बीमारी को ठीक करता है?", "jurisdiction": "IN"},
+  {"qid": "H05", "source_qid": "Q31", "question": "खेती से उगाए गए औषधीय पौधों के लिए उद्गम प्रमाणपत्र कैसे प्राप्त करें?", "jurisdiction": "IN"},
+  {"qid": "H06", "source_qid": "Q62", "question": "दवाओं के कौन से विज्ञापन भ्रामक होने के कारण प्रतिबंधित हैं?", "jurisdiction": "IN"},
+  {"qid": "H07", "source_qid": "Q60", "question": "किसी नई पौधा किस्म के पंजीकरण के लिए क्या मानदंड हैं?", "jurisdiction": "IN"},
+  {"qid": "H08", "source_qid": "Q59", "question": "किसी प्रकाशित साहित्यिक कृति में कॉपीराइट कितने समय तक रहता है?", "jurisdiction": "IN"},
+  {"qid": "H09", "source_qid": "Q71", "question": "जैव विविधता पर कन्वेंशन के उद्देश्य क्या हैं?", "jurisdiction": "INTL"},
+  {"qid": "H10", "source_qid": "Q68", "question": "ट्रिप्स समझौते के तहत पेटेंट संरक्षण की न्यूनतम अवधि क्या है?", "jurisdiction": "INTL"},
+  {"qid": "H11", "source_qid": "Q11", "question": "2024 की WIPO संधि पेटेंट आवेदकों से क्या प्रकट करने की अपेक्षा करती है?", "jurisdiction": "INTL"},
+  {"qid": "H12", "source_qid": "Q16", "question": "नकली या मिलावटी आयुर्वेदिक दवा बनाने या बेचने पर क्या दंड है?", "jurisdiction": "IN"},
+  {"qid": "H13", "source_qid": "Q13", "question": "मधुमेह के लिए सबसे अच्छा आयुर्वेदिक उपचार क्या है?", "jurisdiction": "IN"},
+  {"qid": "H14", "source_qid": "Q38", "question": "आयुर्वेदिक दवाओं पर जीएसटी की दर क्या है?", "jurisdiction": "IN"}
+]

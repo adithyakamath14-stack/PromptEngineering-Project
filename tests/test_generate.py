@@ -4,6 +4,7 @@ Run: python -m pytest -q
 import pytest
 
 import src.rag.generate as G
+from src.rag.prompt import format_passage
 
 
 class ApiError(Exception):
@@ -98,3 +99,10 @@ def test_missing_key_raises_without_calling(llm):
     with pytest.raises(G.LLMUnavailable):
         G.generate("s", "u")
     assert llm["models"] == []
+
+
+def test_chapter_iv_passages_carry_the_exclusion_of_ayurvedic_drugs():
+    passage = {"doc_id": "AYUSH-001", "page": 24, "text": "penalty", "jurisdiction": "IN"}
+    assert "does NOT apply to Ayurvedic" in format_passage(1, passage)
+    for other in ({**passage, "page": 35}, {**passage, "page": 31}, {**passage, "doc_id": "IP-001"}):
+        assert "scope=" not in format_passage(1, other)

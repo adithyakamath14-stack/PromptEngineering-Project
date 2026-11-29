@@ -38,6 +38,7 @@ from backend.app.schemas import (
 from src.ingestion.registry import ROOT, load_registry
 from src.rag import abs_helper, pipeline, rules, trust
 from src.rag import classify as classification
+from src.rag import translate as translation
 from src.rag.prompt import DISCLAIMER
 from src.retrieval.corpus import load_chunks
 
@@ -213,19 +214,24 @@ def ask(req: AskRequest):
         out = pipeline.answer(req.question, mode=req.mode, k=req.top_k,
                               jurisdiction=None if req.jurisdiction == "ALL" else req.jurisdiction,
                               category=req.category,
-                              product=req.product.model_dump(exclude_none=True) if req.product else None)
+                              product=req.product.model_dump(exclude_none=True) if req.product else None,
+                              language=req.language)
     except ValueError as e:
         return error(400, "invalid_input", str(e))
     if out.get("error"):
         log.warning("ask llm_unavailable: %s", out.get("detail", "")[:200])
-        return error(503, out["error"], out["message"], citations=out["citations"], disclaimer=DISCLAIMER,
+        return error(503, out["error"], out["message"], citations=out["citations"],
+                     disclaimer=out.get("disclaimer", DISCLAIMER),
                      escalation=out.get("escalation") or trust.escalation("unavailable"),
                      pointers=out.get("pointers", []))
     body = AskResponse(answer=out["answer"], sufficient_evidence=out["sufficient_evidence"],
                        citations=out["citations"], disclaimer=out["disclaimer"], latency_ms=out["latency_ms"],
                        mode=out["mode"], confidence=out.get("confidence"), escalation=out.get("escalation"),
-                       pointers=out.get("pointers", [])).model_dump()
-    CACHE.put(key, body)
+                       pointers=out.get("pointers", []), language=out.get("language", "en"),
+                       question_en=out.get("question_en"), answer_en=out.get("answer_en"),
+                       translation_notice=out.get("translation_notice")).model_dump()
+    if out.get("translation_notice") != translation.HINDI["unverified"]:   # let a failed translation be retried
+        CACHE.put(key, body)
     log.info("ask mode=%s sufficient=%s citations=%d latency=%dms", out["mode"], out["sufficient_evidence"],
              len(out["citations"]), out["latency_ms"])
     return body

@@ -110,5 +110,42 @@ def confidence(cited: list[tuple[str, int]], retrieved: list[dict], regenerated:
     return {"level": level, "reason": why, "note": CONFIDENCE_NOTE}
 
 
+# Hindi versions of the fixed sentences above (written for this project; to be checked by a Hindi reader).
+HINDI = {
+    CONFIDENCE_NOTE: "यह बताता है कि खोज इस उत्तर का कितना समर्थन करती है। यह उत्तर के कानूनी रूप से सही होने की "
+                     "संभावना नहीं है।",
+    "Every cited page was ranked highly by both search methods.":
+        "हर उद्धृत पृष्ठ को दोनों खोज विधियों ने ऊँचा स्थान दिया।",
+    "Only some cited pages were ranked highly by both search methods.":
+        "केवल कुछ उद्धृत पृष्ठों को दोनों खोज विधियों ने ऊँचा स्थान दिया।",
+    "No cited page was ranked highly by both search methods.":
+        "किसी भी उद्धृत पृष्ठ को दोनों खोज विधियों ने ऊँचा स्थान नहीं दिया।",
+    "The answer had to be generated a second time to fix a citation.":
+        "एक उद्धरण ठीक करने के लिए उत्तर दोबारा बनाना पड़ा।",
+    "A citation that did not match the retrieved pages was removed.":
+        "खोजे गए पृष्ठों से मेल न खाने वाला एक उद्धरण हटा दिया गया।",
+    "Only one search method was used, so agreement could not be checked.":
+        "केवल एक खोज विधि का उपयोग हुआ, इसलिए सहमति की जाँच नहीं हो सकी।",
+    ESCALATION["refused"]: "इन दस्तावेज़ों से प्रमाणित उत्तर नहीं मिला। अपने प्रश्न के लिए किसी योग्य आईपी "
+                           "सुविधादाता या पंजीकृत पेटेंट या ट्रेडमार्क एजेंट, या संबंधित प्राधिकरण से पूछें।",
+    ESCALATION["low_confidence"]: "इस उत्तर के लिए खोज का समर्थन कमज़ोर है। उद्धृत पृष्ठ जाँचें, और उस पर भरोसा "
+                                  "करने से पहले किसी योग्य आईपी सुविधादाता या संबंधित प्राधिकरण से पूछें।",
+    ESCALATION["cannot_determine"]: "किसी योग्य आईपी सुविधादाता या नियामक पेशेवर, या संबंधित प्राधिकरण से "
+                                    "पूछें।",
+    ESCALATION["unavailable"]: "उत्तर सेवा उपलब्ध नहीं है। ज़रूरी प्रश्न के लिए किसी योग्य आईपी सुविधादाता या "
+                               "संबंधित प्राधिकरण से पूछें।",
+}
+
+
+def in_hindi(confidence_or_none: dict | None, escalation_or_none: dict | None) -> tuple:
+    """The same two objects with their fixed sentences in Hindi (links and titles stay as they are)."""
+    c, e = confidence_or_none, escalation_or_none
+    if c:
+        c = {**c, "reason": HINDI.get(c["reason"], c["reason"]), "note": HINDI.get(c["note"], c["note"])}
+    if e:
+        e = {**e, "message": HINDI.get(e["message"], e["message"])}
+    return c, e
+
+
 def escalation(kind: str) -> dict:
     return {"message": ESCALATION[kind], "links": links_for(("escalation",))}

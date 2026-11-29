@@ -123,6 +123,14 @@ curl -X POST http://127.0.0.1:8001/abs -H "Content-Type: application/json" \
   -d '{"answers":{"who":"indian","purpose":"commercial","resource":"wild"}}'
 python -m src.rag.abs_helper --check
 ```
+Hindi: send `"language": "hi"` (or choose हिन्दी in the app). A Devanagari question is translated to English,
+answered from the English documents and translated back; the reply also carries the authoritative English text
+(`answer_en`). Translation is one function (`src/rag/translate.py`, Gemini; no Bhashini access yet) and a
+translation that loses a citation or number is not shown. A Hindi question uses three model calls.
+```bash
+python scripts/eval_hindi.py           # 14 Hindi questions with the real LLM (--retry re-runs failed ones)
+```
+
 Trust features: each `/ask` answer carries `confidence` (search support, not legal correctness; method in
 `src/rag/trust.py`), refusals and low support carry `escalation`, and `pointers` list official search and
 registry pages from `data/links.csv` (only `verified` rows are shown).

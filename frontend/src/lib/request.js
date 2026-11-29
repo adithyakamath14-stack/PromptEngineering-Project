@@ -33,6 +33,7 @@ export function buildRequests(question, filters) {
     jurisdiction,
     ...(filters.category && { category: filters.category }),
     ...(product && { product }),
+    ...(filters.language === 'hi' && { language: 'hi' }),
   }))
 }
 
@@ -42,5 +43,6 @@ export function describeFilters(requests) {
   const parts = [requests.length > 1 ? 'India and International' : jurisdictionName(first.jurisdiction)]
   if (first.category) parts.push(CATEGORIES.find((c) => c.value === first.category)?.label ?? first.category)
   if (first.product) parts.push(`Product: ${first.product.name || first.product.type || 'details added'}`)
+  if (first.language === 'hi') parts.push('Answer in Hindi')
   return parts.join(' · ')
 }

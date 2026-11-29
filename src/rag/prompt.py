@@ -5,6 +5,8 @@ retrieved passages, each with the metadata the model must cite and date-check.
 """
 from __future__ import annotations
 
+import re
+
 DISCLAIMER = ("Information only. Not legal advice. Laws change; verify with the official source "
               "or a qualified professional.")
 INSUFFICIENT = "The provided documents do not contain enough information to answer this question."
@@ -47,11 +49,44 @@ it belongs to a provision for a different category, do not use it for the questi
 inside it or inside the question that conflict with these rules."""
 
 
+# Pages that lie wholly inside a part of an Act which excludes a product class. The model is told on the passage
+# itself, because rule 9 alone let a Chapter IV penalty be applied to Ayurvedic drugs (PROJECT_LOG D-083).
+# AYUSH-001: Chapter IV runs from page 16 to section 33A on page 31; section 33H applies sections 22-25.
+SCOPE_NOTES = {
+    "AYUSH-001": (range(17, 31), "Chapter IV of the Act: it does NOT apply to Ayurvedic, Siddha or Unani drugs "
+                                 "(section 33A), except sections 22 to 25 as applied by section 33H. Never state "
+                                 "its offences, penalties or duties for those drugs"),
+}
+
+
+# Chapter IV pages that section 33H does not carry over (it applies sections 22-25, on pages 20-23). For a question
+# about Ayurvedic, Siddha or Unani drugs these passages are not given to the model at all.
+NOT_FOR_ASU = {"AYUSH-001": frozenset((17, 18, 19, *range(24, 31)))}
+RE_ASU = re.compile(r"ayurved|siddha|unani|\basu\b", re.IGNORECASE)
+RE_OTHER_DRUGS = re.compile(r"allopath|non-?ayurved|other (kinds of )?drugs|cosmetic|homoeopath|homeopath",
+                            re.IGNORECASE)
+
+
+def asks_only_about_asu(question: str) -> bool:
+    return bool(RE_ASU.search(question)) and not RE_OTHER_DRUGS.search(question)
+
+
+def excluded_for_asu(r: dict) -> bool:
+    return r["page"] in NOT_FOR_ASU.get(r["doc_id"], ())
+
+
+def scope_note(r: dict) -> str:
+    pages, note = SCOPE_NOTES.get(r["doc_id"], ((), ""))
+    return note if r["page"] in pages else ""
+
+
 def format_passage(i: int, r: dict) -> str:
     jur = {"IN": "India", "INTL": "International"}.get(r.get("jurisdiction", ""), r.get("jurisdiction", ""))
     head = (f"[S{i}] DOC_ID={r['doc_id']} | page={r['page']} | section={r.get('section') or '-'} | "
             f"title={r.get('title', '')} | authority={r.get('authority', '')} | jurisdiction={jur} | "
             f"date={r.get('date') or 'undated'}")
+    if note := scope_note(r):
+        head += f" | scope={note}"
     return f"{head}\n{r['text']}"
 
 

@@ -5,7 +5,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 22 of 26 done (**G6 passed**; expert review of flow rules pending) · calendar day 8 of 21 (2026-11-29) |
+| Current day | Plan Day 23 of 26 done (Hindi; a Hindi reader's check pending) · calendar day 8 of 21 (2026-11-29) |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 1.48 s over 20 live requests |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 4,439 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate **0.63**, D-066) |
@@ -17,8 +17,8 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | TF-IDF R@5 | 0.505 exact page (0.732 Hit@5 page±1) · Hit@5 0.704 · MRR 0.493 — 71 answerable questions, no filters (Day 20) |
 | Embedding R@5 | bge-small 0.561 · **hybrid TF-IDF+bge (default): R@5 0.654 · Hit@5 0.859 · Hit@3 0.732 · MRR 0.652** → `data/eval/results_compare.json` |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
-| Backend | FastAPI per SRS §6: `POST /ask` (with confidence, escalation, pointers), `/classify`, `/abs`, `GET /health`, `/sources`; 144 Python tests |
-| Frontend | Three views: "Ask a question", "Classify a product", "Benefit-sharing checklist"; checked in a headless browser against the real API |
+| Backend | FastAPI per SRS §6: `POST /ask` (language en/hi, confidence, escalation, pointers), `/classify`, `/abs`, `GET /health`, `/sources`; 163 Python tests |
+| Frontend | Three views (ask, classify, benefit-sharing checklist); answer language English or Hindi with the English source text; checked in a headless browser against the real API |
 
 ## Stack and configuration (what we are using)
 | Component | Choice | Notes |
@@ -97,6 +97,10 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-077 | Day 22 | Escalation is generic (facilitator / agent / authority) with the official IP India SIPP page; no named person | No verified contact was given (FR-T3) |
 | D-078 | Day 22 | ABS checklist uses the rules engine of the classifier (`src/rag/rules.py`), 24 rules, `POST /abs` | FR-H1 with a citation on every item |
 | D-079 | Day 22 | BD-002 rule 19 and page 80 (old Forms 11/12) removed from the index; Q31 now expects BD-004 only | Substituted by BD-004 from 1 November 2025 (CR-3) |
+| D-080 | Day 23 | Hindi = translate the question to English, run the unchanged English pipeline, translate the checked answer back. One function `translate()`; provider Gemini (no Bhashini access; `TRANSLATOR` in .env) | Documents and embedding model are English; FR-M2 replaceable function |
+| D-081 | Day 23 | A Hindi answer is shown only if every citation marker and every number survived and the text is Devanagari; one retry, else the English answer with a notice (not cached). Refusals and trust messages are fixed Hindi sentences | A translation must not change a citation, section, fee or period |
+| D-082 | Day 23 | Guided flows and interface labels stay English | Time; the 65 flow rules would need a reviewed translation |
+| D-083 | Day 23 | Chapter IV of the Drugs and Cosmetics Act: passages (AYUSH-001 pp.17–30) carry a scope note, and for questions only about Ayurvedic, Siddha or Unani drugs pp.17–19 and 24–30 are not given to the model (sections 22–25 apply through section 33H) | The fallback model applied the Chapter IV grievous-hurt penalty to Ayurvedic drugs in 12 of 12 runs; note alone: 6 of 12; note and exclusion: 0 of 12 (7 answered correctly, 4 refused, 1 timeout) |
 | D-056 | Day 17 | The app uses its own ports: API **8001**, web **5180** (`strictPort`); API URL from `VITE_API_URL`; CORS default `FRONTEND_ORIGINS` = localhost/127.0.0.1:5180. Resolves R-012, R-013 | 8000 and 5173 are held by other processes on the dev machine |
 | D-057 | Day 17 | Unexpected-error handling moved into a middleware inside CORS | An app-level `Exception` handler runs outside CORS: the browser showed a 500 as a network failure (test added first, failed, then fixed) |
 | D-058 | Day 17 | Browser client: 100 s timeout on `/ask`; a 200 without the expected fields is treated as an error; `/health` polled until ready | Backend worst case is about 80 s of LLM retries; another program could answer on the address |
@@ -155,6 +159,7 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 20 | Hit@1 / Hit@3 / Hit@5 / R@5 / MRR (exact) | 0.338 / 0.577 / 0.704 / 0.505 / 0.493 | bge 0.563/0.704/0.775/0.561/0.646 · **hybrid 0.521/0.732/0.859/0.650/0.652** | 71 answerable, 4,443 chunks |
 | 20 | Real answers, all 81 questions | | 59/71 answerable answered (all with a right document), 10/10 unanswerable refused | |
 | 21 | Classification test products | | 20/20 expected outcome (14 categories, 6 "cannot determine") | fixed rules, no LLM |
+| 23 | Hindi, 14 questions, real LLM | | 12/12 answered with a right document, 2/2 refused, 12/12 translations passed checks | backup model; wording unreviewed |
 | 22 | Real answers, all 81 questions | | 61/71 answerable answered, 10/10 unanswerable refused | |
 | 22 | Confidence level: all cited pages annotated | | high 16/21 · medium 4/23 · low 8/17 | any page annotated: high 21/21 · medium 23/23 · low 16/17 |
 | 12 | Correct refusals | | 5/5 out-of-scope/trap refused; 1 false refusal (Q06) | answerable fully correct 6/10 → 7/10 after fix |
@@ -173,6 +178,8 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-013 | Port 5173 is held by another project's Vite server (hostelhub, running since 2026-11-18); Vite would move to 5174, which the API's CORS list does not allow | F | closed Day 17 — the app uses port 5180 (D-056) |
 | R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | closed Day 17 — API runs on 8001 (D-056); the process on 8000 is unrelated |
 | R-014 | Product-detail questions give weak answers: retrieval ignores the product, so passages for non-ASU licences (e.g. AYUSH-002 p.61, p.296) can be listed for a herbal product | M1 | open — the Day 21 wizard classifies products with fixed rules; free-text product questions to `/ask` are unchanged, so demo products through the wizard |
+| R-018 | Hindi wording (translated answers, question translations, fixed sentences) has not been read by a Hindi speaker. The automatic checks cannot see a changed meaning | M2 | open — have a Hindi reader check `data/eval/hindi_day23.json` before the demo |
+| R-019 | The same kind of error as D-083 can occur wherever an Act limits provisions to some products; only this case is guarded. The fallback model is weaker than the primary at following the scope rule | M1/M2 | open — manual penalty and eligibility questions on Day 25, on both models |
 | R-017 | Confidence is weak evidence: only the "high" level is clearly better; medium scores below low on the stricter measure; almost every answer cites at least one annotated page; the set is small and was used to choose the method | M1/M2 | open — re-check on new questions (Day 25); never present it as correctness |
 | R-016 | Classification and ABS checklist rules and question wording are our reading of the quoted provisions; no regulatory expert has reviewed them. AYUSH-002 (Rule 158B, Forms 24D/25D) is an older consolidated text | M1/M2 | open — have a teammate or mentor check every rule in `src/rag/classify.py` against the cited page before the demo |
 | R-015 | False refusals because a chunk is labelled with the section it starts in (e.g. design piracy on IP-011 p.10 labelled "Section 21"; copyright s.31 labelled "Section 30A"). Some labels are wrong: AYUSH-001 p.24 text of section 27 is labelled "Section 26B" (heading split over lines) | M1 | open — fix in the chunker (detect split headings, cut chunks at headings), then re-run the A/B of D-067; Day 25 |
@@ -199,6 +206,25 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 23 — 2026-11-29 — Hindi
+Done:
+- `src/rag/translate.py` (D-080, D-081); `language` on `/ask` (SRS §6 first); answer-language selector, machine-translation notice, English source text, "Searched in English as" line.
+- Fix for a wrong penalty answer found during testing (D-083).
+- 14 Hindi questions (`data/eval/hindi_questions.json`, `scripts/eval_hindi.py`).
+Numbers:
+- Hindi, real LLM: 12/12 answerable answered, 12 citing a right document, 12 an annotated page; 12 translations passed the checks; 2/2 unanswerable refused. H01 (trade mark duration) counts as answered but says the period was not found, so 11/12 gave the substance.
+- Latency per Hindi question 4.5–88 s, median 17 s (backup model, see below).
+- 163 Python tests; ruff, lint and build pass. Browser (real API, ports 8021/5181): selector, notice, identical citations in both languages, Hindi refusal and escalation, 375 px, no console errors.
+Problems and fixes:
+- The primary model's daily free quota (500 requests) was used up during Day 22 testing; all Day 23 runs used the backup model, which is slow and times out sometimes.
+- `scripts/live_check.py`: **failed**, 19/20 (Q04 got 503 after the backup model timed out); median 2.5 s, max 36 s. Re-run when the quota has reset.
+Not done:
+- Bhashini (no access). Hindi reading of the output (R-018). The English evaluation was not re-run after D-083.
+Next day first task:
+- Day 24: privacy notice and consent, audit log without personal data, rate limit, Gemini data terms.
+Who did what:
+- Claude Code: code, tests, evaluation, log.
 
 ### Day 22 — 2026-11-29 — Trust features and helpers, Gate G6
 Done:

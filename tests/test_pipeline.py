@@ -147,3 +147,56 @@ def test_answer_carries_confidence_and_refusal_carries_escalation(fake):
     fake["sufficient"] = False
     refused = P.answer("Unrelated question")
     assert refused["confidence"] is None and refused["escalation"]["links"]
+
+
+def test_hindi_question_is_translated_searched_and_answered_in_hindi(fake, monkeypatch):
+    asked = []
+
+    def translate(text, source, target):
+        asked.append((source, target))
+        return "Do I need approval?" if target == "en" else text.replace("Approval is needed", "अनुमोदन आवश्यक है")
+
+    monkeypatch.setattr(P.translation, "translate", translate)
+    fake["replies"] = ["Approval is needed [BD-001 p.9]."]
+    out = P.answer("क्या मुझे अनुमोदन चाहिए?", language="hi")
+    assert asked == [("hi", "en"), ("en", "hi")] and out["question_en"] == "Do I need approval?"
+    assert "अनुमोदन आवश्यक है [BD-001 p.9]" in out["answer"] and "Approval is needed" in out["answer_en"]
+    assert out["translation_notice"] == P.translation.HINDI["notice"]
+    assert "Question: Do I need approval?" in fake["prompts"][0]
+
+
+def test_hindi_refusal_uses_the_fixed_sentence(fake):
+    fake["sufficient"] = False
+    out = P.answer("Unrelated question", language="hi")
+    assert out["answer"] == P.translation.HINDI["insufficient"] and out["citations"] == []
+    assert P.translation.is_hindi(out["escalation"]["message"])
+
+
+def test_untranslatable_question_is_an_outage_not_an_answer(fake, monkeypatch):
+    def translate(text, source, target):
+        raise LLMUnavailable("down")
+
+    monkeypatch.setattr(P.translation, "translate", translate)
+    out = P.answer("क्या मुझे अनुमोदन चाहिए?")
+    assert out["error"] == "llm_unavailable" and out["answer"] is None and out["citations"] == []
+
+
+def test_unknown_language_rejected(fake):
+    with pytest.raises(ValueError):
+        P.answer("q", language="fr")
+
+
+CHAPTER_IV = {**RESULTS[0], "doc_id": "AYUSH-001", "page": 24, "text": "ten years penalty"}
+
+
+@pytest.mark.parametrize("question,given", [
+    ("What is the penalty for an adulterated Ayurvedic drug?", False),
+    ("What is the penalty for an adulterated allopathic drug compared with an Ayurvedic one?", True),
+    ("What is the penalty for an adulterated drug?", True),
+])
+def test_chapter_iv_is_withheld_for_ayurvedic_drug_questions(fake, monkeypatch, question, given):
+    monkeypatch.setattr(P, "search", lambda q, mode, k, jurisdiction, category: {
+        "results": [CHAPTER_IV, *RESULTS], "gate_score": 0.8, "sufficient_evidence": True})
+    fake["replies"] = ["Answer [BD-001 p.9]."]
+    P.answer(question)
+    assert ("ten years penalty" in fake["prompts"][0]) is given

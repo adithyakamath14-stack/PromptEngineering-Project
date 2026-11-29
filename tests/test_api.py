@@ -27,9 +27,9 @@ def client(monkeypatch):
     M.STATE.update(chunks=[], sources=[], error=None, warmup=None)
     calls = []
 
-    def fake_answer(question, mode, k, jurisdiction, category, product):
+    def fake_answer(question, mode, k, jurisdiction, category, product, language):
         calls.append({"question": question, "mode": mode, "k": k, "jurisdiction": jurisdiction,
-                      "category": category, "product": product})
+                      "category": category, "product": product, "language": language})
         if "outage" in question:
             return {"answer": None, "error": "llm_unavailable", "message": "unavailable", "detail": "503",
                     "citations": [CIT], "sufficient_evidence": True, "disclaimer": "d", "mode": mode,
@@ -60,11 +60,12 @@ def test_ask_ok_matches_srs_shape(client):
     assert r.status_code == 200
     body = r.json()
     assert set(body) == {"answer", "sufficient_evidence", "citations", "disclaimer", "latency_ms", "mode",
-                         "confidence", "escalation", "pointers"}
+                         "confidence", "escalation", "pointers", "language", "question_en", "answer_en",
+                         "translation_notice"}
     assert body["mode"] == "hybrid" and body["citations"][0]["page"] == 9
     assert client.calls[0] == {"question": "Do I need NBA approval?", "mode": "hybrid", "k": 5,
                                "jurisdiction": "IN", "category": None,
-                               "product": {"name": "Herbal X", "ingredients": ["Ashwagandha"]}}
+                               "product": {"name": "Herbal X", "ingredients": ["Ashwagandha"]}, "language": "en"}
 
 
 def test_all_jurisdiction_means_no_filter(client):
@@ -193,3 +194,10 @@ def test_abs_gives_a_cited_checklist(client, monkeypatch):
     assert r.status_code == 200 and body["status"] == "checklist" and body["category"] is None
     assert {(s["doc_id"], s["page"]) for s in body["statements"]} == {
         (c["doc_id"], c["page"]) for c in body["citations"]}
+
+
+def test_language_is_passed_on_and_cached_separately(client):
+    for language in ("en", "hi", "hi"):
+        assert client.post("/ask", json={"question": "same question", "language": language}).status_code == 200
+    assert [c["language"] for c in client.calls] == ["en", "hi"]
+    assert client.post("/ask", json={"question": "q", "language": "fr"}).status_code == 400

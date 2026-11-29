@@ -6,6 +6,11 @@ export const JURISDICTIONS = [
   { value: 'INTL', label: 'International' },
 ]
 
+export const LANGUAGES = [
+  { value: 'en', label: 'English' },
+  { value: 'hi', label: 'हिन्दी' },
+]
+
 export const CATEGORIES = [
   { value: '', label: 'All categories' },
   { value: 'ayush_regulatory', label: 'AYUSH regulation' },

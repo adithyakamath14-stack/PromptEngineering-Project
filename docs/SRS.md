@@ -131,7 +131,8 @@ No named facilitator contact is configured, so escalation is described generical
 | FR-T2 | Confidence indicator per answer (for example high / medium / low), computed from retrieval evidence and the citation check; its method is documented and evaluated. It is not a probability of legal correctness and the UI says so. | Must |
 | FR-T3 | Path to escalate to a human IP facilitator (shown on low confidence, refusal and "cannot determine"); contact details must be real and verified, otherwise described generically. | Must |
 
-### 4.11 Multilingual and voice (FR-M) — planned, plan Day 23
+### 4.11 Multilingual and voice (FR-M) — Hindi built Day 23
+Translation uses Gemini because the project has no Bhashini access (FR-M2: one function, `translate()`). The guided flows (FR-C, FR-H1) and the interface labels are English only.
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-M1 | Ask and answer in Hindi in addition to English; citations, document titles and quoted passages stay as in the source. | Must |
@@ -169,7 +170,8 @@ Request:
   "category": "optional string from CR-4",
   "product": {"name": "optional", "type": "optional", "ingredients": ["optional"]},
   "mode": "hybrid | embedding | tfidf  (optional, default hybrid)",
-  "top_k": 5
+  "top_k": 5,
+  "language": "en | hi  (answer language, optional, default en)"
 }
 ```
 Response 200:
@@ -193,7 +195,7 @@ Response 200:
 Trust fields (Day 22): `confidence` is null for refusals; it measures search support, not legal correctness (method in `src/rag/trust.py`). `escalation` is present on refusals, low confidence and 503, otherwise null. `pointers` are verified official search and registry links (`data/links.csv`), possibly empty.
 Errors: `400` invalid input, `503` LLM unavailable (body still contains `citations` retrieved), `500` unexpected. Error body: `{"error": "code", "message": "..."}`.
 
-*Planned additions (finalise here before implementing):* `language` on the request (FR-M1).
+Languages (Day 23, FR-M): a question in Devanagari is first translated to English (retrieval and the answer are English), whatever `language` says. The response also has `language`, `question_en` (the English question used, null if not translated), `answer_en` (the authoritative English answer when `language` is `hi`, else null) and `translation_notice` (machine-translation warning, or why English is shown; null for `en`). With `hi`, citations, document titles, passages and status-note prefixes stay as in the source; a translation that fails the checks of `src/rag/translate.py` is replaced by the English answer. If the question itself cannot be translated the reply is `503` with no citations.
 
 ### POST /classify (Day 21, FR-C)
 Stateless: the client sends every answer given so far; the server returns the next question or the result. No language model is used.
