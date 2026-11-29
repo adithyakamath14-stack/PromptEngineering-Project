@@ -2,12 +2,12 @@
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5180
 npm run lint     # oxlint
 npm run build
 ```
 
-Day 16: full conversation in **sample mode** (`src/lib/mockApi.js`): the example questions return saved real
-`/ask` responses (`src/mock/conversation.json`); typing `simulate network error` shows the Retry path.
-Day 17 replaces the mock with the real API.
+The page calls the FastAPI backend (`src/api.js`), by default at `http://127.0.0.1:8001`; to change it, copy
+`.env.example` to `.env.local`. Start the backend first (from the project root):
+`uvicorn backend.app.main:app --port 8001`.
 Layout and states: `../docs/ui_wireframe.md`. API contract: `../docs/SRS.md` section 6.

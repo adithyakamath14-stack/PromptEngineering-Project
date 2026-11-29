@@ -1,8 +1,8 @@
 """FastAPI backend — SRS section 6 (v1.1): POST /ask, GET /health, GET /sources.
 
 Run from the project root:
-    uvicorn backend.app.main:app --port 8000          # start-up warms the models (~40-70 s on CPU)
-    -> Swagger UI at http://127.0.0.1:8000/docs
+    uvicorn backend.app.main:app --port 8001          # start-up warms the models (about 15-60 s on CPU)
+    -> Swagger UI at http://127.0.0.1:8001/docs
 
 Settings (.env): FRONTEND_ORIGINS (comma-separated CORS origins, default the Vite dev server),
 ANSWER_CACHE_SIZE (default 256; 0 disables), WARMUP (default 1; 0 skips model warm-up, used by tests).
@@ -112,15 +112,26 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="IP-SAKTI Sahayak API", version="1.0.0", lifespan=lifespan,
               description="Citation-first information assistant for Indian regulatory and IP requirements for "
                           "Ayurvedic products. " + DISCLAIMER)
+def error(status: int, code: str, message: str, **extra) -> JSONResponse:
+    return JSONResponse(status_code=status, content={"error": code, "message": message, **extra})
+
+
+@app.middleware("http")
+async def unexpected(request: Request, call_next):
+    """Turn crashes into the SRS 500 body. Registered before CORS so that CORS wraps it: an app-level
+    Exception handler runs outside CORS and the browser would report the 500 as a network failure."""
+    try:
+        return await call_next(request)
+    except Exception:
+        log.exception("unexpected error on %s", request.url.path)
+        return error(500, "internal_error", "Unexpected server error. Please try again.")
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in os.environ.get(
-        "FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()],
+        "FRONTEND_ORIGINS", "http://localhost:5180,http://127.0.0.1:5180").split(",") if o.strip()],
     allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
-
-
-def error(status: int, code: str, message: str, **extra) -> JSONResponse:
-    return JSONResponse(status_code=status, content={"error": code, "message": message, **extra})
 
 
 @app.exception_handler(RequestValidationError)
@@ -135,12 +146,6 @@ async def invalid_input(request: Request, exc: RequestValidationError):
 @app.exception_handler(StarletteHTTPException)
 async def http_error(request: Request, exc: StarletteHTTPException):
     return error(exc.status_code, f"http_{exc.status_code}", str(exc.detail))
-
-
-@app.exception_handler(Exception)
-async def unexpected(request: Request, exc: Exception):
-    log.exception("unexpected error on %s", request.url.path)
-    return error(500, "internal_error", "Unexpected server error. Please try again.")
 
 
 @app.get("/health", response_model=Health, responses={503: {"model": ErrorResponse}})

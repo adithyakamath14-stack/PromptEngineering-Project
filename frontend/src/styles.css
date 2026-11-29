@@ -29,6 +29,9 @@ a { color: var(--accent); }
 
 .disclaimer { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: 8px 12px; }
 .sample-note { color: var(--muted); font-size: 0.875rem; }
+.service-status { font-size: 0.875rem; color: var(--muted); }
+.service-ready { color: var(--accent); }
+.service-down { background: #fdeeec; border: 1px solid #d9a29a; border-radius: var(--radius); padding: 8px 12px; color: var(--text); overflow-wrap: anywhere; }
 
 /* filters */
 .filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }

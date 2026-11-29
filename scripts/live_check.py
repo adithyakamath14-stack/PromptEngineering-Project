@@ -1,7 +1,7 @@
 """Day 14 (Gate G3): live end-to-end check of the running API with the real models and the real LLM.
 
-    python scripts/live_check.py                      # uses ports 8001 and 8002
-    python scripts/live_check.py --port 8011 --fail-port 8012
+    python scripts/live_check.py                      # uses ports 8011 and 8012
+    python scripts/live_check.py --port 9001 --fail-port 9002
 
 It starts its own uvicorn servers and stops them afterwards:
  1. normal server, answer cache OFF: 20 /ask requests timed (median, p90, max), each response checked
@@ -104,8 +104,8 @@ def main() -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=8001)
-    ap.add_argument("--fail-port", type=int, default=8002)
+    ap.add_argument("--port", type=int, default=8011)
+    ap.add_argument("--fail-port", type=int, default=8012)
     args = ap.parse_args()
     evalq = {q["qid"]: q for q in json.loads((ROOT / "data/eval/test_questions.json").read_text(encoding="utf-8"))}
     report: dict = {"created": time.strftime("%Y-%m-%d %H:%M:%S"), "requests": [], "filters": [], "failure": {}}

@@ -3,15 +3,17 @@ import ChatWindow from './components/ChatWindow.jsx'
 import Disclaimer from './components/Disclaimer.jsx'
 import FilterBar from './components/FilterBar.jsx'
 import QuestionInput from './components/QuestionInput.jsx'
+import ServiceStatus from './components/ServiceStatus.jsx'
 import SourcePanel from './components/SourcePanel.jsx'
+import { ask } from './api.js'
 import { citationKey } from './lib/answer.js'
 import { chatReducer, classifyResponse, validateQuestion } from './lib/chat.js'
-import { ask, EXAMPLES } from './lib/mockApi.js'
+import { EXAMPLES } from './lib/examples.js'
 
-// Day 16: full conversation against saved sample responses. Day 17 swaps mockApi for the real /ask;
-// Day 18 sends the filters.
+// Day 17: questions go to the real /ask. Day 18 sends the filters.
 const NO_FILTERS = { jurisdiction: 'ALL', category: '', productName: '', productType: '', ingredients: '' }
-const NETWORK_ERROR = 'Could not reach the server. Check your connection and try again.'
+const NETWORK_ERROR = 'Could not reach the server. Check that it is running and try again.'
+const TIMEOUT_ERROR = 'The answer is taking too long. Please try again.'
 const ANNOUNCE = { loading: 'Searching official documents', done: 'Reply received', error: 'No answer received' }
 
 export default function App() {
@@ -30,8 +32,8 @@ export default function App() {
     let result
     try {
       result = await ask(question)
-    } catch {
-      dispatch({ type: 'failed', id, message: NETWORK_ERROR })
+    } catch (error) {
+      dispatch({ type: 'failed', id, message: error.name === 'TimeoutError' ? TIMEOUT_ERROR : NETWORK_ERROR })
       return
     }
     const outcome = classifyResponse(result.status, result.body)
@@ -101,9 +103,8 @@ export default function App() {
       </header>
       <Disclaimer />
       <FilterBar filters={filters} onChange={setFilters} />
-      <p className="sample-note">
-        Sample mode: the example questions return saved answers. Filters and live questions are not connected yet.
-      </p>
+      <ServiceStatus />
+      <p className="sample-note">The filters above are not applied yet.</p>
       <main className="layout">
         <div className="conversation">
           <ChatWindow

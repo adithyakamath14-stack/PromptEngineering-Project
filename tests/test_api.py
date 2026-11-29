@@ -101,6 +101,16 @@ def test_unexpected_error_is_500_without_details(client):
     assert r.json() == {"error": "internal_error", "message": "Unexpected server error. Please try again."}
 
 
+def test_error_replies_stay_readable_by_the_browser(client):
+    """Without CORS headers a browser reports a 500 as a network failure."""
+    origin = {"Origin": "http://localhost:5180"}
+    for payload, status in (({"question": "crash please"}, 500), ({"question": ""}, 400),
+                            ({"question": "simulate outage"}, 503)):
+        r = client.post("/ask", json=payload, headers=origin)
+        assert r.status_code == status
+        assert r.headers.get("access-control-allow-origin") == "http://localhost:5180", status
+
+
 def test_cache_hit_skips_pipeline(client):
     a = client.post("/ask", json={"question": "Do I need NBA approval?"}).json()
     b = client.post("/ask", json={"question": "  do I need   NBA approval? "}).json()
@@ -116,8 +126,8 @@ def test_503_is_not_cached(client):
 
 
 def test_cors_allows_vite_origin_only(client):
-    ok = client.options("/ask", headers={"Origin": "http://localhost:5173", "Access-Control-Request-Method": "POST"})
-    assert ok.headers.get("access-control-allow-origin") == "http://localhost:5173"
+    ok = client.options("/ask", headers={"Origin": "http://localhost:5180", "Access-Control-Request-Method": "POST"})
+    assert ok.headers.get("access-control-allow-origin") == "http://localhost:5180"
     bad = client.options("/ask", headers={"Origin": "http://evil.example", "Access-Control-Request-Method": "POST"})
     assert "access-control-allow-origin" not in bad.headers
 

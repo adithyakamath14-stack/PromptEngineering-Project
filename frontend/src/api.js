@@ -1,0 +1,38 @@
+// Calls to the FastAPI backend (docs/SRS.md section 6).
+// ask() resolves to { status, body } for every HTTP reply, including 400/500/503, and rejects only when no
+// reply arrives (server down, blocked, or slower than the timeout). body is null if the reply is not JSON.
+
+export const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8001').replace(/\/+$/, '')
+
+// The backend may try two models twice with a 20 s limit each before giving up, so wait a little longer.
+const ASK_TIMEOUT_MS = 100_000
+const HEALTH_TIMEOUT_MS = 5_000
+
+async function readJson(response) {
+  try {
+    return await response.json()
+  } catch {
+    return null
+  }
+}
+
+export async function ask(question) {
+  const response = await fetch(`${API_URL}/ask`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question }),
+    signal: AbortSignal.timeout(ASK_TIMEOUT_MS),
+  })
+  return { status: response.status, body: await readJson(response) }
+}
+
+/** The /health body when the service is ready, otherwise null. */
+export async function getHealth() {
+  try {
+    const response = await fetch(`${API_URL}/health`, { signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS) })
+    const body = await readJson(response)
+    return response.ok && body?.status === 'ok' ? body : null
+  } catch {
+    return null
+  }
+}
