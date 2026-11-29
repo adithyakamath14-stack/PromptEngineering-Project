@@ -43,7 +43,7 @@ def inspect_pdf(path: Path) -> dict:
     try:
         with fitz.open(path) as doc:
             info["pages"] = doc.page_count
-            sample = range(min(3, doc.page_count))
+            sample = range(min(10, doc.page_count))      # covers and blank pages come first in booklets
             chars = sum(len(doc[i].get_text().strip()) for i in sample)
             info["text_layer"] = "yes" if chars > 200 else "no (needs OCR)"
     except Exception as e:  # corrupted / encrypted / not really a PDF

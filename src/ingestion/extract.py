@@ -35,6 +35,9 @@ except ImportError:  # pragma: no cover
 OUT = ROOT / "data" / "processed" / "pages.jsonl"
 MIN_CHARS = 25          # fewer non-space characters than this => treat page as having no text layer
 HINDI_RATIO = 0.30      # share of Devanagari letters above which a page counts as Hindi (report/sample only)
+# Booklets with two printed pages on each landscape PDF page: read the left half, then the right half.
+# The citation page stays the PDF page.
+TWO_UP = {"CBD-002"}
 
 
 def devanagari_ratio(text: str) -> float:
@@ -52,6 +55,15 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def page_text(doc_id: str, page) -> str:
+    r = page.rect
+    if doc_id in TWO_UP and r.width > r.height:
+        middle = r.x0 + r.width / 2
+        halves = (pymupdf.Rect(r.x0, r.y0, middle, r.y1), pymupdf.Rect(middle, r.y0, r.x1, r.y1))
+        return "\n".join(page.get_text("text", clip=h) for h in halves)
+    return page.get_text("text")
+
+
 def extract_pdf(doc_id: str, path: Path) -> list[dict]:
     """Return one record per page. Raises on unreadable PDFs (caller reports and continues)."""
     records = []
@@ -60,7 +72,7 @@ def extract_pdf(doc_id: str, path: Path) -> list[dict]:
             raise ValueError("PDF is password-protected")
         for i, page in enumerate(doc, start=1):
             try:
-                text = page.get_text("text")
+                text = page_text(doc_id, page)
             except Exception as e:  # one broken page must not lose the whole document
                 print(f"  [WARN] {doc_id} p.{i}: cannot read page ({e}); stored as empty", file=sys.stderr)
                 text = ""

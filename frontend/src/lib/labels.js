@@ -13,13 +13,14 @@ export const CATEGORIES = [
   { value: 'trademark', label: 'Trade marks' },
   { value: 'biodiversity_abs', label: 'Biodiversity and benefit sharing' },
   { value: 'traditional_knowledge', label: 'Traditional knowledge' },
-  { value: 'drug_regulation', label: 'New drugs and clinical trials' },
+  { value: 'drug_regulation', label: 'Drug regulation' },
   { value: 'food_cosmetic', label: 'Food and cosmetics' },
   { value: 'geographical_indication', label: 'Geographical indications' },
   { value: 'copyright', label: 'Copyright' },
   { value: 'design', label: 'Designs' },
   { value: 'plant_variety', label: 'Plant varieties' },
   { value: 'advertising_labelling', label: 'Advertising' },
+  { value: 'international_ip', label: 'International IP treaties' },
 ]
 
 export function jurisdictionName(code) {

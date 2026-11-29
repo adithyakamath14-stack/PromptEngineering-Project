@@ -55,6 +55,8 @@ BOILERPLATE = [re.compile(p, re.IGNORECASE) for p in (
 
 FOOTNOTE_MARKER = re.compile(r"(?<![\w\]])\d{1,4}(?=\[)")         # "729[158B." -> "[158B."
 HYPHEN_END = re.compile(r"[A-Za-z]-$")
+# "Article" and its number on two lines (CBD booklets): join them before bare numbers are dropped.
+SPLIT_ARTICLE = re.compile(r"(?m)^[ \t]*Article[ \t]*\n\s*(\d{1,2})[ \t]*$")
 
 
 def _is_indic(c: str) -> bool:
@@ -85,7 +87,7 @@ def is_boilerplate(line: str) -> bool:
 def clean_lines(text: str) -> list[str]:
     """Return the cleaned, non-empty lines of one page, in reading order."""
     out: list[str] = []
-    for raw in text.splitlines():
+    for raw in SPLIT_ARTICLE.sub(r"Article \1", text).splitlines():
         line = re.sub(r"\s+", " ", raw).strip()
         if not line or is_hindi(line) or is_boilerplate(line):
             continue

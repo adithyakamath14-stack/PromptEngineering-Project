@@ -11,7 +11,8 @@ Pooling (MiniLM reads at most 256 tokens; 45% of our chunks are longer, see PROJ
               (measured on Day 8: same Hit@5, MRR +0.004, ~20% slower -> not the default)
 
 Usage (from the project root):
-    python -m src.retrieval.embed                         # build embeddings (~5 min on CPU)
+    python -m src.retrieval.embed                         # build; only new or changed chunk texts are encoded
+    python -m src.retrieval.embed --full                  # encode everything (~18 min on CPU)
     python -m src.retrieval.embed --pooling windows       # build with window pooling
     python -m src.retrieval.embed --query "Do I need NBA approval before filing a patent?"
 """
@@ -93,7 +94,23 @@ def file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(pooling: str, out_dir: Path = OUT_DIR, name: str | None = None) -> int:
+def text_sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def saved_vectors(out_dir: Path, name: str, pooling: str) -> dict[str, np.ndarray]:
+    """text hash -> vector from the last build, only if it used the same model and pooling."""
+    meta_path, npy = out_dir / "embeddings_meta.json", out_dir / "embeddings.npy"
+    if not (meta_path.exists() and npy.exists()):
+        return {}
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    vecs = np.load(npy)
+    if (meta.get("model"), meta.get("pooling")) != (name, pooling) or len(meta.get("text_sha", [])) != len(vecs):
+        return {}
+    return dict(zip(meta["text_sha"], vecs, strict=True))
+
+
+def build(pooling: str, out_dir: Path = OUT_DIR, name: str | None = None, reuse: bool = True) -> int:
     try:
         chunks = load_chunks()
     except (FileNotFoundError, ValueError) as e:
@@ -107,20 +124,27 @@ def build(pooling: str, out_dir: Path = OUT_DIR, name: str | None = None) -> int
         print(f"cannot load embedding model {name!r}: {e}", file=sys.stderr)
         return 1
     t1 = time.perf_counter()
-    vecs = embed_texts(model, [c["text"] for c in chunks], pooling)
+    hashes = [text_sha(c["text"]) for c in chunks]
+    old = saved_vectors(out_dir, name, pooling) if reuse else {}
+    todo = [i for i, h in enumerate(hashes) if h not in old]
+    print(f"{len(chunks) - len(todo)} chunks unchanged (vectors reused), {len(todo)} to encode")
+    new = embed_texts(model, [chunks[i]["text"] for i in todo], pooling) if todo else []
+    fresh = {hashes[i]: v for i, v in zip(todo, new, strict=True)}
+    vecs = np.stack([fresh[h] if h in fresh else old[h] for h in hashes]).astype(np.float32)
     t2 = time.perf_counter()
 
     out_dir.mkdir(parents=True, exist_ok=True)
     np.save(out_dir / "embeddings.npy", vecs)
     meta = {"model": name, "pooling": pooling, "query_prefix": QUERY_PREFIX.get(name, ""),
             "max_seq_length": model.max_seq_length, "dim": int(vecs.shape[1]), "n": len(chunks),
-            "chunk_ids": [c["chunk_id"] for c in chunks], "chunks_sha256": file_sha256(CHUNKS),
+            "chunk_ids": [c["chunk_id"] for c in chunks], "chunks_sha256": file_sha256(CHUNKS), "text_sha": hashes,
+            "encoded": len(todo),
             "created": time.strftime("%Y-%m-%d %H:%M:%S"), "encode_seconds": round(t2 - t1, 1),
             "model_load_seconds": round(t1 - t0, 1)}
     (out_dir / "embeddings_meta.json").write_text(json.dumps(meta), encoding="utf-8")
     print(f"\n{len(chunks)} chunks -> {vecs.shape} float32 ({vecs.nbytes / 1e6:.1f} MB), model {name}, "
           f"pooling {pooling}")
-    print(f"model load {t1 - t0:.1f}s, encode {t2 - t1:.1f}s ({1000 * (t2 - t1) / len(chunks):.0f} ms/chunk) "
+    print(f"model load {t1 - t0:.1f}s, encode {t2 - t1:.1f}s ({1000 * (t2 - t1) / max(len(todo), 1):.0f} ms/chunk) "
           f"-> {(out_dir / 'embeddings.npy').relative_to(ROOT)}")
     return 0
 
@@ -175,11 +199,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--model", help="override EMBEDDING_MODEL from .env (e.g. BAAI/bge-small-en-v1.5)")
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR, help="where to write/read the embeddings")
     ap.add_argument("--query", help="search the saved embeddings instead of building")
+    ap.add_argument("--full", action="store_true", help="encode every chunk, reuse nothing")
     ap.add_argument("-k", type=int, default=5)
     args = ap.parse_args(argv)
     out_dir = args.out_dir if args.out_dir.is_absolute() else ROOT / args.out_dir
     if not args.query:
-        return build(args.pooling, out_dir, args.model)
+        return build(args.pooling, out_dir, args.model, reuse=not args.full)
     try:
         r = EmbeddingRetriever(out_dir)
     except (FileNotFoundError, ValueError) as e:

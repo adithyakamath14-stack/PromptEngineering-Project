@@ -95,7 +95,7 @@ Swagger UI: http://127.0.0.1:8001/docs · contract: `docs/SRS.md` §6 · tests: 
 
 ```bash
 curl http://127.0.0.1:8001/health
-# {"status":"ok","chunks":3937,"documents":26}
+# {"status":"ok","chunks":4443,"documents":35}
 
 curl http://127.0.0.1:8001/sources            # the verified official documents
 

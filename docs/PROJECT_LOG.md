@@ -5,17 +5,17 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 19 of 26 done (corpus batch A; human reads pending) · calendar day 8 of 21 (2026-11-29) |
+| Current day | Plan Day 20 of 26 done (**G5 passed**; human reads pending) · calendar day 8 of 21 (2026-11-29) |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 1.48 s over 20 live requests |
-| Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,937 records, cosine, **bge-small-en-v1.5** vectors |
+| Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 4,443 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate **0.63**, D-066) |
-| Pages extracted | 2,227 pages (2,185 with text, 42 empty, 176 mostly Hindi) → `data/processed/pages.jsonl` |
-| Last gate passed | G4 (Day 18, 2026-11-29) — next: G5 end of Day 20 (corpus covers the statement's IP types and instruments) |
-| Documents verified | **26 verified** / 29 registered (3 rejected), 0 need OCR |
-| Chunks | 3,937 chunks (avg 173 words, 98% with a section label) → `data/processed/chunks.jsonl`, all indexed |
-| Eval questions | 67 (9 unanswerable); doc_ids + relevant_pages annotated for all 58 answerable |
-| TF-IDF R@5 | 0.455 exact page (0.619 page±1) · Hit@5 0.672 · MRR 0.465 — 58 answerable questions, no filters (Day 19) |
-| Embedding R@5 | bge-small 0.534 · **hybrid TF-IDF+bge (default): R@5 0.622 · Hit@5 0.879 · Hit@3 0.759 · MRR 0.652** → `data/eval/results_compare.json` (before Day 19, 33 questions: Hit@5 0.788, MRR 0.631) |
+| Pages extracted | 2,475 pages (2,430 with text, 45 empty, 176 mostly Hindi) → `data/processed/pages.jsonl` |
+| Last gate passed | G5 (Day 20, 2026-11-29) — next: G6 end of Day 22 (classification and trust features end to end) |
+| Documents verified | **35 verified** (26 India, 9 International) / 38 registered (3 rejected), 0 need OCR |
+| Chunks | 4,443 chunks (avg 174 words, 97% with a section label) → `data/processed/chunks.jsonl`, all indexed |
+| Eval questions | 81 (10 unanswerable); doc_ids + relevant_pages annotated for all 71 answerable |
+| TF-IDF R@5 | 0.505 exact page (0.732 Hit@5 page±1) · Hit@5 0.704 · MRR 0.493 — 71 answerable questions, no filters (Day 20) |
+| Embedding R@5 | bge-small 0.561 · **hybrid TF-IDF+bge (default): R@5 0.650 · Hit@5 0.859 · Hit@3 0.732 · MRR 0.652** → `data/eval/results_compare.json` (before Day 20, 58 questions: Hit@5 0.879, MRR 0.652) |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
 | Backend | FastAPI per SRS §6: `POST /ask`, `GET /health`, `GET /sources`, Swagger `/docs`; 400/503/500 error JSON, CORS, answer cache, warm-up 13–14 s; 23 API tests; 79 tests in total |
 | Frontend | Day 17: connected to the real API (`src/api.js`, port 5180 → API 8001); service status banner; real answers, citations, refusal and 500/400/503 handling checked in the browser. Day 18: jurisdiction, category and product filters applied; "Both" shows separate India and International answers |
@@ -85,6 +85,10 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-065 | Day 19 | Not indexed: AYUSH-002 Part XA / Schedule Y (154 chunks; superseded by rule 122DAA, see DRG-001 p.81) and every "Statement of Objects and Reasons" appendix. DRG-001 uses a plain-heading rule; FOOD-001 uses mixed-case schedule headings | CR-3: superseded or non-operative text must not be cited as law |
 | D-066 | Day 19 | Relevance gate 0.65 → **0.63** | Weakest answerable question 0.648 (0.638 with India filter); 12 off-topic probes ≤ 0.619 |
 | D-067 | Day 19 | Passage header keeps `section=` unchanged, although removing it was tested | A/B on 67 questions: without the label 48/58 answered (with: 45/58), unanswerable refused 9/9 both, but Q16 then applied a Chapter IV penalty (s.27 text on AYUSH-001 p.24) to ASU drugs. A wrong answer is worse than a refusal |
+| D-068 | Day 20 | Nine international/foreign documents indexed as `INTL`: TRIPS, CBD, Nagoya, PCT, Madrid Protocol, Hague Geneva Act, Budapest, EU Directive 2004/24/EC, US FDA botanical drug guidance. India's status for each treaty taken from the official WTO / CBD / WIPO list and shown as a `notice` | Statement coverage (CR-7); users must see whether India is a party |
+| D-069 | Day 20 | Prompt rule 3: another country's rules may be answered only from that jurisdiction's official document in the context (was: always refuse EU/US) | The corpus now holds EU and US documents; Q36 became answerable |
+| D-070 | Day 20 | Embedding build reuses the vectors of unchanged chunk texts (`--full` re-encodes all) | A corpus addition took 57 s to encode instead of ~12 min |
+| D-071 | Day 20 | Chunker: "Article N" headings for treaties and directives, annex labels, two-page-per-sheet extraction for the Nagoya booklet, contents/cover pages skipped | Correct section labels on international documents; earlier chunks unchanged (checked: 0 differences) |
 | D-056 | Day 17 | The app uses its own ports: API **8001**, web **5180** (`strictPort`); API URL from `VITE_API_URL`; CORS default `FRONTEND_ORIGINS` = localhost/127.0.0.1:5180. Resolves R-012, R-013 | 8000 and 5173 are held by other processes on the dev machine |
 | D-057 | Day 17 | Unexpected-error handling moved into a middleware inside CORS | An app-level `Exception` handler runs outside CORS: the browser showed a 500 as a network failure (test added first, failed, then fixed) |
 | D-058 | Day 17 | Browser client: 100 s timeout on `/ask`; a 200 without the expected fields is treated as an error; `/health` polled until ready | Backend worst case is about 80 s of LLM retries; another program could answer on the address |
@@ -140,6 +144,8 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 14 | Live refusals (20 requests) | | 4/4 out-of-scope refused; 3/16 answerable refused (Q04, Q14, Q21: retrieval misses) | `data/eval/latency_day14.json` |
 | 19 | Hit@1 / Hit@3 / Hit@5 / R@5 / MRR (exact) | 0.293 / 0.586 / 0.672 / 0.455 / 0.465 | bge 0.569/0.690/0.759/0.534/0.644 · **hybrid 0.517/0.759/0.879/0.622/0.652** | 58 answerable, 3,937 chunks |
 | 19 | Real answers, all 67 questions | | 45/58 answerable answered, 9/9 unanswerable refused | D-067 |
+| 20 | Hit@1 / Hit@3 / Hit@5 / R@5 / MRR (exact) | 0.338 / 0.577 / 0.704 / 0.505 / 0.493 | bge 0.563/0.704/0.775/0.561/0.646 · **hybrid 0.521/0.732/0.859/0.650/0.652** | 71 answerable, 4,443 chunks |
+| 20 | Real answers, all 81 questions | | 59/71 answerable answered (all with a right document), 10/10 unanswerable refused | |
 | 12 | Correct refusals | | 5/5 out-of-scope/trap refused; 1 false refusal (Q06) | answerable fully correct 6/10 → 7/10 after fix |
 
 ## Open issues / risks
@@ -180,6 +186,30 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 20 — 2026-11-29 — Corpus batch B: international instruments, Gate G5
+Done:
+- 9 `INTL` documents (35 verified), category `international_ip` (D-068); status notices with India's participation and date checked: TRIPS (WTO member since 1-1-1995), CBD (19-5-1994), Nagoya (12-10-2014), PCT (7-12-1998), Madrid Protocol (8-7-2013), Budapest (17-12-2001); Hague: India not listed (list of 14-7-2026).
+- Chunker/extractor changes (D-071), embedding reuse (D-070), prompt rule 3 (D-069); tests: registry jurisdiction/category/notice rules, treaty headings.
+- 13 new eval questions (Q68–Q81, 12 answerable); Q36 re-labelled answerable.
+Numbers:
+- 4,443 chunks; ChromaDB check passed; 506 new vectors encoded in 57 s.
+- Hybrid, no filters, 71 answerable: Hit@1 0.521 · Hit@3 0.732 · Hit@5 0.859 · R@5 0.650 · MRR 0.652. International Q68–Q79 with INTL filter: Hit@5 1.000.
+- Jurisdiction separation: all questions × IN and INTL filters × top 20 → 0 results from the other jurisdiction.
+- Real LLM, all questions: 59/71 answerable answered, all citing a right document; 10/10 unanswerable refused (counted after re-labelling Q36). Compared with Day 19 on the same questions: lost Q14, Q34 (Q34 answered 4/4 on repeat); gained Q23, Q49, Q59.
+- Live check: 20/20, median 1.5 s; answerable refused Q04, Q14, Q21. 95 Python tests; ruff, frontend lint and build pass.
+Problems and fixes:
+- Both CBD booklets lost article numbers (number on its own line removed as a page number): joined before cleaning.
+- A footnote mark turned "Article 10" into "Article 102": third digit dropped.
+- EUR-Lex returned an anti-bot challenge: used the EU Publications Office service instead.
+- Q14 (definition of an ASU drug) now misses AYUSH-001 p.7 in retrieval (TF-IDF weights shift as the corpus grows): R-011.
+Not done:
+- Regulations under PCT, Madrid, Hague and Budapest; later amendments to Directive 2001/83/EC; human read of the new answers (Q78 cites p.4 for a limit stated on p.3).
+Gate G5: passed (IP types and instruments of CR-7 covered, retrieval re-measured).
+Next day first task:
+- Day 21: classification flow.
+Who did what:
+- Claude Code: sources, code, tests, log; pushes approved by the owner.
 
 ### Day 19 — 2026-11-29 — Corpus batch A: Indian IP, food, cosmetics, new drugs, advertising
 Done:

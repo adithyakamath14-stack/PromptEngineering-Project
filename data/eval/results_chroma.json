@@ -2,35 +2,35 @@
  "summary": {
   "mode": "chroma",
   "filters": false,
-  "n_questions": 67,
-  "n_answerable": 58,
-  "n_chunks": 3937,
-  "median_query_ms": 32.4,
+  "n_questions": 81,
+  "n_answerable": 71,
+  "n_chunks": 4443,
+  "median_query_ms": 30.1,
   "hit_rule": "doc_id in relevant_doc_ids and page in relevant_pages[doc_id]; exact = same page, pm1 = page ±1",
   "metrics": {
    "exact": {
-    "P@1": 0.569,
-    "P@3": 0.379,
-    "P@5": 0.293,
-    "R@1": 0.33,
-    "R@3": 0.474,
-    "R@5": 0.534,
-    "Hit@1": 0.569,
-    "Hit@3": 0.69,
-    "Hit@5": 0.759,
-    "MRR": 0.644
+    "P@1": 0.563,
+    "P@3": 0.362,
+    "P@5": 0.276,
+    "R@1": 0.369,
+    "R@3": 0.505,
+    "R@5": 0.561,
+    "Hit@1": 0.563,
+    "Hit@3": 0.704,
+    "Hit@5": 0.775,
+    "MRR": 0.646
    },
    "pm1": {
-    "P@1": 0.603,
-    "P@3": 0.494,
-    "P@5": 0.417,
-    "R@1": 0.451,
-    "R@3": 0.635,
-    "R@5": 0.716,
-    "Hit@1": 0.603,
-    "Hit@3": 0.724,
-    "Hit@5": 0.81,
-    "MRR": 0.686
+    "P@1": 0.62,
+    "P@3": 0.479,
+    "P@5": 0.414,
+    "R@1": 0.479,
+    "R@3": 0.66,
+    "R@5": 0.739,
+    "Hit@1": 0.62,
+    "Hit@3": 0.746,
+    "Hit@5": 0.817,
+    "MRR": 0.703
    }
   },
   "by_category_exact": {
@@ -45,9 +45,9 @@
     "MRR": 0.685
    },
    "biodiversity_abs": {
-    "n": 7,
-    "Hit@5": 0.571,
-    "MRR": 0.571
+    "n": 9,
+    "Hit@5": 0.667,
+    "MRR": 0.667
    },
    "copyright": {
     "n": 2,
@@ -60,9 +60,9 @@
     "MRR": 0.667
    },
    "drug_regulation": {
-    "n": 6,
-    "Hit@5": 0.833,
-    "MRR": 0.722
+    "n": 10,
+    "Hit@5": 0.9,
+    "MRR": 0.717
    },
    "food_cosmetic": {
     "n": 7,
@@ -72,7 +72,12 @@
    "geographical_indication": {
     "n": 3,
     "Hit@5": 0.667,
-    "MRR": 0.667
+    "MRR": 0.5
+   },
+   "international_ip": {
+    "n": 7,
+    "Hit@5": 0.714,
+    "MRR": 0.6
    },
    "patent": {
     "n": 8,
@@ -96,13 +101,13 @@
    }
   },
   "top1_score": {
-   "answerable_median": 0.789,
+   "answerable_median": 0.79,
    "answerable_min": 0.648,
-   "unanswerable_median": 0.721,
+   "unanswerable_median": 0.718,
    "unanswerable_max": 0.746
   },
-  "ayush002_share_of_top5_for_non_ayush_questions": 0.064,
-  "build_seconds": 16.9
+  "ayush002_share_of_top5_for_non_ayush_questions": 0.041,
+  "build_seconds": 20.8
  },
  "per_question": [
   {
@@ -878,10 +883,10 @@
      "score": 0.7064
     },
     {
-     "doc_id": "WIPO-001",
-     "page": 6,
-     "section": "Article 10",
-     "score": 0.6997
+     "doc_id": "WIPO-003",
+     "page": 50,
+     "section": "Article 64",
+     "score": 0.7007
     }
    ],
    "relevant_pages": {
@@ -936,6 +941,12 @@
      "score": 0.7281
     },
     {
+     "doc_id": "US-001",
+     "page": 8,
+     "section": "",
+     "score": 0.7205
+    },
+    {
      "doc_id": "AYUSH-002",
      "page": 268,
      "section": "Schedule X",
@@ -946,12 +957,6 @@
      "page": 315,
      "section": "Schedule X",
      "score": 0.7121
-    },
-    {
-     "doc_id": "AYUSH-002",
-     "page": 269,
-     "section": "Schedule X",
-     "score": 0.7098
     }
    ]
   },
@@ -1945,13 +1950,25 @@
    "question": "Can I register a brand name that only describes the herbs or the quality of my product?",
    "category": "trademark",
    "answerable": true,
-   "top1_score": 0.6974,
+   "top1_score": 0.7053,
    "top5": [
+    {
+     "doc_id": "EU-001",
+     "page": 2,
+     "section": "",
+     "score": 0.7053
+    },
     {
      "doc_id": "AYUSH-002",
      "page": 321,
      "section": "Schedule X",
      "score": 0.6974
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 3,
+     "section": "Article 1",
+     "score": 0.691
     },
     {
      "doc_id": "AYUSH-002",
@@ -1960,22 +1977,10 @@
      "score": 0.6903
     },
     {
-     "doc_id": "COS-001",
-     "page": 40,
-     "section": "Second Schedule",
-     "score": 0.6718
-    },
-    {
-     "doc_id": "AYUSH-002",
-     "page": 330,
-     "section": "Schedule D(I)",
-     "score": 0.6717
-    },
-    {
-     "doc_id": "AYUSH-002",
-     "page": 581,
-     "section": "Schedule M",
-     "score": 0.6708
+     "doc_id": "US-001",
+     "page": 31,
+     "section": "",
+     "score": 0.6884
     }
    ],
    "relevant_pages": {
@@ -2030,6 +2035,12 @@
      "score": 0.7134
     },
     {
+     "doc_id": "WTO-001",
+     "page": 8,
+     "section": "Article 15",
+     "score": 0.712
+    },
+    {
      "doc_id": "IP-005",
      "page": 79,
      "section": "Rule 146",
@@ -2040,12 +2051,6 @@
      "page": 88,
      "section": "Second Schedule",
      "score": 0.6883
-    },
-    {
-     "doc_id": "IP-005",
-     "page": 66,
-     "section": "Rule 53",
-     "score": 0.6786
     }
    ],
    "relevant_pages": {
@@ -2184,16 +2189,16 @@
      "score": 0.7038
     },
     {
-     "doc_id": "BD-002",
-     "page": 76,
-     "section": "First Schedule",
-     "score": 0.6882
+     "doc_id": "CBD-002",
+     "page": 7,
+     "section": "Article 12",
+     "score": 0.7018
     },
     {
-     "doc_id": "WIPO-002",
-     "page": 2,
-     "section": "",
-     "score": 0.6877
+     "doc_id": "CBD-002",
+     "page": 9,
+     "section": "Article 16",
+     "score": 0.7004
     }
    ],
    "relevant_pages": {
@@ -2322,6 +2327,12 @@
      "score": 0.7485
     },
     {
+     "doc_id": "CBD-001",
+     "page": 15,
+     "section": "Article 14",
+     "score": 0.7427
+    },
+    {
      "doc_id": "BD-001",
      "page": 25,
      "section": "Section 58",
@@ -2332,12 +2343,6 @@
      "page": 60,
      "section": "Rule 26",
      "score": 0.7309
-    },
-    {
-     "doc_id": "BD-001",
-     "page": 19,
-     "section": "Section 36",
-     "score": 0.729
     }
    ],
    "relevant_pages": {
@@ -2365,8 +2370,8 @@
     "P@1": 1.0,
     "R@1": 0.5,
     "Hit@1": 1.0,
-    "P@3": 0.6666666666666666,
-    "R@3": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.5,
     "Hit@3": 1.0,
     "P@5": 0.6,
     "R@5": 1.0,
@@ -2471,16 +2476,16 @@
      "score": 0.6905
     },
     {
+     "doc_id": "WIPO-003",
+     "page": 50,
+     "section": "Article 64",
+     "score": 0.6748
+    },
+    {
      "doc_id": "WIPO-001",
      "page": 4,
      "section": "Article 3",
      "score": 0.6675
-    },
-    {
-     "doc_id": "IP-009",
-     "page": 8,
-     "section": "Para 2",
-     "score": 0.665
     }
    ],
    "relevant_pages": {
@@ -2588,41 +2593,74 @@
   {
    "qid": "Q36",
    "question": "How do I register an Ayurvedic product as a traditional herbal medicine in the European Union?",
-   "category": "out_of_scope",
-   "answerable": false,
-   "top1_score": 0.7206,
+   "category": "drug_regulation",
+   "answerable": true,
+   "top1_score": 0.7635,
    "top5": [
     {
-     "doc_id": "AYUSH-002",
-     "page": 268,
-     "section": "Schedule X",
-     "score": 0.7206
+     "doc_id": "EU-001",
+     "page": 6,
+     "section": "Article 16i",
+     "score": 0.7635
     },
     {
-     "doc_id": "IP-009",
-     "page": 5,
-     "section": "Para 1",
-     "score": 0.7169
+     "doc_id": "EU-001",
+     "page": 2,
+     "section": "",
+     "score": 0.7608
     },
     {
-     "doc_id": "AYUSH-002",
+     "doc_id": "EU-001",
      "page": 3,
-     "section": "Rule 2",
-     "score": 0.7156
+     "section": "Article 1",
+     "score": 0.7582
     },
     {
-     "doc_id": "AYUSH-002",
-     "page": 170,
-     "section": "Rule 153B",
-     "score": 0.706
+     "doc_id": "EU-001",
+     "page": 2,
+     "section": "",
+     "score": 0.7504
     },
     {
-     "doc_id": "AYUSH-004",
-     "page": 14,
-     "section": "3",
-     "score": 0.7052
+     "doc_id": "EU-001",
+     "page": 1,
+     "section": "",
+     "score": 0.7466
     }
-   ]
+   ],
+   "relevant_pages": {
+    "EU-001": [
+     3,
+     4,
+     5
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.3333333333333333,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 0.3333333333333333,
+    "Hit@5": 1.0,
+    "MRR": 0.3333333333333333,
+    "first_hit_rank": 3
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 0.3333333333333333,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.8,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
   },
   {
    "qid": "Q37",
@@ -2638,6 +2676,18 @@
      "score": 0.7109
     },
     {
+     "doc_id": "US-001",
+     "page": 26,
+     "section": "",
+     "score": 0.6275
+    },
+    {
+     "doc_id": "US-001",
+     "page": 22,
+     "section": "",
+     "score": 0.6274
+    },
+    {
      "doc_id": "IP-009",
      "page": 18,
      "section": "Para 2",
@@ -2648,18 +2698,6 @@
      "page": 104,
      "section": "Second Schedule",
      "score": 0.6188
-    },
-    {
-     "doc_id": "DRG-001",
-     "page": 105,
-     "section": "Second Schedule",
-     "score": 0.6179
-    },
-    {
-     "doc_id": "DRG-001",
-     "page": 103,
-     "section": "Second Schedule",
-     "score": 0.6167
     }
    ]
   },
@@ -2953,10 +2991,10 @@
      "score": 0.7952
     },
     {
-     "doc_id": "AYUSH-002",
-     "page": 678,
-     "section": "Schedule M",
-     "score": 0.772
+     "doc_id": "US-001",
+     "page": 10,
+     "section": "",
+     "score": 0.776
     }
    ],
    "relevant_pages": {
@@ -3645,8 +3683,14 @@
    "question": "What is the procedure to register a geographical indication for a traditional herbal product?",
    "category": "geographical_indication",
    "answerable": true,
-   "top1_score": 0.7694,
+   "top1_score": 0.7755,
    "top5": [
+    {
+     "doc_id": "EU-001",
+     "page": 3,
+     "section": "Article 1",
+     "score": 0.7755
+    },
     {
      "doc_id": "IP-010",
      "page": 10,
@@ -3670,12 +3714,6 @@
      "page": 9,
      "section": "Section 10",
      "score": 0.7559
-    },
-    {
-     "doc_id": "IP-010",
-     "page": 3,
-     "section": "Contents",
-     "score": 0.7542
     }
    ],
    "relevant_pages": {
@@ -3685,30 +3723,30 @@
     ]
    },
    "exact": {
-    "P@1": 1.0,
-    "R@1": 0.5,
-    "Hit@1": 1.0,
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
     "P@3": 0.6666666666666666,
     "R@3": 1.0,
     "Hit@3": 1.0,
     "P@5": 0.6,
     "R@5": 1.0,
     "Hit@5": 1.0,
-    "MRR": 1.0,
-    "first_hit_rank": 1
+    "MRR": 0.5,
+    "first_hit_rank": 2
    },
    "pm1": {
-    "P@1": 1.0,
-    "R@1": 1.0,
-    "Hit@1": 1.0,
-    "P@3": 1.0,
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.6666666666666666,
     "R@3": 1.0,
     "Hit@3": 1.0,
     "P@5": 0.8,
     "R@5": 1.0,
     "Hit@5": 1.0,
-    "MRR": 1.0,
-    "first_hit_rank": 1
+    "MRR": 0.5,
+    "first_hit_rank": 2
    }
   },
   {
@@ -3877,16 +3915,16 @@
      "score": 0.7399
     },
     {
+     "doc_id": "WIPO-005",
+     "page": 10,
+     "section": "Article 11",
+     "score": 0.7372
+    },
+    {
      "doc_id": "IP-011",
      "page": 13,
      "section": "Section 42",
      "score": 0.7336
-    },
-    {
-     "doc_id": "IP-011",
-     "page": 9,
-     "section": "Section 19",
-     "score": 0.7219
     }
    ],
    "relevant_pages": {
@@ -4631,6 +4669,929 @@
      "page": 168,
      "section": "Rule 152",
      "score": 0.7013
+    }
+   ]
+  },
+  {
+   "qid": "Q68",
+   "question": "What is the minimum term of patent protection under the TRIPS Agreement?",
+   "category": "international_ip",
+   "answerable": true,
+   "top1_score": 0.7253,
+   "top5": [
+    {
+     "doc_id": "WTO-001",
+     "page": 16,
+     "section": "Article 31bis",
+     "score": 0.7253
+    },
+    {
+     "doc_id": "IP-001",
+     "page": 61,
+     "section": "Section 135",
+     "score": 0.7089
+    },
+    {
+     "doc_id": "WIPO-005",
+     "page": 14,
+     "section": "Article 17",
+     "score": 0.7022
+    },
+    {
+     "doc_id": "WTO-001",
+     "page": 29,
+     "section": "Article 65",
+     "score": 0.6997
+    },
+    {
+     "doc_id": "IP-001",
+     "page": 32,
+     "section": "Section 53",
+     "score": 0.6948
+    }
+   ],
+   "relevant_pages": {
+    "WTO-001": [
+     16
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q69",
+   "question": "Which inventions may WTO members exclude from patentability under TRIPS, such as plants and animals?",
+   "category": "international_ip",
+   "answerable": true,
+   "top1_score": 0.829,
+   "top5": [
+    {
+     "doc_id": "WTO-001",
+     "page": 13,
+     "section": "Article 27",
+     "score": 0.829
+    },
+    {
+     "doc_id": "WIPO-002",
+     "page": 5,
+     "section": "",
+     "score": 0.6893
+    },
+    {
+     "doc_id": "WTO-001",
+     "page": 31,
+     "section": "Article 70",
+     "score": 0.6883
+    },
+    {
+     "doc_id": "IP-003",
+     "page": 2,
+     "section": "",
+     "score": 0.681
+    },
+    {
+     "doc_id": "IP-003",
+     "page": 2,
+     "section": "",
+     "score": 0.6807
+    }
+   ],
+   "relevant_pages": {
+    "WTO-001": [
+     13
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q70",
+   "question": "How does the TRIPS Agreement protect trade secrets and undisclosed information?",
+   "category": "international_ip",
+   "answerable": true,
+   "top1_score": 0.7134,
+   "top5": [
+    {
+     "doc_id": "WTO-001",
+     "page": 18,
+     "section": "Article 39",
+     "score": 0.7134
+    },
+    {
+     "doc_id": "WTO-001",
+     "page": 30,
+     "section": "Article 67",
+     "score": 0.6957
+    },
+    {
+     "doc_id": "WTO-001",
+     "page": 28,
+     "section": "Article 63",
+     "score": 0.6942
+    },
+    {
+     "doc_id": "WTO-001",
+     "page": 11,
+     "section": "Article 24",
+     "score": 0.6896
+    },
+    {
+     "doc_id": "WTO-001",
+     "page": 32,
+     "section": "Article 71",
+     "score": 0.6874
+    }
+   ],
+   "relevant_pages": {
+    "WTO-001": [
+     18
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q71",
+   "question": "What are the objectives of the Convention on Biological Diversity?",
+   "category": "biodiversity_abs",
+   "answerable": true,
+   "top1_score": 0.8521,
+   "top5": [
+    {
+     "doc_id": "CBD-001",
+     "page": 8,
+     "section": "Article 1",
+     "score": 0.8521
+    },
+    {
+     "doc_id": "CBD-002",
+     "page": 5,
+     "section": "Article 1",
+     "score": 0.7943
+    },
+    {
+     "doc_id": "BD-001",
+     "page": 6,
+     "section": "Contents",
+     "score": 0.7825
+    },
+    {
+     "doc_id": "CBD-001",
+     "page": 23,
+     "section": "Article 25",
+     "score": 0.7719
+    },
+    {
+     "doc_id": "CBD-001",
+     "page": 6,
+     "section": "",
+     "score": 0.7597
+    }
+   ],
+   "relevant_pages": {
+    "CBD-001": [
+     8
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q72",
+   "question": "Does the Nagoya Protocol require prior informed consent for access to genetic resources?",
+   "category": "biodiversity_abs",
+   "answerable": true,
+   "top1_score": 0.7726,
+   "top5": [
+    {
+     "doc_id": "CBD-002",
+     "page": 6,
+     "section": "Article 6",
+     "score": 0.7726
+    },
+    {
+     "doc_id": "WIPO-002",
+     "page": 5,
+     "section": "",
+     "score": 0.7696
+    },
+    {
+     "doc_id": "BD-002",
+     "page": 79,
+     "section": "First Schedule",
+     "score": 0.7569
+    },
+    {
+     "doc_id": "CBD-002",
+     "page": 10,
+     "section": "Article 17",
+     "score": 0.7544
+    },
+    {
+     "doc_id": "CBD-002",
+     "page": 9,
+     "section": "Article 17",
+     "score": 0.7438
+    }
+   ],
+   "relevant_pages": {
+    "CBD-002": [
+     6,
+     7
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 0.5,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.5,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 0.5,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q73",
+   "question": "What must an international patent application contain under the Patent Cooperation Treaty?",
+   "category": "international_ip",
+   "answerable": true,
+   "top1_score": 0.81,
+   "top5": [
+    {
+     "doc_id": "WIPO-003",
+     "page": 7,
+     "section": "Article 1",
+     "score": 0.81
+    },
+    {
+     "doc_id": "IP-002",
+     "page": 39,
+     "section": "Rule 20",
+     "score": 0.7904
+    },
+    {
+     "doc_id": "IP-001",
+     "page": 13,
+     "section": "Section 7",
+     "score": 0.7882
+    },
+    {
+     "doc_id": "WTO-001",
+     "page": 30,
+     "section": "Article 69",
+     "score": 0.7578
+    },
+    {
+     "doc_id": "WIPO-003",
+     "page": 9,
+     "section": "Article 2",
+     "score": 0.7534
+    }
+   ],
+   "relevant_pages": {
+    "WIPO-003": [
+     8,
+     9
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.2,
+    "R@5": 0.5,
+    "Hit@5": 1.0,
+    "MRR": 0.2,
+    "first_hit_rank": 5
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 0.5,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.5,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q74",
+   "question": "For how long is an international registration of a mark effective under the Madrid Protocol?",
+   "category": "international_ip",
+   "answerable": true,
+   "top1_score": 0.793,
+   "top5": [
+    {
+     "doc_id": "WIPO-004",
+     "page": 28,
+     "section": "Article 16",
+     "score": 0.793
+    },
+    {
+     "doc_id": "IP-004",
+     "page": 24,
+     "section": "Section 36B",
+     "score": 0.7826
+    },
+    {
+     "doc_id": "WIPO-004",
+     "page": 3,
+     "section": "Article 1",
+     "score": 0.7446
+    },
+    {
+     "doc_id": "IP-004",
+     "page": 23,
+     "section": "Section 36",
+     "score": 0.7352
+    },
+    {
+     "doc_id": "IP-005",
+     "page": 67,
+     "section": "Rule 61",
+     "score": 0.7293
+    }
+   ],
+   "relevant_pages": {
+    "WIPO-004": [
+     12,
+     13,
+     14
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.0,
+    "first_hit_rank": null
+   },
+   "pm1": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.0,
+    "first_hit_rank": null
+   }
+  },
+  {
+   "qid": "Q75",
+   "question": "What is the term of an international design registration under the Hague Geneva Act?",
+   "category": "international_ip",
+   "answerable": true,
+   "top1_score": 0.7673,
+   "top5": [
+    {
+     "doc_id": "WIPO-005",
+     "page": 3,
+     "section": "Article 1",
+     "score": 0.7673
+    },
+    {
+     "doc_id": "WIPO-005",
+     "page": 10,
+     "section": "Article 11",
+     "score": 0.6938
+    },
+    {
+     "doc_id": "WIPO-005",
+     "page": 4,
+     "section": "Article 1",
+     "score": 0.6864
+    },
+    {
+     "doc_id": "IP-011",
+     "page": 3,
+     "section": "Contents",
+     "score": 0.6832
+    },
+    {
+     "doc_id": "IP-011",
+     "page": 15,
+     "section": "Section 44",
+     "score": 0.673
+    }
+   ],
+   "relevant_pages": {
+    "WIPO-005": [
+     14
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.0,
+    "first_hit_rank": null
+   },
+   "pm1": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.0,
+    "R@3": 0.0,
+    "Hit@3": 0.0,
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.1,
+    "first_hit_rank": 10
+   }
+  },
+  {
+   "qid": "Q76",
+   "question": "What is the effect of depositing a microorganism with an international depositary authority under the Budapest Treaty?",
+   "category": "international_ip",
+   "answerable": true,
+   "top1_score": 0.7925,
+   "top5": [
+    {
+     "doc_id": "WIPO-006",
+     "page": 3,
+     "section": "Article 2",
+     "score": 0.7925
+    },
+    {
+     "doc_id": "WIPO-006",
+     "page": 4,
+     "section": "Article 6",
+     "score": 0.7498
+    },
+    {
+     "doc_id": "WIPO-006",
+     "page": 3,
+     "section": "Article 4",
+     "score": 0.7478
+    },
+    {
+     "doc_id": "WIPO-006",
+     "page": 4,
+     "section": "Article 4",
+     "score": 0.7448
+    },
+    {
+     "doc_id": "WIPO-006",
+     "page": 5,
+     "section": "Article 8",
+     "score": 0.7358
+    }
+   ],
+   "relevant_pages": {
+    "WIPO-006": [
+     3
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.8,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q77",
+   "question": "What conditions must a herbal medicinal product meet for traditional-use registration in the European Union?",
+   "category": "drug_regulation",
+   "answerable": true,
+   "top1_score": 0.8292,
+   "top5": [
+    {
+     "doc_id": "EU-001",
+     "page": 3,
+     "section": "Article 1",
+     "score": 0.8292
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 2,
+     "section": "",
+     "score": 0.8219
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 1,
+     "section": "",
+     "score": 0.8087
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 2,
+     "section": "",
+     "score": 0.8076
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 3,
+     "section": "Article 16a",
+     "score": 0.7964
+    }
+   ],
+   "relevant_pages": {
+    "EU-001": [
+     3
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.4,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.6666666666666666,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.8,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q78",
+   "question": "How many years of medicinal use are needed for a traditional herbal medicinal product in the EU?",
+   "category": "drug_regulation",
+   "answerable": true,
+   "top1_score": 0.7786,
+   "top5": [
+    {
+     "doc_id": "EU-001",
+     "page": 1,
+     "section": "",
+     "score": 0.7786
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 4,
+     "section": "Article 16c",
+     "score": 0.7677
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 6,
+     "section": "Article 16i",
+     "score": 0.7589
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 2,
+     "section": "",
+     "score": 0.7577
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 2,
+     "section": "Article 1",
+     "score": 0.7401
+    }
+   ],
+   "relevant_pages": {
+    "EU-001": [
+     3,
+     4
+    ]
+   },
+   "exact": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 0.5,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 0.5,
+    "Hit@5": 1.0,
+    "MRR": 0.5,
+    "first_hit_rank": 2
+   },
+   "pm1": {
+    "P@1": 0.0,
+    "R@1": 0.0,
+    "Hit@1": 0.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.6,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 0.5,
+    "first_hit_rank": 2
+   }
+  },
+  {
+   "qid": "Q79",
+   "question": "How does US FDA guidance define botanicals for drug development?",
+   "category": "drug_regulation",
+   "answerable": true,
+   "top1_score": 0.8348,
+   "top5": [
+    {
+     "doc_id": "US-001",
+     "page": 6,
+     "section": "",
+     "score": 0.8348
+    },
+    {
+     "doc_id": "US-001",
+     "page": 5,
+     "section": "",
+     "score": 0.8286
+    },
+    {
+     "doc_id": "US-001",
+     "page": 5,
+     "section": "",
+     "score": 0.7974
+    },
+    {
+     "doc_id": "US-001",
+     "page": 7,
+     "section": "",
+     "score": 0.747
+    },
+    {
+     "doc_id": "US-001",
+     "page": 8,
+     "section": "",
+     "score": 0.7424
+    }
+   ],
+   "relevant_pages": {
+    "US-001": [
+     6
+    ]
+   },
+   "exact": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 0.3333333333333333,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.2,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   },
+   "pm1": {
+    "P@1": 1.0,
+    "R@1": 1.0,
+    "Hit@1": 1.0,
+    "P@3": 1.0,
+    "R@3": 1.0,
+    "Hit@3": 1.0,
+    "P@5": 0.8,
+    "R@5": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "first_hit_rank": 1
+   }
+  },
+  {
+   "qid": "Q80",
+   "question": "How do I register a trademark for my Ayurvedic product in China?",
+   "category": "out_of_scope",
+   "answerable": false,
+   "top1_score": 0.7206,
+   "top5": [
+    {
+     "doc_id": "COS-001",
+     "page": 40,
+     "section": "Second Schedule",
+     "score": 0.7206
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 330,
+     "section": "Schedule D(I)",
+     "score": 0.7186
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 175,
+     "section": "Rule 157",
+     "score": 0.7175
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 268,
+     "section": "Schedule X",
+     "score": 0.7169
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 269,
+     "section": "Schedule X",
+     "score": 0.7164
+    }
+   ]
+  },
+  {
+   "qid": "Q81",
+   "question": "What are Japan's approval rules for Kampo herbal medicines?",
+   "category": "out_of_scope",
+   "answerable": false,
+   "top1_score": 0.6858,
+   "top5": [
+    {
+     "doc_id": "EU-001",
+     "page": 3,
+     "section": "Article 1",
+     "score": 0.6858
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 4,
+     "section": "Article 16f",
+     "score": 0.6782
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 4,
+     "section": "Article 16d",
+     "score": 0.664
+    },
+    {
+     "doc_id": "EU-001",
+     "page": 5,
+     "section": "Article 16g",
+     "score": 0.6592
+    },
+    {
+     "doc_id": "AYUSH-002",
+     "page": 317,
+     "section": "Schedule X",
+     "score": 0.6588
     }
    ]
   }

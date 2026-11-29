@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 Jurisdiction = Literal["ALL", "IN", "INTL"]
 Category = Literal["ayush_regulatory", "patent", "trademark", "biodiversity_abs", "traditional_knowledge",
                    "drug_regulation", "food_cosmetic", "geographical_indication", "copyright", "design",
-                   "plant_variety", "advertising_labelling"]
+                   "plant_variety", "advertising_labelling", "international_ip"]
 Mode = Literal["hybrid", "embedding", "tfidf"]
 
 

@@ -45,7 +45,26 @@ MIN_REAL_WORDS = 8        # text with fewer real words (3+ letters, not Roman nu
 RE_WORD = re.compile(r"\b(?![ivxlcdm]+\b|[IVXLCDM]+\b)[A-Za-z]{3,}")
 
 PREFIX = {"act": "Section", "rules": "Rule", "regulation": "Regulation", "treaty": "Article",
-          "guideline": "Para", "notification": "", "schedule": ""}
+          "directive": "Article", "guideline": "Para", "notification": "", "schedule": ""}
+# Treaties and EU directives head their provisions "Article 5" or "Article 9bis".
+ARTICLE_TYPES = {"treaty", "directive"}
+RE_ARTICLE_MIXED = re.compile(r"(?:ARTICLE|Article)\s+(\d+(?:bis|ter|quater|quinquies|sexies|[a-z])?)")
+# An annex heading is a line of its own followed by a title in capitals or an initial capital.
+RE_ANNEX = re.compile(r"ANNEX(?: TO THE TRIPS AGREEMENT)?|APPENDIX TO THE ANNEX.*|Annex(?: [IVX]+)?")
+# First PDF page to index: earlier pages are covers, contents lists or a publisher's introduction.
+INDEX_FROM = {"CBD-001": 6, "CBD-002": 4, "WIPO-003": 6, "WIPO-004": 3, "WIPO-005": 3, "WIPO-006": 2,
+              "US-001": 5}
+# Running headers and footers of single documents.
+FURNITURE = {doc: re.compile(pattern, re.IGNORECASE) for doc, pattern in {
+    "CBD-001": r"convention on biological diversity",
+    "CBD-002": r"nagoya protocol on access and benefit-?\s*sharing",
+    "WIPO-003": r"patent cooperation treaty",
+    "WIPO-004": r"protocol",
+    "WIPO-005": r"geneva act \(1999\)",
+    "WIPO-006": r"page \d+ ?/ ?\d+",
+    "EU-001": r"official journal of the european union|l ?136/\d+|en|30\.4\.2004",
+    "US-001": r"contains nonbinding recommendations",
+}.items()}
 
 ORDINALS = "FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH"
 RE_ARTICLE = re.compile(r"ARTICLE\s+(\d+[A-Z]?)")
@@ -127,6 +146,8 @@ class SectionTracker:
         if self.num is None and not self.in_schedule and RE_TOC.fullmatch(line):
             self.in_toc = True
             return "Contents"
+        if self.doc_type in ARTICLE_TYPES:
+            return self._treaty(line, nxt)
         if m := RE_ARTICLE.fullmatch(line):
             self.in_toc = False
             return f"Article {m.group(1)}"
@@ -150,6 +171,19 @@ class SectionTracker:
             return None
         self.in_toc = False
         return f"{self.prefix} {label}".strip()
+
+    def _treaty(self, line: str, nxt: str) -> str | None:
+        """Only article and annex headings count: numbered paragraphs are not provisions of their own."""
+        if RE_ANNEX.fullmatch(line) and nxt[:1].isupper():
+            self.in_schedule = True          # "Article 1" inside an annex belongs to the annex
+            return "Annex" if line.startswith(("ANNEX", "APPENDIX")) else line
+        if self.in_schedule:
+            return None
+        if m := RE_ARTICLE_MIXED.fullmatch(line):
+            # No instrument here has 100 articles: a third digit is a footnote mark ("Article 10" + 2).
+            number = m.group(1)
+            return f"Article {number[:2] if number.isdigit() else number}"
+        return None
 
     def _number(self, line: str, nxt: str) -> str | None:
         if m := RE_RULE_LINE.fullmatch(line):
@@ -220,9 +254,11 @@ def chunk_document(doc_id: str, doc_type: str, pages: list[dict]) -> list[dict]:
     tracker = SectionTracker(doc_type, plain_headings=doc_id in PLAIN_HEADING_DOCS,
                              mixed_schedules=doc_id in MIXED_SCHEDULE_DOCS)
     for page in sorted(pages, key=lambda p: p["page"]):
-        if not page["has_text_layer"]:
+        if not page["has_text_layer"] or page["page"] < INDEX_FROM.get(doc_id, 1):
             continue
         lines = clean_lines(page["text"])
+        if furniture := FURNITURE.get(doc_id):
+            lines = [x for x in lines if not furniture.fullmatch(x)]
         words: list[str] = []
         heads: dict[int, str] = {}
         notes_from = tracker.start_page(lines)
