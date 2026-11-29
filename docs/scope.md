@@ -1,5 +1,7 @@
 # IP-SAKTI Sahayak — Day 1 Scope Freeze (SIH26045)
 
+> **Superseded on 2026-11-29:** scope now follows `docs/PROBLEM_STATEMENT.md` and `docs/SRS.md` v2.0 (stages in SRS §11). The Day 1 text below is kept for history.
+
 ## One-line pitch
 A citation-first assistant that answers questions about Indian regulatory and IP requirements for Ayurvedic products, using only official documents, and says "not found in our sources" when it can't support an answer.
 

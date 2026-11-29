@@ -1,4 +1,4 @@
-# 21-Day Plan — IP-SAKTI Sahayak
+# Project plan — IP-SAKTI Sahayak (21 calendar days, 26 plan days)
 
 Roles (team of 6, rename to your people): **D1** Data lead · **D2** Data/ingestion · **M1** ML lead · **M2** ML/eval · **B** Backend · **F** Frontend.
 "Done when" is a hard check. Log every day in `docs/PROJECT_LOG.md`.
@@ -10,8 +10,10 @@ Roles (team of 6, rename to your people): **D1** Data lead · **D2** Data/ingest
 | G2 | End Day 10 | Embedding retrieval beats or is compared with TF-IDF | Keep MiniLM; no model tuning |
 | G3 | End Day 14 | `/ask` returns answer + citations end to end | Drop caching, hybrid, `product` field |
 | G4 | End Day 18 | React talks to API, filters work | Drop language stub, product field |
-| G5 | End Day 20 | Eval + manual check done, no known crashers | Freeze features; only bug fixes |
-Days 19–21 are the only place advanced features may go. If any gate is missed, the next day is spent recovering, not starting new work.
+| G5 | End Day 20 | Corpus covers the statement's IP types and instruments; retrieval re-measured | Keep only the most important international documents |
+| G6 | End Day 22 | Classification flow and trust features work end to end with citations | ABS helper becomes a short cited checklist |
+| G7 | End Day 25 | Final eval and manual check done, no known crashers | Freeze features; only bug fixes |
+If any gate is missed, the next day is spent recovering, not starting new work.
 
 ---
 ## WEEK 1 — Data and baseline
@@ -86,16 +88,41 @@ Days 19–21 are the only place advanced features may go. If any gate is missed,
 - F+B: jurisdiction + category filters wired to API; optional product field passed to `/ask`.
 - M1: improve prompt to use product context without inventing facts.
 - **Done when:** filters change results visibly; G4 met.
-### Day 19 — Selected advanced features
-Pick at most TWO, in this order, only if G1–G4 passed: (1) answer cache + retrieval-only fallback polish, (2) simple hybrid retrieval / reranking, (3) basic product-category hint, (4) language selector stub. Improve citation display (snippet highlight, official URL link).
-- **Done when:** chosen features pass the eval set without lowering earlier metrics.
-### Day 20 — Final testing and bugs (Gate G5)
-- M2: final eval run (TF-IDF vs embeddings), manual evaluation of ≥20 answers (correctness, citation accuracy, refusal, latency). All: bug bash on browser, error cases, slow network.
+## Stage 2 — cover the full problem statement (added 2026-11-29, D-053)
+"Plan days" are units of work; more than one may be done per calendar day. The calendar end date is 2026-12-12.
+
+### Day 19 — Corpus batch A: Indian IP types and regulation
+- Download official texts for CR-7 (India); add rows only for official sources; verify dates; `python scripts/rebuild.py --embed`.
+- Add categories (CR-9) to SRS, API and UI; add ≥10 eval questions; re-run `compare`.
+- **Done when:** new documents `verified` with 0 check issues; metrics before and after recorded.
+### Day 20 — Corpus batch B: international instruments (Gate G5)
+- Official texts for CR-7 (international), all `INTL`; note India's participation status only from official sources.
+- ≥8 eval questions; check international text never appears under India.
+- **Done when:** G5 met.
+### Day 21 — Formulation classification flow
+- Write decision rules with doc_id + page for each (FR-C3); `POST /classify`; question wizard in the UI; "cannot determine" path.
+- **Done when:** ≥10 test products give a cited result or an honest "cannot determine".
+### Day 22 — Trust and helpers (Gate G6)
+- Confidence indicator, escalation path, ABS checklist, TKDL/prior-art and registry pointers.
+- **Done when:** G6 met.
+### Day 23 — Hindi
+- Translation function (Bhashini if access is available); language selector; machine-translation notice; ≥10 Hindi test questions.
+- **Done when:** Hindi questions get cited answers; quality recorded.
+### Day 24 — Privacy, audit, security
+- Privacy notice and consent, audit log without personal data, rate limit; check the LLM provider's data terms.
+- **Done when:** FR-P1 to FR-P3 checked off.
+### Day 25 — Final testing and bugs (Gate G7)
+- Final eval (retrieval, ≥20 manual answers, refusals, classification, Hindi, latency); browser bug bash.
 - **Done when:** results tables final; critical bugs closed; feature freeze.
-### Day 21 — Deployment, docs, presentation
-- B: deploy (options: Render/Railway for API, Vercel/Netlify for React; or run locally with a recorded backup demo video). Pin versions.
-- All: README final, architecture diagram, results slides, 5-minute demo script (5 in-scope + 2 refused questions), Q&A prep (limitations, disclaimer, why RAG not fine-tuning).
+### Day 26 — Deployment, docs, presentation
+- Deploy (or run locally with a recorded backup video); pin versions; README, architecture diagram, results slides.
+- Roadmap slide: knowledge graph, agentic orchestration, paid connectors, voice, case law and registry records.
+- 5-minute demo script (in-scope, refused, classification, Hindi).
 - **Done when:** full rehearsal run twice; backup video recorded; final log entry.
+
+**If the calendar runs short, cut in this order:** audit-log polish → languages beyond Hindi → ABS checklist depth → least important international documents. Never cut: citations, abstention, disclaimer, privacy notice, deployment and demo.
+
+**Owner actions to start early:** apply for Bhashini access; read the Gemini free-tier data terms; find a real contact for the human-facilitator escalation.
 
 ## Recurring daily routine (15 min)
 Morning stand-up (blockers) → work → evening: commit, run what you built, update `docs/PROJECT_LOG.md`.

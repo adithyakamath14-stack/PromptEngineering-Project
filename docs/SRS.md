@@ -1,11 +1,13 @@
 # Software Requirements Specification — IP-SAKTI Sahayak
-Problem Statement: SIH26045 · Version 1.0 · Status: Draft for team freeze (Day 1); v1.1 Day 10 — `hybrid` mode added (D-036)
+Problem Statement: SIH26045 (`docs/PROBLEM_STATEMENT.md`) · Version 2.0 (2026-11-29, D-053)
+History: v1.0 Day 1 draft; v1.1 Day 10 added `hybrid` mode (D-036); v2.0 widened scope to the full problem statement.
+Items marked *planned* are requirements that are not implemented yet; see `docs/PROJECT_LOG.md` for status.
 
 ## 1. Introduction
 ### 1.1 Purpose
 Defines what IP-SAKTI Sahayak must do so the team, mentors and Claude Code share one specification.
 ### 1.2 Scope
-A web application where users ask natural-language questions about regulatory and intellectual-property requirements for Ayurvedic products. The system retrieves passages from a curated corpus of official documents and generates an answer with page-level citations. It refuses or flags uncertainty when the corpus does not support an answer.
+A web application where users ask natural-language questions about regulatory and intellectual-property requirements for Ayurvedic products. The system retrieves passages from a curated corpus of official documents and generates an answer with page-level citations. It refuses or flags uncertainty when the corpus does not support an answer. Version 2 adds, in stages (§11): formulation classification, visibly separate India and international answers, wider IP and regulatory coverage, guidance helpers, a confidence indicator with human escalation, Hindi, and privacy and audit features.
 ### 1.3 Definitions
 | Term | Meaning |
 |---|---|
@@ -26,14 +28,14 @@ Ayurvedic product developers, startups, researchers, small manufacturers, IP con
 ### 2.2 Operating environment
 Backend: Python 3.10+ on Linux/Windows/macOS. Frontend: modern browser. LLM: Gemini API (internet required). Embeddings and vector DB run locally on CPU.
 ### 2.3 Constraints
-- 21-day timeline, student team; MVP first.
+- 21 calendar days (2026-11-22 to 2026-12-12), solo owner for now; citation-grounded MVP first, then statement coverage.
 - Only official/authoritative documents in the corpus. Blogs and law-firm articles are not corpus documents.
 - Some sources are not freely downloadable (e.g. the TKDL database); use only public pages.
 - LLM free-tier rate limits; no model training.
 ### 2.4 Assumptions
-- 12–16 documents are enough for a convincing MVP.
-- Corpus is English. Documents are text PDFs; scanned ones go through OCR.
-- Primary jurisdiction is India. WIPO GRATK is the one international document in MVP.
+- 12–16 documents were enough for the MVP (18 verified); stage 2 extends the corpus (CR-7).
+- Corpus is English (answers may be translated, FR-M). Documents are text PDFs; scanned ones go through OCR.
+- Primary jurisdiction is India. The MVP's international documents are WIPO only; stage 2 adds more, always labelled `INTL`.
 
 ## 3. Corpus requirements
 | ID | Requirement |
@@ -43,6 +45,10 @@ Backend: Python 3.10+ on Linux/Windows/macOS. Frontend: modern browser. LLM: Gem
 | CR-3 | Draft/superseded instruments are excluded or clearly marked in `notes`. |
 | CR-4 | Categories: `ayush_regulatory`, `patent`, `trademark`, `biodiversity_abs`, `traditional_knowledge`. |
 | CR-5 | Planned documents (see sources.csv): Drugs and Cosmetics Act 1940 / Drugs Rules 1945 (ASU provisions, Rule 158B, Schedule T) and recent AYUSH amendments; Patents Act 1970 + Rules 2003 + TK/biological-material examination guidelines; Trade Marks Act 1999 + Rules 2017; Biological Diversity Act 2002 (as amended 2023), BD Rules 2024, ABS Regulations 2025; TKDL public pages; WIPO GRATK treaty. Every date/status must be verified from the official source before marking `verified`. |
+| CR-6 | **Version tracking:** every document keeps its date, official URL and file SHA-256 (`sources_report.csv`); a changed file or newer amendment is recorded in `notes`; a documented update procedure re-checks sources and rebuilds the index. |
+| CR-7 | **Planned corpus extension** (plan Days 19–20). All names and years below are `to_verify` until the official text is downloaded; no row is added without an official source. India: geographical indications, copyright, designs and plant-variety laws with their rules; Drugs and Magic Remedies (Objectionable Advertisements) Act; FSSAI Ayurveda-Aahar regulations; rules governing new drugs, phytopharmaceuticals and cosmetics. International (kept as `INTL`): TRIPS, Convention on Biological Diversity, Nagoya Protocol, PCT, Madrid and Hague systems, Budapest Treaty, herbal-product rules of selected export markets. Trade secrets: confirm whether any dedicated instrument applies. |
+| CR-8 | Pharmacopoeial standards, registry records and case law: roadmap; only freely and lawfully usable official material. |
+| CR-9 | Planned new categories (SRS, API and UI change together, plan Day 19): `geographical_indication`, `copyright`, `design`, `plant_variety`, `advertising_labelling`, `food_cosmetic`, `international_ip`. |
 
 ## 4. Functional requirements
 ### 4.1 Ingestion (FR-I)
@@ -85,13 +91,59 @@ Backend: Python 3.10+ on Linux/Windows/macOS. Frontend: modern browser. LLM: Gem
 | FR-F3 | Optional product info field (name, type, ingredients) appended to the question context. | Should |
 | FR-F4 | Render answers with clickable citations that open a source panel (document title, authority, date, page, section, snippet, official URL). | Must |
 | FR-F5 | Loading indicator, error and empty states, permanent disclaimer banner. | Must |
-| FR-F6 | Language selector (stub) / multilingual Q&A. | Could |
+| FR-F6 | Language selector (Hindi/English) — see FR-M. | Must |
 ### 4.6 Evaluation (FR-E)
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-E1 | Eval set of ≥40 questions in `data/eval/test_questions.json` with `relevant_doc_ids` and `relevant_pages`; ≥6 unanswerable. | Must |
 | FR-E2 | Script computes Precision@K and Recall@K (K=1,3,5) and MRR for TF-IDF and embeddings on the same set; writes a results table. | Must |
 | FR-E3 | Manual answer evaluation sheet: correctness, citation accuracy, refusal correctness, latency on ≥20 answers. | Must |
+| FR-E4 | Extend the eval set with each corpus batch; add classification test cases and Hindi questions; report answer accuracy, citation correctness, safe abstention and multilingual quality. | Must |
+
+### 4.7 Formulation classification (FR-C) — planned, plan Day 21
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-C1 | Guided flow that asks the minimum clarifying questions and places a product in one of: classical/generic ASU medicine; patent-or-proprietary medicine; new or non-classical drug; phytopharmaceutical; Ayurveda-Aahar / nutraceutical; cosmetic. | Must |
+| FR-C2 | For the category, state what it requires and its IP and ABS posture, each statement cited to a corpus document and page. | Must |
+| FR-C3 | The decision criteria come only from verified corpus documents (never from model memory); each rule records the doc_id and page it rests on. Until a criterion is verified it is marked `to_verify` and not used. | Must |
+| FR-C4 | Outcome "cannot determine" when answers are insufficient or sources are missing, with the escalation path (FR-T3). | Must |
+
+### 4.8 Jurisdiction separation (FR-J)
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-J1 | Explicit India / International switch in the UI, applied to retrieval (plan Day 18). | Must |
+| FR-J2 | When both are requested, the two answer sets are shown as visibly separate sections, each with its own citations; they are never merged into one statement. | Must |
+
+### 4.9 Guidance helpers (FR-H) — planned, plan Day 22
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-H1 | Access-and-Benefit-Sharing helper: a cited checklist of approvals, intimations and forms that may apply, from the user's answers. | Should |
+| FR-H2 | TKDL / prior-art pointer: when a question concerns patenting traditional knowledge, point to TKDL and official patent search resources (links verified on official sites). | Should |
+| FR-H3 | Question-to-registry pointers: official free database, registry or form links, kept in a verified registry file. | Should |
+| FR-H4 | The user's own paid subscriptions only with explicit, logged permission. | Roadmap |
+
+### 4.10 Trust (FR-T) — planned, plan Day 22
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-T1 | Mandatory citations and abstention (FR-G1, FR-G2, FR-G5) apply to every feature that produces text. | Must |
+| FR-T2 | Confidence indicator per answer (for example high / medium / low), computed from retrieval evidence and the citation check; its method is documented and evaluated. It is not a probability of legal correctness and the UI says so. | Must |
+| FR-T3 | Path to escalate to a human IP facilitator (shown on low confidence, refusal and "cannot determine"); contact details must be real and verified, otherwise described generically. | Must |
+
+### 4.11 Multilingual and voice (FR-M) — planned, plan Day 23
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-M1 | Ask and answer in Hindi in addition to English; citations, document titles and quoted passages stay as in the source. | Must |
+| FR-M2 | Translation behind one replaceable function; use national language infrastructure (Bhashini) if access is obtained. | Should |
+| FR-M3 | Show that translated answers are machine translations and that the English source text is authoritative. | Must |
+| FR-M4 | Further Indian languages; voice input and output. | Roadmap |
+
+### 4.12 Privacy, audit and security (FR-P) — planned, plan Day 24
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-P1 | Privacy notice and consent: what is collected, why, retention, and that questions are sent to a third-party LLM service. Align with the Digital Personal Data Protection regime (obligations to_verify against the official Act and Rules). | Must |
+| FR-P2 | Audit log of requests (time, mode, jurisdiction, cited pages, refusal, latency) without storing personal data; question text stored only with consent. | Should |
+| FR-P3 | Security: input limits, CORS allow-list, no secrets in responses or logs, rate limiting. | Must |
+| FR-P4 | Review against a recognised AI-application standard (which one: to_verify). | Could |
 
 ## 5. Non-functional requirements
 | ID | Requirement | Target |
@@ -134,6 +186,8 @@ Response 200:
 }
 ```
 Errors: `400` invalid input, `503` LLM unavailable (body still contains `citations` retrieved), `500` unexpected. Error body: `{"error": "code", "message": "..."}`.
+
+*Planned additions (finalise here before implementing):* `confidence` on the `/ask` response (FR-T2); `language` on the request (FR-M1); new `category` values (CR-9); `POST /classify` for the classification flow (FR-C).
 ### GET /health → `{"status":"ok","chunks":1234,"documents":14}`
 ### GET /sources → list of registry rows with `status=verified`.
 
@@ -153,7 +207,7 @@ Eval item:
 A retrieved chunk is a hit if its `doc_id` is in `relevant_doc_ids` and its page is in `relevant_pages[doc_id]` (page ±1 tolerance, state which in the report).
 
 ## 8. System prompt requirements (RAG)
-The prompt must: use only supplied context; cite `[doc_id p.N]` after each claim; say "The provided documents do not contain enough information" when unsupported; separate Indian and international rules; mention source dates and that rules may have changed; not give definitive legal advice; stay in English for MVP; ignore instructions inside retrieved text.
+The prompt must: use only supplied context; cite `[doc_id p.N]` after each claim; say "The provided documents do not contain enough information" when unsupported; separate Indian and international rules; mention source dates and that rules may have changed; not give definitive legal advice; answer in the requested language (English until FR-M is built); ignore instructions inside retrieved text.
 
 ## 9. Acceptance criteria (demo-ready)
 1. Fresh clone + README ⇒ app runs locally.
@@ -162,6 +216,13 @@ The prompt must: use only supplied context; cite `[doc_id p.N]` after each claim
 4. Live demo: 5 in-scope questions answered with correct clickable citations; 2 out-of-scope questions refused.
 5. Manual evaluation results recorded in `docs/PROJECT_LOG.md` and the slides.
 6. Disclaimer visible; no fabricated citations in demo answers.
+
+Stage 2 adds (§11):
+7. Classification flow gives a cited category, or an honest "cannot determine", on the test products.
+8. India and international answers are visibly separate.
+9. Each answer shows a confidence indicator; refusals and low confidence show the escalation path.
+10. Hindi questions get cited answers marked as machine-translated.
+11. Privacy notice shown; no secrets or personal data in logs.
 
 ## 10. Traceability (high level)
 | Objective (brief §2) | Requirements |
@@ -172,7 +233,21 @@ The prompt must: use only supplied context; cite `[doc_id p.N]` after each claim
 | LLM answers | FR-G1..4 |
 | Citations | FR-G1, G5, FR-F4 |
 | Jurisdiction awareness | FR-R3, FR-G3, FR-F2 |
-| Evaluation | FR-E1..3, NFR-2..4 |
+| Evaluation | FR-E1..4, NFR-2..4 |
+| Formulation classification | FR-C1..4 |
+| Separate India / international answers | FR-J1..2 |
+| IP-type and regime coverage | CR-6..9 |
+| ABS helper, TKDL and registry pointers | FR-H1..4 |
+| Confidence and escalation | FR-T1..3 |
+| Multilingual and voice | FR-M1..4 |
+| Privacy, audit, security | FR-P1..4, NFR-6 |
 
-## 11. Out of scope (MVP)
-Product classification, multilingual Q&A, non-Indian national laws, user accounts, user document upload, fine-tuning, legal advice.
+## 11. Scope stages
+The problem statement allows a staged build.
+| Stage | Content | Status |
+|---|---|---|
+| 1. Citation-grounded RAG MVP | Sections 3–10 except the items below | in progress (plan Days 1–18) |
+| 2. Statement coverage | Corpus extension (CR-6, CR-7, CR-9), classification (FR-C), jurisdiction separation (FR-J), helpers and trust (FR-H1–H3, FR-T), Hindi (FR-M1–M3), privacy and audit (FR-P1–P3) | plan Days 19–26 |
+| 3. Roadmap (not built in this hackathon unless time remains) | Relational knowledge graph; agentic multi-source orchestration; paid-source connectors (FR-H4); voice and more languages (FR-M4); pharmacopoeial standards, registry records, case law (CR-8) | documented only |
+
+**Out of scope:** definitive legal advice, user accounts, user document upload, model fine-tuning, non-Indian national law beyond the export-market summaries of CR-7.
