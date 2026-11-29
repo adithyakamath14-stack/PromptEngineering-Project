@@ -5,7 +5,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 15 done (G3 passed; human reads pending for Days 3–4 + Day 12 review) · calendar day 8 (2026-11-29) → 7 days ahead |
+| Current day | Plan Day 16 of 26 done (G3 passed; next gate G4 at Day 18; human reads pending) · calendar day 8 of 21 (2026-11-29) |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 1.48 s over 20 live requests |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate 0.65) |
@@ -18,7 +18,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | Embedding R@5 | bge-small 0.455 (MiniLM 0.389) · **hybrid TF-IDF+bge (default): R@5 0.525 · Hit@5 0.788 · Hit@3 0.758 · MRR 0.631** → `data/eval/results_compare.json` |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
 | Backend | FastAPI per SRS §6: `POST /ask`, `GET /health`, `GET /sources`, Swagger `/docs`; 400/503/500 error JSON, CORS, answer cache, warm-up 13–14 s; 23 API tests; 79 tests in total |
-| Frontend | Day 15: chat page renders saved real API responses (answer, citations, refusal, 503 fallback, source panel); lint + build pass; checked at 1280 px and 375 px. Not interactive yet |
+| Frontend | Day 16: interactive chat in sample mode (input, loading, error + retry, clickable citations, source panel / bottom sheet); scripted browser run passes. Not connected to the API yet |
 
 ## Stack and configuration (what we are using)
 | Component | Choice | Notes |
@@ -76,6 +76,8 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-037 | Day 11 | LLM: `gemini-3.5-flash-lite` primary, `gemini-3.5-flash` fallback; timeout 20 s, 2 attempts per model (429/5xx/timeouts), then retrieval-only answer | Same prompt: flash-lite 1.3 s, flash 89 s (1,490 hidden thinking tokens, which also truncated a 1,024-token answer) and 115 s with thinking off; NFR-1 needs < 6 s. Trade-off: flash answers were more nuanced (e.g. separated s.3(2) prior approval vs s.7 registration on the first try) |
 | D-038 | Day 11 | Prompt (SRS §8 + extras): one page per citation bracket; Indian first / separate "International" heading only when used; follow amending notifications over older consolidated text (R-005); "Sources and dates" + staleness line only when answering; no model-written disclaimer (UI shows it); passage header carries doc_id, page, section, title, authority, jurisdiction, date; context wrapped in <context> and declared non-instructional | Fixes seen in the first test run (empty Indian section in a WIPO answer, `[AYUSH-002 p.168, 170]`, duplicate disclaimers) |
 | D-053 | Day 16 | Scope widened to the full official problem statement (`docs/PROBLEM_STATEMENT.md`): SRS v2.0, stage-2 plan days 19–26 with gates G5–G7, roadmap for graph/agents/paid connectors/voice/case law. Replaces the earlier "out of scope" decision on classification and multilingual (SRS v1.x §11, scope.md) | Owner pasted the statement and asked for a gap check, then approved the update (2026-11-29) |
+| D-054 | Day 16 | Sample mode answers only the saved questions; any other question shows "Sample mode…" instead of an invented reply | Nothing on screen may look like a real answer when it is not |
+| D-055 | Day 16 | One question at a time (Ask disabled while loading; typed draft is kept); a 400 puts the text back in the box with the message; 503 with passages is shown as a reply with Retry; other failures show Retry | `docs/ui_wireframe.md` states; SRS §6 |
 | D-050 | Day 15 | Mock data = real `/ask` responses captured on 2026-11-29 (`frontend/src/mock/conversation.json`): answer, International answer, refusal, 503 fallback | CLAUDE.md rule 1: no invented legal text; exact API shapes |
 | D-051 | Day 15 | UI has no extra libraries: plain CSS; own small answer parser (`src/lib/answer.js`: bullets, bold, "International" heading, citation chips, sources block) rendering React elements, no raw HTML | CLAUDE.md stack; model output can't inject markup |
 | D-052 | Day 15 | The same citation repeated back to back is written once (`normalise_citations`) | UI showed `[WIPO-001 p.4] [WIPO-001 p.4]` |
@@ -162,6 +164,21 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 16 — 2026-11-29 — Scope v2.0 and interactive chat
+Done:
+- Gap check against the official problem statement (owner pasted it); approved update: `docs/PROBLEM_STATEMENT.md`, SRS v2.0, stage-2 plan days 19–26, gates G5–G7, D-053.
+- Frontend: `lib/chat.js` (pure state), `lib/mockApi.js`, `QuestionInput`, empty state with example questions, loading and error bubbles with Retry, citation chips as buttons, source panel with focus handling, Escape/Close, bottom sheet below 860 px, screen-reader announcements.
+Done-when check (full mock conversation without backend): scripted headless-Chrome run, all steps pass —
+empty state; blank and 1,001-character input rejected; Shift+Enter; loading blocks a second send; answer; chip → panel with focus, Escape returns focus; second citation + Close; network error → Retry; 503 passages clickable; unknown question not answered; phone bottom sheet; no horizontal scroll; no console errors. State logic unit-checked with Node. `npm run lint`/`build` pass. Screenshots reviewed.
+Not done / slipped:
+- Filters are not sent yet (Day 18); real `/ask` calls (Day 17).
+- The browser test script is a session scratch file, not committed (no frontend test framework in the stack).
+- Nothing pushed since Day 14: Day 15, scope v2.0 and Day 16 are local.
+Next day first task:
+- Day 17: `src/api.js` calling `/ask`, API URL from an env var, resolve ports (R-012, R-013), 400/503/500 handling in the browser.
+Who did what:
+- Scope update approved by the owner; documents, code and checks by Claude Code.
 
 ### Day 15 — 2026-11-29 — React interface (static)
 Done:

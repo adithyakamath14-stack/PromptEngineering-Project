@@ -2,10 +2,11 @@ import { citationKey } from '../lib/answer.js'
 import { dateText, jurisdictionName } from '../lib/labels.js'
 
 // FR-F4: title, authority, date, page, section, snippet and the official URL of one citation.
-export default function SourcePanel({ citation }) {
+// On narrow screens it is a bottom sheet that only shows while a citation is selected.
+export default function SourcePanel({ citation, onClose, headingRef }) {
   if (!citation) {
     return (
-      <aside className="source-panel" aria-label="Source">
+      <aside className="source-panel source-panel-empty" aria-label="Source">
         <h2>Source</h2>
         <p className="muted">Select a citation to see the source passage.</p>
       </aside>
@@ -15,8 +16,15 @@ export default function SourcePanel({ citation }) {
 
   return (
     <aside className="source-panel" aria-label="Source">
-      <p className="chip chip-active">{citationKey(citation.doc_id, citation.page)}</p>
-      <h2>{citation.title}</h2>
+      <div className="source-top">
+        <p className="chip chip-active">{citationKey(citation.doc_id, citation.page)}</p>
+        <button type="button" className="button" onClick={onClose}>
+          Close source
+        </button>
+      </div>
+      <h2 ref={headingRef} tabIndex={-1}>
+        {citation.title}
+      </h2>
       <dl>
         <dt>Authority</dt>
         <dd>{citation.authority}</dd>

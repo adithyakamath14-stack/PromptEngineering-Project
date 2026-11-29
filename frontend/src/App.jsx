@@ -1,31 +1,137 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import ChatWindow from './components/ChatWindow.jsx'
 import Disclaimer from './components/Disclaimer.jsx'
 import FilterBar from './components/FilterBar.jsx'
+import QuestionInput from './components/QuestionInput.jsx'
 import SourcePanel from './components/SourcePanel.jsx'
 import { citationKey } from './lib/answer.js'
-import exchanges from './mock/conversation.json'
+import { chatReducer, classifyResponse, validateQuestion } from './lib/chat.js'
+import { ask, EXAMPLES } from './lib/mockApi.js'
 
-// Day 15: static mock data (real API responses captured on 2026-11-29). Days 16-17 add input, state and /ask.
+// Day 16: full conversation against saved sample responses. Day 17 swaps mockApi for the real /ask;
+// Day 18 sends the filters.
 const NO_FILTERS = { jurisdiction: 'ALL', category: '', productName: '', productType: '', ingredients: '' }
+const NETWORK_ERROR = 'Could not reach the server. Check your connection and try again.'
+const ANNOUNCE = { loading: 'Searching official documents', done: 'Reply received', error: 'No answer received' }
 
 export default function App() {
   const [filters, setFilters] = useState(NO_FILTERS)
-  const sample = exchanges[0].body.citations[0] ?? null
+  const [exchanges, dispatch] = useReducer(chatReducer, [])
+  const [draft, setDraft] = useState('')
+  const [inputError, setInputError] = useState('')
+  const [selected, setSelected] = useState(null) // { exchangeId, key }
+  const nextId = useRef(1)
+  const trigger = useRef(null) // the chip that opened the source panel, to give focus back
+  const panelHeading = useRef(null)
+  const input = useRef(null)
+  const busy = exchanges.some((x) => x.phase === 'loading')
+
+  async function run(id, question) {
+    let result
+    try {
+      result = await ask(question)
+    } catch {
+      dispatch({ type: 'failed', id, message: NETWORK_ERROR })
+      return
+    }
+    const outcome = classifyResponse(result.status, result.body)
+    if (outcome.kind === 'invalid') {
+      dispatch({ type: 'removed', id })
+      setDraft(question)
+      setInputError(outcome.message)
+    } else if (outcome.kind === 'error') {
+      dispatch({ type: 'failed', id, message: outcome.message })
+    } else {
+      dispatch({ type: 'answered', id, status: result.status, body: result.body })
+    }
+  }
+
+  function submit(text) {
+    if (busy) return
+    const problem = validateQuestion(text)
+    if (problem) {
+      setInputError(problem)
+      input.current?.focus()
+      return
+    }
+    const id = nextId.current++
+    dispatch({ type: 'asked', id, question: text.trim() })
+    if (text === draft) setDraft('')
+    setInputError('')
+    run(id, text.trim())
+  }
+
+  function retry(exchange) {
+    if (busy) return
+    if (selected?.exchangeId === exchange.id) setSelected(null)
+    dispatch({ type: 'retried', id: exchange.id })
+    run(exchange.id, exchange.question)
+  }
+
+  function select(exchangeId, key, element) {
+    trigger.current = element
+    setSelected({ exchangeId, key })
+  }
+
+  const close = useCallback(() => {
+    setSelected(null)
+    trigger.current?.focus()
+  }, [])
+
+  // Move focus into the panel when a citation is opened; Escape closes it.
+  useEffect(() => {
+    if (!selected) return undefined
+    panelHeading.current?.focus({ preventScroll: true })
+    const onKey = (event) => event.key === 'Escape' && close()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [selected, close])
+
+  const citation =
+    selected &&
+    exchanges
+      .find((x) => x.id === selected.exchangeId)
+      ?.body?.citations.find((c) => citationKey(c.doc_id, c.page) === selected.key)
 
   return (
-    <div className="app">
+    <div className={citation ? 'app app-sheet-open' : 'app'}>
       <header className="app-header">
         <h1>IP-SAKTI Sahayak</h1>
         <p>Ayurveda licensing, patents, trade marks and biodiversity rules, answered from official documents.</p>
       </header>
       <Disclaimer />
       <FilterBar filters={filters} onChange={setFilters} />
-      <p className="sample-note">Showing saved sample responses. Asking questions is not connected yet.</p>
+      <p className="sample-note">
+        Sample mode: the example questions return saved answers. Filters and live questions are not connected yet.
+      </p>
       <main className="layout">
-        <ChatWindow exchanges={exchanges} activeKey={sample && citationKey(sample.doc_id, sample.page)} />
-        <SourcePanel citation={sample} />
+        <div className="conversation">
+          <ChatWindow
+            exchanges={exchanges}
+            examples={EXAMPLES}
+            selected={selected}
+            onSelect={select}
+            onRetry={retry}
+            onExample={submit}
+            busy={busy}
+          />
+          <QuestionInput
+            value={draft}
+            error={inputError}
+            busy={busy}
+            inputRef={input}
+            onChange={(value) => {
+              setDraft(value)
+              setInputError('')
+            }}
+            onSubmit={submit}
+          />
+        </div>
+        <SourcePanel citation={citation} onClose={close} headingRef={panelHeading} />
       </main>
+      <p className="visually-hidden" role="status">
+        {ANNOUNCE[exchanges.at(-1)?.phase] ?? ''}
+      </p>
     </div>
   )
 }

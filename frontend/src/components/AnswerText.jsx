@@ -1,16 +1,26 @@
-import { parseAnswer } from '../lib/answer.js'
+import { citationKey, parseAnswer } from '../lib/answer.js'
 import CitationChip from './CitationChip.jsx'
 
-function Segments({ segments, activeKey }) {
+function Segments({ segments, activeKey, known, onSelect }) {
   return segments.map((s, i) => {
     if (s.type === 'cite') {
-      return <CitationChip key={i} docId={s.docId} page={s.page} active={`${s.docId} p.${s.page}` === activeKey} />
+      const key = citationKey(s.docId, s.page)
+      // Only citations the API returned details for are clickable.
+      return (
+        <CitationChip
+          key={i}
+          docId={s.docId}
+          page={s.page}
+          active={key === activeKey}
+          onSelect={known.has(key) ? onSelect : undefined}
+        />
+      )
     }
     return s.bold ? <strong key={i}>{s.text}</strong> : <span key={i}>{s.text}</span>
   })
 }
 
-export default function AnswerText({ text, activeKey }) {
+export default function AnswerText({ text, ...chipProps }) {
   return parseAnswer(text).map((block, i) => {
     if (block.type === 'ul' || block.type === 'ol') {
       const List = block.type
@@ -18,7 +28,7 @@ export default function AnswerText({ text, activeKey }) {
         <List key={i}>
           {block.items.map((item, j) => (
             <li key={j}>
-              <Segments segments={item} activeKey={activeKey} />
+              <Segments segments={item} {...chipProps} />
             </li>
           ))}
         </List>
@@ -36,7 +46,7 @@ export default function AnswerText({ text, activeKey }) {
     const Tag = block.type === 'heading' ? 'h3' : 'p'
     return (
       <Tag key={i}>
-        <Segments segments={block.segments} activeKey={activeKey} />
+        <Segments segments={block.segments} {...chipProps} />
       </Tag>
     )
   })

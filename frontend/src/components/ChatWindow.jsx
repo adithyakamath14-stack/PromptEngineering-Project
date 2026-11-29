@@ -1,12 +1,55 @@
+import { useEffect, useRef } from 'react'
 import MessageBubble, { QuestionBubble } from './MessageBubble.jsx'
 
-export default function ChatWindow({ exchanges, activeKey }) {
+function EmptyState({ examples, onExample }) {
+  return (
+    <div className="empty">
+      <h2>Ask about Ayurveda rules and intellectual property</h2>
+      <p className="muted">
+        Drug licensing, patents, trade marks, biodiversity and benefit sharing, and traditional knowledge.
+        Answers come only from official documents, with page citations.
+      </p>
+      <ul>
+        {examples.map((q) => (
+          <li key={q}>
+            <button type="button" className="example" onClick={() => onExample(q)}>
+              {q}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default function ChatWindow({ exchanges, examples, selected, onSelect, onRetry, onExample, busy }) {
+  const latest = useRef(null)
+
+  // Bring each new question into view; the answer then appears below it.
+  useEffect(() => {
+    latest.current?.scrollIntoView({ block: 'start' })
+  }, [exchanges.length])
+
+  if (exchanges.length === 0) {
+    return (
+      <section className="chat" aria-label="Conversation">
+        <EmptyState examples={examples} onExample={onExample} />
+      </section>
+    )
+  }
+
   return (
     <section className="chat" aria-label="Conversation">
       {exchanges.map((x, i) => (
-        <div className="exchange" key={i}>
+        <div className="exchange" key={x.id} ref={i === exchanges.length - 1 ? latest : undefined}>
           <QuestionBubble question={x.question} />
-          <MessageBubble status={x.status} body={x.body} activeKey={i === 0 ? activeKey : undefined} />
+          <MessageBubble
+            exchange={x}
+            activeKey={selected?.exchangeId === x.id ? selected.key : undefined}
+            onSelect={(key, trigger) => onSelect(x.id, key, trigger)}
+            onRetry={() => onRetry(x)}
+            busy={busy}
+          />
         </div>
       ))}
     </section>
