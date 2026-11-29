@@ -22,6 +22,7 @@ import argparse
 import sys
 import time
 
+from src.ingestion.registry import document_notices
 from src.rag.citations import (
     check,
     citation_objects,
@@ -68,6 +69,15 @@ def correction_note(invalid: list[tuple[str, int]], allowed: list[tuple[str, int
     ok = ", ".join(f"[{d} p.{p}]" for d, p in allowed)
     return ("\n\n" f"CORRECTION: your previous answer cited {bad}, which is not in <context>. Rewrite the answer "
             f"citing only these pages: {ok}. Remove any statement you cannot support with them.")
+
+
+def with_status_notes(text: str, cited: list[tuple[str, int]]) -> str:
+    """Put the registry's status notice (e.g. "treaty not yet in force") on top of any answer citing that
+    document, so the warning never depends on the model or on which passages were retrieved."""
+    notices = document_notices()
+    docs = dict.fromkeys(d for d, _ in cited)           # unique, in order of first use
+    notes = [f"Status note: {notices[d]}" for d in docs if d in notices]
+    return "\n".join(notes) + "\n\n" + text if notes else text
 
 
 def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: str | None = None,
@@ -128,8 +138,8 @@ def answer(question: str, mode: str = DEFAULT_MODE, k: int = 5, jurisdiction: st
     if not valid:                                     # nothing in the answer is backed by a retrieved page
         return done(answer=INSUFFICIENT, sufficient_evidence=False, citations=[],
                     citation_check={**check_info, "reason": "no_valid_citations"})
-    return done(answer=text, sufficient_evidence=True, citations=citation_objects(valid, results),
-                citation_check=check_info)
+    return done(answer=with_status_notes(text, valid), sufficient_evidence=True,
+                citations=citation_objects(valid, results), citation_check=check_info)
 
 
 def main(argv: list[str] | None = None) -> int:

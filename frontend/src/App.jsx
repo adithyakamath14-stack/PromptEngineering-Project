@@ -7,10 +7,11 @@ import ServiceStatus from './components/ServiceStatus.jsx'
 import SourcePanel from './components/SourcePanel.jsx'
 import { ask } from './api.js'
 import { citationKey } from './lib/answer.js'
-import { chatReducer, classifyResponse, validateQuestion } from './lib/chat.js'
+import { chatReducer, classifyResponse, exchangePhase, validateQuestion } from './lib/chat.js'
 import { EXAMPLES } from './lib/examples.js'
+import { buildRequests, describeFilters, validateFilters } from './lib/request.js'
 
-// Day 17: questions go to the real /ask. Day 18 sends the filters.
+// Questions go to /ask with the chosen filters; "Both" asks India and International separately.
 const NO_FILTERS = { jurisdiction: 'ALL', category: '', productName: '', productType: '', ingredients: '' }
 const NETWORK_ERROR = 'Could not reach the server. Check that it is running and try again.'
 const TIMEOUT_ERROR = 'The answer is taking too long. Please try again.'
@@ -21,58 +22,62 @@ export default function App() {
   const [exchanges, dispatch] = useReducer(chatReducer, [])
   const [draft, setDraft] = useState('')
   const [inputError, setInputError] = useState('')
-  const [selected, setSelected] = useState(null) // { exchangeId, key }
+  const [selected, setSelected] = useState(null) // { exchangeId, jurisdiction, key }
   const nextId = useRef(1)
   const trigger = useRef(null) // the chip that opened the source panel, to give focus back
   const panelHeading = useRef(null)
   const input = useRef(null)
-  const busy = exchanges.some((x) => x.phase === 'loading')
+  const busy = exchanges.some((x) => exchangePhase(x) === 'loading')
 
-  async function run(id, question) {
+  async function run(id, request) {
+    const target = { id, jurisdiction: request.jurisdiction }
     let result
     try {
-      result = await ask(question)
+      result = await ask(request)
     } catch (error) {
-      dispatch({ type: 'failed', id, message: error.name === 'TimeoutError' ? TIMEOUT_ERROR : NETWORK_ERROR })
+      const message = error.name === 'TimeoutError' ? TIMEOUT_ERROR : NETWORK_ERROR
+      dispatch({ type: 'failed', ...target, message })
       return
     }
     const outcome = classifyResponse(result.status, result.body)
     if (outcome.kind === 'invalid') {
       dispatch({ type: 'removed', id })
-      setDraft(question)
+      setDraft(request.question)
       setInputError(outcome.message)
     } else if (outcome.kind === 'error') {
-      dispatch({ type: 'failed', id, message: outcome.message })
+      dispatch({ type: 'failed', ...target, message: outcome.message })
     } else {
-      dispatch({ type: 'answered', id, status: result.status, body: result.body })
+      dispatch({ type: 'answered', ...target, status: result.status, body: result.body })
     }
   }
 
   function submit(text) {
     if (busy) return
-    const problem = validateQuestion(text)
+    const problem = validateQuestion(text) || validateFilters(filters)
     if (problem) {
       setInputError(problem)
       input.current?.focus()
       return
     }
     const id = nextId.current++
-    dispatch({ type: 'asked', id, question: text.trim() })
+    const requests = buildRequests(text, filters)
+    dispatch({ type: 'asked', id, question: text.trim(), filters: describeFilters(requests), requests })
     if (text === draft) setDraft('')
     setInputError('')
-    run(id, text.trim())
+    requests.forEach((request) => run(id, request))
   }
 
-  function retry(exchange) {
+  // Retry re-sends the same request, with the filters that were applied then.
+  function retry(exchangeId, reply) {
     if (busy) return
-    if (selected?.exchangeId === exchange.id) setSelected(null)
-    dispatch({ type: 'retried', id: exchange.id })
-    run(exchange.id, exchange.question)
+    if (selected?.exchangeId === exchangeId) setSelected(null)
+    dispatch({ type: 'retried', id: exchangeId, jurisdiction: reply.jurisdiction })
+    run(exchangeId, reply.request)
   }
 
-  function select(exchangeId, key, element) {
+  function select(exchangeId, jurisdiction, key, element) {
     trigger.current = element
-    setSelected({ exchangeId, key })
+    setSelected({ exchangeId, jurisdiction, key })
   }
 
   const close = useCallback(() => {
@@ -93,6 +98,7 @@ export default function App() {
     selected &&
     exchanges
       .find((x) => x.id === selected.exchangeId)
+      ?.replies.find((r) => r.jurisdiction === selected.jurisdiction)
       ?.body?.citations.find((c) => citationKey(c.doc_id, c.page) === selected.key)
 
   return (
@@ -104,7 +110,7 @@ export default function App() {
       <Disclaimer />
       <FilterBar filters={filters} onChange={setFilters} />
       <ServiceStatus />
-      <p className="sample-note">The filters above are not applied yet.</p>
+      <p className="filter-note">Filters apply to your next question.</p>
       <main className="layout">
         <div className="conversation">
           <ChatWindow
@@ -131,7 +137,7 @@ export default function App() {
         <SourcePanel citation={citation} onClose={close} headingRef={panelHeading} />
       </main>
       <p className="visually-hidden" role="status">
-        {ANNOUNCE[exchanges.at(-1)?.phase] ?? ''}
+        {ANNOUNCE[exchangePhase(exchanges.at(-1))] ?? ''}
       </p>
     </div>
   )

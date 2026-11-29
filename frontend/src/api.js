@@ -1,5 +1,5 @@
 // Calls to the FastAPI backend (docs/SRS.md section 6).
-// ask() resolves to { status, body } for every HTTP reply, including 400/500/503, and rejects only when no
+// ask(request) takes a request body from lib/request.js and resolves to { status, body } for every HTTP reply, including 400/500/503, and rejects only when no
 // reply arrives (server down, blocked, or slower than the timeout). body is null if the reply is not JSON.
 
 export const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8001').replace(/\/+$/, '')
@@ -16,11 +16,11 @@ async function readJson(response) {
   }
 }
 
-export async function ask(question) {
+export async function ask(request) {
   const response = await fetch(`${API_URL}/ask`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question }),
+    body: JSON.stringify(request),
     signal: AbortSignal.timeout(ASK_TIMEOUT_MS),
   })
   return { status: response.status, body: await readJson(response) }

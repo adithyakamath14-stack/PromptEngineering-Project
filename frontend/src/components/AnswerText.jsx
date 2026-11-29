@@ -20,8 +20,12 @@ function Segments({ segments, activeKey, known, onSelect }) {
   })
 }
 
-export default function AnswerText({ text, ...chipProps }) {
-  return parseAnswer(text).map((block, i) => {
+// sectionName: a heading that only repeats the section title (e.g. "International") is left out.
+export default function AnswerText({ text, sectionName, ...chipProps }) {
+  const blocks = parseAnswer(text).filter(
+    (b) => !(b.type === 'heading' && b.segments[0].text.toLowerCase() === sectionName?.toLowerCase()),
+  )
+  return blocks.map((block, i) => {
     if (block.type === 'ul' || block.type === 'ol') {
       const List = block.type
       return (
@@ -45,7 +49,7 @@ export default function AnswerText({ text, ...chipProps }) {
     }
     const Tag = block.type === 'heading' ? 'h3' : 'p'
     return (
-      <Tag key={i}>
+      <Tag key={i} className={block.type === 'notice' ? 'status-note' : undefined}>
         <Segments segments={block.segments} {...chipProps} />
       </Tag>
     )

@@ -40,7 +40,7 @@ Backend: Python 3.10+ on Linux/Windows/macOS. Frontend: modern browser. LLM: Gem
 ## 3. Corpus requirements
 | ID | Requirement |
 |---|---|
-| CR-1 | Each document has a row in `data/sources.csv` with doc_id, title, authority, jurisdiction (IN/INTL), category, doc_type, date (publication or latest amendment), official_url, local_path, status. |
+| CR-1 | Each document has a row in `data/sources.csv` with doc_id, title, authority, jurisdiction (IN/INTL), category, doc_type, date (publication or latest amendment), official_url, local_path, status; optional `notes` and `notice` (a status warning, e.g. "not yet in force", that the system adds to every answer citing the document). |
 | CR-2 | Only documents with `status=verified` are indexed. |
 | CR-3 | Draft/superseded instruments are excluded or clearly marked in `notes`. |
 | CR-4 | Categories: `ayush_regulatory`, `patent`, `trademark`, `biodiversity_abs`, `traditional_knowledge`. |
@@ -112,7 +112,7 @@ Backend: Python 3.10+ on Linux/Windows/macOS. Frontend: modern browser. LLM: Gem
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-J1 | Explicit India / International switch in the UI, applied to retrieval (plan Day 18). | Must |
-| FR-J2 | When both are requested, the two answer sets are shown as visibly separate sections, each with its own citations; they are never merged into one statement. | Must |
+| FR-J2 | When both are requested, the two answer sets are shown as visibly separate sections, each with its own citations; they are never merged into one statement. Implemented in the UI by sending one `/ask` request per jurisdiction (D-060); an API client sending `ALL` still gets one answer with headings. | Must |
 
 ### 4.9 Guidance helpers (FR-H) — planned, plan Day 22
 | ID | Requirement | Priority |

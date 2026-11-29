@@ -83,7 +83,8 @@ Spot checks: `python -m src.ingestion.extract --sample 5` · `python -m src.inge
 uvicorn backend.app.main:app --port 8001      # 1. API - wait for "Application startup complete"
 cd frontend && npm install && npm run dev     # 2. web page -> http://localhost:5180
 ```
-The page shows "Ready" once the API is up. The API address is `VITE_API_URL` (see `frontend/.env.example`);
+The page shows "Ready" once the API is up. With jurisdiction "Both" each question is asked twice
+(India and International), so answers stay separate. The API address is `VITE_API_URL` (see `frontend/.env.example`);
 allowed page origins are `FRONTEND_ORIGINS` (see `.env.example`).
 
 ## API (FastAPI)

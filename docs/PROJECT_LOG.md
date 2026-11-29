@@ -5,12 +5,12 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 17 of 26 done (G3 passed; next gate G4 at Day 18; human reads pending) · calendar day 8 of 21 (2026-11-29) |
+| Current day | Plan Day 18 of 26 done (**G4 passed**; human reads pending) · calendar day 8 of 21 (2026-11-29) |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 1.48 s over 20 live requests |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 3,061 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate 0.65) |
 | Pages extracted | 1,704 pages (1,662 with text, 42 empty, 162 mostly Hindi) → `data/processed/pages.jsonl` |
-| Last gate passed | G3 (Day 14, 2026-11-29) — next: G4 end of Day 18 (React talks to API, filters work) |
+| Last gate passed | G4 (Day 18, 2026-11-29) — next: G5 end of Day 20 (corpus covers the statement's IP types and instruments) |
 | Documents verified | 18 verified / 21 registered (3 rejected), 0 need OCR |
 | Chunks | 3,061 chunks (avg 174 words, 98% with a section label) → `data/processed/chunks.jsonl`; not indexed yet |
 | Eval questions | 40 / 40 (7 unanswerable); doc_ids + relevant_pages annotated for all 33 answerable |
@@ -18,7 +18,7 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | Embedding R@5 | bge-small 0.455 (MiniLM 0.389) · **hybrid TF-IDF+bge (default): R@5 0.525 · Hit@5 0.788 · Hit@3 0.758 · MRR 0.631** → `data/eval/results_compare.json` |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
 | Backend | FastAPI per SRS §6: `POST /ask`, `GET /health`, `GET /sources`, Swagger `/docs`; 400/503/500 error JSON, CORS, answer cache, warm-up 13–14 s; 23 API tests; 79 tests in total |
-| Frontend | Day 17: connected to the real API (`src/api.js`, port 5180 → API 8001); service status banner; real answers, citations, refusal and 500/400/503 handling checked in the browser. Filters not sent yet |
+| Frontend | Day 17: connected to the real API (`src/api.js`, port 5180 → API 8001); service status banner; real answers, citations, refusal and 500/400/503 handling checked in the browser. Day 18: jurisdiction, category and product filters applied; "Both" shows separate India and International answers |
 
 ## Stack and configuration (what we are using)
 | Component | Choice | Notes |
@@ -77,6 +77,9 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-038 | Day 11 | Prompt (SRS §8 + extras): one page per citation bracket; Indian first / separate "International" heading only when used; follow amending notifications over older consolidated text (R-005); "Sources and dates" + staleness line only when answering; no model-written disclaimer (UI shows it); passage header carries doc_id, page, section, title, authority, jurisdiction, date; context wrapped in <context> and declared non-instructional | Fixes seen in the first test run (empty Indian section in a WIPO answer, `[AYUSH-002 p.168, 170]`, duplicate disclaimers) |
 | D-053 | Day 16 | Scope widened to the full official problem statement (`docs/PROBLEM_STATEMENT.md`): SRS v2.0, stage-2 plan days 19–26 with gates G5–G7, roadmap for graph/agents/paid connectors/voice/case law. Replaces the earlier "out of scope" decision on classification and multilingual (SRS v1.x §11, scope.md) | Owner pasted the statement and asked for a gap check, then approved the update (2026-11-29) |
 | D-059 | Day 17 | `.gitignore`: `/lib/`, `/lib64/` anchored to the root; after adding folders, check `git status --ignored` | Unanchored template rule silently dropped frontend source |
+| D-060 | Day 18 | "Both" = two `/ask` requests (IN, INTL), shown as separate labelled sections (India first), each retrying and citing on its own; no API change | FR-J2: answers can never be merged. Cost: 2 LLM calls per question (free tier 15/min per model) |
+| D-061 | Day 18 | `sources.csv` column `notice`; the pipeline puts "Status note: …" on top of every answer citing that document (set for WIPO-001: not yet in force when checked 2026-11-23; Art. 17 needs 15 parties) | A live International answer described the treaty's duties without saying it is not in force, because Art. 17 was not retrieved (D-005 depended on retrieval and the model). Re-check the status before the demo |
+| D-062 | Day 18 | Product guidance is attached to the product line in the user message, not to the system prompt | A new general system rule about products made Q11 be refused 5/5 (old prompt answered 5/5); caught by the live check |
 | D-056 | Day 17 | The app uses its own ports: API **8001**, web **5180** (`strictPort`); API URL from `VITE_API_URL`; CORS default `FRONTEND_ORIGINS` = localhost/127.0.0.1:5180. Resolves R-012, R-013 | 8000 and 5173 are held by other processes on the dev machine |
 | D-057 | Day 17 | Unexpected-error handling moved into a middleware inside CORS | An app-level `Exception` handler runs outside CORS: the browser showed a 500 as a network failure (test added first, failed, then fixed) |
 | D-058 | Day 17 | Browser client: 100 s timeout on `/ask`; a 200 without the expected fields is treated as an error; `/health` polled until ready | Backend worst case is about 80 s of LLM retries; another program could answer on the address |
@@ -142,9 +145,10 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-005 | IP-002 and AYUSH-002 are older consolidated texts; later amendments change some rules | M1 | open — prompt (Day 11) must show source dates; eval Q21/Q22 test that amendments IP-007 are retrieved |
 | R-006 | Schedule slip: plan Day 2 finished on calendar day 6 | All | open — G1 (Day 7) needs extraction, chunking, TF-IDF, baseline metrics; do Days 3–6 back-to-back |
 | R-007 | AYUSH-002 is 963 pages / ~300k words (51% of corpus words) and much of it is non-ASU (allopathic schedules, brand-name tables, e.g. pp.502–514) | M1 | watching — Day 6: AYUSH-002 is 9% of top-5 results for non-AYUSH questions; it causes 2 of 9 misses (Q04, Q27), 0% with category filter. Not worth trimming the corpus now; re-check with embeddings on Day 10 |
-| R-008 | Category filter can hide the answer: question category ≠ category of the answering doc (Q10 TKDL → IP-003/IP-009 are `patent`) | M1/F | open — UI default must be "All categories"; consider multi-category docs on Day 10 |
+| R-008 | Category filter can hide the answer: question category ≠ category of the answering doc (Q10 TKDL → IP-003/IP-009 are `patent`) | M1/F | open — UI default is "All categories" and a refusal under a category filter says so (Day 18). No Indian document has category `traditional_knowledge`, so India + that category always refuses: fix categories on Day 19 |
 | R-013 | Port 5173 is held by another project's Vite server (hostelhub, running since 2026-11-18); Vite would move to 5174, which the API's CORS list does not allow | F | closed Day 17 — the app uses port 5180 (D-056) |
 | R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | closed Day 17 — API runs on 8001 (D-056); the process on 8000 is unrelated |
+| R-014 | Product-detail questions give weak answers: retrieval ignores the product, so passages for non-ASU licences (e.g. AYUSH-002 p.61, p.296) can be listed for a herbal product | M1 | open — do not demo product questions yet; the Day 21 classification flow should pick the product category before retrieval |
 | R-010 | A valid page ID does not guarantee the page supports the claim (Q16 cited a real retrieved page but applied it to the wrong drug category) | M1/M2 | open — only human/manual review catches this; Day 20 manual evaluation of ≥ 20 answers must check claim support, not just citation IDs |
 | R-011 | Retrieval misses remain the main cause of bad answers (Q06 false refusal, Q08 superseded rule cited, Q33 Article 17 missed, Q21 Form 27) | M1 | open — candidates: include doc title/section in the embedded text, add amending notifications when a principal rule is retrieved, k > 5 |
 | R-009 | TF-IDF scores barely separate answerable from unanswerable questions (answerable top-1 median 0.174, min 0.078; unanswerable median 0.103, max 0.160) | M1 | mitigated Day 10 — bge gate separates off-topic (≤0.616) from answerable (≥0.697) but NOT in-domain unanswerable ones (0.68–0.75) → the LLM prompt must refuse those; measure correct refusals end to end on Day 12 (NFR-3 ≥ 80%) |
@@ -168,6 +172,23 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 18 — 2026-11-29 — Filters, separate jurisdictions, Gate G4
+Done:
+- Pushed Day 17 to GitHub (`5b56d68..5ca74af`).
+- `frontend/src/lib/request.js`: filters → request bodies (jurisdiction, category, product; ≤30 ingredients); one reply per jurisdiction in the chat state; applied filters shown under the question; "All" renamed "Both"; India/International sections with colour, label and scope note.
+- Status notice from the registry added to answers (D-061); duplicated "International" heading hidden.
+- Prompt: product guidance travels with the product details (D-062). 84 Python tests pass; lint/build pass.
+Done-when / G4 (headless Chrome → real API): ready banner; Both sends exactly two requests and the sections never cite each other's documents; India only; International only; trade-mark category cites only IP-004/005; other category refuses with a hint; 31 ingredients blocked; product details sent and shown; status note on the WIPO answer; 375 px no overflow; no console errors → **G4 passed**.
+Live check on the final code: 20/20 requests, median 2.1 s, max 7.3 s, filters OK, LLM-down OK; answerable refused only Q04, Q14, Q21 (same as Day 14).
+Problems and fixes:
+- Two browser runs stalled because the laptop entered standby (Windows Kernel-Power events 506/507 at 14:46–15:09; same cause for the Day 17 stall).
+- Q11 regression from a prompt edit (D-062); missing treaty status (D-061).
+- Product questions: cautious but weak (R-014); results varied between runs (answer/refusal).
+Next day first task:
+- Day 19: download official texts for the Indian items in CR-7, add registry rows, rebuild, new categories (also fixes R-008), ≥10 eval questions.
+Who did what:
+- Code, tests and log by Claude Code; pushes approved by the owner.
 
 ### Day 17 — 2026-11-29 — React connected to FastAPI
 Done:

@@ -28,7 +28,7 @@ a { color: var(--accent); }
 .app-header p, .muted { color: var(--muted); }
 
 .disclaimer { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: 8px 12px; }
-.sample-note { color: var(--muted); font-size: 0.875rem; }
+.filter-note { color: var(--muted); font-size: 0.875rem; }
 .service-status { font-size: 0.875rem; color: var(--muted); }
 .service-ready { color: var(--accent); }
 .service-down { background: #fdeeec; border: 1px solid #d9a29a; border-radius: var(--radius); padding: 8px 12px; color: var(--text); overflow-wrap: anywhere; }
@@ -108,6 +108,13 @@ button.chip { font-family: inherit; cursor: pointer; }
 .citation-list li { align-items: center; }
 
 .bubble-error { border-color: #d9a29a; background: #fdeeec; }
+.scope-in { border-left: 4px solid var(--accent); }
+.scope-intl { border-left: 4px solid #3d5a99; }
+.scope-name { font-weight: 700; color: var(--accent); }
+.scope-intl .scope-name { color: #3d5a99; }
+.scope-note { font-size: 0.8125rem; color: var(--muted); margin-top: -4px; }
+.applied { font-size: 0.8125rem; color: var(--muted); }
+.status-note { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: 8px 12px; font-size: 0.875rem; }
 .loading::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.2; } }
 @media (prefers-reduced-motion: reduce) { .loading::after { animation: none; } }

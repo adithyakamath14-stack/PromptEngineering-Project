@@ -1,5 +1,4 @@
 // Conversation state (pure functions, no React) - see docs/ui_wireframe.md "States".
-// An exchange is { id, question, phase: 'loading' | 'done' | 'error', status?, body?, message? }.
 
 export const MAX_QUESTION = 1000
 
@@ -25,20 +24,49 @@ export function classifyResponse(status, body) {
   return { kind: 'error', message: body?.message || 'The server could not answer.' }
 }
 
+// An exchange has one reply per requested jurisdiction: { id, question, filters, replies: [reply] } with
+// reply = { jurisdiction, request, phase: 'loading' | 'done' | 'error', status?, body?, message? }.
 export function chatReducer(exchanges, action) {
-  const update = (changes) => exchanges.map((x) => (x.id === action.id ? { ...x, ...changes } : x))
+  const updateReply = (changes) =>
+    exchanges.map((x) =>
+      x.id !== action.id
+        ? x
+        : {
+            ...x,
+            replies: x.replies.map((r) => (r.jurisdiction === action.jurisdiction ? { ...r, ...changes } : r)),
+          },
+    )
   switch (action.type) {
     case 'asked':
-      return [...exchanges, { id: action.id, question: action.question, phase: 'loading' }]
+      return [
+        ...exchanges,
+        {
+          id: action.id,
+          question: action.question,
+          filters: action.filters,
+          replies: action.requests.map((request) => ({
+            jurisdiction: request.jurisdiction,
+            request,
+            phase: 'loading',
+          })),
+        },
+      ]
     case 'answered':
-      return update({ phase: 'done', status: action.status, body: action.body, message: undefined })
+      return updateReply({ phase: 'done', status: action.status, body: action.body, message: undefined })
     case 'failed':
-      return update({ phase: 'error', message: action.message })
+      return updateReply({ phase: 'error', message: action.message })
     case 'retried':
-      return update({ phase: 'loading', message: undefined })
+      return updateReply({ phase: 'loading', message: undefined })
     case 'removed':
       return exchanges.filter((x) => x.id !== action.id)
     default:
       return exchanges
   }
+}
+
+/** 'loading' while any reply is pending, then 'done' if any reply arrived, else 'error'. */
+export function exchangePhase(exchange) {
+  if (!exchange) return undefined
+  if (exchange.replies.some((r) => r.phase === 'loading')) return 'loading'
+  return exchange.replies.some((r) => r.phase === 'done') ? 'done' : 'error'
 }

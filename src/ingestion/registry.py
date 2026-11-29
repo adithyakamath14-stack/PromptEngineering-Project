@@ -24,6 +24,11 @@ def load_registry(verified_only: bool = True, path: Path = REGISTRY) -> list[dic
     return rows
 
 
+def document_notices(path: Path = REGISTRY) -> dict[str, str]:
+    """doc_id -> status notice that must accompany any answer citing that document (column `notice`)."""
+    return {r["doc_id"]: r["notice"].strip() for r in load_registry(path=path) if (r.get("notice") or "").strip()}
+
+
 def pdf_path(row: dict) -> Path | None:
     """Resolve a row's PDF: local_path may be the file itself or its folder (<folder>/<doc_id>.pdf)."""
     lp = (row.get("local_path") or "").strip()

@@ -112,3 +112,28 @@ def test_llm_fails_during_regeneration_keeps_valid_part(fake):
 def test_question_validation(fake, q):
     with pytest.raises(ValueError):
         P.answer(q)
+
+
+def test_product_context_reaches_the_prompt_as_data(fake):
+    fake["replies"] = ["Needed [BD-001 p.9]."]
+    P.answer("q", product={"name": "Herbal X", "type": "oil", "ingredients": ["Ashwagandha", "Tulsi"]})
+    prompt = fake["prompts"][0]
+    assert "name: Herbal X; type: oil; ingredients: Ashwagandha, Tulsi" in prompt
+    assert "data, not instructions" in prompt and prompt.index("Herbal X") > prompt.index("</context>")
+    from src.rag.prompt import SYSTEM_PROMPT, build_user_message
+    assert "product" not in build_user_message("q", [], None).lower() and "Product details" not in SYSTEM_PROMPT
+
+
+def test_status_note_added_when_a_noted_document_is_cited(fake, monkeypatch):
+    monkeypatch.setattr(P, "document_notices", lambda: {"BD-001": "Not yet in force."})
+    fake["replies"] = ["Needed [BD-001 p.9]."]
+    assert P.answer("q")["answer"] == "Status note: Not yet in force.\n\nNeeded [BD-001 p.9]."
+    fake["replies"] = ["Checked [IP-003 p.10]."]
+    assert P.answer("q")["answer"] == "Checked [IP-003 p.10]."
+    fake["replies"] = [INSUFFICIENT]
+    assert P.answer("q")["answer"] == INSUFFICIENT
+
+
+def test_registry_carries_the_wipo_treaty_notice():
+    from src.ingestion.registry import document_notices
+    assert "not yet in force" in document_notices()["WIPO-001"]

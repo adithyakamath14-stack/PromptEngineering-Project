@@ -42,14 +42,21 @@ export default function ChatWindow({ exchanges, examples, selected, onSelect, on
     <section className="chat" aria-label="Conversation">
       {exchanges.map((x, i) => (
         <div className="exchange" key={x.id} ref={i === exchanges.length - 1 ? latest : undefined}>
-          <QuestionBubble question={x.question} />
-          <MessageBubble
-            exchange={x}
-            activeKey={selected?.exchangeId === x.id ? selected.key : undefined}
-            onSelect={(key, trigger) => onSelect(x.id, key, trigger)}
-            onRetry={() => onRetry(x)}
-            busy={busy}
-          />
+          <QuestionBubble question={x.question} filters={x.filters} />
+          {x.replies.map((reply) => (
+            <MessageBubble
+              key={reply.jurisdiction}
+              reply={reply}
+              activeKey={
+                selected?.exchangeId === x.id && selected.jurisdiction === reply.jurisdiction
+                  ? selected.key
+                  : undefined
+              }
+              onSelect={(key, trigger) => onSelect(x.id, reply.jurisdiction, key, trigger)}
+              onRetry={() => onRetry(x.id, reply)}
+              busy={busy}
+            />
+          ))}
         </div>
       ))}
     </section>

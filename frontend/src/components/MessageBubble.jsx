@@ -1,5 +1,5 @@
 import { citationKey } from '../lib/answer.js'
-import { dateText } from '../lib/labels.js'
+import { dateText, jurisdictionName } from '../lib/labels.js'
 import AnswerText from './AnswerText.jsx'
 import CitationChip from './CitationChip.jsx'
 
@@ -24,40 +24,58 @@ function CitationList({ citations, activeKey, onSelect, heading }) {
   )
 }
 
-export function QuestionBubble({ question }) {
+export function QuestionBubble({ question, filters }) {
   return (
     <article className="bubble bubble-question">
       <h2 className="who">You</h2>
       <p>{question}</p>
+      <p className="applied">{filters}</p>
     </article>
   )
 }
 
-// The reply to one question: loading, request error, answer, refusal, or the "LLM unavailable"
+const SCOPE_NOTE = {
+  IN: 'Indian law and official documents',
+  INTL: 'Treaties and international material. Not Indian law.',
+}
+
+function Reply({ jurisdiction, kind, children }) {
+  const scope = jurisdiction === 'INTL' ? 'intl' : 'in'
+  const name = jurisdictionName(jurisdiction)
+  return (
+    <article className={`bubble bubble-${kind} scope-${scope}`} aria-label={`${name} answer`}>
+      <h2 className="who">
+        Sahayak · <span className="scope-name">{name}</span>
+      </h2>
+      <p className="scope-note">{SCOPE_NOTE[jurisdiction]}</p>
+      {children}
+    </article>
+  )
+}
+
+// The reply for one jurisdiction: loading, request error, answer, refusal, or the "LLM unavailable"
 // fallback with passages (SRS section 6).
-export default function MessageBubble({ exchange, activeKey, onSelect, onRetry, busy }) {
-  const { phase, status, body, message } = exchange
+export default function MessageBubble({ reply, activeKey, onSelect, onRetry, busy }) {
+  const { jurisdiction, request, phase, status, body, message } = reply
 
   if (phase === 'loading') {
     return (
-      <article className="bubble bubble-loading">
-        <h2 className="who">Sahayak</h2>
+      <Reply jurisdiction={jurisdiction} kind="loading">
         <p className="loading">Searching official documents…</p>
-      </article>
+      </Reply>
     )
   }
 
   if (phase === 'error') {
     return (
-      <article className="bubble bubble-error">
-        <h2 className="who">Sahayak</h2>
+      <Reply jurisdiction={jurisdiction} kind="error">
         <p>
           <strong>No answer this time.</strong> {message}
         </p>
         <button type="button" className="button" onClick={onRetry} disabled={busy}>
           Retry question
         </button>
-      </article>
+      </Reply>
     )
   }
 
@@ -68,8 +86,7 @@ export default function MessageBubble({ exchange, activeKey, onSelect, onRetry, 
   const chips = { activeKey, onSelect }
 
   return (
-    <article className={`bubble bubble-${kind}`}>
-      <h2 className="who">Sahayak</h2>
+    <Reply jurisdiction={jurisdiction} kind={kind}>
       {unavailable ? (
         <>
           <p>
@@ -83,9 +100,13 @@ export default function MessageBubble({ exchange, activeKey, onSelect, onRetry, 
         </>
       ) : (
         <>
-          <AnswerText text={body.answer} known={known} {...chips} />
+          <AnswerText text={body.answer} sectionName={jurisdictionName(jurisdiction)} known={known} {...chips} />
           {refused && (
-            <p className="muted">Try rephrasing the question, or check the official source or a professional.</p>
+            <p className="muted">
+              {request.category
+                ? 'A category filter is on. Try “All categories”, or rephrase the question.'
+                : 'Try rephrasing the question, or check the official source or a professional.'}
+            </p>
           )}
           {body.citations.length > 0 && (
             <CitationList citations={body.citations} heading="Cited sources" {...chips} />
@@ -93,6 +114,6 @@ export default function MessageBubble({ exchange, activeKey, onSelect, onRetry, 
         </>
       )}
       <p className="bubble-disclaimer">{body.disclaimer}</p>
-    </article>
+    </Reply>
   )
 }

@@ -1,7 +1,7 @@
 // Display names for the API's codes (SRS section 6 and CR-4).
 
 export const JURISDICTIONS = [
-  { value: 'ALL', label: 'All' },
+  { value: 'ALL', label: 'Both' },
   { value: 'IN', label: 'India' },
   { value: 'INTL', label: 'International' },
 ]

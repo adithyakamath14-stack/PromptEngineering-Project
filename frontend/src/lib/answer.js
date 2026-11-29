@@ -1,13 +1,14 @@
 // Turns the API's answer text into blocks React can render safely (no HTML injection).
 // Supports what the model produces: paragraphs, "*"/"-" and "1." lists, **bold**, an "International"
-// heading, [DOC_ID p.N] citations (the backend normalises them to this form) and the closing
-// "Sources and dates" block.
+// heading, [DOC_ID p.N] citations (the backend normalises them to this form), "Status note:" warnings and
+// the closing "Sources and dates" block.
 
 const CITATION = /\[([A-Z]{2,6}-\d{3}) p\.(\d+)\]/g
 const BULLET = /^\s*[*-]\s+(.*)$/
 const NUMBERED = /^\s*\d+[.)]\s+(.*)$/
 const HEADING = /^(?:\*\*)?(International|India|Indian law)(?:\*\*)?:?$/i
 const SOURCES = /^\**\s*Sources and dates/i
+const NOTICE = /^Status note:/
 
 export function citationKey(docId, page) {
   return `${docId} p.${page}`
@@ -55,6 +56,10 @@ export function parseAnswer(text) {
       const previous = blocks[blocks.length - 1]
       if (previous?.type === type) previous.items.push(item)
       else blocks.push({ type, items: [item] })
+      continue
+    }
+    if (NOTICE.test(line)) {
+      blocks.push({ type: 'notice', segments: [{ type: 'text', text: line, bold: false }] })
       continue
     }
     const heading = line.match(HEADING)
