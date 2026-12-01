@@ -6,6 +6,7 @@ retrieved passages, each with the metadata the model must cite and date-check.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 
 DISCLAIMER = ("Information only. Not legal advice. Laws change; verify with the official source "
               "or a qualified professional.")
@@ -73,6 +74,27 @@ def asks_only_about_asu(question: str) -> bool:
 
 def excluded_for_asu(r: dict) -> bool:
     return r["page"] in NOT_FOR_ASU.get(r["doc_id"], ())
+
+
+# A rule that must not be given to the model without a condition printed on another page (PROJECT_LOG D-090):
+# (words in the question, page stating the rule, page stating the condition, words that identify the passage).
+# BD-001: section 7(1) exempts cultivated medicinal plants; section 7(2) on the next page makes that depend on a
+# certificate of origin.
+COMPANIONS = ((re.compile("cultivat", re.IGNORECASE), ("BD-001", 9), ("BD-001", 10), "certificate of origin"),)
+
+
+def is_passage(c: dict, doc_id: str, page: int, marker: str) -> bool:
+    return c["doc_id"] == doc_id and c["page"] == page and marker in c["text"]
+
+
+def with_companions(question: str, results: list[dict], corpus: Callable[[], list[dict]]) -> list[dict]:
+    """`results` plus any condition passage that belongs to a retrieved rule and is not among them."""
+    for words, rule_page, (doc, page), marker in COMPANIONS:
+        if not words.search(question) or rule_page not in {(r["doc_id"], r["page"]) for r in results}:
+            continue
+        if not any(is_passage(r, doc, page, marker) for r in results):
+            results = results + [c for c in corpus() if is_passage(c, doc, page, marker)][:1]
+    return results
 
 
 def scope_note(r: dict) -> str:

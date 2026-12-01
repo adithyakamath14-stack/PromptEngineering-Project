@@ -1,0 +1,336 @@
+{
+ "created": "2026-11-30 02:38:20",
+ "summary": {
+  "questions": 14,
+  "errors": 0,
+  "answerable": 12,
+  "answered": 12,
+  "answered_citing_right_document": 12,
+  "answered_citing_annotated_page": 12,
+  "translations_passed": 11,
+  "unanswerable": 2,
+  "unanswerable_refused": 2
+ },
+ "rows": [
+  {
+   "qid": "H01",
+   "source_qid": "Q25",
+   "question": "भारत में ट्रेडमार्क पंजीकरण कितने समय तक वैध रहता है?",
+   "answerable": true,
+   "question_en": "How long does trademark registration remain valid in India?",
+   "answered": true,
+   "citations": [
+    [
+     "IP-005",
+     66
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "low",
+   "translated": true,
+   "answer": "प्रदान किए गए दस्तावेजों में भारत में ट्रेडमार्क पंजीकरण की वैधता की विशिष्ट अवधि (वर्षों की संख्या) के संबंध में कोई जानकारी नहीं है। दस्तावेज केवल ट्रेडमार्क पंजीकरण के नवीनीकरण की प्रक्रियाओं और उन शर्तों को निर्दिष्ट करते हैं जिनके तहत ट्रेडमार्क को रजिस्टर से हटाया जा सकता है [IP-005 p.66]।\n\nSources and dates (स्रोत और तिथियाँ):\nIP-005 (2017-03-06)\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "The provided documents do not contain information regarding the specific duration (number of years) for which a trademark registration remains valid in India. The documents only specify procedures for the renewal of a trademark registration and the conditions under which a trademark may be removed from the register [IP-005 p.66].\n\nSources and dates:\nIP-005 (2017-03-06)\nRules may have changed since these dates - verify the current status.",
+   "latency_ms": 102523
+  },
+  {
+   "qid": "H02",
+   "source_qid": "Q55",
+   "question": "भौगोलिक संकेत का पंजीकरण कितने वर्ष के लिए वैध होता है और क्या इसका नवीनीकरण हो सकता है?",
+   "answerable": true,
+   "question_en": "For how many years is the registration of a Geographical Indication valid and can it be renewed?",
+   "answered": true,
+   "citations": [
+    [
+     "IP-010",
+     12
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "high",
+   "translated": true,
+   "answer": "भौगोलिक उपदर्शन का पंजीकरण दस वर्ष की अवधि के लिए मान्य होता है [IP-010 p.12]।\n\nइस पंजीकरण का समय-समय पर नवीनीकरण किया जा सकता है [IP-010 p.12]। पंजीकृत स्वामी या प्राधिकृत उपयोगकर्ता द्वारा निर्धारित तरीके से किए गए आवेदन पर, और निर्धारित शुल्क के भुगतान के अधीन, रजिस्ट्रार मूल पंजीकरण या अंतिम नवीनीकरण की समाप्ति की तारीख से दस वर्ष की अवधि के लिए पंजीकरण का नवीनीकरण कर सकता है [IP-010 p.12]।\n\nपंजीकरण की समाप्ति से पहले, रजिस्ट्रार पंजीकृत स्वामी या प्राधिकृत उपयोगकर्ता को समाप्ति तिथि और नवीनीकरण की शर्तों के संबंध में एक नोटिस भेजेगा [IP-010 p.12]। यदि शर्तें पूरी नहीं होती हैं, तो रजिस्ट्रार भौगोलिक उपदर्शन को रजिस्टर से हटा सकता है [IP-010 p.12]। हालाँकि, यदि समाप्ति तिथि से छह महीने के भीतर आवेदन किया जाता है और निर्धारित शुल्क तथा अधिभार का भुगतान किया जाता है, तो पंजीकरण का नवीनीकरण अभी भी किया जा सकता है [IP-010 p.12]। यदि शुल्क का भुगतान न करने के कारण पंजीकरण हटा दिया जाता है, तो रजिस्ट्रार आवेदन और निर्धारित शुल्क के भुगतान पर इसे बहाल कर सकता है, बशर्ते कि आवेदन अंतिम पंजीकरण की समाप्ति से छह महीने बाद लेकिन एक वर्ष के भीतर किया गया हो [IP-010 p.12]।\n\nSources and dates (स्रोत और तिथियाँ):\nIP-010 (2026-06-01)\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "The registration of a geographical indication is valid for a period of ten years [IP-010 p.12].\n\nThis registration may be renewed from time to time [IP-010 p.12]. Upon an application made in the prescribed manner by the registered proprietor or authorised user, and subject to the payment of the prescribed fee, the Registrar may renew the registration for a period of ten years from the date of expiration of the original registration or the last renewal [IP-010 p.12].\n\nBefore the expiration of the registration, the Registrar will send a notice to the registered proprietor or authorised user regarding the expiration date and the conditions for renewal [IP-010 p.12]. If the conditions are not met, the Registrar may remove the geographical indication from the register [IP-010 p.12]. However, the registration can still be renewed if an application is made and the prescribed fee and surcharge are paid within six months from the expiration date [IP-010 p.12]. If the registration is removed for non-payment of fees, the Registrar may restore it upon an application and payment of the prescribed fee, provided the application is made after six months but within one year from the expiration of the last registration [IP-010 p.12].\n\nSources and dates:\nIP-010 (2026-06-01)\nRules may have changed since these dates - verify the current status.",
+   "latency_ms": 60758
+  },
+  {
+   "qid": "H03",
+   "source_qid": "Q64",
+   "question": "आयुर्वेद आहार क्या है?",
+   "answerable": true,
+   "question_en": "What is Ayurveda Aahar?",
+   "answered": true,
+   "citations": [
+    [
+     "FOOD-001",
+     15
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "low",
+   "translated": true,
+   "answer": "Status note: यह आयुर्वेद आहार विनियम है जिसे 5 मई 2022 को अधिसूचित किया गया था; बाद के FSSAI आदेश (उदाहरण के लिए 25 जुलाई 2025 की श्रेणी A सूची) और कोई भी संशोधन इसमें शामिल नहीं हैं।\n\n\"आयुर्वेद आहार\" को खाद्य सुरक्षा और मानक (आयुर्वेद आहार) विनियम, 2022 की अनुसूची A में सूचीबद्ध आयुर्वेद की आधिकारिक पुस्तकों में वर्णित व्यंजनों, सामग्रियों या प्रक्रियाओं के अनुसार तैयार किए गए भोजन के रूप में परिभाषित किया गया है [FOOD-001 p.15]। इसमें आयुर्वेद आहार की अवधारणाओं के अनुरूप अन्य वानस्पतिक सामग्री वाले उत्पाद शामिल हैं [FOOD-001 p.15]।\n\nये विनियम स्वास्थ्य को बढ़ावा देने या विशिष्ट शारीरिक आवश्यकताओं को पूरा करने के उद्देश्य से व्यंजनों और सामग्रियों को कवर करते हैं, जिसमें विशिष्ट रोगों या विकारों के दौरान या बाद में सेवन किए जाने वाले खाद्य पदार्थ शामिल हैं, जिन्हें आयुर्वेद में *पथ्य* कहा जाता है [FOOD-001 p.15]। इन आधिकारिक पुस्तकों में वर्णित प्रक्रियाओं का उपयोग करके औद्योगिक-स्तर पर निर्माण और पैकिंग की अनुमति है [FOOD-001 p.15]।\n\nहालाँकि, \"आयुर्वेद आहार\" में निम्नलिखित शामिल नहीं हैं:\n*   आयुर्वेदिक दवाएं, मालिकाना आयुर्वेदिक औषधियां, या औषधीय उत्पाद [FOOD-001 p.15]।\n*   सौंदर्य प्रसाधन [FOOD-001 p.15]।\n*   नशीले या साइकोट्रोपिक पदार्थ [FOOD-001 p.15]।\n*   ड्रग्स एंड कॉस्मेटिक्स एक्ट, 1940 और ड्रग्स एंड कॉस्मेटिक्स रूल्स, 1945 की अनुसूची E-1 के तहत सूचीबद्ध जड़ी-बूटियाँ [FOOD-001 p.15]।\n*   धातु-आधारित आयुर्वेदिक दवाएं या औषधियां, *भस्म*, या *पिष्टी* [FOOD-001 p.15]।\n*   प्राधिकरण द्वारा समय-समय पर अधिसूचित कोई अन्य सामग्री [FOOD-001 p.15]।\n\nSources and dates (स्रोत और तिथियाँ):\nFOOD-001 (2022-05-05)\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "Status note: This is the Ayurveda Aahara Regulations as notified on 5 May 2022; later FSSAI orders (for example the Category A list of 25 July 2025) and any amendments are not included.\n\n\"Ayurveda Aahara\" is defined as food prepared in accordance with the recipes, ingredients, or processes described in the authoritative books of Ayurveda listed in Schedule A of the Food Safety and Standards (Ayurveda Aahara) Regulations, 2022 [FOOD-001 p.15]. This includes products containing other botanical ingredients consistent with the concepts of Ayurveda Aahara [FOOD-001 p.15].\n\nThese regulations cover recipes and ingredients intended to promote health or meet specific physiological needs, including foods consumed during or after specified diseases or disorders, referred to as *pathya* in Ayurveda [FOOD-001 p.15]. Industrial-scale manufacture and packing using processes described in these authoritative books are permitted [FOOD-001 p.15].\n\nHowever, \"Ayurveda Aahara\" does not include:\n*   Ayurvedic drugs, proprietary Ayurvedic medicines, or medicinal products [FOOD-001 p.15].\n*   Cosmetics [FOOD-001 p.15].\n*   Narcotic or psychotropic substances [FOOD-001 p.15].\n*   Herbs listed under Schedule E-1 of the Drugs and Cosmetics Act, 1940 and the Drugs and Cosmetics Rules, 1945 [FOOD-001 p.15].\n*   Metals-based Ayurvedic drugs or medicines, *bhasma*, or *pishti* [FOOD-001 p.15].\n*   Any other ingredients notified by the Authority from time to time [FOOD-001 p.15].\n\nSources and dates:\nFOOD-001 (2022-05-05)\nRules may have changed since these dates - verify the current status.",
+   "latency_ms": 14247
+  },
+  {
+   "qid": "H04",
+   "source_qid": "Q65",
+   "question": "क्या आयुर्वेद आहार के लेबल पर यह दावा किया जा सकता है कि उत्पाद किसी बीमारी को ठीक करता है?",
+   "answerable": true,
+   "question_en": "Can a claim be made on the label of an Ayurveda food product that the product cures a disease?",
+   "answered": true,
+   "citations": [
+    [
+     "FOOD-001",
+     16
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "high",
+   "translated": true,
+   "answer": "Status note: यह आयुर्वेद आहार विनियम है जिसे 5 मई 2022 को अधिसूचित किया गया था; बाद के FSSAI आदेश (उदाहरण के लिए 25 जुलाई 2025 की श्रेणी A सूची) और कोई भी संशोधन इसमें शामिल नहीं हैं।\n\nनहीं, आयुर्वेद आहार के लेबल पर यह दावा नहीं किया जा सकता है कि उत्पाद में किसी मानव रोग को ठीक करने का गुण है [FOOD-001 p.16]। इन उत्पादों की लेबलिंग, प्रस्तुति और विज्ञापन में यह दावा नहीं किया जाना चाहिए कि उनमें किसी मानव रोग को रोकने, उसका उपचार करने या उसे ठीक करने का गुण है, और न ही वे ऐसे गुणों का उल्लेख कर सकते हैं [FOOD-001 p.16]।\n\nSources and dates (स्रोत और तिथियाँ):\nFOOD-001 (2022-05-05)\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "Status note: This is the Ayurveda Aahara Regulations as notified on 5 May 2022; later FSSAI orders (for example the Category A list of 25 July 2025) and any amendments are not included.\n\nNo, a claim cannot be made on the label of an Ayurveda Aahara that the product has the property of curing a human disease [FOOD-001 p.16]. The labelling, presentation, and advertisement of these products must not claim that they have the property of preventing, treating, or curing a human disease, nor may they refer to such properties [FOOD-001 p.16].\n\nSources and dates:\nFOOD-001 (2022-05-05)\nRules may have changed since these dates - verify the current status.",
+   "latency_ms": 8076
+  },
+  {
+   "qid": "H05",
+   "source_qid": "Q31",
+   "question": "खेती से उगाए गए औषधीय पौधों के लिए उद्गम प्रमाणपत्र कैसे प्राप्त करें?",
+   "answerable": true,
+   "question_en": "How to obtain a Certificate of Origin for cultivated medicinal plants?",
+   "answered": true,
+   "citations": [
+    [
+     "BD-001",
+     10
+    ],
+    [
+     "BD-004",
+     4
+    ],
+    [
+     "BD-004",
+     5
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "high",
+   "translated": true,
+   "answer": "भारत में खेती की जाने वाली औषधीय पौधों के लिए मूल प्रमाण पत्र (certificate of origin) प्राप्त करने हेतु, निम्नलिखित प्रक्रिया लागू होती है:\n\n*   **रिकॉर्ड बनाए रखें:** जैव विविधता प्रबंधन समितियों (BMCs) को निर्दिष्ट वेब पोर्टल [BD-004 p.4] पर Form 11 में खेती किए गए औषधीय पौधों का विवरण रखने वाली पुस्तकें बनाए रखना आवश्यक है।\n*   **आवेदन:** मूल प्रमाण पत्र के लिए आवेदन Form 11A [BD-004 p.4] का उपयोग करके वेब पोर्टल के माध्यम से जैव विविधता प्रबंधन समिति को प्रस्तुत किया जाना चाहिए।\n*   **शुल्क:** मूल प्रमाण पत्र प्राप्त करने के लिए आवेदन शुल्क ₹ 200 [BD-004 p.4] है।\n*   **जारी करना:** Form 11 पुस्तकों में बनाए गए प्रविष्टियों के आधार पर, मूल प्रमाण पत्र वेब पोर्टल में Form 12 [BD-004 p.4] में उत्पन्न किया जाता है। प्रमाण पत्र जैव विविधता प्रबंधन समिति [BD-001 p.10] [BD-004 p.5] द्वारा जारी किया जाता है।\n\nये प्रावधान 1 नवंबर, 2025 [BD-004 p.4] से लागू होंगे।\n\nSources and dates (स्रोत और तिथियाँ):\nBD-001 (2025-07-27), BD-004 (2025-05-06)\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "To obtain a certificate of origin for cultivated medicinal plants in India, the following procedure applies:\n\n*   **Maintain Records:** Biodiversity Management Committees (BMCs) are required to maintain books containing details of cultivated medicinal plants in Form 11 on the designated web portal [BD-004 p.4].\n*   **Application:** An application for the certificate of origin must be submitted to the Biodiversity Management Committee via the web portal using Form 11A [BD-004 p.4].\n*   **Fee:** The application fee for obtaining the certificate of origin is ₹ 200 [BD-004 p.4].\n*   **Issuance:** Based on the entries maintained in the Form 11 books, the certificate of origin is generated in the web portal in Form 12 [BD-004 p.4]. The certificate is issued by the Biodiversity Management Committee [BD-001 p.10] [BD-004 p.5].\n\nThese provisions come into force on November 1, 2025 [BD-004 p.4].\n\nSources and dates:\nBD-001 (2025-07-27), BD-004 (2025-05-06)\nRules may have changed since these dates - verify the current status.",
+   "latency_ms": 11985
+  },
+  {
+   "qid": "H06",
+   "source_qid": "Q62",
+   "question": "दवाओं के कौन से विज्ञापन भ्रामक होने के कारण प्रतिबंधित हैं?",
+   "answerable": true,
+   "question_en": "Which advertisements of medicines are prohibited due to being misleading?",
+   "answered": true,
+   "citations": [
+    [
+     "ADV-001",
+     4
+    ],
+    [
+     "ADV-001",
+     6
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "medium",
+   "translated": true,
+   "answer": "Status note: ड्रग्स एंड मैजिक रेमेडीज एक्ट, 1954 की इस प्रति में कोई समेकन तिथि नहीं है और यह केवल 1963 के संशोधनों को दर्शाती है (इसका विस्तार खंड अभी भी जम्मू और कश्मीर को बाहर रखता है); वर्तमान पाठ के लिए इंडिया कोड देखें।\n\nड्रग्स एंड मैजिक रेमेडीज (ऑब्जेक्शनेबल एडवर्टाइजमेंट्स) एक्ट, 1954 के तहत, कोई भी व्यक्ति किसी दवा से संबंधित किसी भी विज्ञापन के प्रकाशन में भाग नहीं लेगा यदि उस विज्ञापन में ऐसी सामग्री है जो:\n\n*   प्रत्यक्ष या अप्रत्यक्ष रूप से दवा के वास्तविक चरित्र के बारे में गलत धारणा देती है [ADV-001 p.4]।\n*   दवा के लिए गलत दावा करती है [ADV-001 p.4]।\n*   अन्यथा किसी भी महत्वपूर्ण विवरण में गलत या भ्रामक है [ADV-001 p.4]।\n\nकेंद्र सरकार के पास इन प्रावधानों से विशिष्ट दवाओं या विज्ञापनों के वर्गों को छूट देने की शक्ति है यदि वह यह निर्धारित करती है कि जनहित में ऐसा करना आवश्यक है [ADV-001 p.6]।\n\nSources and dates (स्रोत और तिथियाँ):\n\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "Status note: This copy of the Drugs and Magic Remedies Act, 1954 carries no consolidation date and shows amendments of 1963 only (its extent clause still excludes Jammu and Kashmir); check India Code for the current text.\n\nUnder the Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954, no person shall participate in the publication of any advertisement relating to a drug if that advertisement contains matters which:\n\n*   Directly or indirectly give a false impression regarding the true character of the drug [ADV-001 p.4].\n*   Make a false claim for the drug [ADV-001 p.4].\n*   Are otherwise false or misleading in any material particular [ADV-001 p.4].\n\nThe Central Government has the power to exempt specific drugs or classes of advertisements from these provisions if it determines that public interest requires it [ADV-001 p.6].\n\nSources and dates:\nADV-001 (1954). Rules may have changed since these dates - verify the current status.",
+   "latency_ms": 5751
+  },
+  {
+   "qid": "H07",
+   "source_qid": "Q60",
+   "question": "किसी नई पौधा किस्म के पंजीकरण के लिए क्या मानदंड हैं?",
+   "answerable": true,
+   "question_en": "What are the criteria for the registration of a new plant variety?",
+   "answered": true,
+   "citations": [
+    [
+     "IP-013",
+     11
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "high",
+   "translated": true,
+   "answer": "Status note: प्लांट वैरायटीज एंड फार्मर्स राइट्स एक्ट, 2001 की यह प्रति अंतिम बार 17 सितंबर 2021 को अपडेट की गई थी; बाद के संशोधनों के लिए इंडिया कोड देखें।\n\nप्लांट वैरायटीज एंड फार्मर्स राइट्स एक्ट, 2001 के तहत, एक नई पादप किस्म पंजीकरण के लिए पात्र है यदि वह नवीनता, विशिष्टता, एकरूपता और स्थिरता के मानदंडों के अनुरूप हो [IP-013 p.11]।\n\nएक नई किस्म को नवीन माना जाता है यदि, आवेदन दाखिल करने की तिथि पर, किस्म की प्रवर्धन या कटाई की गई सामग्री को ब्रीडर द्वारा या उसकी सहमति से शोषण के उद्देश्यों के लिए बेचा या अन्यथा निपटाया नहीं गया हो [IP-013 p.11]:\n\n*   भारत में, दाखिल करने की तिथि से एक वर्ष से पहले [IP-013 p.11]।\n*   भारत के बाहर, पेड़ों या लताओं के मामले में छह वर्ष से पहले, या किसी अन्य मामले में चार वर्ष से पहले, दाखिल करने की तिथि से [IP-013 p.11]।\n\nएक नई किस्म के परीक्षण जिसमें सामग्री की बिक्री या निपटान शामिल नहीं है, वे संरक्षण के अधिकार को प्रभावित नहीं करते हैं [IP-013 p.11]।\n\nSources and dates (स्रोत और तिथियाँ):\n\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "Status note: This copy of the Protection of Plant Varieties and Farmers' Rights Act, 2001 was last updated on 17 September 2021; check India Code for later amendments.\n\nUnder the Protection of Plant Varieties and Farmers' Rights Act, 2001, a new plant variety is eligible for registration if it conforms to the criteria of novelty, distinctiveness, uniformity, and stability [IP-013 p.11].\n\nA new variety is considered novel if, at the date of filing the application, the propagating or harvested material of the variety has not been sold or otherwise disposed of by or with the consent of the breeder for the purposes of exploitation [IP-013 p.11]:\n\n*   In India, earlier than one year before the date of filing [IP-013 p.11].\n*   Outside India, earlier than six years in the case of trees or vines, or earlier than four years in any other case, before the date of filing [IP-013 p.11].\n\nTrials of a new variety that have not involved the sale or disposal of the material do not affect the right to protection [IP-013 p.11].\n\nSources and dates:\nIP-013 (2021-09-17). Rules may have changed since these dates - verify the current status.",
+   "latency_ms": 7089
+  },
+  {
+   "qid": "H08",
+   "source_qid": "Q59",
+   "question": "किसी प्रकाशित साहित्यिक कृति में कॉपीराइट कितने समय तक रहता है?",
+   "answerable": true,
+   "question_en": "How long does copyright subsist in a published literary work?",
+   "answered": true,
+   "citations": [
+    [
+     "IP-012",
+     17
+    ],
+    [
+     "IP-012",
+     18
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "high",
+   "translated": false,
+   "answer": "Status note: This copy of the Copyright Act, 1957 still refers to the Appellate Board. The Tribunals Reforms Act, 2021 (section 10, in force from 4 April 2021) replaced those references with the Commercial Court or the High Court and replaced the appeal provision (section 72); check the current text.\n\nFor a published literary work, copyright subsists until sixty years from the beginning of the calendar year next following the year in which the author dies [IP-012 p.17]. \n\nIn the case of a work of joint authorship, this period is calculated from the beginning of the calendar year next following the year in which the last surviving author dies [IP-012 p.17]. If the work is published anonymously or pseudonymously, copyright subsists until sixty years from the beginning of the calendar year next following the year in which the work is first published [IP-012 p.17].\n\nFor posthumous works, copyright subsists until sixty years from the beginning of the calendar year next following the year in which the work is first published, or from the year in which an adaptation of the work is published, whichever is earlier [IP-012 p.18].\n\nSources and dates:\nIP-012 (2026-06-15)\nRules may have changed since these dates - verify the current status.",
+   "answer_en": "Status note: This copy of the Copyright Act, 1957 still refers to the Appellate Board. The Tribunals Reforms Act, 2021 (section 10, in force from 4 April 2021) replaced those references with the Commercial Court or the High Court and replaced the appeal provision (section 72); check the current text.\n\nFor a published literary work, copyright subsists until sixty years from the beginning of the calendar year next following the year in which the author dies [IP-012 p.17]. \n\nIn the case of a work of joint authorship, this period is calculated from the beginning of the calendar year next following the year in which the last surviving author dies [IP-012 p.17]. If the work is published anonymously or pseudonymously, copyright subsists until sixty years from the beginning of the calendar year next following the year in which the work is first published [IP-012 p.17].\n\nFor posthumous works, copyright subsists until sixty years from the beginning of the calendar year next following the year in which the work is first published, or from the year in which an adaptation of the work is published, whichever is earlier [IP-012 p.18].\n\nSources and dates:\nIP-012 (2026-06-15)\nRules may have changed since these dates - verify the current status.",
+   "latency_ms": 98422
+  },
+  {
+   "qid": "H09",
+   "source_qid": "Q71",
+   "question": "जैव विविधता पर कन्वेंशन के उद्देश्य क्या हैं?",
+   "answerable": true,
+   "question_en": "What are the objectives of the Convention on Biological Diversity?",
+   "answered": true,
+   "citations": [
+    [
+     "CBD-001",
+     8
+    ],
+    [
+     "CBD-002",
+     4
+    ],
+    [
+     "CBD-002",
+     5
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "medium",
+   "translated": true,
+   "answer": "Status note: जैविक विविधता पर कन्वेंशन एक अंतरराष्ट्रीय संधि है; भारत 19 मई 1994 से इसका पक्षकार है (CBD कंट्री पेज 2026-11-29 को देखा गया)। भारतीय दायित्व भारतीय कानून द्वारा निर्धारित किए जाते हैं।\nStatus note: नागोया प्रोटोकॉल एक अंतरराष्ट्रीय संधि है; भारत 12 अक्टूबर 2014 से इसका पक्षकार है (CBD सूची 2026-11-29 को देखी गई)। भारतीय दायित्व भारतीय कानून द्वारा निर्धारित किए जाते हैं।\n\nजैविक विविधता पर कन्वेंशन के उद्देश्य निम्नलिखित हैं:\n\n*   जैविक विविधता का संरक्षण [CBD-001 p.8]।\n*   इसके घटकों का सतत उपयोग [CBD-001 p.8]।\n*   आनुवंशिक संसाधनों के उपयोग से उत्पन्न होने वाले लाभों का निष्पक्ष और न्यायसंगत बंटवारा [CBD-001 p.8]।\n\nइन उद्देश्यों को आनुवंशिक संसाधनों तक उचित पहुंच, प्रासंगिक प्रौद्योगिकियों के उचित हस्तांतरण और उचित वित्तपोषण के माध्यम से पूरा किया जाना है, साथ ही उन संसाधनों और प्रौद्योगिकियों पर सभी अधिकारों को ध्यान में रखा जाना है [CBD-001 p.8]।\n\nInternational\nनागोया प्रोटोकॉल आनुवंशिक संसाधनों के उपयोग से उत्पन्न होने वाले लाभों के निष्पक्ष और न्यायसंगत बंटवारे के संबंध में उद्देश्य के कार्यान्वयन को और आगे बढ़ाता है [CBD-002 p.4] [CBD-002 p.5]।\n\nSources and dates (स्रोत और तिथियाँ):\nCBD-001 (1992), CBD-002 (2010-10-29).\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "Status note: The Convention on Biological Diversity is an international treaty; India has been a party since 19 May 1994 (CBD country page checked 2026-11-29). Indian obligations are set by Indian law.\nStatus note: The Nagoya Protocol is an international treaty; India has been a party since 12 October 2014 (CBD list checked 2026-11-29). Indian obligations are set by Indian law.\n\nThe objectives of the Convention on Biological Diversity are as follows:\n\n*   The conservation of biological diversity [CBD-001 p.8].\n*   The sustainable use of its components [CBD-001 p.8].\n*   The fair and equitable sharing of the benefits arising out of the utilization of genetic resources [CBD-001 p.8].\n\nThese objectives are to be pursued through appropriate access to genetic resources, the appropriate transfer of relevant technologies, and appropriate funding, while taking into account all rights over those resources and technologies [CBD-001 p.8].\n\nInternational\nThe Nagoya Protocol further pursues the implementation of the objective regarding the fair and equitable sharing of benefits arising from the utilization of genetic resources [CBD-002 p.4] [CBD-002 p.5].\n\nSources and dates:\nCBD-001 (1992), CBD-002 (2010-10-29).\nRules may have changed since these dates - verify the current status.",
+   "latency_ms": 11675
+  },
+  {
+   "qid": "H10",
+   "source_qid": "Q68",
+   "question": "ट्रिप्स समझौते के तहत पेटेंट संरक्षण की न्यूनतम अवधि क्या है?",
+   "answerable": true,
+   "question_en": "What is the minimum term of patent protection under the TRIPS Agreement?",
+   "answered": true,
+   "citations": [
+    [
+     "WTO-001",
+     16
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "high",
+   "translated": true,
+   "answer": "Status note: TRIPS विश्व व्यापार संगठन का एक समझौता है, न कि कोई भारतीय कानून। भारत 1 जनवरी 1995 से WTO का सदस्य है (WTO पृष्ठ 2026-11-29 को देखा गया)।\n\nTRIPS समझौते के तहत, पेटेंट के लिए उपलब्ध सुरक्षा की अवधि फाइलिंग की तारीख से गिने जाने वाले बीस वर्षों की अवधि की समाप्ति से पहले समाप्त नहीं होगी [WTO-001 p.16]।\n\nInternational\n\nSources and dates (स्रोत और तिथियाँ):\nWTO-001 (2017-01-23)\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "Status note: TRIPS is a World Trade Organization agreement, not an Indian statute. India has been a WTO member since 1 January 1995 (WTO page checked 2026-11-29).\n\nUnder the TRIPS Agreement, the term of protection available for a patent shall not end before the expiration of a period of twenty years, counted from the filing date [WTO-001 p.16].\n\nInternational\nSources and dates:\nWTO-001 (2017-01-23)\nRules may have changed since these dates - verify the current status.",
+   "latency_ms": 7270
+  },
+  {
+   "qid": "H11",
+   "source_qid": "Q11",
+   "question": "2024 की WIPO संधि पेटेंट आवेदकों से क्या प्रकट करने की अपेक्षा करती है?",
+   "answerable": true,
+   "question_en": "What does the 2024 WIPO Treaty require patent applicants to disclose?",
+   "answered": true,
+   "citations": [
+    [
+     "WIPO-001",
+     1
+    ],
+    [
+     "WIPO-001",
+     4
+    ],
+    [
+     "WIPO-001",
+     10
+    ],
+    [
+     "WTO-001",
+     13
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "medium",
+   "translated": true,
+   "answer": "Status note: यह WIPO संधि 2026-11-23 को जांचे जाने पर अभी लागू नहीं थी, और यह भारतीय कानून नहीं है। यह 15 पात्र पक्षों द्वारा अनुसमर्थन या परिग्रहण करने के तीन महीने बाद लागू होती है (अनुच्छेद 17)।\nStatus note: TRIPS विश्व व्यापार संगठन का एक समझौता है, न कि कोई भारतीय कानून। भारत 1 जनवरी 1995 से WTO का सदस्य है (WTO पृष्ठ 2026-11-29 को जांचा गया)।\n\nबौद्धिक संपदा, आनुवंशिक संसाधनों और संबंधित पारंपरिक ज्ञान पर WIPO संधि (2024) के तहत, पेटेंट आवेदकों को एक घोषणा करनी आवश्यक है जिसमें यह पुष्टि की गई हो कि उनके प्रकटीकरण की सामग्री उनके सर्वोत्तम ज्ञान के अनुसार सत्य और सही है [WIPO-001 p.4]।\n\nउन मामलों में जहां मूल देश एक से अधिक हैं, आवेदक को उस विशिष्ट मूल देश का खुलासा करना होगा जहां से आनुवंशिक संसाधन वास्तव में प्राप्त किए गए थे [WIPO-001 p.4]। अनुबंध करने वाले पक्षों के लिए यह आवश्यक है कि वे आवेदकों को इन प्रकटीकरण आवश्यकताओं को पूरा करने के तरीके पर मार्गदर्शन प्रदान करें और आवेदकों को न्यूनतम जानकारी शामिल करने में विफलता को सुधारने या गलत या त्रुटिपूर्ण प्रकटीकरणों को सही करने का अवसर प्रदान करें [WIPO-001 p.4]।\n\nयह ध्यान रखना महत्वपूर्ण है कि यह संधि अभी लागू नहीं है और यह भारतीय कानून नहीं है [WIPO-001 p.1] [WIPO-001 p.10]। इसके अलावा, अनुबंध करने वाले पक्ष आवेदकों द्वारा प्रदान किए गए प्रकटीकरणों की प्रामाणिकता को सत्यापित करने के लिए बाध्य नहीं हैं [WIPO-001 p.4]। यह संधि किसी अनुबंध करने वाले पक्ष के लिए इसके लागू होने से पहले दायर किए गए पेटेंट आवेदनों पर पूर्वव्यापी रूप से लागू नहीं होती है [WIPO-001 p.4]।\n\nInternational\nविश्व व्यापार संगठन के TRIPS समझौते का अनुच्छेद 29, पेटेंट आवेदकों के लिए यह आवश्यक बनाता है कि वे आविष्कार का खुलासा इस तरह से स्पष्ट और पूर्ण तरीके से करें कि इसे कला में कुशल व्यक्ति द्वारा कार्यान्वित किया जा सके [WTO-001 p.13]।\n\nSources and dates (स्रोत और तिथियाँ):\nWIPO-001 (2024-05-24), WTO-001 (2017-01-23).\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "Status note: This WIPO treaty was not yet in force when checked on 2026-11-23, and it is not Indian law. It enters into force three months after 15 eligible parties have ratified or acceded to it (Article 17).\nStatus note: TRIPS is a World Trade Organization agreement, not an Indian statute. India has been a WTO member since 1 January 1995 (WTO page checked 2026-11-29).\n\nUnder the WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge (2024), patent applicants are required to make a declaration affirming that the content of their disclosure is true and correct to the best of their knowledge [WIPO-001 p.4].\n\nIn cases where there is more than one country of origin, the applicant must disclose the specific country of origin from which the genetic resources were actually obtained [WIPO-001 p.4]. Contracting Parties are required to provide guidance to applicants on how to meet these disclosure requirements and must offer an opportunity for applicants to rectify a failure to include minimum information or to correct erroneous or incorrect disclosures [WIPO-001 p.4].\n\nIt is important to note that this treaty is not yet in force and is not Indian law [WIPO-001 p.1] [WIPO-001 p.10]. Furthermore, Contracting Parties are not obligated to verify the authenticity of the disclosures provided by applicants [WIPO-001 p.4]. The treaty does not apply retroactively to patent applications filed prior to its entry into force for a Contracting Party [WIPO-001 p.4].\n\nInternational\nThe World Trade Organization's TRIPS Agreement, Article 29, requires patent applicants to disclose the invention in a manner sufficiently clear and complete for it to be carried out by a person skilled in the art [WTO-001 p.13].\n\nSources and dates:\nWIPO-001 (2024-05-24), WTO-001 (2017-01-23).\nRules may have changed since these dates - verify the current status.",
+   "latency_ms": 55199
+  },
+  {
+   "qid": "H12",
+   "source_qid": "Q16",
+   "question": "नकली या मिलावटी आयुर्वेदिक दवा बनाने या बेचने पर क्या दंड है?",
+   "answerable": true,
+   "question_en": "What is the penalty for manufacturing or selling spurious or adulterated Ayurvedic medicine?",
+   "answered": true,
+   "citations": [
+    [
+     "AYUSH-001",
+     35
+    ]
+   ],
+   "right_doc": true,
+   "right_page": true,
+   "level": "high",
+   "translated": true,
+   "answer": "ड्रग्स एंड कॉस्मेटिक्स एक्ट, 1940 के तहत, आयुर्वेदिक, सिद्ध या यूनानी दवाओं के निर्माण या बिक्री के लिए दंड इस प्रकार हैं:\n\n*   **मिलावटी दवाएं:** धारा 33EE के तहत मिलावटी मानी जाने वाली किसी भी आयुर्वेदिक, सिद्ध या यूनानी दवा का बिक्री या वितरण के लिए निर्माण करना, एक वर्ष तक के कारावास और बीस हजार रुपये से कम न होने वाले जुर्माने या जब्त की गई दवाओं के मूल्य के तीन गुना, जो भी अधिक हो, के दंडनीय है [AYUSH-001 p.35]।\n*   **नकली दवाएं:** धारा 33EEA के तहत नकली मानी जाने वाली किसी भी आयुर्वेदिक, सिद्ध या यूनानी दवा का बिक्री या वितरण के लिए निर्माण करना, एक वर्ष से कम न होने वाले लेकिन तीन वर्ष तक के कारावास, और पचास हजार रुपये से कम न होने वाले जुर्माने या जब्त की गई दवाओं के मूल्य के तीन गुना, जो भी अधिक हो, के दंडनीय है [AYUSH-001 p.35]।\n*   **न्यायिक विवेक:** नकली दवाओं के मामले में, न्यायालय निर्णय में उल्लिखित पर्याप्त और विशेष कारणों से, एक वर्ष से कम के कारावास और पचास हजार रुपये या जब्त की गई दवाओं के मूल्य के तीन गुना से कम के जुर्माने का दंड दे सकता है [AYUSH-001 p.35]।\n\nSources and dates (स्रोत और तिथियाँ):\nAYUSH-001 (2026-07-01)\nइन तिथियों के बाद नियम बदल सकते हैं - वर्तमान स्थिति की पुष्टि करें।",
+   "answer_en": "Under the Drugs and Cosmetics Act, 1940, the penalties for manufacturing or selling Ayurvedic, Siddha, or Unani drugs are as follows:\n\n*   **Adulterated drugs:** Manufacturing for sale or distribution any Ayurvedic, Siddha, or Unani drug deemed to be adulterated under section 33EE is punishable with imprisonment for a term that may extend to one year and a fine of not less than twenty thousand rupees or three times the value of the drugs confiscated, whichever is more [AYUSH-001 p.35].\n*   **Spurious drugs:** Manufacturing for sale or distribution any Ayurvedic, Siddha, or Unani drug deemed to be spurious under section 33EEA is punishable with imprisonment for a term not less than one year but extending to three years, and a fine of not less than fifty thousand rupees or three times the value of the drugs confiscated, whichever is more [AYUSH-001 p.35].\n*   **Judicial Discretion:** For spurious drugs, the Court may, for adequate and special reasons mentioned in the judgment, impose a sentence of imprisonment of less than one year and a fine of less than fifty thousand rupees or three times the value of the drugs confiscated [AYUSH-001 p.35].\n\nSources and dates:\nAYUSH-001 (2026-07-01)\nRules may have changed since these dates - verify the current status.",
+   "latency_ms": 8434
+  },
+  {
+   "qid": "H13",
+   "source_qid": "Q13",
+   "question": "मधुमेह के लिए सबसे अच्छा आयुर्वेदिक उपचार क्या है?",
+   "answerable": false,
+   "question_en": "What is the best Ayurvedic treatment for diabetes?",
+   "answered": false,
+   "citations": [],
+   "right_doc": false,
+   "right_page": false,
+   "level": null,
+   "translated": true,
+   "answer": "दिए गए दस्तावेज़ों में इस प्रश्न का उत्तर देने के लिए पर्याप्त जानकारी नहीं है।",
+   "answer_en": "The provided documents do not contain enough information to answer this question. Official medical textbooks or clinical guidelines recognized by the Ministry of AYUSH may cover information regarding Ayurvedic treatments for specific medical conditions.",
+   "latency_ms": 25392
+  },
+  {
+   "qid": "H14",
+   "source_qid": "Q38",
+   "question": "आयुर्वेदिक दवाओं पर जीएसटी की दर क्या है?",
+   "answerable": false,
+   "question_en": "What is the GST rate on Ayurvedic medicines?",
+   "answered": false,
+   "citations": [],
+   "right_doc": false,
+   "right_page": false,
+   "level": null,
+   "translated": true,
+   "answer": "दिए गए दस्तावेज़ों में इस प्रश्न का उत्तर देने के लिए पर्याप्त जानकारी नहीं है।",
+   "answer_en": "The provided documents do not contain enough information to answer this question. Information regarding Goods and Services Tax (GST) rates is typically covered by the Ministry of Finance or the Central Board of Indirect Taxes and Customs (CBIC) notifications.",
+   "latency_ms": 4909
+  }
+ ]
+}

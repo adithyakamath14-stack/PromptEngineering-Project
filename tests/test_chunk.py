@@ -1,5 +1,5 @@
 """Section-heading detection. Run: python -m pytest -q"""
-from src.ingestion.chunk import SectionTracker
+from src.ingestion.chunk import SectionTracker, following, section_label
 from src.ingestion.clean import clean_lines
 
 
@@ -53,3 +53,26 @@ def test_article_inside_an_annex_keeps_the_annex_label():
     assert t.feed("Annex II", "Part 1") == "Annex II"
     assert t.feed("Article 1", "The claimant party") is None
     assert SectionTracker("treaty").feed("Annex", "to this Protocol") is None     # wrapped sentence
+
+
+def test_heading_extracted_one_word_per_line_is_found():
+    lines = ["[27.", "Penalty", "for", "manufacture", "of", "drugs.—Whoever", "manufactures"]
+    assert SectionTracker("act").feed(lines[0], following(lines, 0)) == "Section 27"
+
+
+def test_numbered_table_rows_one_word_per_line_are_not_headings():
+    lines = ["6.", "Amarnath.", "16185", "Trisodium", "salt", "of", "1-(4-sulfo-", "acid.", "7."]
+    assert following(lines, 0) == "Amarnath."
+    assert SectionTracker("rules").feed(lines[0], following(lines, 0)) is None
+
+
+def test_chunk_label_names_the_provisions_that_start_inside_it():
+    assert section_label("Section 21", ["Section 22"], set()) == "Section 21; Section 22"
+    assert section_label("", ["Contents", "Section 1", "Section 1"], set()) == "Section 1"
+    assert section_label("Rule 18", ["Rule 19", "Amendment footnotes"], {"Rule 19"}) == "Rule 18"
+    assert len(section_label("Rule 1", [f"Rule {i}" for i in range(2, 9)], set()).split("; ")) == 4
+
+
+def test_section_number_with_a_hyphenated_letter():
+    heading = "[33-I. Penalty for manufacture of Ayurvedic drug.—Whoever himself"
+    assert SectionTracker("act").feed(heading, "") == "Section 33-I"

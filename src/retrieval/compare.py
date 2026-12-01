@@ -1,6 +1,6 @@
 """Day 10: compare retrieval configurations on the eval set -> data/eval/results_compare.json (Gate G2).
 
-Configurations (all without filters, exact-page hits, 33 answerable questions):
+Configurations (all without filters, exact-page hits, every answerable question of the evaluation set):
     tfidf            TF-IDF baseline
     bge              BAAI/bge-small-en-v1.5 embeddings (data/processed/, canonical)
     hybrid_bge       RRF(tfidf, bge)        (the default search mode)
@@ -88,7 +88,9 @@ def main() -> int:
                 losses.append(r["qid"])
         wins[name] = {"hit5_gained_vs_tfidf": w, "hit5_lost_vs_tfidf": losses}
 
-    result = {"created": time.strftime("%Y-%m-%d %H:%M:%S"), "setting": "no filters, exact page, 33 answerable",
+    n_answerable = next(iter(summaries.values()))["n_answerable"]
+    result = {"created": time.strftime("%Y-%m-%d %H:%M:%S"),
+              "setting": f"no filters, exact page, {n_answerable} answerable",
               "summary": summaries, "wins_losses_vs_tfidf": wins,
               "thresholds": {name: threshold_table(rows) for name, rows in perq.items()},
               "per_question_first_hit_rank": {r["qid"]: {n: next(x for x in perq[n] if x["qid"] == r["qid"])

@@ -9,8 +9,9 @@ Rules:
   crosses a document.
 - Target ~200 words (150-250), ~30-word overlap between neighbouring chunks of the same page.
   A cut prefers a section heading (no overlap needed there), then a sentence end.
-- `section` = the heading in force at the start of the chunk, carried across pages
-  ("" when none was detected). Label prefix comes from the registry doc_type:
+- `section` = the heading in force at the start of the chunk, carried across pages, followed by the headings
+  that start inside it ("Section 21; Section 22", at most MAX_LABELS) ("" when none was detected).
+  Label prefix comes from the registry doc_type:
   act -> "Section 6", rules -> "Rule 158B", regulation -> "Regulation 13", treaty -> "Article 3",
   guideline -> "Para 3.1", notification -> bare number (they mix amendment paragraphs and new rules).
 - Pages with no text layer are skipped; chunks under MIN_CHUNK_WORDS are dropped.
@@ -42,6 +43,12 @@ OVERLAP_WORDS = 30
 MIN_TAIL_WORDS = 80       # a leftover shorter than this is merged into the previous chunk
 MIN_CHUNK_WORDS = 20      # shorter last pieces are merged into the previous chunk of the page
 MIN_REAL_WORDS = 8        # text with fewer real words (3+ letters, not Roman numerals) is skipped
+MAX_LABELS = 4            # headings named in one chunk's `section`
+NOT_A_PROVISION = {"Contents", "Amendment footnotes"}
+# Some justified headings are extracted one word per line ("[27." / "Penalty" / "for" / ...).
+SPLIT_HEADING_LINES = 40
+# A split heading must end like an Act heading, ".—" or ".–": numbered table rows also come one word per line.
+RE_SPLIT_HEADING = re.compile(r"\[?\d{1,3}[A-Z]{0,4}\.\s+\[?[A-Z“\"][^—–]{1,180}?\.\s*[—–]")
 RE_WORD = re.compile(r"\b(?![ivxlcdm]+\b|[IVXLCDM]+\b)[A-Za-z]{3,}")
 
 PREFIX = {"act": "Section", "rules": "Rule", "regulation": "Regulation", "treaty": "Article",
@@ -73,9 +80,11 @@ RE_RULE_LINE = re.compile(r"Rule\s+(\d+[A-Z]{0,3})")                       # IP-
 # "[SCHEDULE U (I)", "THE FIRST SCHEDULE". Lines such as "SCHEDULE X TO THE DRUGS ..." are mentions, not headings.
 RE_SCHEDULE = re.compile(rf"(?:\d+\s*)?\[?(?:THE\s+)?(?:({ORDINALS})\s+)?SCHEDULE"
                          r"(?:[\s-]+([A-Z]{1,2}\d?(?:-[IVX]+|-\d+)?(?:\s+[IVX]+)?(?:\s*\([IVX\d]+\))?|\d+))?\]?\.?")
-RE_NUM_ONLY = re.compile(r"\[?(\d{1,3}[A-Z]{0,4})\.")                       # "30." alone on a line
+# "-I" and "-O" are written with a hyphen so that they are not read as 1 and 0: "33-I", "33-O".
+NUMBER = r"\d{1,3}(?:-[IO])?[A-Z]{0,4}"
+RE_NUM_ONLY = re.compile(rf"\[?({NUMBER})\.")                               # "30." alone on a line
 # "158B. Guidelines for issue of licence ... drugs.—"  /  "13. Procedure for access ... . –"
-RE_LEGAL = re.compile(r"\[?(\d{1,3}[A-Z]{0,4})\.\s+\[?([A-Z“\"][^—–\n]{1,180}?)\s*[.:,]?\s*(?:—|–|\.-|-(?=[\s(]|$))")
+RE_LEGAL = re.compile(rf"\[?({NUMBER})\.\s+\[?([A-Z“\"][^—–\n]{{1,180}}?)\s*[.:,]?\s*(?:—|–|\.-|-(?=[\s(]|$))")
 RE_TOC = re.compile(r"(ARRANGEMENT OF (SECTIONS|RULES|REGULATIONS|CLAUSES)|CONTENTS|TABLE OF CONTENTS)\.?",
                     re.IGNORECASE)
 RE_GUIDE = re.compile(r"(\d{1,2}(?:\.\d{1,2})*)\.?\s+([A-Z][A-Za-z ,()&/'-]{3,80})")
@@ -104,6 +113,26 @@ SUPERSEDED = {"BD-002": {"Rule 19"},
               "AYUSH-002": {"Schedule Y", "Rule 122A", "Rule 122B", "Rule 122D", "Rule 122DA", "Rule 122DAB",
                             "Rule 122DAC", "Rule 122DC", "Rule 122DD", "Rule 122E"}}
 MAX_JUMP = 30   # sections/rules move forward in small steps; bigger or backward jumps are false headings
+
+
+def following(lines: list[str], i: int) -> str:
+    """The text after line i that a heading starting there may continue into: the next line, or, when a bare
+    section number is followed by single-word lines, enough of them to hold the heading."""
+    after = lines[i + 1:i + 3]
+    if len(after) == 2 and RE_NUM_ONLY.fullmatch(lines[i]) and all(len(x.split()) == 1 for x in after):
+        joined = " ".join(lines[i + 1:i + 1 + SPLIT_HEADING_LINES])
+        if RE_SPLIT_HEADING.match(f"{lines[i]} {joined}"):
+            return joined
+    return after[0] if after else ""
+
+
+def section_label(first: str, inside: list[str], superseded: set[str]) -> str:
+    """`first` plus the other provisions that start inside the chunk, in reading order, without repeats."""
+    labels = [first] if first else []
+    for label in inside:
+        if label not in labels and label not in NOT_A_PROVISION and label != OBJECTS and label not in superseded:
+            labels.append(label)
+    return "; ".join(labels[:MAX_LABELS])
 
 
 class SectionTracker:
@@ -266,7 +295,7 @@ def chunk_document(doc_id: str, doc_type: str, pages: list[dict]) -> list[dict]:
         heads: dict[int, str] = {}
         notes_from = tracker.start_page(lines)
         for i, line in enumerate(lines):
-            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            nxt = following(lines, i)
             if i == notes_from:
                 tracker.in_notes = True                           # from here on: no more section headings
                 heads[len(words)] = "Amendment footnotes"
@@ -283,6 +312,7 @@ def chunk_document(doc_id: str, doc_type: str, pages: list[dict]) -> list[dict]:
                     section = heads[pos]
             sec = section or next((heads[p] for p in sorted(heads) if start < p < end), "")
             text = " ".join(words[start:end])
+            inside = [heads[p] for p in sorted(heads) if start < p < end]
             # Skip text with almost no real words: leftovers of Hindi pages such as "(2) (3) (4)",
             # dotted form lines, fee-number tables. Short real pages (a one-rule IP-002 page) are kept.
             if len(RE_WORD.findall(text)) < MIN_REAL_WORDS:
@@ -291,6 +321,7 @@ def chunk_document(doc_id: str, doc_type: str, pages: list[dict]) -> list[dict]:
             k += 1
             chunks.append({"chunk_id": f"{doc_id}_p{page['page']}_c{k}", "doc_id": doc_id,
                            "page": page["page"], "section": sec,
+                           "label": section_label(sec, inside, SUPERSEDED.get(doc_id, set())),
                            "text": text, "n_words": end - start})
         for pos in sorted(heads):                                 # carry the last heading to the next page
             section = heads[pos]
@@ -329,6 +360,8 @@ def run_chunk() -> int:
             chunks = [c for c in chunks if c["section"] not in skip and c["page"] not in old_pages]
             print(f"{doc_id}: {len(dropped)} chunks not indexed (superseded provisions or objects-and-reasons "
                   f"appendix; pages {min(c['page'] for c in dropped)}-{max(c['page'] for c in dropped)})")
+        for c in chunks:                       # filtering used the main heading; store the full label
+            c["section"] = c.pop("label")
         all_chunks.extend(chunks)
         sizes = [c["n_words"] for c in chunks] or [0]
         stats.append((doc_id, len({c["page"] for c in chunks}), len(chunks), min(sizes),

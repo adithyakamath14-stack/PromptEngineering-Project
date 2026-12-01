@@ -1,4 +1,4 @@
-"""Day 23: Hindi questions end to end with the real model (SRS FR-M1, FR-E4).
+"""Days 23 and 25: Hindi questions end to end with the real model (SRS FR-M1, FR-E4).
 
     python scripts/eval_hindi.py                 # about 3 Gemini requests per question
 
@@ -6,7 +6,7 @@ data/eval/hindi_questions.json holds Hindi versions of English test questions (`
 answers can be compared with the English annotation. For each question it records: the English translation used for
 search, answered or refused, whether a cited page is from a relevant document / an annotated page, and whether the
 Hindi translation passed the automatic checks (citations and numbers kept). It does NOT judge the Hindi wording:
-a Hindi reader has to read the answers in data/eval/hindi_day23.json.
+a Hindi reader has to read the answers in data/eval/hindi_day25.json (--out to change).
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 from src.rag import pipeline, translate  # noqa: E402
 
 EVAL = ROOT / "data" / "eval"
-OUT = EVAL / "hindi_day23.json"
+OUT = EVAL / "hindi_day25.json"
 INTERVAL = 13.0          # seconds per question: three model calls, under 15 requests per minute
 
 

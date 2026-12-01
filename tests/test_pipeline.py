@@ -5,7 +5,7 @@ import pytest
 
 import src.rag.pipeline as P
 from src.rag.generate import LLMUnavailable
-from src.rag.prompt import INSUFFICIENT
+from src.rag.prompt import INSUFFICIENT, with_companions
 
 RESULTS = [
     {"doc_id": "BD-001", "page": 9, "section": "Section 6", "text": "prior approval of the NBA", "title": "BD Act",
@@ -200,3 +200,27 @@ def test_chapter_iv_is_withheld_for_ayurvedic_drug_questions(fake, monkeypatch, 
     fake["replies"] = ["Answer [BD-001 p.9]."]
     P.answer(question)
     assert ("ten years penalty" in fake["prompts"][0]) is given
+
+
+EXEMPTION = {**RESULTS[0], "doc_id": "BD-001", "page": 9, "text": "not apply to cultivated medicinal plants"}
+CONDITION = {**RESULTS[0], "doc_id": "BD-001", "page": 10, "text": "only if a certificate of origin is obtained"}
+
+
+@pytest.mark.parametrize("question,retrieved,added", [
+    ("Are cultivated medicinal plants exempt?", [EXEMPTION], True),
+    ("Are cultivated medicinal plants exempt?", [EXEMPTION, CONDITION], False),     # already there
+    ("Are cultivated medicinal plants exempt?", RESULTS[1:], False),                # rule page not retrieved
+    ("Do vaids need to give prior intimation?", [EXEMPTION], False),                # other subject
+])
+def test_a_condition_travels_with_its_rule(question, retrieved, added):
+    out = with_companions(question, list(retrieved), lambda: [EXEMPTION, CONDITION])
+    assert len(out) == len(retrieved) + added
+    assert (out[-1] == CONDITION) is (added or retrieved[-1] == CONDITION)
+
+
+def test_the_condition_passage_exists_in_the_corpus():
+    from src.retrieval.corpus import CHUNKS, load_chunks
+    if not CHUNKS.exists():
+        pytest.skip("corpus not built")
+    out = with_companions("cultivated plants", [EXEMPTION], load_chunks)
+    assert len(out) == 2 and out[1]["page"] == 10 and "certificate of origin" in out[1]["text"]

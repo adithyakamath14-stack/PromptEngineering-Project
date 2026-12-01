@@ -182,5 +182,6 @@ textarea[aria-invalid='true'] { border-color: #b3261e; }
   .app-sheet-open { padding-bottom: 72vh; }
   .bubble-question { max-width: 100%; }
   .mode-switch div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mode-switch label { display: grid; }          /* equal height when one name wraps further */
   .mode-switch span { justify-content: center; text-align: center; padding: 4px 6px; font-size: 0.875rem; line-height: 1.25; min-height: 48px; }
 }

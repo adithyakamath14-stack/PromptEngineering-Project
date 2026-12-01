@@ -5,7 +5,7 @@ AI-powered legal & regulatory information assistant for Ayurvedic products — R
 > Information assistant only. Not legal advice. Always verify with the official source or a qualified professional.
 
 ## Read first
-`CLAUDE.md` (for Claude Code) · `docs/SRS.md` · `docs/PLAN_21_DAYS.md` · `docs/PROJECT_LOG.md` (update daily)
+**Results:** `docs/RESULTS.md` · `CLAUDE.md` (for Claude Code) · `docs/SRS.md` · `docs/PLAN_21_DAYS.md` · `docs/PROJECT_LOG.md` (update daily)
 
 ## Folder structure
 ```
@@ -140,7 +140,8 @@ Trust features: each `/ask` answer carries `confidence` (search support, not leg
 registry pages from `data/links.csv` (only `verified` rows are shown).
 ```bash
 python scripts/check_links.py          # opens each link once
-python scripts/eval_confidence.py      # all test questions with the real LLM, about 6 minutes
+python scripts/eval_confidence.py      # all 81 test questions with the real LLM (--retry re-asks failures)
+python scripts/eval_penalty.py --model gemini-3.5-flash-lite   # penalty and eligibility questions, one model
 ```
 
 Optional request fields of `/ask`: `category` (the codes in `docs/SRS.md` CR-4),

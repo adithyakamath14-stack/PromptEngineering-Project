@@ -1,0 +1,87 @@
+# Final results (plan Day 25, 2026-11-30)
+
+Corpus: 35 official documents (26 Indian, 9 international), 4,440 passages. Every figure below comes from a script
+and a file in `data/eval/`. **Questions, relevant pages and verdicts were prepared by the project (largely by Claude
+Code); no outside or regulatory expert has checked them.**
+
+## 1. Finding the right page (71 answerable questions, exact page, no filters)
+
+| Method | Hit@1 | Hit@3 | Hit@5 | Recall@1 | Recall@3 | Recall@5 | P@1 | P@3 | P@5 | MRR |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Keywords (TF-IDF) | 0.338 | 0.592 | 0.690 | 0.205 | 0.394 | 0.501 | 0.338 | 0.258 | 0.228 | 0.496 |
+| Meaning (bge-small embeddings) | 0.563 | 0.704 | 0.775 | 0.376 | 0.505 | 0.561 | 0.563 | 0.362 | 0.270 | 0.646 |
+| **Combined (used by the app)** | 0.521 | 0.732 | **0.859** | 0.323 | 0.520 | **0.654** | 0.521 | 0.357 | 0.296 | **0.652** |
+
+Source: `results_compare.json` (`python -m src.retrieval.compare`). The right page is among the first five for 86 in
+100 questions; for about 1 in 7 it is not.
+
+## 2. Answers to all 81 questions (backup model)
+
+| Measure | Result |
+|---|---|
+| Answerable questions answered | 64 / 71 (90%), all citing a relevant document |
+| Out-of-scope questions refused | 10 / 10 (NFR-3 target ≥ 80%: met) |
+| Citations to a page that was not retrieved | 0 in final answers |
+| Answerable questions refused | Q04, Q06, Q14, Q21, Q27, Q32, Q42 |
+| Time per answer (79 questions) | median 2.6 s, 90th percentile 23 s, longest 55 s |
+
+Source: `answers_day25.json` (`python scripts/eval_confidence.py`). Two further questions took 7 and 17 minutes
+because the laptop went into standby; they are left out of the timing. The run mixed in re-asked questions after
+fixes (D-090). Day 22, main model, earlier index: 61 / 71 answered, 10 / 10 refused; the two runs differ in model, so
+the change is not credited to any one fix.
+
+**Response time (NFR-1, median < 6 s): met.** Main-model live check on 2026-11-30: 20 / 20 requests, median 2.4 s,
+90th percentile 10.9 s (`latency_day14.json`).
+
+## 3. Manual reading of 27 answers (backup model)
+
+| Fully correct or correct refusal | Partly correct | Wrong | Wrong refusal | Cited pages supporting their sentence |
+|---|---|---|---|---|
+| 15 | 6 | 3 | 3 | **40 / 41 (98%)** (NFR-2 target ≥ 85%: met) |
+
+Verdicts and causes: `manual_check_day25_review.md`. A supported citation does not mean a complete answer: all three
+causes of the faults (a page retrieved only in part, a condition printed on another page, a table that lost its
+columns) pass the citation check.
+
+## 4. Support rating shown to users (answerable questions)
+
+| Rating | Answers | At least one cited page is an expected page | Every cited page is expected |
+|---|---|---|---|
+| High | 19 | 19 | 14 |
+| Medium | 26 | 24 | 2 |
+| Low | 19 | 19 | 10 |
+
+Only "high" stands out, and Q03 (rated high) was wrong. **The rating is not a measure of correctness.**
+
+## 5. Guided flows (no language model)
+
+| Check | Result |
+|---|---|
+| Classification test products | 20 / 20 expected outcome: 13 classified, 7 "cannot determine" |
+| Rules whose quoted words are on the cited page | classification 41 / 41, benefit sharing 24 / 24 |
+
+## 6. Hindi (14 questions, backup model)
+
+| Measure | Result |
+|---|---|
+| Answerable questions answered | 12 / 12 |
+| Answers citing a relevant document / an expected page | 12 / 12 |
+| Hindi translations that kept every citation and number | 11 / 12 |
+| Out-of-scope questions refused | 2 / 2 |
+| Time per question | median 12 s, longest 103 s |
+
+Source: `hindi_day25.json` (`python scripts/eval_hindi.py`). Shown in English because the translation failed its checks: H08. H01 counts as answered but says the trade mark period is not in the documents (it is: IP-004 p.19), so 11 / 12 gave the substance. Times include any laptop standby. The wording has not been read by a Hindi speaker.
+
+## 7. Software checks
+
+| Check | Result |
+|---|---|
+| Python tests, lint, web build | 198 passed; clean |
+| Browser bug bash (17 checks: keyboard, input limits, injection, source panel, outage, server restart, 320 and 375 px) | 17 / 17; one cosmetic fault found and fixed |
+| Privacy checks on the live server logs and audit log (2026-11-30) | no question or key found |
+
+## 8. Not tested
+
+- Penalty and eligibility questions, and the Day 25 answers, on the **main** model (daily quota exhausted).
+- Any Hindi wording by a Hindi speaker; any answer or rule by a regulatory expert.
+- Load (many users at once); deployment behind HTTPS or a proxy; other browsers than Chrome.

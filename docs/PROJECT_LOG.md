@@ -5,19 +5,19 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 ## Status dashboard (update daily)
 | Item | Status |
 |---|---|
-| Current day | Plan Day 24 of 26 done (privacy, audit, security; contact and DPDP Rules still open) · calendar day 9 of 21 (2026-11-30) |
+| Current day | Plan Day 25 of 26 done (final testing; **feature freeze**) · calendar day 9 of 21 (2026-11-30) |
 | RAG | `python -m src.rag.pipeline "…"` → answer with [DOC p.N] citations; Gemini `gemini-3.5-flash-lite` (fallback `gemini-3.1-flash-lite`); `/ask` median 2.4 s over 20 live requests (2026-11-30) |
 | Vector DB | ChromaDB 1.5.9 at `data/chroma/` (gitignored): collection `ip_sakti_chunks`, 4,439 records, cosine, **bge-small-en-v1.5** vectors |
 | Retrieval entry point | `src/retrieval/search.py` — `search(query, mode=hybrid, k, jurisdiction, category)` → results + `sufficient_evidence` (gate **0.63**, D-066) |
 | Pages extracted | 2,475 pages (2,430 with text, 45 empty, 176 mostly Hindi) → `data/processed/pages.jsonl` |
-| Last gate passed | G6 (Day 22, 2026-11-29) — next: G7 end of Day 25 (final evaluation, no known crashers) |
+| Last gate passed | **G7 (Day 25, 2026-11-30)**: results final, no known crashers; known answer faults are recorded below (R-024, R-025, R-026) |
 | Documents verified | **35 verified** (26 India, 9 International) / 38 registered (3 rejected), 0 need OCR |
-| Chunks | 4,439 chunks (avg 174 words, 97% with a section label) → `data/processed/chunks.jsonl`, all indexed |
+| Chunks | 4,440 chunks (97% with a section label; a label names every provision starting in the chunk, D-089) → `data/processed/chunks.jsonl`, all indexed |
 | Eval questions | 81 (10 unanswerable); doc_ids + relevant_pages annotated for all 71 answerable |
-| TF-IDF R@5 | 0.505 exact page (0.732 Hit@5 page±1) · Hit@5 0.704 · MRR 0.493 — 71 answerable questions, no filters (Day 20) |
+| TF-IDF R@5 | 0.501 exact page (0.732 Hit@5 page±1) · Hit@5 0.690 · MRR 0.496 — 71 answerable questions, no filters (Day 25) |
 | Embedding R@5 | bge-small 0.561 · **hybrid TF-IDF+bge (default): R@5 0.654 · Hit@5 0.859 · Hit@3 0.732 · MRR 0.652** → `data/eval/results_compare.json` |
 | Retrieval | TF-IDF baseline evaluated (`python -m src.retrieval.evaluate`) → `data/eval/results_tfidf.json` |
-| Backend | FastAPI per SRS §6: `POST /ask` (consent, language, confidence, escalation, pointers), `/classify`, `/abs`, `/privacy/erase`, `GET /health`, `/sources`, `/privacy`; audit log, rate and size limits; 189 Python tests |
+| Backend | FastAPI per SRS §6: `POST /ask` (consent, language, confidence, escalation, pointers), `/classify`, `/abs`, `/privacy/erase`, `GET /health`, `/sources`, `/privacy`; audit log, rate and size limits; 198 Python tests |
 | Frontend | Privacy notice and consent, then three views (ask, classify, benefit-sharing checklist); English or Hindi answers; checked in a headless browser against the real API |
 
 ## Stack and configuration (what we are using)
@@ -106,6 +106,10 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-086 | Day 24 | In-memory rate limit per address (20 `/ask`, 60 other POSTs per minute), 16 KB body limit, field length limits, uvicorn access log off, unexpected errors logged without their message | FR-P3; the access log would record addresses; single-process demo |
 | D-087 | Day 24 | Stay on the free Gemini tier for now and say plainly what Google does with the input; adults only; notice says not offered in the EEA, Switzerland or UK | No paid key; Google's terms (docs/PRIVACY.md §2). The owner can revisit |
 | D-088 | Day 24 | DPDP Act sections checked on the Gazette copy published by TRAI; Rules and commencement dates stay to_verify; the Act is not added to the answer corpus | MeitY, PIB and India Code refused automated access; e-Gazette certificate error not bypassed |
+| D-089 | Day 25 | A chunk's `section` names the heading in force at its start and those starting inside it ("Section 21; Section 22", at most 4); headings split one word per line and numbers like 33-I are detected | R-015: wrong or missing labels. Retrieval ranking uses text only, so hybrid figures are unchanged |
+| D-090 | Day 25 | Companion passage: for questions about cultivation, when BD-001 p.9 is retrieved the passage of p.10 with the certificate-of-origin condition is given to the model too | Q08 and P07 stated the exemption without its condition; both state and cite it after the change |
+| D-091 | Day 25 | Status note on IP-003: the 2012 guideline predates the Biological Diversity (Amendment) Act, 2023 (BD-001 p.9) | Q05 repeated the older approval statement |
+| D-092 | Day 25 | Feature freeze. The page-completion change that would address R-024 is not made | It changes every prompt and needs a full re-evaluation that today's quota could not cover |
 | D-056 | Day 17 | The app uses its own ports: API **8001**, web **5180** (`strictPort`); API URL from `VITE_API_URL`; CORS default `FRONTEND_ORIGINS` = localhost/127.0.0.1:5180. Resolves R-012, R-013 | 8000 and 5173 are held by other processes on the dev machine |
 | D-057 | Day 17 | Unexpected-error handling moved into a middleware inside CORS | An app-level `Exception` handler runs outside CORS: the browser showed a 500 as a network failure (test added first, failed, then fixed) |
 | D-058 | Day 17 | Browser client: 100 s timeout on `/ask`; a 200 without the expected fields is treated as an error; `/health` polled until ready | Backend worst case is about 80 s of LLM retries; another program could answer on the address |
@@ -164,6 +168,8 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | 20 | Hit@1 / Hit@3 / Hit@5 / R@5 / MRR (exact) | 0.338 / 0.577 / 0.704 / 0.505 / 0.493 | bge 0.563/0.704/0.775/0.561/0.646 · **hybrid 0.521/0.732/0.859/0.650/0.652** | 71 answerable, 4,443 chunks |
 | 20 | Real answers, all 81 questions | | 59/71 answerable answered (all with a right document), 10/10 unanswerable refused | |
 | 21 | Classification test products | | 20/20 expected outcome (14 categories, 6 "cannot determine") | fixed rules, no LLM |
+| 25 | Retrieval, 71 answerable (exact page) | Hit@5 0.690 · R@5 0.501 · MRR 0.496 | bge 0.775/0.561/0.646 · **hybrid 0.859/0.654/0.652** | 4,440 chunks |
+| 25 | Real answers, 81 questions (backup model) | | 64/71 answered, 10/10 refused; manual 27: 15 correct, support 40/41; Hindi 12/12 | `docs/RESULTS.md` |
 | 24 | Live check, 20 requests | | passed: median 2.4 s, p90 10.9 s; privacy checks passed | after privacy changes |
 | 23 | Hindi, 14 questions, real LLM | | 12/12 answered with a right document, 2/2 refused, 12/12 translations passed checks | backup model; wording unreviewed |
 | 22 | Real answers, all 81 questions | | 61/71 answerable answered, 10/10 unanswerable refused | |
@@ -184,15 +190,19 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-013 | Port 5173 is held by another project's Vite server (hostelhub, running since 2026-11-18); Vite would move to 5174, which the API's CORS list does not allow | F | closed Day 17 — the app uses port 5180 (D-056) |
 | R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | closed Day 17 — API runs on 8001 (D-056); the process on 8000 is unrelated |
 | R-014 | Product-detail questions give weak answers: retrieval ignores the product, so passages for non-ASU licences (e.g. AYUSH-002 p.61, p.296) can be listed for a herbal product | M1 | open — the Day 21 wizard classifies products with fixed rules; free-text product questions to `/ask` are unchanged, so demo products through the wizard |
+| R-024 | The model is given parts of a page; when the answer is in another passage of that page it says the documents lack it (P04, P08, P10) | M1 | open — candidate: pass all passages of the best pages, then re-evaluate; until then do not demo those questions |
+| R-025 | Tables lose their columns in text extraction; Q03 (AYUSH-002 p.180) is answered wrongly with support "high" | M1 | open — check any table answer against the PDF; do not demo Q03 |
+| R-026 | Other conditions printed on a neighbouring page may be dropped; only the cultivated-plants one is guarded (D-090) | M1/M2 | open — expert review |
+| R-027 | The laptop's Modern Standby stalled requests for up to 17 minutes and broke the network during tests | owner | open — set the demo laptop not to sleep |
 | R-020 | The privacy notice names no contact (DPDP s.6(3), s.8(9); no grievance route) | owner | open — set `PRIVACY_CONTACT` before others use the app |
 | R-021 | DPDP Rules and commencement dates not checked against an official copy; the notice may miss prescribed content | owner | open — download from MeitY or e-Gazette in a browser, then review docs/PRIVACY.md §3 |
 | R-022 | Free Gemini tier: Google may use and read questions; terms bar sensitive input, under-18s and (unpaid) users in EEA/CH/UK, and describe the API as for developers' professional or business purposes, not consumer use. Nothing technical enforces age or region | owner | open — read the terms; decide on a paid key before any public deployment (Day 26) |
 | R-023 | Rate limit is per address and in memory: behind a proxy all users share it, and it does not protect the daily Gemini quota from many users | B | open — set proxy headers at deployment (Day 26) |
 | R-018 | Hindi wording (translated answers, question translations, fixed sentences) has not been read by a Hindi speaker. The automatic checks cannot see a changed meaning | M2 | open — have a Hindi reader check `data/eval/hindi_day23.json` before the demo |
-| R-019 | The same kind of error as D-083 can occur wherever an Act limits provisions to some products; only this case is guarded. The fallback model is weaker than the primary at following the scope rule | M1/M2 | open — manual penalty and eligibility questions on Day 25, on both models |
+| R-019 | The same kind of error as D-083 can occur wherever an Act limits provisions to some products; only this case is guarded. The fallback model is weaker than the primary at following the scope rule | M1/M2 | partly — 14 questions on the backup model: no Chapter IV penalty for Ayurvedic drugs; main model not run (quota) |
 | R-017 | Confidence is weak evidence: only the "high" level is clearly better; medium scores below low on the stricter measure; almost every answer cites at least one annotated page; the set is small and was used to choose the method | M1/M2 | open — re-check on new questions (Day 25); never present it as correctness |
 | R-016 | Classification and ABS checklist rules and question wording are our reading of the quoted provisions; no regulatory expert has reviewed them. AYUSH-002 (Rule 158B, Forms 24D/25D) is an older consolidated text | M1/M2 | open — have a teammate or mentor check every rule in `src/rag/classify.py` against the cited page before the demo |
-| R-015 | False refusals because a chunk is labelled with the section it starts in (e.g. design piracy on IP-011 p.10 labelled "Section 21"; copyright s.31 labelled "Section 30A"). Some labels are wrong: AYUSH-001 p.24 text of section 27 is labelled "Section 26B" (heading split over lines) | M1 | open — fix in the chunker (detect split headings, cut chunks at headings), then re-run the A/B of D-067; Day 25 |
+| R-015 | False refusals because a chunk is labelled with the section it starts in (e.g. design piracy on IP-011 p.10 labelled "Section 21"; copyright s.31 labelled "Section 30A"). Some labels are wrong: AYUSH-001 p.24 text of section 27 is labelled "Section 26B" (heading split over lines) | M1 | fixed Day 25 (D-089) for split headings, hyphenated numbers and multi-section chunks; Q04, Q06, Q14, Q21, Q27, Q32, Q42 are still refused (retrieval) |
 | R-010 | A valid page ID does not guarantee the page supports the claim (Q16 cited a real retrieved page but applied it to the wrong drug category) | M1/M2 | open — only human/manual review catches this; Day 20 manual evaluation of ≥ 20 answers must check claim support, not just citation IDs |
 | R-011 | Retrieval misses remain the main cause of bad answers (Q06 false refusal, Q08 superseded rule cited, Q33 Article 17 missed, Q21 Form 27) | M1 | open — candidates: include doc title/section in the embedded text, add amending notifications when a principal rule is retrieved, k > 5 |
 | R-009 | TF-IDF scores barely separate answerable from unanswerable questions (answerable top-1 median 0.174, min 0.078; unanswerable median 0.103, max 0.160) | M1 | mitigated Day 10 — bge gate separates off-topic (≤0.616) from answerable (≥0.697) but NOT in-domain unanswerable ones (0.68–0.75) → the LLM prompt must refuse those; measure correct refusals end to end on Day 12 (NFR-3 ≥ 80%) |
@@ -216,6 +226,26 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 25 — 2026-11-30 — Final testing, bug fixes, feature freeze (Gate G7)
+Done:
+- Final results in `docs/RESULTS.md`; manual reading of 27 answers (`data/eval/manual_check_day25_review.md`).
+- Fixes: section labels (D-089, R-015), certificate-of-origin condition (D-090), status note on the 2012 guideline (D-091), tab heights at 320 px, stale label in `compare.py`; evaluation scripts gained `--retry`; new `scripts/eval_penalty.py`.
+Numbers:
+- Retrieval (71 answerable): hybrid Hit@5 0.859, R@5 0.654, MRR 0.652; TF-IDF 0.690 / 0.501 / 0.496; embeddings 0.775 / 0.561 / 0.646.
+- English, backup model: 64/71 answered (all citing a right document), 10/10 refused; median 2.6 s over 79 questions.
+- Manual, 27 answers: 15 correct or rightly refused, 6 partly, 3 wrong, 3 wrong refusals; cited-page support 40/41. No Chapter IV penalty applied to Ayurvedic drugs.
+- Hindi: 12/12 answered (H01 misses the trade mark period; H08 shown in English), 11 translations passed checks, 2/2 refused.
+- Classification 20/20 (13 classified, 7 cannot determine; the Day 21 entry's "14 and 6" was wrong); rules 41/41 and 24/24 verified; 198 tests; browser bug bash 17/17.
+Problems and fixes:
+- The main model's daily quota was already exhausted at the start of the run: every Day 25 answer is from the backup model.
+- Standby interrupted several runs (R-027); failed questions were re-asked.
+Not done:
+- Main-model penalty run (R-019): `python scripts/eval_penalty.py --model gemini-3.5-flash-lite` after the quota resets. Live check not repeated after the Day 25 changes (passed earlier on 2026-11-30). Human and expert review.
+Next day first task:
+- Day 26: deployment or local run with backup video, pinned versions, README, architecture diagram, results slides, demo script, two rehearsals.
+Who did what:
+- Claude Code: tests, evaluation, manual reading, fixes, log.
 
 ### Day 24 — 2026-11-30 — Privacy, audit, security
 Done:

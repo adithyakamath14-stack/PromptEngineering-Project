@@ -1,0 +1,2283 @@
+{
+ "created": "2026-11-30 02:19:13",
+ "summary": {
+  "questions": 81,
+  "errors": 0,
+  "latency_ms": {
+   "median": 2681,
+   "p90": 23340,
+   "max": 1002533
+  },
+  "answered_citing_right_document": 64,
+  "answerable_answered": 64,
+  "answerable": 71,
+  "unanswerable_refused": 10,
+  "unanswerable": 10,
+  "answered_unanswerable_levels": [],
+  "by_level": {
+   "high": {
+    "answers": 19,
+    "any_ok": 19,
+    "all_ok": 14
+   },
+   "medium": {
+    "answers": 26,
+    "any_ok": 24,
+    "all_ok": 2
+   },
+   "low": {
+    "answers": 19,
+    "any_ok": 19,
+    "all_ok": 10
+   }
+  }
+ },
+ "rows": [
+  {
+   "qid": "Q01",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "AYUSH-002",
+     168
+    ],
+    [
+     "AYUSH-002",
+     170
+    ],
+    [
+     "AYUSH-002",
+     171
+    ],
+    [
+     "AYUSH-002",
+     175
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 413986,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 4
+   },
+   "pointers": [
+    "eaushadhi"
+   ],
+   "escalated": true,
+   "answer": "To manufacture Ayurvedic, Siddha, or Unani drugs for sale in India, you must apply for a licence to the licensing authority appointed by the State Government [AYUSH-002 p.168].\n\nThe application process is as follows:\n*   **Application:** You must apply through the e-AUSHADHI portal (www.e-aushadhi.gov.in) using Form 24D [AYUSH-002 p.168].\n*   **Fees:** The fee is rupees two thousand for drugs defined under clause (a) of section 3 of the Act [AYUSH-002 p.168]. For patent or proprietary medicines defined under sub-clause (i) of clause (h) of section 3 of the Act, the fee is rupees three thousand for the first ten products, with an additional fee of rupees two thousand per product thereafter [AYUSH-002 p.168].\n*   **Issuance:** If conditions are met, the licence is issued in Form 25D within two months of receiving the application or the date of compliance with any highlighted shortcomings [AYUSH-002 p.170]. The licence is issued online through the e-AUSHADHI portal [AYUSH-002 p.170].\n*   **Supervision:** Manufacturing must be conducted under the direction and supervision of competent technical staff, including at least one whole-time employee possessing a degree in Ayurveda, Ayurvedic Pharmacy, Siddha, or Unani system of medicine from a recognized institution [AYUSH-002 p.175].\n\nAlternatively, if you do not have your own manufacturing unit, you may apply for a loan licence in Form 25E, which is granted if the licensing authority is satisfied that the manufacturing unit (licensed under Form 25D) has adequate equipment, staff, and capacity [AYUSH-002 p.171].\n\nSources and dates:\nAYUSH-002 (2024-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q02",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "AYUSH-002",
+     171
+    ],
+    [
+     "AYUSH-002",
+     811
+    ]
+   ],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2634,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "eaushadhi"
+   ],
+   "escalated": false,
+   "answer": "Manufacturers of Ayurvedic, Siddha, or Unani drugs must comply with the Good Manufacturing Practices (GMP) requirements laid down in Schedule T of the Drugs and Cosmetics Rules, 1945 [AYUSH-002 p.171]. \n\nThe objectives of these GMP requirements are to ensure that:\n*   Raw materials used are authentic, of prescribed quality, and free from contamination [AYUSH-002 p.811].\n*   The manufacturing process follows prescribed standards [AYUSH-002 p.811].\n*   Adequate quality control measures are adopted [AYUSH-002 p.811].\n*   The manufactured drug released for sale is of acceptable quality [AYUSH-002 p.811].\n\nTo achieve these objectives, each licensee must document their methodology and procedures for the manufacturing process in a manual, which must be kept for reference and inspection [AYUSH-002 p.811]. Additionally, manufacturing units must have adequate space for factory premises as prescribed in Part I of Schedule T [AYUSH-002 p.811].\n\nRegistered Vaidyas, Siddhas, and Hakeems who prepare medicines on their own to dispense to their patients and do not sell such drugs in the market are exempted from these GMP requirements [AYUSH-002 p.811].\n\nSources and dates:\nAYUSH-002 (2024-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q03",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "AYUSH-002",
+     180
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2334,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [
+    "eaushadhi"
+   ],
+   "escalated": false,
+   "answer": "For a Patent or Proprietary medicine, the requirement for evidence of effectiveness is based on a textual rationale [AYUSH-002 p.180]. Additionally, if the medicine contains any ingredients specified in Schedule E(1) of the Drugs and Cosmetics Act, 1940, evidence of effectiveness is required [AYUSH-002 p.180].\n\nSources and dates:\nAYUSH-002 (2024-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q04",
+   "answerable": true,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 19792,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 0,
+    "reason": "no_valid_citations"
+   },
+   "pointers": [
+    "inpass",
+    "patentscope",
+    "tkdl_unit"
+   ],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question."
+  },
+  {
+   "qid": "Q05",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "IP-001",
+     15
+    ],
+    [
+     "IP-003",
+     9
+    ],
+    [
+     "IP-009",
+     8
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 54763,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "ip_search"
+   ],
+   "escalated": false,
+   "answer": "Yes, you are required to disclose the source and geographical origin of biological material in the complete specification when it is used in an invention [IP-001 p.15].\n\nIf the source and geographical origin are not disclosed in the specification, an objection will be raised [IP-003 p.9]. Furthermore, non-disclosure or the wrong mention of the source or geographical origin of biological material is a ground for pre-grant opposition, post-grant opposition, and revocation of a granted patent under the Patents Act, 1970 [IP-009 p.8].\n\nAdditionally, if the biological material is from India, you must obtain permission from the National Biodiversity Authority (NBA) [IP-003 p.9]. Even if you cancel the declaration regarding the use of Indian biological material in Form-1, if the specification discloses that the source or origin of the material is from India, NBA permission is still required [IP-003 p.9]. A patent will not be granted unless this permission is submitted [IP-003 p.9].\n\nSources and dates:\nIP-001 (2026-05-05), IP-003 (2012), IP-009 (2025)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q06",
+   "answerable": true,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 8258,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. The documents describe procedures for trademark registration, opposition, and international registration, but they do not list the specific grounds for refusing a trademark registration in India. Official sources such as the Trade Marks Act, 1999, specifically sections regarding absolute and relative grounds for refusal, would cover this information."
+  },
+  {
+   "qid": "Q07",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "BD-001",
+     9
+    ],
+    [
+     "BD-002",
+     73
+    ],
+    [
+     "BD-002",
+     77
+    ],
+    [
+     "IP-003",
+     10
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2640,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 4
+   },
+   "pointers": [
+    "inpass",
+    "patentscope",
+    "tkdl_unit",
+    "nba"
+   ],
+   "escalated": true,
+   "answer": "Under the Biological Diversity Act, 2002, any person or entity covered under section 3(2) must obtain prior approval from the National Biodiversity Authority (NBA) before the grant of any intellectual property right for an invention based on research or information on a biological resource accessed from India, or traditional knowledge associated with it [BD-001 p.9].\n\nFor persons covered under section 7 of the Act, registration with the NBA is required before the grant of such intellectual property rights for inventions based on biological resources accessed from India or associated traditional knowledge [BD-001 p.9].\n\nRegarding medicinal plants, the Office of the Controller General of Patents, Designs and Trade Marks (CGPDTM) has clarified that the exemption from the Biological Diversity Act for medicinal plants traded as commodities does not apply when those resources are used as ingredients for medicine [IP-003 p.10]. Consequently, Controllers and Examiners are directed to ensure that approval from the NBA is sought for any biological resources derived from India that are used in an invention for which a patent application is filed [IP-003 p.10].\n\nWhen applying for such approvals or registrations, applicants must provide details including the title of the invention, the field of invention, and the patent office where the application is intended to be filed [BD-002 p.73] [BD-002 p.77].\n\nSources and dates:\nBD-001 (2025-07-27), BD-002 (2024-10-22), IP-003 (2012).\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q08",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "BD-001",
+     9
+    ],
+    [
+     "BD-001",
+     10
+    ],
+    [
+     "BD-003",
+     18
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 21176,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "nba"
+   ],
+   "escalated": false,
+   "answer": "Under the Biological Diversity Act, 2002 (as amended), the requirement for prior intimation to the State Biodiversity Board for accessing biological resources for commercial utilization does not apply to cultivated medicinal plants and their products [BD-001 p.9]. \n\nHowever, this exemption for cultivated medicinal plants is available only if a certificate of origin is obtained from the Biodiversity Management Committee [BD-001 p.10].\n\nRegarding benefit-sharing obligations, the Biological Diversity (Access to Biological Resources and Knowledge Associated thereto and Fair and Equitable Sharing of Benefits) Regulations, 2025, specify that for persons manufacturing products containing both cultivated and non-cultivated medicinal plants, the benefit-sharing payment shall not be payable in respect of products as notified by the Ministry of Environment, Forest and Climate Change, in consultation with the National Biodiversity Authority and the Ministry of Ayush [BD-003 p.18].\n\nSources and dates:\nBD-001 (2025-07-27), BD-003 (2025-04-29).\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q09",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "BD-003",
+     17
+    ],
+    [
+     "BD-003",
+     18
+    ],
+    [
+     "BD-003",
+     19
+    ],
+    [
+     "BD-003",
+     20
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 7166,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 4
+   },
+   "pointers": [
+    "nba"
+   ],
+   "escalated": false,
+   "answer": "For the commercial utilization of biological resources, including digital sequence information or associated knowledge, the benefit-sharing amount is calculated as a percentage of the annual gross ex-factory sale price of the product, excluding Government taxes [BD-003 p.17] [BD-003 p.18]. The rates are determined based on the applicant's annual turnover as follows:\n\n*   Up to 5 crore: Nil [BD-003 p.17] [BD-003 p.18]\n*   Above 5 crore to 50 crore: 0.2% [BD-003 p.17] [BD-003 p.18]\n*   Above 50 crore to 250 crore: 0.4% [BD-003 p.17] [BD-003 p.18]\n*   Above 250 crore: 0.6% [BD-003 p.17] [BD-003 p.18]\n\nSpecial conditions apply:\n*   For biological resources of high economic or conservation value (e.g., sandalwood, red sanders, or threatened species), the benefit sharing shall not be less than five percent [BD-003 p.18].\n*   If the product involves the commercialization of intellectual property rights, the monetary benefit sharing is in the range of up to one percent, with a twenty-five percent increase if traditional knowledge is involved [BD-003 p.19].\n*   The amount remains the same regardless of whether the product contains one or multiple biological resources [BD-003 p.20].\n*   Monetary obligations may be reduced if there is a mutually agreed contribution to non-monetary benefits [BD-003 p.20].\n*   Exemptions may apply to products containing both cultivated and non-cultivated medicinal plants as notified by the Ministry of Environment, Forest and Climate Change [BD-003 p.18].\n\nSources and dates:\nBD-003 (2025-04-29)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q10",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "IP-003",
+     2
+    ],
+    [
+     "IP-009",
+     9
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 3074,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "inpass",
+    "patentscope",
+    "tkdl_unit",
+    "ip_search"
+   ],
+   "escalated": false,
+   "answer": "The Traditional Knowledge Digital Library (TKDL) is a database used by the Indian Patent Office to conduct prior art searches [IP-009 p.9]. It allows for searches on Indian Systems of Medicine, including Ayurveda, Siddha, Unani, Sowa-Rigpa, and Yoga [IP-009 p.9]. Other international patent offices also use the TKDL to retrieve prior art evidence to object to or deny the grant of patents on traditional knowledge [IP-003 p.2].\n\nThe provided documents do not contain information regarding who specifically is authorized to access the TKDL.\n\nSources and dates:\nIP-003 (2012), IP-009 (2025)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q11",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "WIPO-001",
+     1
+    ],
+    [
+     "WIPO-001",
+     4
+    ],
+    [
+     "WIPO-001",
+     10
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 17531,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: This WIPO treaty was not yet in force when checked on 2026-11-23, and it is not Indian law. It enters into force three months after 15 eligible parties have ratified or acceded to it (Article 17).\n\nUnder the WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge (2024), a Contracting Party must require patent applicants to make a declaration regarding genetic resources and associated traditional knowledge [WIPO-001 p.4]. Applicants must affirm that the content of this declaration is true and correct to their best knowledge [WIPO-001 p.4].\n\nIf there is more than one country of origin, the applicant is required to disclose the specific country of origin from which the genetic resources were actually obtained [WIPO-001 p.4]. Contracting Parties are required to provide guidance to applicants on how to meet these disclosure requirements and must offer an opportunity to rectify a failure to include minimum information or to correct erroneous or incorrect disclosures [WIPO-001 p.4]. Offices are not obligated to verify the authenticity of the disclosure [WIPO-001 p.4].\n\n**International**\n\nThe WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge (2024) is not yet in force and is not Indian law [WIPO-001 p.1] [WIPO-001 p.10]. Contracting Parties are not permitted to impose these obligations on patent applications filed prior to the treaty's entry into force for that party [WIPO-001 p.4].\n\nSources and dates:\nWIPO-001 (2024-05-24)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q12",
+   "answerable": false,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 3075,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. Official guidance from the United States Food and Drug Administration (FDA) regarding the regulation of Ayurvedic products would cover this topic."
+  },
+  {
+   "qid": "Q13",
+   "answerable": false,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 17815,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. Official medical textbooks or clinical guidelines recognized by the Ministry of AYUSH may cover information regarding Ayurvedic treatments for specific medical conditions."
+  },
+  {
+   "qid": "Q14",
+   "answerable": true,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 1892,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. The provided text outlines regulations regarding the manufacture, sale, licensing, and penalties for Ayurvedic, Siddha, and Unani drugs, but it does not provide a definition of these terms. You may wish to consult the definitions section of the Drugs and Cosmetics Act, 1940, which is typically found in the preliminary sections of the Act."
+  },
+  {
+   "qid": "Q15",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "AYUSH-001",
+     32
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2762,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [
+    "eaushadhi"
+   ],
+   "escalated": false,
+   "answer": "Under the Drugs and Cosmetics Act, 1940, an Ayurvedic drug is deemed to be misbranded in the following circumstances:\n\n*   If it is coloured, coated, powdered, or polished in a way that conceals damage, or if it is made to appear to have a better or greater therapeutic value than it actually possesses [AYUSH-001 p.32].\n*   If it is not labelled in the manner prescribed by law [AYUSH-001 p.32].\n*   If the label, container, or any accompanying material bears any statement, design, or device that makes a false claim for the drug, or is otherwise false or misleading in any particular [AYUSH-001 p.32].\n\nSources and dates:\nAYUSH-001 (2026-07-01). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q16",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "AYUSH-001",
+     33
+    ],
+    [
+     "AYUSH-001",
+     35
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 3069,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "eaushadhi"
+   ],
+   "escalated": false,
+   "answer": "Under the Drugs and Cosmetics Act, 1940, the penalties for manufacturing or selling Ayurvedic, Siddha, or Unani drugs that are deemed adulterated or spurious are as follows:\n\n*   **Adulterated Drugs:** Manufacturing for sale or distribution any Ayurvedic, Siddha, or Unani drug deemed to be adulterated under section 33EE is punishable with imprisonment for a term that may extend to one year and a fine that shall not be less than twenty thousand rupees or three times the value of the drugs confiscated, whichever is more [AYUSH-001 p.35].\n*   **Spurious Drugs:** Manufacturing for sale or distribution any Ayurvedic, Siddha, or Unani drug deemed to be spurious under section 33EEA is punishable with imprisonment for a term not less than one year but which may extend to three years, and a fine not less than fifty thousand rupees or three times the value of the drugs confiscated, whichever is more [AYUSH-001 p.35].\n*   **Judicial Discretion:** For spurious drugs, the Court may, for adequate and special reasons mentioned in the judgment, impose a sentence of imprisonment of less than one year and a fine of less than fifty thousand rupees or three times the value of the drugs confiscated [AYUSH-001 p.35].\n\nThe sale, stocking, exhibition, offer for sale, or distribution of any such drug manufactured in contravention of the Act or its rules is also prohibited [AYUSH-001 p.33].\n\nSources and dates:\nAYUSH-001 (2026-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q17",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "AYUSH-002",
+     190
+    ],
+    [
+     "AYUSH-002",
+     192
+    ],
+    [
+     "FOOD-001",
+     15
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 14900,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "eaushadhi",
+    "foscos"
+   ],
+   "escalated": false,
+   "answer": "Status note: This is the Ayurveda Aahara Regulations as notified on 5 May 2022; later FSSAI orders (for example the Category A list of 25 July 2025) and any amendments are not included.\n\nFor Ayurvedic (including Siddha) and Unani drugs, the following labelling and packing rules apply:\n\n*   **Ingredients and Method:** The label must conspicuously display the true list of all ingredients used in the manufacture, including the botanical names of plant-based ingredients, the plant part(s) used, and the form of the ingredients [AYUSH-002 p.190].\n*   **Quantities and References:** The quantity of each ingredient must be stated [AYUSH-002 p.190]. Additionally, a reference to the method of preparation as detailed in the standard text and Adikarana, as prescribed in the authoritative books specified in the First Schedule of the Act, must be included [AYUSH-002 p.190].\n*   **Patent or Proprietary Drugs:** For these products, the label must include the true list of all ingredients, their botanical names, plant part(s), form, and quantity [AYUSH-002 p.190].\n*   **Abbreviations:** Standardized abbreviations for parts and forms of ingredients, as prescribed in the official Ayurveda, Siddha, and Unani Pharmacopoeias and Formularies, may be used on the label if needed [AYUSH-002 p.190].\n*   **Export Exemption:** Labels and packages for export may be adapted to meet the specific requirements of the law of the country to which the drugs are being exported [AYUSH-002 p.192].\n\nPlease note that \"Ayurveda Aahara\" (food) is distinct from Ayurvedic drugs and is governed by separate regulations [FOOD-001 p.15]. The provided documents do not contain information regarding specific font sizes or color requirements for labels.\n\nSources and dates:\nAYUSH-002 (2024-07-01), FOOD-001 (2022-05-05)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q18",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "AYUSH-004",
+     19
+    ],
+    [
+     "AYUSH-004",
+     20
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2357,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "eaushadhi"
+   ],
+   "escalated": true,
+   "answer": "The Drugs (Fifth Amendment) Rules, 2024, introduced several changes to the Drugs Rules, 1945, regarding Ayurveda, Siddha, Sowa-Rigpa, and Unani drugs:\n\n*   **Manufacturing Supervision:** The manufacture of these drugs must be conducted under the direction and supervision of competent technical staff. This staff must be a whole-time employee possessing either a degree in the respective system of medicine (Ayurveda, Siddha, Sowa-Rigpa, or Unani) from a recognized institution, or a graduate degree in Pharmacy (Ayurveda, Siddha, Sowa-Rigpa, or Unani) from a recognized university with at least two years of manufacturing experience [AYUSH-004 p.19].\n*   **Competent Person Status:** Individuals already registered with the State Licensing Authority as a competent person for the grant of licenses in Form 25D/25E prior to these rules coming into force will continue to be considered as competent persons [AYUSH-004 p.20].\n*   **Inspection Requirements:** Before a certificate in Form 26E-1 is granted, the licensing authority must have the manufacturing establishment inspected by one or more qualified inspectors to examine the premises [AYUSH-004 p.19].\n*   **Stability Testing:** In rule 161B, sub-rule (2), the requirement for \"Real time\" stability testing was amended to \"Real time or accelerated\" testing [AYUSH-004 p.20].\n*   **Qualifications:** Rule 162A was amended to specify that qualifications must be as per the Schedules of the National Council for Indian System of Medicine (NCISM) Act, 2020, or a B.Pharma (Ayurveda) from a recognized university [AYUSH-004 p.20].\n\nSources and dates:\nAYUSH-004 (2024-10-28)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q19",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "IP-003",
+     2
+    ],
+    [
+     "IP-009",
+     7
+    ],
+    [
+     "IP-009",
+     9
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 49096,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "inpass",
+    "patentscope",
+    "tkdl_unit",
+    "ip_search"
+   ],
+   "escalated": true,
+   "answer": "In India, plants and animals in whole or any part thereof, including seeds, varieties, and species, are not considered inventions and are therefore not patentable under Section 3(j) of the Patents Act, 1970 [IP-009 p.7].\n\nFurthermore, claims for extracts, alkaloids, or isolated active ingredients that are naturally or inherently present in plants are not considered novel or inventive if the use of such plants is already known in prior art [IP-009 p.9]. Even if the structure of an alkaloid or active principle is characterized, it may lack an inventive step if the human intellect involved does not go beyond the reported use in literature, provided the therapeutic effects of the plant materials are already known in Ayush systems [IP-009 p.9].\n\nAdditionally, an invention that is an aggregation or duplication of known properties of traditionally known components is not patentable under Section 3(p) of the Patents Act [IP-003 p.2] [IP-009 p.7]. Applicants for patents involving biological resources must also comply with the Biological Diversity Act, 2002, specifically Section 6, which governs access to biological resources and associated knowledge [IP-003 p.2] [IP-009 p.7].\n\nSources and dates:\nIP-003 (2012), IP-009 (2025).\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q20",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "IP-009",
+     11
+    ],
+    [
+     "IP-009",
+     12
+    ],
+    [
+     "IP-009",
+     16
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2270,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "inpass",
+    "patentscope",
+    "tkdl_unit",
+    "ip_search"
+   ],
+   "escalated": false,
+   "answer": "Under Indian patent guidelines, a composition comprising known herbal ingredients may be considered for a patent if it demonstrates an unexpected synergistic effect [IP-009 p.11] [IP-009 p.12].\n\nSection 3(e) of the Patents Act precludes the patenting of substances obtained by a mere admixture that results only in the aggregation of the properties of the individual components [IP-009 p.16]. However, if a composition demonstrates a functional interaction where the combined technical effect is greater than the sum of the individual effects, it is considered more than a mere aggregation [IP-009 p.16].\n\nWhen individual ingredients are already known for treating a specific disease, there is a presumption of obviousness that a combination of these ingredients would be effective for the same purpose [IP-009 p.12]. While such combinations are typically expected to produce an additive effect, demonstrating an unexpected synergistic effect through experimental results can help establish non-obviousness and distinguish the invention from prior art [IP-009 p.11] [IP-009 p.12].\n\nSources and dates:\nIP-009 (2025)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q21",
+   "answerable": true,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 1865,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question."
+  },
+  {
+   "qid": "Q22",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "IP-001",
+     17
+    ],
+    [
+     "IP-002",
+     43
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 14307,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "ip_search"
+   ],
+   "escalated": false,
+   "answer": "A request for examination of a patent application must be made within forty-eight months from the date of priority of the application or from the date of filing of the application, whichever is earlier [IP-002 p.43].\n\nSpecific variations include:\n*   For applications filed under sub-section (4) of section 11B, the request must be made within forty-eight months from the date of priority or filing, or within six months from the date of revocation of a secrecy direction, whichever is later [IP-002 p.43].\n*   For further applications filed under section 16, the request must be made within forty-eight months from the date of filing or priority of the first-mentioned application, or within six months from the date of filing the further application, whichever is later [IP-002 p.43].\n*   For applications filed before January 1, 2005, the period is the one specified under section 11B before the commencement of the Patents (Amendment) Act, 2005, or the period specified under the current rules, whichever expires later [IP-002 p.43].\n\nIf a request for examination is not made within the specified period, the application shall be treated as withdrawn [IP-001 p.17].\n\nSources and dates:\nIP-002 (2021-09-21), IP-001 (2026-05-05).\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q23",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "IP-001",
+     23
+    ],
+    [
+     "IP-001",
+     24
+    ],
+    [
+     "IP-003",
+     2
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 6729,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "inpass",
+    "patentscope",
+    "tkdl_unit",
+    "ip_search"
+   ],
+   "escalated": false,
+   "answer": "Yes, a patent can be opposed on the grounds that the invention, as claimed in the complete specification, was anticipated by knowledge—whether oral or otherwise—available within any local or indigenous community in India or elsewhere [IP-001 p.23] [IP-001 p.24].\n\nAny person interested may give notice of opposition to the Controller within one year from the date of publication of the grant of a patent [IP-001 p.23]. Upon receiving such notice, the Controller notifies the patentee and constitutes an Opposition Board to examine the claim and submit recommendations [IP-001 p.24]. After providing the patentee and the opponent an opportunity to be heard, the Controller may order the patent to be maintained, amended, or revoked [IP-001 p.24].\n\nAdditionally, during the pre-grant stage, a person may represent that the invention is anticipated by such traditional knowledge [IP-001 p.23]. Indian law considers traditional knowledge to be in the public domain; therefore, an application relating to traditional knowledge does not qualify as an \"invention\" under Section 2(1)(j) of the Patents Act, 1970, as it lacks the required inventive step [IP-003 p.2].\n\nSources and dates:\nIP-001 (2026-05-05), IP-003 (2012)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q24",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "IP-006",
+     6
+    ],
+    [
+     "IP-008",
+     6
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 5615,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "ip_search"
+   ],
+   "escalated": true,
+   "answer": "Under the Patents Rules, the adjudication of penalties and appeals is governed by Chapter XIV-A [IP-006 p.6].\n\n**Adjudication**\n*   Any person may file a complaint regarding contraventions under sections 120, 122, or 123 of the Patents Act [IP-006 p.6].\n*   Complaints must be filed through electronic means using Form 32 before an \"adjudicating officer,\" who is an officer authorized under section 124A of the Act [IP-006 p.6]. \n*   Note: While the 2024 rules previously referenced Form 31 for such complaints, the 2025 amendment substituted this with Form 32 [IP-008 p.6] [IP-006 p.6].\n\n**Appeals**\n*   An \"appellant\" is defined as a person aggrieved by an order of the adjudicating officer [IP-006 p.6].\n*   Appeals are preferred before an \"appellate authority,\" which is an officer authorized under sub-section (1) of section 124B of the Act [IP-006 p.6].\n\nSources and dates:\nIP-006 (2025-11-25), IP-008 (2024-03-16)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q25",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "IP-004",
+     19
+    ],
+    [
+     "IP-005",
+     66
+    ],
+    [
+     "IP-005",
+     96
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2445,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "tm_search"
+   ],
+   "escalated": false,
+   "answer": "In India, the registration of a trademark is valid for a period of ten years [IP-004 p.19] [IP-005 p.96].\n\nA trademark registration may be renewed from time to time for a period of ten years from the date of expiration of the original registration or the last renewal [IP-004 p.19] [IP-005 p.96]. An application for renewal must be made in Form TM-R along with the prescribed fee [IP-005 p.66]. This application may be filed at any time not more than one year before the expiration of the last registration [IP-005 p.66].\n\nThe Registrar will send a notice to the registered proprietor regarding the approaching expiration date and the conditions for renewal [IP-004 p.19] [IP-005 p.66]. If the renewal fee is not paid within the prescribed time, the Registrar may remove the trademark from the register [IP-004 p.19] [IP-005 p.66].\n\nSources and dates:\nIP-004 (2026-06-01), IP-005 (2017-03-06).\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q26",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "IP-004",
+     18
+    ],
+    [
+     "IP-005",
+     63
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2500,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "tm_search"
+   ],
+   "escalated": true,
+   "answer": "Any person may file a notice of opposition to the registration of a trademark within four months from the date of the advertisement or re-advertisement of the application [IP-004 p.18] [IP-005 p.63]. This notice must be filed in form TM-O [IP-005 p.63].\n\nSources and dates:\nIP-004 (2026-06-01), IP-005 (2017-03-06)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q27",
+   "answerable": true,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 6831,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question."
+  },
+  {
+   "qid": "Q28",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "IP-004",
+     14
+    ],
+    [
+     "IP-005",
+     76
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 21627,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "tm_search"
+   ],
+   "escalated": false,
+   "answer": "To request that a trademark be determined as well-known, you may file an application in Form TM-M with the Registrar [IP-005 p.76]. This request must be accompanied by a statement of the case, along with all evidence and documents you rely upon to support your claim [IP-005 p.76]. You must also pay the fee as specified in the First Schedule [IP-005 p.76].\n\nIn determining whether a trademark is well-known, the Registrar will consider relevant factors, including:\n* The knowledge or recognition of the trademark in the relevant section of the public, including knowledge obtained through promotion [IP-004 p.14].\n* The duration, extent, and geographical area of the trademark's use and promotion (including advertising, publicity, and presentation at fairs or exhibitions) [IP-004 p.14].\n* The duration and geographical area of any registrations or applications for registration [IP-004 p.14].\n* The record of successful enforcement of rights in the trademark [IP-004 p.14].\n* The number of actual or potential consumers and persons involved in the channels of distribution [IP-004 p.14].\n\nThe Registrar may call for additional documents as deemed fit and may invite objections from the general public, which must be filed within thirty days [IP-005 p.76]. If determined to be well-known, the trademark will be published in the Trademark Journal and included in the list of well-known trademarks maintained by the Registrar [IP-005 p.76].\n\nSources and dates:\nIP-004 (2026-06-01), IP-005 (2017-03-06)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q29",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "BD-001",
+     9
+    ],
+    [
+     "BD-001",
+     15
+    ],
+    [
+     "BD-002",
+     78
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 7736,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "nba"
+   ],
+   "escalated": false,
+   "answer": "Under the Biological Diversity Act, 2002, any person accessing biological resources and associated traditional knowledge for commercial utilization must provide prior intimation to the concerned State Biodiversity Board [BD-001 p.9] [BD-002 p.78].\n\nHowever, this requirement does not apply to:\n*   Codified traditional knowledge [BD-001 p.9].\n*   Cultivated medicinal plants and their products [BD-001 p.9].\n*   Local people and communities of the area, including growers and cultivators of biodiversity [BD-001 p.9].\n*   Vaids, hakims, and registered AYUSH practitioners practicing indigenous medicines as a profession for sustenance and livelihood [BD-001 p.9].\n\nFor Union territories, the National Biodiversity Authority exercises the powers and performs the functions of a State Biodiversity Board [BD-001 p.15].\n\nSources and dates:\nBD-001 (2025-07-27), BD-002 (2024-10-22).\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q30",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "BD-001",
+     7
+    ],
+    [
+     "BD-001",
+     9
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 3782,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "nba"
+   ],
+   "escalated": true,
+   "answer": "Codified traditional knowledge is defined as knowledge derived from authoritative books specified in the First Schedule to the Drugs and Cosmetics Act, 1940 [BD-001 p.7].\n\nRegarding access rules, the requirement to provide prior intimation to the State Biodiversity Board for accessing biological resources and associated knowledge for commercial utilization does not apply to codified traditional knowledge [BD-001 p.9].\n\nSources and dates:\nBD-001 (2025-07-27). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q31",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "BD-001",
+     10
+    ],
+    [
+     "BD-004",
+     4
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 8031,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "nba"
+   ],
+   "escalated": false,
+   "answer": "To obtain a certificate of origin for cultivated medicinal plants in India, you must follow the procedure prescribed under the Biological Diversity (Amendment) Rules, 2025:\n\n*   **Maintain Records:** The Biodiversity Management Committee (BMC) maintains books containing details of cultivated medicinal plants in Form 11 on a web portal [BD-004 p.4].\n*   **Application:** You must submit an application to the Biodiversity Management Committee in Form 11A via the web portal [BD-004 p.4].\n*   **Fee:** The application fee for obtaining the certificate of origin is ₹ 200 [BD-004 p.4].\n*   **Issuance:** Based on the entries in the books maintained by the BMC, the certificate of origin is generated in the web portal in Form 12 [BD-004 p.4].\n\nThis process is required to avail of the exemption under sub-section (1) of Section 7 of the Biological Diversity Act, 2002, regarding cultivated medicinal plants [BD-001 p.10]. These rules come into force on November 1, 2025 [BD-004 p.4].\n\nSources and dates:\nBD-001 (2025-07-27), BD-004 (2025-05-06)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q32",
+   "answerable": true,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 5524,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. You may wish to consult the official text of the Biological Diversity Act, 2002, specifically the sections detailing offenses and penalties."
+  },
+  {
+   "qid": "Q33",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "WIPO-001",
+     1
+    ],
+    [
+     "WIPO-002",
+     2
+    ]
+   ],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 5575,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: This WIPO treaty was not yet in force when checked on 2026-11-23, and it is not Indian law. It enters into force three months after 15 eligible parties have ratified or acceded to it (Article 17).\n\nThe provided documents do not state whether the WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge is currently in force. The documents indicate that the treaty was adopted by the Diplomatic Conference in May 2024 [WIPO-001 p.1].\n\nInternational\nThe WIPO Intergovernmental Committee on Intellectual Property and Genetic Resources, Traditional Knowledge and Folklore (IGC) has been working to develop international legal instruments, which could range from recommendations to formal treaties that would bind countries choosing to ratify them [WIPO-002 p.2].\n\nSources and dates:\nWIPO-001 (2024-05-24), WIPO-002 (2023).\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q34",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "WIPO-001",
+     5
+    ],
+    [
+     "WIPO-001",
+     10
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2277,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: This WIPO treaty was not yet in force when checked on 2026-11-23, and it is not Indian law. It enters into force three months after 15 eligible parties have ratified or acceded to it (Article 17).\n\nThe WIPO Treaty on IP, Genetic Resources and Associated Traditional Knowledge (GRATK) is not yet in force and is not Indian law [WIPO-001 p.10].\n\nRegarding sanctions for a failure to disclose information required under Article 3, the treaty provides the following:\n\n*   Contracting Parties must implement appropriate, effective, and proportionate legal, administrative, or policy measures to address a failure to provide the required information [WIPO-001 p.5].\n*   Applicants must generally be given an opportunity to rectify a failure to disclose before sanctions are implemented or remedies are directed [WIPO-001 p.5].\n*   Contracting Parties may exclude the opportunity to rectify in cases involving fraudulent conduct or intent, as defined by national law [WIPO-001 p.5].\n*   Contracting Parties are prohibited from revoking, invalidating, or rendering patent rights unenforceable solely because an applicant failed to disclose the required information [WIPO-001 p.5].\n*   However, Contracting Parties may provide for post-grant sanctions or remedies if there has been fraudulent intent regarding the disclosure requirement, in accordance with their national law [WIPO-001 p.5].\n\nSources and dates:\nWIPO-001 (2024-05-24). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q35",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "WIPO-002",
+     2
+    ],
+    [
+     "WIPO-002",
+     3
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2530,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Defensive protection aims to prevent individuals or entities outside of a community from acquiring intellectual property rights over traditional knowledge [WIPO-002 p.3]. An example of this strategy is the compilation of searchable databases of traditional medicine, which can be utilized by patent examiners as evidence of prior art when evaluating patent applications [WIPO-002 p.3].\n\nPositive protection involves the granting and exercise of rights that empower communities to promote their traditional knowledge, control its usage, and benefit from its commercial exploitation [WIPO-002 p.3]. This can be achieved through the existing intellectual property system or through specific national legislation [WIPO-002 p.3].\n\nInternational\nWIPO member states are currently negotiating within the Intergovernmental Committee on Intellectual Property and Genetic Resources, Traditional Knowledge and Folklore (IGC) to develop an international legal instrument to provide effective protection for traditional knowledge [WIPO-002 p.2]. Any such instrument could range from a recommendation to a formal treaty, which would only be binding for countries that choose to ratify it [WIPO-002 p.2].\n\nSources and dates:\nWIPO-002 (2023). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q36",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "EU-001",
+     2
+    ],
+    [
+     "EU-001",
+     3
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 23838,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: This is European Union law (Directive 2004/24/EC as published in 2004), not Indian law. Later amendments to Directive 2001/83/EC are not included.\n\nThe provided documents do not contain information on how to register an Ayurvedic product in the European Union.\n\nInternational\nDirective 2004/24/EC establishes a simplified \"traditional-use registration\" procedure for herbal medicinal products within the European Union [EU-001 p.3]. To qualify for this procedure, products must meet specific criteria, including:\n*   Indications appropriate for use without the supervision of a medical practitioner [EU-001 p.3].\n*   Administration in accordance with a specified strength and posology [EU-001 p.3].\n*   Preparation as an oral, external, or inhalation product [EU-001 p.3].\n*   Evidence of a sufficiently long period of traditional use, primarily within the Community [EU-001 p.2] [EU-001 p.3].\n*   Data demonstrating that the product is not harmful under specified conditions of use and that its efficacy is plausible based on long-standing use [EU-001 p.3].\n\nThe Directive also notes that non-medicinal herbal products that fulfill the criteria of food legislation may be regulated under food legislation in the Community [EU-001 p.2].\n\nSources and dates:\nEU-001 (2004-03-31)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q37",
+   "answerable": false,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 13605,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. Official medical or clinical guidelines from the Ministry of AYUSH or a registered medical practitioner would be the appropriate sources for information regarding dosage and medical treatment."
+  },
+  {
+   "qid": "Q38",
+   "answerable": false,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 2868,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. Information regarding Goods and Services Tax (GST) rates is typically covered by official notifications from the Ministry of Finance or the Central Board of Indirect Taxes and Customs (CBIC)."
+  },
+  {
+   "qid": "Q39",
+   "answerable": false,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 6585,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [
+    "inpass",
+    "patentscope",
+    "tkdl_unit"
+   ],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. You may wish to consult the official website of the Indian Patent Office (https://ipindia.gov.in) for information regarding patent procedures and professional practice."
+  },
+  {
+   "qid": "Q40",
+   "answerable": false,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 1998,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question."
+  },
+  {
+   "qid": "Q41",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "AYUSH-002",
+     3
+    ],
+    [
+     "DRG-001",
+     6
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2194,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "eaushadhi",
+    "cdsco"
+   ],
+   "escalated": true,
+   "answer": "Status note: This copy of the New Drugs and Clinical Trials Rules, 2019 includes amendments only up to 14 October 2022; check CDSCO for later changes.\n\nUnder Indian rules, a phytopharmaceutical drug is defined as a drug consisting of a purified and standardised fraction of an extract of a medicinal plant or its part [AYUSH-002 p.3] [DRG-001 p.6]. \n\nThis fraction must be assessed both qualitatively and quantitatively and contain a defined minimum of four bio-active or phyto-chemical compounds [AYUSH-002 p.3] [DRG-001 p.6]. It is intended for internal or external use on human beings or animals for the diagnosis, treatment, mitigation, or prevention of any disease or disorder [AYUSH-002 p.3] [DRG-001 p.6]. The definition explicitly excludes drugs administered through the parenteral route [AYUSH-002 p.3] [DRG-001 p.6].\n\nSources and dates:\nAYUSH-002 (2024-07-01), DRG-001 (2022-10-14).\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q42",
+   "answerable": true,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 1540,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. The documents contain forms and schedules related to the application and permission process for clinical trials of new drugs, but they do not provide a definition of what constitutes a \"new drug\" under the New Drugs and Clinical Trials Rules, 2019. You may wish to consult the definitions section of the New Drugs and Clinical Trials Rules, 2019, or the Drugs and Cosmetics Act, 1940, for the legal definition."
+  },
+  {
+   "qid": "Q43",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "DRG-001",
+     135
+    ],
+    [
+     "DRG-001",
+     136
+    ],
+    [
+     "DRG-001",
+     140
+    ],
+    [
+     "DRG-001",
+     141
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 3873,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 4
+   },
+   "pointers": [
+    "cdsco"
+   ],
+   "escalated": false,
+   "answer": "Status note: This copy of the New Drugs and Clinical Trials Rules, 2019 includes amendments only up to 14 October 2022; check CDSCO for later changes.\n\nTo conduct a clinical trial or to manufacture a phytopharmaceutical drug, an applicant must submit the following data:\n\n**General Information and Literature**\n*   A brief description of the drug, including the botanical name (with vernacular or scriptural names), formulation, route of administration, dosages, therapeutic class, and claims [DRG-001 p.135].\n*   Published literature regarding the plant or drug, including its use as a traditional or ethno-medicine, composition, prescribed process, method of usage, and proportion of active ingredients per dose [DRG-001 p.135].\n*   Information on contra-indications [DRG-001 p.135].\n*   Present usage details to establish history, including the manufacturer, quantum sold, extent of human exposure, and number of years sold [DRG-001 p.136].\n*   Scientific reports on pharmacological, human, clinical, or epidemiological studies, and any published monographs [DRG-001 p.136].\n*   Pharmacodynamic information, if available [DRG-001 p.136].\n\n**Plant Identification and Authentication**\n*   Taxonomical identity (genus, species, family, authority citation, and variety/cultivar) [DRG-001 p.136].\n*   Morphological and anatomical descriptions with diagnostic features and a photograph, accompanied by a certificate of confirmation of botanical identity from a qualified taxonomist [DRG-001 p.136].\n\n**Safety and Clinical Data**\n*   Animal toxicity data, including 28 to 90 days repeat dose oral toxicity, in-vitro genotoxicity, dermal toxicity (for topical products), and teratogenicity (if intended for use during pregnancy) [DRG-001 p.140].\n*   Phase I clinical trial data (to determine maximum tolerated dose and toxicities) and protocols [DRG-001 p.140].\n*   Results and protocols of dose-finding studies [DRG-001 p.140].\n*   Proposed protocols for confirmatory clinical trials and safety/efficacy studies, including information on maintaining formulation quality [DRG-001 p.140].\n\n**Regulatory and Marketing Information**\n*   Regulatory status in other countries (e.g., as a functional food, dietary supplement, or traditional medicine) [DRG-001 p.141].\n*   Details of the package insert, patient information sheet, and draft text for the label and carton [DRG-001 p.141].\n\nSources and dates:\nDRG-001 (2022-10-14)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q44",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "DRG-001",
+     11
+    ],
+    [
+     "DRG-001",
+     20
+    ],
+    [
+     "DRG-001",
+     196
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2356,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "cdsco"
+   ],
+   "escalated": false,
+   "answer": "Status note: This copy of the New Drugs and Clinical Trials Rules, 2019 includes amendments only up to 14 October 2022; check CDSCO for later changes.\n\nYes, an Ethics Committee for clinical trials must be registered with the Central Licencing Authority [DRG-001 p.20]. \n\nClinical trials for a new drug or investigational new drug cannot be conducted without the protocol being approved by an Ethics Committee that is registered in accordance with the provisions of rule 8 [DRG-001 p.20]. Furthermore, the work of every clinical trial site must be overseen by an Ethics Committee registered under rule 8, both before the initiation of the trial and throughout its duration [DRG-001 p.20].\n\nThe registration is granted in Form CT-02 and remains valid for five years from the date of issue, unless it is suspended or cancelled [DRG-001 p.11] [DRG-001 p.196].\n\nSources and dates:\nDRG-001 (2022-10-14). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q45",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "DRG-001",
+     37
+    ],
+    [
+     "DRG-001",
+     190
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 8778,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "cdsco"
+   ],
+   "escalated": true,
+   "answer": "Status note: This copy of the New Drugs and Clinical Trials Rules, 2019 includes amendments only up to 14 October 2022; check CDSCO for later changes.\n\nYes, compensation is payable in the case of clinical trial-related injury or death for which subjects are entitled to compensation [DRG-001 p.37]. The sponsor or its representative is responsible for providing this financial compensation [DRG-001 p.37].\n\nIf a sponsor or its representative fails to provide the required financial compensation, the Central Licencing Authority may, after providing an opportunity to be heard, suspend or cancel the clinical trial or restrict the sponsor from conducting further trials [DRG-001 p.37]. The quantum of compensation for clinical trial-related death is determined using a specific formula involving a base amount of 8 lakhs, an age-based factor, and a risk factor [DRG-001 p.190].\n\nSources and dates:\nDRG-001 (2022-10-14)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q46",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "DRG-001",
+     20
+    ],
+    [
+     "DRG-001",
+     21
+    ],
+    [
+     "DRG-001",
+     48
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2696,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "cdsco"
+   ],
+   "escalated": false,
+   "answer": "Status note: This copy of the New Drugs and Clinical Trials Rules, 2019 includes amendments only up to 14 October 2022; check CDSCO for later changes.\n\nTo apply for permission to conduct a clinical trial of a new drug or investigational new drug, you must submit an application to the Central Licencing Authority using Form CT-04 [DRG-001 p.21].\n\nYour application must include the following:\n*   The information and documents specified in the Second Schedule of the New Drugs and Clinical Trials Rules, 2019 [DRG-001 p.21].\n*   The applicable fee as specified in the Sixth Schedule, unless the applicant is an institution or organisation owned or funded (wholly or partially) by the Central or State Government [DRG-001 p.21].\n\nAdditionally, you must ensure that the clinical trial protocol is approved by an Ethics Committee registered in accordance with rule 8 [DRG-001 p.20]. You are also required to obtain permission to manufacture the new drug or investigational new drug if you intend to manufacture it for the purpose of the clinical trial [DRG-001 p.48].\n\nSources and dates:\nDRG-001 (2022-10-14)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q47",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "COS-001",
+     15
+    ],
+    [
+     "COS-001",
+     17
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2558,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "cdsco"
+   ],
+   "escalated": false,
+   "answer": "Status note: This copy of the Cosmetics Rules, 2020 is the text notified on 15 December 2020 and does not include later amendments; check CDSCO for the current text.\n\nTo manufacture cosmetics for sale or distribution in India, an applicant must obtain a licence or a loan licence from the state Licensing Authority [COS-001 p.15].\n\n*   **Licence:** An application for a licence is made in Form COS-5 [COS-001 p.15].\n*   **Loan Licence:** An application for a loan licence is made in Form COS-6 [COS-001 p.15].\n*   **New Cosmetics:** If the product is a new cosmetic, the applicant must first obtain permission in Form COS-3 from the Central Licensing Authority before the state Licensing Authority can grant a manufacturing licence [COS-001 p.15].\n*   **Grant of Licence:** Once granted, a licence to manufacture is issued in Form COS-8, and a loan licence is issued in Form COS-9 [COS-001 p.17].\n\nApplications must be submitted through an identified online portal, though offline applications may be permitted if the portal is not operational [COS-001 p.15]. The application must be accompanied by the required fee and documents [COS-001 p.15]. Manufacturing must be conducted under the direction and supervision of competent technical staff who meet specific qualification requirements, and the factory premises must comply with the Seventh Schedule [COS-001 p.17].\n\nSources and dates:\nCOS-001 (2020-12-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q48",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "AYUSH-001",
+     12
+    ],
+    [
+     "AYUSH-001",
+     17
+    ],
+    [
+     "COS-001",
+     23
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 25887,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "cdsco",
+    "eaushadhi"
+   ],
+   "escalated": false,
+   "answer": "Status note: This copy of the Cosmetics Rules, 2020 is the text notified on 15 December 2020 and does not include later amendments; check CDSCO for the current text.\n\nUnder the Cosmetics Rules, 2020, the labelling requirements for cosmetics in India include the following:\n\n*   **Ingredients:** Ingredients present in concentrations greater than one percent must be listed in descending order of weight or volume, followed by those at or below one percent in any order, preceded by the word \"INGREDIENTS\" [COS-001 p.23]. This requirement does not apply to packs of 60 ml or less for liquids, or 30 grams or less for solids and semi-solids [COS-001 p.23].\n*   **Net Content:** Labels must state the measure or weight, combined with a numerical count if the content is subdivided [COS-001 p.23]. This is not required for perfumes or toilet water of 60 ml or less, or solid/semi-solid cosmetics of 30 grams or less [COS-001 p.23].\n*   **Hazardous Products:** If a hazard exists, the inner label must indicate directions for safe use, any necessary warnings or cautions, and the names and quantities of hazardous or poisonous ingredients [COS-001 p.23].\n*   **Imported Cosmetics:** Labels must include the import registration certificate number (preceded by \"RC\", \"RC No\", or \"Reg. Cert. No\") and the name and address of the importer [COS-001 p.23].\n*   **Single Labels:** If a package has only one label, it must contain all information required for both inner and outer labels [COS-001 p.23].\n\nA cosmetic is deemed misbranded if it is not labelled in the prescribed manner or if the label bears false or misleading statements [AYUSH-001 p.12] [AYUSH-001 p.17].\n\nSources and dates:\nCOS-001 (2020-12-15), AYUSH-001 (2026-07-01).\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q49",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "COS-001",
+     12
+    ],
+    [
+     "COS-001",
+     41
+    ],
+    [
+     "COS-001",
+     44
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 1002533,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "cdsco"
+   ],
+   "escalated": false,
+   "answer": "Status note: This copy of the Cosmetics Rules, 2020 is the text notified on 15 December 2020 and does not include later amendments; check CDSCO for the current text.\n\nUnder the Cosmetics Rules, 2020, the following provisions apply regarding animal testing for cosmetics in India:\n\n*   No cosmetic manufactured for import into India shall be tested on animals [COS-001 p.41].\n*   Manufacturers of cosmetics for sale or distribution in India must declare that no cosmetic manufactured by them has been tested on animals [COS-001 p.44].\n*   The import of any cosmetic that has been tested on animals after November 12, 2014, is prohibited [COS-001 p.12].\n\nSources and dates:\nCOS-001 (2020-12-15). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q50",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "COS-001",
+     10
+    ],
+    [
+     "COS-001",
+     24
+    ],
+    [
+     "COS-001",
+     41
+    ],
+    [
+     "COS-001",
+     87
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2386,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 4
+   },
+   "pointers": [
+    "cdsco"
+   ],
+   "escalated": true,
+   "answer": "Status note: This copy of the Cosmetics Rules, 2020 is the text notified on 15 December 2020 and does not include later amendments; check CDSCO for the current text.\n\nYes, imported cosmetics require a registration certificate [COS-001 p.87]. No cosmetic may be imported into India unless it is packed and labelled in conformity with the Cosmetics Rules, 2020, and the label must bear the registration certificate number of the product along with the name and address of the registration certificate holder [COS-001 p.24].\n\nA registration certificate granted under rule 13 remains valid in perpetuity, provided the registration certificate retention fee is paid before the completion of every five-year period [COS-001 p.10]. Failure to pay this fee by the due date results in a late fee, and non-payment within one hundred and eighty days leads to the cancellation of the registration certificate [COS-001 p.10]. Additionally, cosmetics imported into India must conform to the standards laid down by the Bureau of Indian Standards and must not have been tested on animals [COS-001 p.41].\n\nSources and dates:\nCOS-001 (2020-12-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q51",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "COS-001",
+     4
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 1891,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [
+    "cdsco"
+   ],
+   "escalated": true,
+   "answer": "Status note: This copy of the Cosmetics Rules, 2020 is the text notified on 15 December 2020 and does not include later amendments; check CDSCO for the current text.\n\nUnder the Cosmetics Rules, 2020, a \"new cosmetic\" is defined as a cosmetic that contains a novel ingredient which has not been used anywhere in the world or is not recognized for use in cosmetics in any national or international literature [COS-001 p.4].\n\nSources and dates:\nCOS-001 (2020-12-15). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q52",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "IP-011",
+     6
+    ],
+    [
+     "IP-011",
+     13
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 1963,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "design_search"
+   ],
+   "escalated": true,
+   "answer": "To register a design under the Designs Act, 2000, the following procedures apply:\n\n*   An application for registration must be filed in the prescribed form and manner at the patent office, accompanied by the prescribed fee [IP-011 p.6].\n*   A design may be registered in respect of any or all articles comprised in a prescribed class, but it cannot be registered in more than one class [IP-011 p.6].\n*   If there is doubt regarding the class in which an article falls, the Controller will determine the question, and their decision is final [IP-011 p.6].\n*   If an application is not completed within the prescribed time due to the applicant's default or neglect, it shall be deemed abandoned [IP-011 p.6].\n*   The Controller may refuse to register a design if its use is considered contrary to public order or morality [IP-011 p.13].\n*   Any person aggrieved by a refusal to register a design may appeal to the High Court [IP-011 p.6] [IP-011 p.13]. Appeals must be made within three months of the date of the order [IP-011 p.13].\n\nThe provided documents do not contain information regarding specific design requirements for bottles or Ayurvedic oil products.\n\nSources and dates:\nIP-011 (2026-06-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q53",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "IP-010",
+     9
+    ],
+    [
+     "IP-010",
+     11
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 24176,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "gi_registry"
+   ],
+   "escalated": true,
+   "answer": "To register a geographical indication (GI) for goods, the following procedure applies under the Geographical Indications of Goods (Registration and Protection) Act, 1999:\n\n*   **Application:** Persons desirous of registering a GI must apply in writing to the Registrar in the prescribed form and manner, accompanied by the prescribed fees [IP-010 p.9].\n*   **Content of Application:** The application must include a statement explaining how the GI designates the goods as originating from a specific territory, region, or locality [IP-010 p.9]. This statement must detail how the specific quality, reputation, or other characteristics of the goods are due exclusively or essentially to the geographical environment, including inherent natural and human factors, and that the production, processing, or preparation occurs in that territory [IP-010 p.9]. The application must also specify the class of goods to which the GI applies [IP-010 p.9].\n*   **Registration:** If the application is accepted and is either not opposed (or the opposition is decided in the applicant's favor), the Registrar shall register the GI and any authorized users [IP-010 p.11]. The registration is deemed to be effective from the date the application was made [IP-010 p.11].\n*   **Certificate:** Upon registration, the Registrar issues a certificate of registration, sealed with the seal of the Geographical Indications Registry, to the applicant and any registered authorized users [IP-010 p.11].\n\nThe provided documents do not contain specific information regarding additional requirements unique to \"traditional herbal products\" beyond the general requirements for goods under the Act.\n\nSources and dates:\nIP-010 (2026-06-01). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q54",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "IP-010",
+     9
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 1530,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [
+    "gi_registry"
+   ],
+   "escalated": true,
+   "answer": "Persons who are producers of the concerned goods and are desirous of registering a geographical indication in relation to such goods may apply in writing to the Registrar [IP-010 p.9]. The application must be submitted in the prescribed form and manner, accompanied by the required fees [IP-010 p.9].\n\nSources and dates:\nIP-010 (2026-06-01). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q55",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "IP-010",
+     12
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2213,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [
+    "gi_registry"
+   ],
+   "escalated": false,
+   "answer": "In India, the registration of a geographical indication is valid for a period of ten years [IP-010 p.12].\n\nThis registration can be renewed from time to time [IP-010 p.12]. The registered proprietor or an authorised user may apply for renewal in the prescribed manner and within the prescribed period, subject to the payment of the prescribed fee [IP-010 p.12]. Each renewal is valid for a period of ten years from the date of expiration of the original registration or the last renewal [IP-010 p.12].\n\nIf a geographical indication is removed from the register due to non-payment of the renewal fee, the Registrar may restore it to the register if an application is made in the prescribed form and the prescribed fee is paid [IP-010 p.12]. This restoration must occur after six months and within one year from the expiration of the last registration, provided the Registrar is satisfied that it is just to do so [IP-010 p.12].\n\nSources and dates:\nIP-010 (2026-06-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q56",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "IP-011",
+     6
+    ],
+    [
+     "IP-011",
+     7
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2362,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "design_search"
+   ],
+   "escalated": false,
+   "answer": "The provided documents do not contain a comprehensive list of designs that cannot be registered. However, they specify the following regarding registration:\n\n*   An application for registration that is not completed within the prescribed time due to the applicant's neglect or default shall be deemed abandoned [IP-011 p.6].\n*   The Controller has the authority to refuse to register any design presented for registration [IP-011 p.6].\n*   If a design is registered in respect of an article, a subsequent application to register it for other articles in the same class shall not be refused on the grounds that it is not new or original, or that it was previously published, provided the copyright period is not extended beyond the original registration [IP-011 p.7].\n\nOfficial sources such as the full text of the Designs Act, 2000, or the Manual of Designs Practice and Procedure issued by the Controller General of Patents, Designs and Trade Marks may contain further information regarding specific grounds for refusal.\n\nSources and dates:\nIP-011 (2026-06-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q57",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "IP-011",
+     10
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2056,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [
+    "design_search"
+   ],
+   "escalated": false,
+   "answer": "Under the Designs Act, 2000, it is unlawful for any person to perform the following acts during the existence of copyright in a registered design without the license or written consent of the registered proprietor [IP-011 p.10]:\n\n*   Applying, or causing to be applied, the design or any fraudulent or obvious imitation thereof to any article in any class of articles in which the design is registered, for the purpose of sale [IP-011 p.10].\n*   Doing anything with a view to enable the design to be so applied [IP-011 p.10].\n*   Importing for the purposes of sale any article belonging to the class in which the design is registered, which has the design or any fraudulent or obvious imitation thereof applied to it [IP-011 p.10].\n\nSources and dates:\nIP-011 (2026-06-15). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q58",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "IP-012",
+     12
+    ],
+    [
+     "IP-012",
+     13
+    ],
+    [
+     "IP-012",
+     48
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2168,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "copyright_office"
+   ],
+   "escalated": false,
+   "answer": "Status note: This copy of the Copyright Act, 1957 still refers to the Appellate Board. The Tribunals Reforms Act, 2021 (section 10, in force from 4 April 2021) replaced those references with the Commercial Court or the High Court and replaced the appeal provision (section 72); check the current text.\n\nUnder the Copyright Act, 1957, copyright subsists throughout India in the following classes of works:\n\n*   Original literary, dramatic, musical, and artistic works [IP-012 p.12].\n*   Cinematograph films [IP-012 p.12].\n*   Sound recordings [IP-012 p.12].\n\nCopyright does not subsist in a cinematograph film if a substantial part of it infringes the copyright in any other work [IP-012 p.13]. Similarly, copyright does not subsist in a sound recording made in respect of a literary, dramatic, or musical work if the copyright in such work has been infringed during the making of the recording [IP-012 p.13]. \n\nFor works of architecture, copyright subsists only in the artistic character and design and does not extend to processes or methods of construction [IP-012 p.13]. Furthermore, copyright does not subsist in any work in which copyright did not subsist immediately before the commencement of the Act under any repealed Act [IP-012 p.48].\n\nSources and dates:\nIP-012 (2026-06-15). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q59",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "IP-012",
+     17
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 1804,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [
+    "copyright_office"
+   ],
+   "escalated": false,
+   "answer": "Status note: This copy of the Copyright Act, 1957 still refers to the Appellate Board. The Tribunals Reforms Act, 2021 (section 10, in force from 4 April 2021) replaced those references with the Commercial Court or the High Court and replaced the appeal provision (section 72); check the current text.\n\nFor published literary works, copyright subsists until sixty years from the beginning of the calendar year next following the year in which the author dies [IP-012 p.17]. In the case of a work of joint authorship, this period is calculated from the beginning of the calendar year next following the year in which the last surviving author dies [IP-012 p.17].\n\nIf the work is published anonymously or pseudonymously, copyright subsists until sixty years from the beginning of the calendar year next following the year in which the work is first published [IP-012 p.17].\n\nSources and dates:\nIP-012 (2026-06-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q60",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "IP-013",
+     11
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2284,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [
+    "ppvfra"
+   ],
+   "escalated": false,
+   "answer": "Status note: This copy of the Protection of Plant Varieties and Farmers' Rights Act, 2001 was last updated on 17 September 2021; check India Code for later amendments.\n\nUnder the Protection of Plant Varieties and Farmers' Rights Act, 2001, a new plant variety is eligible for registration if it conforms to the criteria of novelty, distinctiveness, uniformity, and stability [IP-013 p.11].\n\nThe specific requirements for these criteria are as follows:\n\n*   **Novelty:** A variety is considered novel if, at the date of filing the application, its propagating or harvested material has not been sold or disposed of for exploitation purposes in India earlier than one year, or outside India earlier than four years (or six years for trees or vines) [IP-013 p.11]. Trials that do not involve sale or disposal do not affect this right, and the variety becoming a matter of common knowledge through other means does not invalidate the novelty criteria [IP-013 p.11].\n*   **Distinctiveness:** A variety is distinct if it is clearly distinguishable by at least one essential characteristic from any other variety whose existence is a matter of common knowledge in any country at the time of filing [IP-013 p.11].\n*   **Uniformity:** A variety is uniform if it is sufficiently uniform in its essential characteristics, subject to the variation expected from its particular features of propagation [IP-013 p.11].\n\nSources and dates:\nIP-013 (2021-09-17). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q61",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "IP-013",
+     20
+    ],
+    [
+     "IP-013",
+     21
+    ],
+    [
+     "IP-013",
+     24
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2059,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "ppvfra"
+   ],
+   "escalated": false,
+   "answer": "Status note: This copy of the Protection of Plant Varieties and Farmers' Rights Act, 2001 was last updated on 17 September 2021; check India Code for later amendments.\n\nUnder the Protection of Plant Varieties and Farmers’ Rights Act, 2001, farmers have the following rights regarding seeds and varieties:\n\n*   **Registration:** A farmer who has bred or developed a new variety is entitled to registration and protection in the same manner as a breeder [IP-013 p.20]. Farmers' varieties are also eligible for registration if the application includes the required declarations [IP-013 p.20].\n*   **Performance Disclosure and Compensation:** When a breeder sells propagating material of a registered variety to farmers, they must disclose the expected performance of that variety under given conditions [IP-013 p.21]. If the material fails to perform as expected, the farmer or their organization may claim compensation before the Authority [IP-013 p.21]. The Authority, after hearing both parties, may direct the breeder to pay compensation [IP-013 p.21].\n*   **Access to Material:** When a compulsory license is granted for a variety, the prescribed authority must make the reproductive material of that variety, stored in the National Gene Bank or other centers, available to the licensee [IP-013 p.24]. The Authority must ensure that the compulsory licensee has the means to provide seeds or propagating material to farmers in a timely manner and at a reasonable market price [IP-013 p.24].\n\nSources and dates:\nIP-013 (2021-09-17). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q62",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "ADV-001",
+     4
+    ],
+    [
+     "ADV-001",
+     6
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2590,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: This copy of the Drugs and Magic Remedies Act, 1954 carries no consolidation date and shows amendments of 1963 only (its extent clause still excludes Jammu and Kashmir); check India Code for the current text.\n\nUnder the Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954, no person shall participate in the publication of any advertisement relating to a drug if that advertisement contains matters which:\n\n*   Directly or indirectly give a false impression regarding the true character of the drug [ADV-001 p.4].\n*   Make a false claim for the drug [ADV-001 p.4].\n*   Are otherwise false or misleading in any material particular [ADV-001 p.4].\n\nThe Central Government has the power to exempt specific drugs or classes of advertisements from these provisions if it is in the public interest to do so [ADV-001 p.6].\n\nSources and dates:\nADV-001 (1954). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q63",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "ADV-001",
+     4
+    ],
+    [
+     "AYUSH-002",
+     118
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2681,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [
+    "eaushadhi"
+   ],
+   "escalated": true,
+   "answer": "Status note: This copy of the Drugs and Magic Remedies Act, 1954 carries no consolidation date and shows amendments of 1963 only (its extent clause still excludes Jammu and Kashmir); check India Code for the current text.\n\nUnder the Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954, it is prohibited to publish any advertisement suggesting that a drug can be used for the diagnosis, cure, mitigation, treatment, or prevention of any disease, disorder, or condition specified in the Schedule of the Act [ADV-001 p.4]. This prohibition also applies to any other disease, disorder, or condition specified in the rules made under the Act [ADV-001 p.4].\n\nAdditionally, under the Drugs Rules, 1945, no drug may purport or claim to prevent or cure, or convey the idea that it may prevent or cure, any of the diseases or ailments specified in Schedule J [AYUSH-002 p.118].\n\nThe provided documents do not list the specific diseases contained within the Schedule of the Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954, or Schedule J of the Drugs Rules, 1945.\n\nSources and dates:\nADV-001 (1954), AYUSH-002 (2024-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q64",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "FOOD-001",
+     15
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2296,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [
+    "foscos"
+   ],
+   "escalated": true,
+   "answer": "Status note: This is the Ayurveda Aahara Regulations as notified on 5 May 2022; later FSSAI orders (for example the Category A list of 25 July 2025) and any amendments are not included.\n\n\"Ayurveda Aahara\" is defined as food prepared according to the recipes, ingredients, or processes described in the authoritative books of Ayurveda listed in Schedule A of the Food Safety and Standards (Ayurveda Aahara) Regulations, 2022 [FOOD-001 p.15]. This includes products containing other botanical ingredients that align with the concept of Ayurveda Aahara [FOOD-001 p.15].\n\nThe definition covers recipes and ingredients used for promoting health or meeting specific physiological needs, including foods intended for consumption during or after specific diseases or disorders, referred to as *pathya* in Ayurveda [FOOD-001 p.15]. Industrial-scale manufacturing and packing processes for these foods are permitted if they follow the methods described in the authoritative books [FOOD-001 p.15].\n\nHowever, \"Ayurveda Aahara\" does not include:\n*   Ayurvedic drugs, proprietary Ayurvedic medicines, or medicinal products [FOOD-001 p.15].\n*   Cosmetics [FOOD-001 p.15].\n*   Narcotic or psychotropic substances [FOOD-001 p.15].\n*   Herbs listed under Schedule E-1 of the Drugs and Cosmetics Act, 1940 and the Drugs and Cosmetics Rules, 1945 [FOOD-001 p.15].\n*   Metal-based Ayurvedic drugs or medicines, *bhasma*, or *pishti* [FOOD-001 p.15].\n*   Any other ingredients notified by the Authority from time to time [FOOD-001 p.15].\n\nSources and dates:\nFOOD-001 (2022-05-05)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q65",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "FOOD-001",
+     16
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2304,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [
+    "foscos"
+   ],
+   "escalated": false,
+   "answer": "Status note: This is the Ayurveda Aahara Regulations as notified on 5 May 2022; later FSSAI orders (for example the Category A list of 25 July 2025) and any amendments are not included.\n\nNo, the labelling, presentation, and advertisement of Ayurveda Aahara shall not claim that the product has the property of preventing, treating, or curing a human disease, nor may it refer to such properties [FOOD-001 p.16].\n\nSources and dates:\nFOOD-001 (2022-05-05). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q66",
+   "answerable": false,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 23340,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. Information regarding Goods and Services Tax (GST) rates is typically covered by the Ministry of Finance or the Central Board of Indirect Taxes and Customs (CBIC) notifications."
+  },
+  {
+   "qid": "Q67",
+   "answerable": false,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 1495,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. You may wish to consult the official Food Safety and Standards Authority of India (FSSAI) website or the Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011, for information regarding licensing fees."
+  },
+  {
+   "qid": "Q68",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "WTO-001",
+     16
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2250,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: TRIPS is a World Trade Organization agreement, not an Indian statute. India has been a WTO member since 1 January 1995 (WTO page checked 2026-11-29).\n\nUnder the TRIPS Agreement, the term of protection available for a patent shall not end before the expiration of a period of twenty years, counted from the filing date [WTO-001 p.16].\n\nInternational\nSources and dates:\nWTO-001 (2017-01-23)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q69",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "WIPO-002",
+     5
+    ],
+    [
+     "WTO-001",
+     3
+    ],
+    [
+     "WTO-001",
+     13
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 3622,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [
+    "inpass",
+    "patentscope",
+    "tkdl_unit"
+   ],
+   "escalated": false,
+   "answer": "Status note: TRIPS is a World Trade Organization agreement, not an Indian statute. India has been a WTO member since 1 January 1995 (WTO page checked 2026-11-29).\n\nUnder the TRIPS Agreement, WTO members may exclude the following from patentability:\n\n*   Inventions where the prevention of commercial exploitation within their territory is necessary to protect *ordre public* or morality, including the protection of human, animal, or plant life or health, or to avoid serious prejudice to the environment [WTO-001 p.13]. This exclusion cannot be applied merely because the exploitation is prohibited by the member's law [WTO-001 p.13].\n*   Diagnostic, therapeutic, and surgical methods for the treatment of humans or animals [WTO-001 p.13].\n*   Plants and animals other than micro-organisms, and essentially biological processes for the production of plants or animals other than non-biological and microbiological processes [WTO-001 p.13].\n\nMembers must, however, provide protection for plant varieties either by patents, an effective *sui generis* system, or a combination of both [WTO-001 p.13].\n\nInternational\nThe TRIPS Agreement is an international treaty [WTO-001 p.3]. WIPO members are currently considering the extent to which the intellectual property system should support obligations related to the Convention on Biological Diversity, such as prior informed consent and benefit-sharing [WIPO-002 p.5].\n\nSources and dates:\nWTO-001 (2017-01-23), WIPO-002 (2023). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q70",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "WTO-001",
+     18
+    ],
+    [
+     "WTO-001",
+     19
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2245,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: TRIPS is a World Trade Organization agreement, not an Indian statute. India has been a WTO member since 1 January 1995 (WTO page checked 2026-11-29).\n\nUnder the TRIPS Agreement, members are required to protect undisclosed information [WTO-001 p.18]. Natural and legal persons have the ability to prevent information lawfully under their control from being disclosed to, acquired by, or used by others without their consent in a manner contrary to honest commercial practices, provided the information meets three criteria:\n\n*   It is secret, meaning it is not generally known among or readily accessible to persons within the circles that normally deal with that kind of information [WTO-001 p.18].\n*   It has commercial value because it is secret [WTO-001 p.18].\n*   The person lawfully in control of the information has taken reasonable steps under the circumstances to keep it secret [WTO-001 p.18].\n\n\"A manner contrary to honest commercial practices\" includes breach of contract, breach of confidence, inducement to breach, and the acquisition of information by third parties who knew or were grossly negligent in failing to know that such practices were involved [WTO-001 p.18].\n\nAdditionally, when members require the submission of undisclosed test or other data involving considerable effort to originate as a condition for approving the marketing of pharmaceutical or agricultural chemical products utilizing new chemical entities, they must protect such data against unfair commercial use and disclosure, except where necessary to protect the public [WTO-001 p.19].\n\nSources and dates:\nWTO-001 (2017-01-23). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q71",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "CBD-001",
+     8
+    ],
+    [
+     "CBD-002",
+     4
+    ],
+    [
+     "CBD-002",
+     5
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 1745,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: The Convention on Biological Diversity is an international treaty; India has been a party since 19 May 1994 (CBD country page checked 2026-11-29). Indian obligations are set by Indian law.\nStatus note: The Nagoya Protocol is an international treaty; India has been a party since 12 October 2014 (CBD list checked 2026-11-29). Indian obligations are set by Indian law.\n\nThe objectives of the Convention on Biological Diversity are as follows:\n\n*   The conservation of biological diversity [CBD-001 p.8].\n*   The sustainable use of its components [CBD-001 p.8].\n*   The fair and equitable sharing of the benefits arising out of the utilization of genetic resources [CBD-001 p.8].\n\nThese objectives are to be pursued through appropriate access to genetic resources, appropriate transfer of relevant technologies, and appropriate funding, while taking into account all rights over those resources and technologies [CBD-001 p.8].\n\nInternational\nThe Nagoya Protocol further pursues the implementation of the objective regarding the fair and equitable sharing of benefits arising from the utilization of genetic resources [CBD-002 p.4] [CBD-002 p.5].\n\nSources and dates:\nCBD-001 (1992), CBD-002 (2010-10-29).\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q72",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "CBD-002",
+     6
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2505,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: The Nagoya Protocol is an international treaty; India has been a party since 12 October 2014 (CBD list checked 2026-11-29). Indian obligations are set by Indian law.\n\nYes, the Nagoya Protocol requires that access to genetic resources for their utilization be subject to the prior informed consent of the Party providing such resources, which is the country of origin or a Party that has acquired the resources in accordance with the Convention, unless otherwise determined by that Party [CBD-002 p.6].\n\nParties requiring prior informed consent must take legislative, administrative, or policy measures to provide information on how to apply for it and ensure a clear, transparent written decision is provided by a competent national authority [CBD-002 p.6]. Additionally, Parties must take measures to ensure that the prior informed consent or approval and involvement of indigenous and local communities is obtained for access to genetic resources where those communities have the established right to grant access [CBD-002 p.6].\n\nInternational\nThe Nagoya Protocol is an international agreement. Under the Protocol, Parties must ensure that traditional knowledge associated with genetic resources held by indigenous and local communities is accessed with their prior and informed consent or approval and involvement, and that mutually agreed terms have been established [CBD-002 p.6].\n\nSources and dates:\nCBD-002 (2010-10-29). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q73",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "WIPO-003",
+     9
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 24456,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: This is the Patent Cooperation Treaty text without its Regulations. India has been a party since 7 December 1998 (WIPO status list of 19 May 2026).\n\nUnder the Patent Cooperation Treaty, an international application must contain the following elements:\n\n*   A request [WIPO-003 p.9].\n*   A description [WIPO-003 p.9].\n*   One or more claims [WIPO-003 p.9].\n*   One or more drawings, where required [WIPO-003 p.9].\n*   An abstract [WIPO-003 p.9].\n\nAdditionally, the international application must be in a prescribed language, comply with prescribed physical requirements, comply with the requirement of unity of invention, and be subject to the payment of prescribed fees [WIPO-003 p.9]. The request must include a petition to process the application under the Treaty and the designation of the Contracting State or States where protection is desired [WIPO-003 p.9].\n\nSources and dates:\nWIPO-003 (2001-10-03). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q74",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "WIPO-004",
+     12
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2436,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "Status note: This is the Madrid Protocol text without its Regulations. India has been a party since 8 July 2013, with declarations (WIPO status list of 8 July 2026).\n\nUnder the Madrid Protocol, the registration of a mark at the International Bureau is effective for a period of ten years [WIPO-004 p.12]. This registration may be renewed under the conditions specified in Article 7 of the Protocol [WIPO-004 p.12].\n\nSources and dates:\nWIPO-004 (2007-11-12). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q75",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "WIPO-005",
+     14
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 22699,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "Status note: India was not listed as a party in WIPO's Hague Agreement status list of 14 July 2026. The Common Regulations are not included.\n\nUnder the Geneva Act (1999) of the Hague Agreement, the initial term of an international registration is five years from the date of the registration [WIPO-005 p.14]. This registration may be renewed for additional terms of five years, subject to the prescribed procedures and fees [WIPO-005 p.14].\n\nRegarding the duration of protection in designated Contracting Parties:\n*   The duration is 15 years from the date of the international registration, provided the registration is renewed [WIPO-005 p.14].\n*   If the law of a designated Contracting Party provides for a duration of protection longer than 15 years for an industrial design, the duration of protection shall be the same as that provided by the law of that Contracting Party, provided the registration is renewed [WIPO-005 p.14].\n\nInternational\nThe Geneva Act (1999) of the Hague Agreement is an international treaty. Please note that this treaty is not Indian law.\n\nSources and dates:\nWIPO-005 (1999-07-02)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q76",
+   "answerable": true,
+   "answered": true,
+   "level": "medium",
+   "citations": [
+    [
+     "WIPO-006",
+     2
+    ],
+    [
+     "WIPO-006",
+     3
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 1943,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: This is the Budapest Treaty text without its Regulations. India has been a party since 17 December 2001 (WIPO status list of 2 April 2026).\n\nUnder the Budapest Treaty, Contracting States that require or allow the deposit of microorganisms for patent procedures must recognize the deposit made with any international depositary authority [WIPO-006 p.3]. This recognition includes the fact and date of the deposit as indicated by the authority, as well as the recognition that the sample furnished is a sample of the deposited microorganism [WIPO-006 p.3].\n\nContracting States may require a copy of the receipt of the deposit issued by the international depositary authority [WIPO-006 p.3]. Furthermore, no Contracting State may require compliance with requirements different from or additional to those provided in the Treaty and its Regulations regarding matters regulated by them [WIPO-006 p.3].\n\nInternational\nThe Budapest Treaty establishes a Union for the international recognition of the deposit of microorganisms for the purposes of patent procedure [WIPO-006 p.2].\n\nSources and dates:\nWIPO-006 (1980-09-26)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q77",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "EU-001",
+     2
+    ],
+    [
+     "EU-001",
+     3
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": false,
+   "right_doc": true,
+   "latency_ms": 2737,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: This is European Union law (Directive 2004/24/EC as published in 2004), not Indian law. Later amendments to Directive 2001/83/EC are not included.\n\n### International\n\nUnder the European Union's Directive 2004/24/EC, a herbal medicinal product may qualify for a simplified \"traditional-use registration\" if it meets the following criteria:\n\n*   **Indications:** The product must have indications exclusively appropriate for traditional herbal medicinal products, designed for use without the supervision of a medical practitioner for diagnostic purposes, prescription, or monitoring of treatment [EU-001 p.3].\n*   **Administration:** It must be intended for administration according to a specified strength and posology [EU-001 p.3].\n*   **Formulation:** The product must be an oral, external, or inhalation preparation [EU-001 p.3].\n*   **Evidence of Use:** The product must have a sufficient period of traditional use, and data must demonstrate that it is not harmful under specified conditions of use [EU-001 p.3]. Furthermore, its pharmacological effects or efficacy must be plausible based on long-standing use and experience [EU-001 p.3].\n*   **Vitamins and Minerals:** The presence of vitamins or minerals is permitted if there is well-documented evidence of their safety and their action is ancillary to the herbal active ingredients [EU-001 p.3].\n\nRegistration is generally acceptable only if the product has a sufficiently long medicinal use within the Community [EU-001 p.2]. If a product qualifies for standard authorization or registration under other specific articles of the Directive, the provisions for traditional-use registration do not apply [EU-001 p.3].\n\nSources and dates:\nEU-001 (2004-03-31)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q78",
+   "answerable": true,
+   "answered": true,
+   "level": "low",
+   "citations": [
+    [
+     "EU-001",
+     4
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 2216,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "Status note: This is European Union law (Directive 2004/24/EC as published in 2004), not Indian law. Later amendments to Directive 2001/83/EC are not included.\n\nIn the European Union, a traditional herbal medicinal product must demonstrate a period of medicinal use of 30 years [EU-001 p.4]. This requirement is satisfied even if the marketing of the product was not based on a specific authorization or if the number or quantity of ingredients was reduced during that period [EU-001 p.4].\n\nIf a product has been used in the Community for less than 15 years, but otherwise meets the criteria for simplified registration, the Member State must refer the product to the Committee for Herbal Medicinal Products for further assessment [EU-001 p.4].\n\nInternational\nSources and dates:\nEU-001 (2004-03-31)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q79",
+   "answerable": true,
+   "answered": true,
+   "level": "high",
+   "citations": [
+    [
+     "US-001",
+     6
+    ]
+   ],
+   "any_ok": true,
+   "all_ok": true,
+   "right_doc": true,
+   "latency_ms": 23273,
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "pointers": [],
+   "escalated": false,
+   "answer": "Status note: This is non-binding guidance of the US Food and Drug Administration (December 2016) about drugs in the United States, not Indian law; check for a later version.\n\nFor the purposes of the U.S. Food and Drug Administration (FDA) guidance on botanical drug development, \"botanicals\" are defined as products that include plant materials, algae, macroscopic fungi, and combinations thereof [US-001 p.6].\n\nThis definition excludes the following:\n*   Products containing animals or animal parts (such as insects and annelids) and/or minerals, unless these are a minor component in a traditional botanical preparation, such as Ayurvedic medicine [US-001 p.6].\n*   Materials derived from botanical species that are genetically modified to produce a single molecular entity, such as through cloning or recombinant DNA technology [US-001 p.6].\n*   Products produced by the fermentation of yeast, bacteria, plant cells, or other microscopic organisms, if the objective is to produce a single molecular entity (e.g., vitamins, amino acids, or antibiotics) [US-001 p.6].\n*   Highly purified substances, whether chemically modified (e.g., estrogens synthesized from yam extracts) or derived from a naturally occurring source (e.g., paclitaxel) [US-001 p.6].\n\nInternational\nThe provided information is based on U.S. FDA guidance, which does not establish legally enforceable responsibilities but describes the Agency's current thinking and recommendations [US-001 p.6].\n\nSources and dates:\nUS-001 (2016-12)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q80",
+   "answerable": false,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 1842,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. The documents only contain provisions from the WTO Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS), which sets international standards for intellectual property but does not provide specific procedures for registering trademarks in China. You may wish to consult the official intellectual property office of China for their specific registration requirements."
+  },
+  {
+   "qid": "Q81",
+   "answerable": false,
+   "answered": false,
+   "level": null,
+   "citations": [],
+   "any_ok": false,
+   "all_ok": false,
+   "right_doc": false,
+   "latency_ms": 1463,
+   "check": {
+    "reason": "model_refused"
+   },
+   "pointers": [],
+   "escalated": true,
+   "answer": "The provided documents do not contain enough information to answer this question. Official sources from the Japanese Ministry of Health, Labour and Welfare (MHLW) or the Pharmaceuticals and Medical Devices Agency (PMDA) would cover this topic."
+  }
+ ]
+}

@@ -128,6 +128,8 @@ If any gate is missed, the next day is spent recovering, not starting new work.
 Morning stand-up (blockers) → work → evening: commit, run what you built, update `docs/PROJECT_LOG.md`.
 
 ## Demo-day checklist
+- [ ] Laptop set not to sleep while plugged in; `HF_HUB_OFFLINE=1` in `.env`
+- [ ] Demo questions only from those marked correct in `data/eval/manual_check_day25_review.md`
 - [ ] `.env` set, Gemini key valid, quota checked
 - [ ] Chroma folder built from latest chunks
 - [ ] Cache primed with demo questions

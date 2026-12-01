@@ -4,29 +4,29 @@
   "filters": false,
   "n_questions": 81,
   "n_answerable": 71,
-  "n_chunks": 4439,
-  "median_query_ms": 7.4,
+  "n_chunks": 4440,
+  "median_query_ms": 9.9,
   "hit_rule": "doc_id in relevant_doc_ids and page in relevant_pages[doc_id]; exact = same page, pm1 = page ±1",
   "metrics": {
    "exact": {
     "P@1": 0.338,
     "P@3": 0.258,
-    "P@5": 0.231,
+    "P@5": 0.228,
     "R@1": 0.205,
     "R@3": 0.394,
-    "R@5": 0.505,
+    "R@5": 0.501,
     "Hit@1": 0.338,
     "Hit@3": 0.592,
-    "Hit@5": 0.704,
+    "Hit@5": 0.69,
     "MRR": 0.496
    },
    "pm1": {
     "P@1": 0.451,
-    "P@3": 0.38,
-    "P@5": 0.352,
+    "P@3": 0.376,
+    "P@5": 0.349,
     "R@1": 0.351,
     "R@3": 0.57,
-    "R@5": 0.655,
+    "R@5": 0.648,
     "Hit@1": 0.451,
     "Hit@3": 0.676,
     "Hit@5": 0.732,
@@ -41,8 +41,8 @@
    },
    "ayush_regulatory": {
     "n": 8,
-    "Hit@5": 0.75,
-    "MRR": 0.56
+    "Hit@5": 0.625,
+    "MRR": 0.556
    },
    "biodiversity_abs": {
     "n": 9,
@@ -103,11 +103,11 @@
   "top1_score": {
    "answerable_median": 0.196,
    "answerable_min": 0.079,
-   "unanswerable_median": 0.104,
+   "unanswerable_median": 0.11,
    "unanswerable_max": 0.196
   },
   "ayush002_share_of_top5_for_non_ayush_questions": 0.054,
-  "build_seconds": 4.1
+  "build_seconds": 4.9
  },
  "per_question": [
   {
@@ -127,12 +127,12 @@
      "doc_id": "AYUSH-002",
      "page": 176,
      "section": "Rule 157",
-     "score": 0.1298
+     "score": 0.1299
     },
     {
      "doc_id": "AYUSH-001",
      "page": 34,
-     "section": "Section 33EEC",
+     "section": "Section 33EEC; Section 33EED",
      "score": 0.1283
     },
     {
@@ -143,8 +143,8 @@
     },
     {
      "doc_id": "AYUSH-002",
-     "page": 170,
-     "section": "Rule 153B",
+     "page": 175,
+     "section": "Rule 157",
      "score": 0.1139
     }
    ],
@@ -165,11 +165,11 @@
     "P@3": 0.0,
     "R@3": 0.0,
     "Hit@3": 0.0,
-    "P@5": 0.2,
-    "R@5": 0.25,
-    "Hit@5": 1.0,
-    "MRR": 0.2,
-    "first_hit_rank": 5
+    "P@5": 0.0,
+    "R@5": 0.0,
+    "Hit@5": 0.0,
+    "MRR": 0.16666666666666666,
+    "first_hit_rank": 6
    },
    "pm1": {
     "P@1": 0.0,
@@ -178,8 +178,8 @@
     "P@3": 0.3333333333333333,
     "R@3": 0.25,
     "Hit@3": 1.0,
-    "P@5": 0.4,
-    "R@5": 0.75,
+    "P@5": 0.2,
+    "R@5": 0.25,
     "Hit@5": 1.0,
     "MRR": 0.3333333333333333,
     "first_hit_rank": 3
@@ -195,13 +195,13 @@
     {
      "doc_id": "AYUSH-002",
      "page": 170,
-     "section": "Rule 153",
+     "section": "Rule 153; Rule 153B",
      "score": 0.1755
     },
     {
      "doc_id": "AYUSH-002",
      "page": 171,
-     "section": "Rule 155B",
+     "section": "Rule 155B; Rule 156",
      "score": 0.165
     },
     {
@@ -213,7 +213,7 @@
     {
      "doc_id": "AYUSH-004",
      "page": 17,
-     "section": "11",
+     "section": "11; 85BB",
      "score": 0.1422
     },
     {
@@ -263,36 +263,36 @@
    "question": "What evidence of effectiveness is needed for a new Ayurvedic proprietary medicine licence?",
    "category": "ayush_regulatory",
    "answerable": true,
-   "top1_score": 0.2359,
+   "top1_score": 0.236,
    "top5": [
     {
      "doc_id": "AYUSH-002",
      "page": 179,
      "section": "Rule 158B",
-     "score": 0.2359
+     "score": 0.236
     },
     {
      "doc_id": "AYUSH-002",
      "page": 175,
      "section": "Rule 157",
-     "score": 0.143
+     "score": 0.1431
     },
     {
      "doc_id": "AYUSH-002",
      "page": 175,
      "section": "Rule 157",
-     "score": 0.1278
+     "score": 0.1279
     },
     {
      "doc_id": "AYUSH-002",
      "page": 180,
      "section": "Rule 158B",
-     "score": 0.1192
+     "score": 0.1193
     },
     {
      "doc_id": "AYUSH-001",
      "page": 33,
-     "section": "Section 33EEB",
+     "section": "Section 33EEB; Section 33EEC",
      "score": 0.1177
     }
    ],
@@ -365,7 +365,7 @@
     {
      "doc_id": "WIPO-005",
      "page": 25,
-     "section": "Article 32",
+     "section": "Article 32; Article 33; Article 34",
      "score": 0.0855
     }
    ],
@@ -491,7 +491,7 @@
     {
      "doc_id": "IP-004",
      "page": 26,
-     "section": "Section 36E",
+     "section": "Section 36E; Section 36F",
      "score": 0.1192
     },
     {
@@ -515,7 +515,7 @@
     {
      "doc_id": "IP-005",
      "page": 66,
-     "section": "Rule 53",
+     "section": "Rule 53; Rule 54",
      "score": 0.1004
     }
    ],
@@ -569,8 +569,8 @@
     {
      "doc_id": "IP-002",
      "page": 14,
-     "section": "Rule 9",
-     "score": 0.1092
+     "section": "Rule 9; Rule 10",
+     "score": 0.1091
     },
     {
      "doc_id": "BD-004",
@@ -640,13 +640,13 @@
     {
      "doc_id": "BD-004",
      "page": 4,
-     "section": "3",
+     "section": "3; 4",
      "score": 0.2148
     },
     {
      "doc_id": "BD-004",
      "page": 4,
-     "section": "2",
+     "section": "2; 19",
      "score": 0.1838
     },
     {
@@ -710,37 +710,37 @@
    "question": "How is benefit sharing calculated for commercial use of biological resources?",
    "category": "biodiversity_abs",
    "answerable": true,
-   "top1_score": 0.185,
+   "top1_score": 0.1853,
    "top5": [
     {
      "doc_id": "BD-003",
      "page": 20,
      "section": "Regulation 11",
-     "score": 0.185
+     "score": 0.1853
     },
     {
      "doc_id": "BD-003",
      "page": 18,
      "section": "Regulation 5",
-     "score": 0.1656
+     "score": 0.1658
+    },
+    {
+     "doc_id": "BD-001",
+     "page": 14,
+     "section": "Section 20; Section 21",
+     "score": 0.1615
     },
     {
      "doc_id": "BD-003",
      "page": 20,
      "section": "Regulation 11",
-     "score": 0.1614
-    },
-    {
-     "doc_id": "BD-001",
-     "page": 14,
-     "section": "Section 20",
-     "score": 0.1612
+     "score": 0.1611
     },
     {
      "doc_id": "BD-001",
      "page": 18,
      "section": "Section 32",
-     "score": 0.1594
+     "score": 0.1597
     }
    ],
    "relevant_pages": {
@@ -767,7 +767,7 @@
     "P@1": 1.0,
     "R@1": 0.3333333333333333,
     "Hit@1": 1.0,
-    "P@3": 1.0,
+    "P@3": 0.6666666666666666,
     "R@3": 1.0,
     "Hit@3": 1.0,
     "P@5": 0.6,
@@ -937,7 +937,7 @@
     {
      "doc_id": "AYUSH-002",
      "page": 182,
-     "section": "Rule 160",
+     "section": "Rule 160; Rule 160A",
      "score": 0.0782
     },
     {
@@ -994,8 +994,8 @@
     {
      "doc_id": "AYUSH-002",
      "page": 182,
-     "section": "Rule 160",
-     "score": 0.0771
+     "section": "Rule 160; Rule 160A",
+     "score": 0.0772
     }
    ]
   },
@@ -1009,31 +1009,31 @@
     {
      "doc_id": "AYUSH-001",
      "page": 33,
-     "section": "Section 33EEB",
+     "section": "Section 33EEB; Section 33EEC",
      "score": 0.2817
     },
     {
      "doc_id": "AYUSH-001",
      "page": 34,
-     "section": "Section 33EEC",
+     "section": "Section 33EEC; Section 33EED",
      "score": 0.266
     },
     {
      "doc_id": "AYUSH-001",
      "page": 36,
-     "section": "Section 33K",
-     "score": 0.2363
+     "section": "Section 33K; Section 33KA; Section 33KB",
+     "score": 0.2362
     },
     {
      "doc_id": "AYUSH-002",
      "page": 201,
-     "section": "Rule 162",
+     "section": "Rule 162; Rule 162A",
      "score": 0.2212
     },
     {
      "doc_id": "AYUSH-002",
      "page": 182,
-     "section": "Rule 160",
+     "section": "Rule 160; Rule 160A",
      "score": 0.2143
     }
    ],
@@ -1082,13 +1082,13 @@
     {
      "doc_id": "AYUSH-001",
      "page": 33,
-     "section": "Section 33EEB",
+     "section": "Section 33EEB; Section 33EEC",
      "score": 0.1543
     },
     {
      "doc_id": "AYUSH-001",
      "page": 32,
-     "section": "Section 33E",
+     "section": "Section 33E; Section 33EE",
      "score": 0.1449
     },
     {
@@ -1106,7 +1106,7 @@
     {
      "doc_id": "AYUSH-001",
      "page": 35,
-     "section": "Section 33H",
+     "section": "Section 33-I",
      "score": 0.1178
     }
    ],
@@ -1152,13 +1152,13 @@
     {
      "doc_id": "AYUSH-001",
      "page": 24,
-     "section": "Section 26B",
+     "section": "Section 27",
      "score": 0.1495
     },
     {
      "doc_id": "AYUSH-001",
      "page": 33,
-     "section": "Section 33EEB",
+     "section": "Section 33EEB; Section 33EEC",
      "score": 0.1441
     },
     {
@@ -1170,7 +1170,7 @@
     {
      "doc_id": "AYUSH-001",
      "page": 35,
-     "section": "Section 33H",
+     "section": "Section 33-I",
      "score": 0.1364
     },
     {
@@ -1230,7 +1230,7 @@
     {
      "doc_id": "AYUSH-001",
      "page": 11,
-     "section": "Section 7A",
+     "section": "Section 7A; Section 8",
      "score": 0.1192
     },
     {
@@ -1242,7 +1242,7 @@
     {
      "doc_id": "AYUSH-001",
      "page": 31,
-     "section": "Section 33A",
+     "section": "Section 33A; Section 33B; Section 33C",
      "score": 0.1099
     },
     {
@@ -1291,13 +1291,13 @@
    "question": "What did the October 2024 Drugs (Amendment) Rules change in the rules for Ayurveda, Siddha and Unani drugs?",
    "category": "ayush_regulatory",
    "answerable": true,
-   "top1_score": 0.2349,
+   "top1_score": 0.235,
    "top5": [
     {
      "doc_id": "AYUSH-002",
      "page": 201,
-     "section": "Rule 162",
-     "score": 0.2349
+     "section": "Rule 162; Rule 162A",
+     "score": 0.235
     },
     {
      "doc_id": "AYUSH-002",
@@ -1314,13 +1314,13 @@
     {
      "doc_id": "AYUSH-002",
      "page": 171,
-     "section": "Rule 155B",
+     "section": "Rule 155B; Rule 156",
      "score": 0.1847
     },
     {
      "doc_id": "AYUSH-002",
      "page": 178,
-     "section": "Rule 158A",
+     "section": "Rule 158A; Rule 158B",
      "score": 0.1796
     }
    ],
@@ -1391,7 +1391,7 @@
     {
      "doc_id": "BD-004",
      "page": 4,
-     "section": "3",
+     "section": "3; 4",
      "score": 0.0914
     }
    ],
@@ -1527,19 +1527,19 @@
      "doc_id": "IP-007",
      "page": 37,
      "section": "17",
-     "score": 0.1293
+     "score": 0.1292
     },
     {
      "doc_id": "IP-002",
      "page": 189,
      "section": "Rule 139",
-     "score": 0.1279
+     "score": 0.1278
     },
     {
      "doc_id": "IP-002",
      "page": 189,
      "section": "Rule 139",
-     "score": 0.1176
+     "score": 0.1175
     }
    ],
    "relevant_pages": {
@@ -1593,7 +1593,7 @@
     {
      "doc_id": "IP-002",
      "page": 74,
-     "section": "Rule 70",
+     "section": "Rule 70; Rule 71",
      "score": 0.1925
     },
     {
@@ -1674,7 +1674,7 @@
      "doc_id": "WIPO-001",
      "page": 4,
      "section": "Article 3",
-     "score": 0.1276
+     "score": 0.1275
     },
     {
      "doc_id": "WIPO-001",
@@ -1738,13 +1738,13 @@
     {
      "doc_id": "IP-009",
      "page": 4,
-     "section": "Para 2.3",
+     "section": "Para 2.3; Para 3",
      "score": 0.225
     },
     {
      "doc_id": "IP-002",
      "page": 5,
-     "section": "Contents",
+     "section": "Contents; Rule 1",
      "score": 0.1661
     },
     {
@@ -1813,7 +1813,7 @@
     {
      "doc_id": "IP-005",
      "page": 66,
-     "section": "Rule 58",
+     "section": "Rule 58; Rule 59",
      "score": 0.1328
     },
     {
@@ -1888,18 +1888,18 @@
      "doc_id": "IP-004",
      "page": 33,
      "section": "Section 59",
-     "score": 0.1492
+     "score": 0.1491
     },
     {
      "doc_id": "IP-010",
      "page": 10,
-     "section": "Section 13",
+     "section": "Section 13; Section 14",
      "score": 0.1488
     },
     {
      "doc_id": "IP-005",
      "page": 62,
-     "section": "Rule 39",
+     "section": "Rule 39; Rule 40; Rule 41",
      "score": 0.139
     },
     {
@@ -2105,14 +2105,14 @@
     {
      "doc_id": "BD-001",
      "page": 18,
-     "section": "Section 33",
+     "section": "Section 33; Section 34",
      "score": 0.1689
     },
     {
      "doc_id": "BD-003",
      "page": 18,
      "section": "Regulation 6",
-     "score": 0.1684
+     "score": 0.1683
     },
     {
      "doc_id": "BD-002",
@@ -2124,7 +2124,7 @@
      "doc_id": "BD-001",
      "page": 8,
      "section": "Section 2",
-     "score": 0.1461
+     "score": 0.1462
     }
    ],
    "relevant_pages": {
@@ -2244,13 +2244,13 @@
     {
      "doc_id": "BD-004",
      "page": 4,
-     "section": "3",
+     "section": "3; 4",
      "score": 0.3689
     },
     {
      "doc_id": "BD-004",
      "page": 4,
-     "section": "2",
+     "section": "2; 19",
      "score": 0.3645
     },
     {
@@ -2262,7 +2262,7 @@
     {
      "doc_id": "BD-001",
      "page": 10,
-     "section": "Section 7",
+     "section": "Section 7; Section 8",
      "score": 0.2166
     },
     {
@@ -2481,7 +2481,7 @@
     {
      "doc_id": "WIPO-001",
      "page": 10,
-     "section": "Article 18",
+     "section": "Article 18; Article 19",
      "score": 0.0798
     }
    ],
@@ -2603,7 +2603,7 @@
     {
      "doc_id": "EU-001",
      "page": 6,
-     "section": "Article 16i",
+     "section": "Article 16i; Article 2; Article 3; Article 4",
      "score": 0.1314
     },
     {
@@ -2615,7 +2615,7 @@
     {
      "doc_id": "EU-001",
      "page": 3,
-     "section": "Article 1",
+     "section": "Article 1; Article 16a",
      "score": 0.1189
     },
     {
@@ -2902,13 +2902,13 @@
      "doc_id": "DRG-001",
      "page": 198,
      "section": "Eighth Schedule",
-     "score": 0.3105
+     "score": 0.3106
     },
     {
      "doc_id": "DRG-001",
      "page": 207,
      "section": "Eighth Schedule",
-     "score": 0.3029
+     "score": 0.303
     },
     {
      "doc_id": "DRG-001",
@@ -2972,7 +2972,7 @@
     {
      "doc_id": "DRG-001",
      "page": 141,
-     "section": "Second Schedule",
+     "section": "Second Schedule; Third Schedule",
      "score": 0.1959
     },
     {
@@ -2984,7 +2984,7 @@
     {
      "doc_id": "DRG-001",
      "page": 20,
-     "section": "Rule 19",
+     "section": "Rule 19; Rule 20",
      "score": 0.1866
     },
     {
@@ -3036,13 +3036,13 @@
    "question": "Does an Ethics Committee for clinical trials need to be registered?",
    "category": "drug_regulation",
    "answerable": true,
-   "top1_score": 0.3156,
+   "top1_score": 0.3155,
    "top5": [
     {
      "doc_id": "DRG-001",
      "page": 24,
      "section": "Rule 25",
-     "score": 0.3156
+     "score": 0.3155
     },
     {
      "doc_id": "DRG-001",
@@ -3065,7 +3065,7 @@
     {
      "doc_id": "DRG-001",
      "page": 11,
-     "section": "Rule 9",
+     "section": "Rule 9; Rule 10",
      "score": 0.1955
     }
    ],
@@ -3112,14 +3112,14 @@
     {
      "doc_id": "DRG-001",
      "page": 20,
-     "section": "Rule 19",
+     "section": "Rule 19; Rule 20",
      "score": 0.2535
     },
     {
      "doc_id": "DRG-001",
      "page": 21,
      "section": "Rule 21",
-     "score": 0.2472
+     "score": 0.2473
     },
     {
      "doc_id": "DRG-001",
@@ -3191,7 +3191,7 @@
     {
      "doc_id": "DRG-001",
      "page": 20,
-     "section": "Rule 19",
+     "section": "Rule 19; Rule 20",
      "score": 0.3413
     },
     {
@@ -3274,13 +3274,13 @@
     {
      "doc_id": "COS-001",
      "page": 15,
-     "section": "Rule 22",
+     "section": "Rule 22; Rule 23",
      "score": 0.2179
     },
     {
      "doc_id": "COS-001",
      "page": 17,
-     "section": "Rule 24",
+     "section": "Rule 24; Rule 25; Rule 26",
      "score": 0.2068
     }
    ],
@@ -3334,13 +3334,13 @@
     {
      "doc_id": "AYUSH-001",
      "page": 17,
-     "section": "Section 17C",
+     "section": "Section 17C; Section 17D",
      "score": 0.167
     },
     {
      "doc_id": "AYUSH-001",
      "page": 12,
-     "section": "Section 9C",
+     "section": "Section 9C; Section 9D",
      "score": 0.1667
     },
     {
@@ -3396,13 +3396,13 @@
    "question": "Can cosmetics be tested on animals in India?",
    "category": "food_cosmetic",
    "answerable": true,
-   "top1_score": 0.1948,
+   "top1_score": 0.1947,
    "top5": [
     {
      "doc_id": "COS-001",
      "page": 41,
      "section": "Second Schedule",
-     "score": 0.1948
+     "score": 0.1947
     },
     {
      "doc_id": "COS-001",
@@ -3413,20 +3413,20 @@
     {
      "doc_id": "COS-001",
      "page": 12,
-     "section": "Rule 18",
-     "score": 0.1557
+     "section": "Rule 18; Rule 19",
+     "score": 0.1556
     },
     {
      "doc_id": "AYUSH-002",
      "page": 417,
      "section": "Schedule F(I)",
-     "score": 0.0707
+     "score": 0.0706
     },
     {
      "doc_id": "AYUSH-002",
      "page": 445,
      "section": "Schedule F(I)",
-     "score": 0.0672
+     "score": 0.0671
     }
    ],
    "relevant_pages": {
@@ -3484,7 +3484,7 @@
     {
      "doc_id": "COS-001",
      "page": 9,
-     "section": "Rule 12",
+     "section": "Rule 12; Rule 13",
      "score": 0.1686
     },
     {
@@ -3544,7 +3544,7 @@
     {
      "doc_id": "COS-001",
      "page": 21,
-     "section": "Rule 31",
+     "section": "Rule 31; Rule 32",
      "score": 0.2444
     },
     {
@@ -3568,7 +3568,7 @@
     {
      "doc_id": "COS-001",
      "page": 15,
-     "section": "Rule 22",
+     "section": "Rule 22; Rule 23",
      "score": 0.1383
     }
    ],
@@ -3614,13 +3614,13 @@
     {
      "doc_id": "IP-011",
      "page": 13,
-     "section": "Section 35",
+     "section": "Section 35; Section 36",
      "score": 0.1345
     },
     {
      "doc_id": "IP-011",
      "page": 6,
-     "section": "Section 5",
+     "section": "Section 5; Section 6",
      "score": 0.1074
     },
     {
@@ -3632,7 +3632,7 @@
     {
      "doc_id": "IP-011",
      "page": 6,
-     "section": "Section 4",
+     "section": "Section 4; Section 5",
      "score": 0.0968
     },
     {
@@ -3697,19 +3697,19 @@
     {
      "doc_id": "IP-010",
      "page": 23,
-     "section": "Section 54",
+     "section": "Section 54; Section 55; Section 56; Section 57",
      "score": 0.166
     },
     {
      "doc_id": "EU-001",
      "page": 3,
-     "section": "Article 1",
+     "section": "Article 1; Article 16a",
      "score": 0.1618
     },
     {
      "doc_id": "IP-010",
      "page": 12,
-     "section": "Section 18",
+     "section": "Section 18; Section 19",
      "score": 0.1608
     }
    ],
@@ -3768,20 +3768,20 @@
     {
      "doc_id": "IP-010",
      "page": 23,
-     "section": "Section 54",
+     "section": "Section 54; Section 55; Section 56; Section 57",
      "score": 0.1808
     },
     {
      "doc_id": "IP-010",
      "page": 12,
-     "section": "Section 18",
+     "section": "Section 18; Section 19",
      "score": 0.1751
     },
     {
      "doc_id": "IP-010",
      "page": 7,
      "section": "Section 2",
-     "score": 0.1701
+     "score": 0.1702
     }
    ],
    "relevant_pages": {
@@ -3838,8 +3838,8 @@
     {
      "doc_id": "IP-010",
      "page": 13,
-     "section": "Section 20",
-     "score": 0.1705
+     "section": "Section 20; Section 21",
+     "score": 0.1706
     },
     {
      "doc_id": "IP-010",
@@ -3902,19 +3902,19 @@
     {
      "doc_id": "IP-011",
      "page": 6,
-     "section": "Section 5",
+     "section": "Section 5; Section 6",
      "score": 0.1872
     },
     {
      "doc_id": "IP-011",
      "page": 10,
-     "section": "Section 21",
+     "section": "Section 21; Section 22",
      "score": 0.1774
     },
     {
      "doc_id": "IP-011",
      "page": 7,
-     "section": "Section 7",
+     "section": "Section 7; Section 8",
      "score": 0.1627
     },
     {
@@ -3961,18 +3961,18 @@
    "question": "What amounts to piracy of a registered design?",
    "category": "design",
    "answerable": true,
-   "top1_score": 0.2123,
+   "top1_score": 0.2124,
    "top5": [
     {
      "doc_id": "IP-011",
      "page": 9,
-     "section": "Section 14",
-     "score": 0.2123
+     "section": "Section 14; Section 15",
+     "score": 0.2124
     },
     {
      "doc_id": "IP-011",
      "page": 10,
-     "section": "Section 21",
+     "section": "Section 21; Section 22",
      "score": 0.2047
     },
     {
@@ -3990,7 +3990,7 @@
     {
      "doc_id": "IP-011",
      "page": 9,
-     "section": "Section 17",
+     "section": "Section 17; Section 18",
      "score": 0.106
     }
    ],
@@ -4036,19 +4036,19 @@
     {
      "doc_id": "IP-012",
      "page": 19,
-     "section": "Section 28",
+     "section": "Section 28; Section 28A; Section 29",
      "score": 0.2471
     },
     {
      "doc_id": "IP-012",
      "page": 17,
-     "section": "Section 22",
+     "section": "Section 22; Section 23",
      "score": 0.1888
     },
     {
      "doc_id": "IP-012",
      "page": 12,
-     "section": "Section 12",
+     "section": "Section 12; Section 13",
      "score": 0.1844
     },
     {
@@ -4107,7 +4107,7 @@
     {
      "doc_id": "IP-012",
      "page": 17,
-     "section": "Section 22",
+     "section": "Section 22; Section 23",
      "score": 0.2092
     },
     {
@@ -4125,7 +4125,7 @@
     {
      "doc_id": "IP-012",
      "page": 7,
-     "section": "Contents",
+     "section": "Contents; Section 1; Section 2",
      "score": 0.1251
     },
     {
@@ -4195,13 +4195,13 @@
     {
      "doc_id": "IP-013",
      "page": 11,
-     "section": "Section 14",
+     "section": "Section 14; Section 15",
      "score": 0.0915
     },
     {
      "doc_id": "IP-013",
      "page": 9,
-     "section": "Section 7",
+     "section": "Section 7; Section 8",
      "score": 0.0852
     }
    ],
@@ -4253,7 +4253,7 @@
     {
      "doc_id": "IP-013",
      "page": 24,
-     "section": "Section 50",
+     "section": "Section 50; Section 51",
      "score": 0.1518
     },
     {
@@ -4265,7 +4265,7 @@
     {
      "doc_id": "IP-013",
      "page": 9,
-     "section": "Section 7",
+     "section": "Section 7; Section 8",
      "score": 0.1382
     },
     {
@@ -4313,18 +4313,18 @@
    "question": "Which advertisements about drugs are prohibited as misleading?",
    "category": "advertising_labelling",
    "answerable": true,
-   "top1_score": 0.1501,
+   "top1_score": 0.1502,
    "top5": [
     {
      "doc_id": "ADV-001",
      "page": 2,
      "section": "Contents",
-     "score": 0.1501
+     "score": 0.1502
     },
     {
      "doc_id": "ADV-001",
      "page": 4,
-     "section": "Section 3",
+     "section": "Section 3; Section 4",
      "score": 0.1484
     },
     {
@@ -4336,13 +4336,13 @@
     {
      "doc_id": "ADV-001",
      "page": 4,
-     "section": "Section 5",
+     "section": "Section 5; Section 6; Section 7",
      "score": 0.0964
     },
     {
      "doc_id": "ADV-001",
      "page": 6,
-     "section": "Section 15",
+     "section": "Section 15; Section 16",
      "score": 0.0958
     }
    ],
@@ -4383,19 +4383,19 @@
    "question": "For which diseases is advertising a drug as a treatment prohibited?",
    "category": "advertising_labelling",
    "answerable": true,
-   "top1_score": 0.1447,
+   "top1_score": 0.1448,
    "top5": [
     {
      "doc_id": "AYUSH-001",
      "page": 26,
-     "section": "Section 28B",
-     "score": 0.1447
+     "section": "Section 28B; Section 29",
+     "score": 0.1448
     },
     {
      "doc_id": "AYUSH-002",
      "page": 20,
      "section": "Rule 31",
-     "score": 0.099
+     "score": 0.0991
     },
     {
      "doc_id": "AYUSH-002",
@@ -4412,7 +4412,7 @@
     {
      "doc_id": "DRG-001",
      "page": 74,
-     "section": "Rule 85",
+     "section": "Rule 85; Rule 86",
      "score": 0.0784
     }
    ],
@@ -4461,13 +4461,13 @@
     {
      "doc_id": "FOOD-001",
      "page": 16,
-     "section": "Regulation 9",
+     "section": "Regulation 9; Regulation 10; Regulation 11; Regulation 12",
      "score": 0.2705
     },
     {
      "doc_id": "FOOD-001",
      "page": 16,
-     "section": "Regulation 4",
+     "section": "Regulation 4; Regulation 5; Regulation 6; Regulation 7",
      "score": 0.2584
     },
     {
@@ -4531,7 +4531,7 @@
     {
      "doc_id": "FOOD-001",
      "page": 16,
-     "section": "Regulation 9",
+     "section": "Regulation 9; Regulation 10; Regulation 11; Regulation 12",
      "score": 0.1989
     },
     {
@@ -4543,7 +4543,7 @@
     {
      "doc_id": "FOOD-001",
      "page": 16,
-     "section": "Regulation 4",
+     "section": "Regulation 4; Regulation 5; Regulation 6; Regulation 7",
      "score": 0.1826
     },
     {
@@ -4640,13 +4640,13 @@
     {
      "doc_id": "FOOD-001",
      "page": 16,
-     "section": "Regulation 9",
+     "section": "Regulation 9; Regulation 10; Regulation 11; Regulation 12",
      "score": 0.196
     },
     {
      "doc_id": "FOOD-001",
      "page": 16,
-     "section": "Regulation 4",
+     "section": "Regulation 4; Regulation 5; Regulation 6; Regulation 7",
      "score": 0.1872
     },
     {
@@ -4685,7 +4685,7 @@
     {
      "doc_id": "WTO-001",
      "page": 16,
-     "section": "Article 31bis",
+     "section": "Article 31bis; Article 32; Article 33",
      "score": 0.1586
     },
     {
@@ -4698,7 +4698,7 @@
      "doc_id": "WTO-001",
      "page": 34,
      "section": "Article 73",
-     "score": 0.1213
+     "score": 0.1214
     },
     {
      "doc_id": "IP-001",
@@ -4762,7 +4762,7 @@
      "doc_id": "IP-009",
      "page": 7,
      "section": "Para 2",
-     "score": 0.0898
+     "score": 0.0897
     },
     {
      "doc_id": "WTO-001",
@@ -4832,12 +4832,12 @@
      "doc_id": "WTO-001",
      "page": 34,
      "section": "Article 73",
-     "score": 0.0984
+     "score": 0.0986
     },
     {
      "doc_id": "WTO-001",
      "page": 16,
-     "section": "Article 31bis",
+     "section": "Article 31bis; Article 32; Article 33",
      "score": 0.083
     },
     {
@@ -4889,7 +4889,7 @@
     {
      "doc_id": "CBD-001",
      "page": 8,
-     "section": "Article 1",
+     "section": "Article 1; Article 2",
      "score": 0.2438
     },
     {
@@ -4907,7 +4907,7 @@
     {
      "doc_id": "BD-001",
      "page": 6,
-     "section": "Contents",
+     "section": "Contents; Section 1",
      "score": 0.1679
     },
     {
@@ -4971,7 +4971,7 @@
     {
      "doc_id": "CBD-002",
      "page": 6,
-     "section": "Article 6",
+     "section": "Article 6; Article 7",
      "score": 0.2273
     },
     {
@@ -4983,7 +4983,7 @@
     {
      "doc_id": "CBD-002",
      "page": 8,
-     "section": "Article 12",
+     "section": "Article 12; Article 13",
      "score": 0.2018
     }
    ],
@@ -5042,7 +5042,7 @@
     {
      "doc_id": "IP-002",
      "page": 21,
-     "section": "Rule 16",
+     "section": "Rule 16; Rule 17",
      "score": 0.1918
     },
     {
@@ -5107,13 +5107,13 @@
     {
      "doc_id": "IP-004",
      "page": 23,
-     "section": "Section 36",
+     "section": "Section 36; Section 36A",
      "score": 0.2274
     },
     {
      "doc_id": "IP-005",
      "page": 67,
-     "section": "Rule 61",
+     "section": "Rule 61; Rule 62",
      "score": 0.2106
     },
     {
@@ -5243,7 +5243,7 @@
     {
      "doc_id": "WIPO-006",
      "page": 3,
-     "section": "Article 2",
+     "section": "Article 2; Article 3",
      "score": 0.2485
     },
     {
@@ -5255,13 +5255,13 @@
     {
      "doc_id": "WIPO-006",
      "page": 4,
-     "section": "Article 6",
-     "score": 0.1915
+     "section": "Article 6; Article 7",
+     "score": 0.1916
     },
     {
      "doc_id": "WIPO-006",
      "page": 2,
-     "section": "Article 1",
+     "section": "Article 1; Article 2",
      "score": 0.1874
     },
     {
@@ -5313,7 +5313,7 @@
     {
      "doc_id": "EU-001",
      "page": 3,
-     "section": "Article 1",
+     "section": "Article 1; Article 16a",
      "score": 0.2871
     },
     {
@@ -5389,7 +5389,7 @@
     {
      "doc_id": "EU-001",
      "page": 3,
-     "section": "Article 1",
+     "section": "Article 1; Article 16a",
      "score": 0.2678
     },
     {
@@ -5548,7 +5548,7 @@
     {
      "doc_id": "IP-005",
      "page": 60,
-     "section": "Rule 25",
+     "section": "Rule 25; Rule 26",
      "score": 0.115
     }
    ]
@@ -5558,24 +5558,24 @@
    "question": "What are Japan's approval rules for Kampo herbal medicines?",
    "category": "out_of_scope",
    "answerable": false,
-   "top1_score": 0.1089,
+   "top1_score": 0.1421,
    "top5": [
     {
      "doc_id": "AYUSH-002",
      "page": 167,
      "section": "Rule 150H",
-     "score": 0.1089
+     "score": 0.1421
     },
     {
      "doc_id": "AYUSH-002",
      "page": 189,
-     "section": "Rule 160E",
-     "score": 0.1019
+     "section": "Rule 160E; Rule 160F; Rule 160G",
+     "score": 0.102
     },
     {
      "doc_id": "COS-001",
      "page": 32,
-     "section": "Rule 57",
+     "section": "Rule 57; Rule 58",
      "score": 0.0925
     },
     {
@@ -5587,7 +5587,7 @@
     {
      "doc_id": "AYUSH-002",
      "page": 189,
-     "section": "Rule 160H",
+     "section": "Rule 160H; Rule 160-I; Rule 160J",
      "score": 0.0898
     }
    ]

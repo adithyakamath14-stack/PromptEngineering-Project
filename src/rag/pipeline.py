@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import sys
 import time
+from functools import lru_cache
 
 from src.ingestion.registry import document_notices
 from src.rag import translate as translation
@@ -45,10 +46,17 @@ from src.rag.prompt import (
     asks_only_about_asu,
     build_user_message,
     excluded_for_asu,
+    with_companions,
 )
+from src.retrieval.corpus import load_chunks
 from src.retrieval.search import DEFAULT_MODE, MODES, search
 
 MAX_QUESTION_CHARS = 1000
+
+
+@lru_cache(maxsize=1)
+def corpus() -> list[dict]:
+    return load_chunks()
 
 
 def one_per_page(results: list[dict]) -> list[dict]:
@@ -154,6 +162,7 @@ def answer_english(question: str, mode: str, k: int, jurisdiction: str | None, c
     asu = asks_only_about_asu(question)          # then provisions that exclude those drugs are left out (D-083)
     retrieval = search(question, mode=mode, k=2 * k if asu else k, jurisdiction=jurisdiction, category=category)
     results = [r for r in retrieval["results"] if not (asu and excluded_for_asu(r))][:k]
+    results = with_companions(question, results, corpus)
     base = {"disclaimer": DISCLAIMER, "mode": mode, "gate_score": retrieval["gate_score"]}
     categories = {r["doc_id"]: r.get("category", "") for r in results}
 
