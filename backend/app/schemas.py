@@ -133,6 +133,37 @@ class GuidedResponse(BaseModel):
     pointers: "list[Link]" = []
 
 
+class UploadLine(BaseModel):
+    """A line of the user's own PDF."""
+    page: int
+    text: str
+
+
+class Suggestion(BaseModel):
+    option: str | None
+    evidence: list[UploadLine]
+
+
+class TopicToCheck(BaseModel):
+    id: Literal["claims", "biological", "patent", "brand", "export"]
+    title: str
+    note: str
+    evidence: list[UploadLine]
+    statements: list[Statement]
+    citations: list[Citation]
+    notices: list[str]
+    question: str
+    jurisdiction: Jurisdiction
+    category: Category | None
+
+
+class AnalyzeResponse(BaseModel):
+    pages: int
+    suggestions: dict[str, Suggestion]
+    topics: list[TopicToCheck]
+    disclaimer: str
+
+
 class ErrorResponse(BaseModel):
     error: str
     message: str
@@ -197,3 +228,13 @@ class Source(BaseModel):
     date: str
     official_url: str
     notes: str
+    notice: str = ""
+
+
+class SiteLink(BaseModel):
+    link_id: str
+    title: str
+    authority: str
+    url: str
+    topic: str
+    note: str

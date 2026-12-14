@@ -1,0 +1,43 @@
+/* Herbs live in the empty margin only: each is placed so that its inner edge stops short of the content, and the
+   rest of it is cut off by the edge of the window. Below 900px there is no margin, so they are not shown. */
+.herbs { display: none; }
+.app { position: relative; z-index: 1; }
+
+@media (min-width: 900px) {
+  .herbs {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .herb {
+    --herb-width: clamp(150px, 15vw, 230px);
+    /* width of the empty margin: outside the 1200px page plus its 40px padding; 14px kept clear for the sway */
+    --herb-edge: calc(max(0px, (100% - 1200px) / 2) + 40px - var(--herb-width) - 14px);
+    position: absolute;
+    width: var(--herb-width);
+  }
+  .herb-left { left: var(--herb-edge); bottom: -12px; }
+  .herb-right { right: var(--herb-edge); top: 18vh; transform: scaleX(-1); }
+}
+
+.herb-art { display: block; width: 100%; height: auto; transform-origin: 30% 100%; animation: herb-sway 9s ease-in-out infinite alternate; }
+.herb-right .herb-art { animation-duration: 8s; animation-delay: -3s; }
+@keyframes herb-sway {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .herb-art { animation: none; }
+}
+
+.herb-art .h-stem { fill: none; stroke: var(--leaf-dark); stroke-width: 4; stroke-linecap: round; }
+.herb-art .h-leaf { fill: var(--leaf); }
+.herb-art .h-leaf-dark { fill: var(--leaf-dark); }
+.herb-art .h-rib { fill: none; stroke: var(--parchment); stroke-width: 1.1; stroke-linecap: round; opacity: 0.55; }
+.herb-art .h-bloom { fill: var(--clay); }
+.herb-art .h-root { fill: #cfa96a; stroke: var(--clay-dark); stroke-width: 1.5; }
+.herb-art .h-root-gold { fill: var(--gold); stroke: var(--clay-dark); stroke-width: 1.5; }
+.herb-art .h-ring { fill: none; stroke: var(--clay-dark); stroke-width: 1.4; opacity: 0.6; }

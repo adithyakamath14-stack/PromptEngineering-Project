@@ -40,6 +40,17 @@ export async function guided(path, answers) {
   return { status: response.status, body: await readJson(response) }
 }
 
+/** POST /analyze: the PDF itself is the body. Resolves like ask(). */
+export async function analyzePdf(file, consentVersion) {
+  const response = await fetch(`${API_URL}/analyze?consent_version=${encodeURIComponent(consentVersion)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/pdf' },
+    body: file,
+    signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS * 12),
+  })
+  return { status: response.status, body: await readJson(response) }
+}
+
 /** The privacy notice (GET /privacy), or null if it cannot be read. */
 export async function getNotice() {
   try {
@@ -78,3 +89,28 @@ export async function getHealth() {
     return null
   }
 }
+
+// The two lists below do not change while the page is open, so each is fetched once per visit to the site.
+const cached = new Map()
+function once(path) {
+  if (!cached.has(path)) {
+    const request = fetch(`${API_URL}${path}`, { signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS * 2) })
+      .then(async (response) => {
+        const body = await readJson(response)
+        if (!response.ok || !Array.isArray(body)) throw new Error(`${path} failed`)
+        return body
+      })
+      .catch((error) => {
+        cached.delete(path) // try again next time
+        throw error
+      })
+    cached.set(path, request)
+  }
+  return cached.get(path)
+}
+
+/** GET /sources: the verified documents, with the status notice of each. */
+export const getSources = () => once('/sources')
+
+/** GET /links: verified official links (search portals, registries, TKDL). */
+export const getLinks = () => once('/links')

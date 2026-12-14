@@ -110,6 +110,18 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-090 | Day 25 | Companion passage: for questions about cultivation, when BD-001 p.9 is retrieved the passage of p.10 with the certificate-of-origin condition is given to the model too | Q08 and P07 stated the exemption without its condition; both state and cite it after the change |
 | D-091 | Day 25 | Status note on IP-003: the 2012 guideline predates the Biological Diversity (Amendment) Act, 2023 (BD-001 p.9) | Q05 repeated the older approval statement |
 | D-092 | Day 25 | Feature freeze. The page-completion change that would address R-024 is not made | It changes every prompt and needs a full re-evaluation that today's quota could not cover |
+| D-093 | Day 26 extra | Site pages without accounts: home, Sources, Prior art, Help and FAQ, an IP Categories menu, text-size control, header search; pages are addressed by the URL hash (no router library) | Owner's reference design; accounts, My Cases, Case Builder, Expert Portal and the notification bell were not chosen (new personal data and workflow the day before deployment) |
+| D-094 | Day 26 extra | Example questions for each topic are only questions that were answered with citations in the Day 25 evaluation; Q22 (patent examination deadline) is excluded; status note on IP-002 for the 31-month rule 24B | Q22's answer gave 48 months from the 2021 consolidated rules; IP-007 p.22 substitutes 31 months |
+| D-095 | Day 26 extra | Optional accounts behind `AUTH_ENABLED` / `VITE_AUTH_ENABLED`, both off: stdlib `sqlite3` in its own file, argon2id (`argon2-cffi`), server-side sessions, custom header against CSRF, `/api` proxied by vite | Owner asked for login; this replaces the earlier "no accounts" choice (D-093). The app and the usage log stay anonymous |
+| D-096 | Day 26 extra | "My questions" (account-linked stored questions) not built | It needs user ids in the anonymous usage log, `/ask` to carry the session (it goes to the API directly), and a new notice: not a small change |
+| D-097 | Day 26 extra | Category carousel: card data and illustrations prepared (`lib/categoryCards.js`, `public/illustrations/`); the component is not ported because `docs/dish-orbit-carousel-source.txt` is not in the repository | No stand-in was written for the owner's component |
+| D-098 | Day 26 extra | Warm herbal theme over the existing class names; no new npm package, no Tailwind or shadcn. Herbs only in the side margins (hidden below 900px) | Owner's design; text must never sit on artwork |
+| D-099 | Day 26 extra | `<JarStage vessel status onSealed>` built around still, CSS-moved vessel drawings; the pour engine and its unit tests are not done because `docs/coffee-pour-menu-source.txt` is not in the repository | No invented engine passed off as the owner's component; the props are the contract for the port. Check that component's licence before porting |
+| D-100 | Day 26 extra | On screens under 640px the sign-in page opens scrolled to its title, form first and jar below | The site header is about 800px tall on a phone, so a shorter stage alone could not keep the form in view |
+| D-101 | Day 26 extra | The pour simulation is written new from the owner's description, with no code of the "Coffee Pour Menu" component (its source is not in the repository); replaces the still drawings of D-099 | Owner wanted the animated jar. It is not a port: nothing of that component to credit or license, but it will not behave exactly like it |
+| D-102 | Day 26 extra | PDF product descriptions are analysed by fixed word patterns on this server; no language model reads the file and nothing is kept; the SRS "no user document upload" line is replaced by FR-D | The free Gemini tier asks for no confidential material and a description may hold an unpublished formulation |
+| D-103 | Day 26 extra | The report suggests classification answers (user confirms each) and offers fixed questions for /ask; it does not classify by itself or write prose about the file | FR-C4 honesty; nothing from the file can reach the model |
+| D-104 | Day 26 extra | Guided flows and the PDF report get fixed Hindi text shipped with the page (`hindi.json`), not runtime translation; replaces "guided flows are English only" | The owner reported Hindi missing; the text is fixed, so no quota, no data sent and the same wording every time |
 | D-056 | Day 17 | The app uses its own ports: API **8001**, web **5180** (`strictPort`); API URL from `VITE_API_URL`; CORS default `FRONTEND_ORIGINS` = localhost/127.0.0.1:5180. Resolves R-012, R-013 | 8000 and 5173 are held by other processes on the dev machine |
 | D-057 | Day 17 | Unexpected-error handling moved into a middleware inside CORS | An app-level `Exception` handler runs outside CORS: the browser showed a 500 as a network failure (test added first, failed, then fixed) |
 | D-058 | Day 17 | Browser client: 100 s timeout on `/ask`; a 200 without the expected fields is treated as an error; `/health` polled until ready | Backend worst case is about 80 s of LLM retries; another program could answer on the address |
@@ -190,6 +202,12 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-013 | Port 5173 is held by another project's Vite server (hostelhub, running since 2026-11-18); Vite would move to 5174, which the API's CORS list does not allow | F | closed Day 17 — the app uses port 5180 (D-056) |
 | R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | closed Day 17 — API runs on 8001 (D-056); the process on 8000 is unrelated |
 | R-014 | Product-detail questions give weak answers: retrieval ignores the product, so passages for non-ASU licences (e.g. AYUSH-002 p.61, p.296) can be listed for a herbal product | M1 | open — the Day 21 wizard classifies products with fixed rules; free-text product questions to `/ask` are unchanged, so demo products through the wizard |
+| R-030 | The look of every page changed the day before deployment; screenshots, slides and any backup video made earlier no longer match | owner | open — record after the theme is accepted, or keep it off the demo branch |
+| R-031 | PDF report is word matching: it can miss subjects, misread wording or quote an irrelevant line; patterns tried on two invented descriptions and unit cases only, not on real product sheets or by an expert | owner | open — tried 2026-12-03 on five product profiles from the CSIR Compendium of Technologies 2021 (pages kept outside the repository): the form heading "IPR STATUS DETAILS (PATENTS/COPYRIGHT/TRADEMARK ...)" wrongly raises the brand point (4 of 5) and sometimes patents; capital headings are joined to the next sentence; "IP has been filed" and "US market" are missed on the saffron capsule. Not yet fixed |
+| R-032 | Untrusted PDFs are parsed inside the API process (size, page and text limits only) | owner | open — isolate before public use |
+| R-033 | The Hindi of the rules, questions and notices was written by Claude and not read by a Hindi speaker; a changed meaning in a legal statement would not be caught by the number check | M2 | open — have `frontend/src/lib/hindi.json` read before the demo, or demo the guided flows in English |
+| R-029 | Accounts in deployment: needs `/api` on the same origin over HTTPS; SQLite on a host with temporary disks loses accounts; no email check or reset | owner | open — decide whether to switch accounts on for the demo (recommended: off) |
+| R-028 | A superseded value can be given when the consolidated 2021 Patents Rules (IP-002) are cited (Q22 gave 48 months for rule 24B; IP-007 says 31). The evaluation marked it correct because IP-002 p.43 is an annotated page. Other rules changed by IP-006/007/008 may behave the same | M1 | open — a status note was added; check each amended rule against IP-006 to IP-008 |
 | R-024 | The model is given parts of a page; when the answer is in another passage of that page it says the documents lack it (P04, P08, P10) | M1 | open — candidate: pass all passages of the best pages, then re-evaluate; until then do not demo those questions |
 | R-025 | Tables lose their columns in text extraction; Q03 (AYUSH-002 p.180) is answered wrongly with support "high" | M1 | open — check any table answer against the PDF; do not demo Q03 |
 | R-026 | Other conditions printed on a neighbouring page may be dropped; only the cultivated-plants one is guarded (D-090) | M1/M2 | open — expert review |
@@ -226,6 +244,67 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Day 26 (extra 4) — 2026-12-03 — Product description PDF (same branch, not committed)
+Done:
+- `POST /analyze` and the "Check a PDF" page (FR-D, D-102, D-103): `src/ingestion/upload.py`, `src/rag/describe.py`; classification pre-filled from the PDF; points to check with verified cited statements and a fixed question each. Privacy notice has a new section (Hindi pending), so its version changed and users accept again.
+Numbers:
+- Python tests 261 pass (31 new); frontend 43, lint and build clean; headless browser against the real API and corpus 10/10 with two invented sample PDFs and an invalid Gemini key.
+- The five fixed questions passed the relevance gate; asked once of the real model: four useful cited answers. The first trade mark wording answered about convention-country applications, a second was refused; the final wording answers from IP-004 p.17 with confidence "low".
+Not done:
+- Later (2026-12-03): the owner asked for a larger upload; the limit is now 25 MB (was 5 MB) and then 100 pages (was 20), with the text cap raised to 1,000,000 characters.
+- Later (2026-12-03): the owner found classification results staying in English with Hindi chosen; added fixed Hindi (D-104, R-033). 403 Python and 46 frontend tests pass; headless browser 7/7 in Hindi (classification, checklist, PDF report).
+- Scanned PDFs and Hindi descriptions are not read. Not tried on a real product sheet (R-031). The accounts and herbal-theme browser suites were not re-run after this change.
+
+
+### Day 26 (extra 3) — 2026-12-02 — Herbal theme, jar sign-in page (branch feature/category-carousel-login, not committed)
+Done:
+- Theme tokens and restyle of every page; four herb drawings in the margins (FR-F9).
+- Sign-in / Create account as tabs with `<JarStage>` (still art, CSS motion), show/hide password, error summary (FR-U6). The account API is unchanged from the previous entry.
+Numbers:
+- 230 Python tests; 28 frontend tests; lint and build clean.
+- Browser: accounts off 31/31, accounts on 16/16; one real Hindi question answered and rendered.
+Problems:
+- The new card border removed the India/International stripe; fixed and now checked.
+- That Hindi question (trade mark validity) cited a certificate form page (IP-005 p.96) with support Low; retrieval, not the theme. Check before demoing it.
+Not done:
+- Loading jar on Ask. The carousel is still blocked (D-097).
+Later the same day:
+- Owner: the jar imagination was missing. Pour simulation written (D-101): 40 frontend tests (12 of the engine); browser 17/17 with accounts on (built and under the dev server) and 31/31 with accounts off. A pour takes about 7 s to come to rest.
+- Owner asked for a second glass jar so layers show on "Create account" (`clear-jar`; the kalash stays available, unused). Fixed: a quick success closed the lid on an empty jar.
+Next day first task:
+- Owner to look at the jar; commit; then Day 26 deployment and demo.
+Who did what:
+- Claude Code: code, tests, docs.
+
+### Day 26 (extra 2) — 2026-12-02 — Optional login; carousel blocked (branch feature/category-carousel-login, not committed)
+Done:
+- Optional accounts, API and web page, off by default (D-095, SRS FR-U first). Privacy notice section when on; Hindi draft kept out of the app.
+- Prepared for the carousel: card data derived from `/sources` and 13 original SVG illustrations (not yet shown anywhere).
+Numbers:
+- 230 Python tests (30 new); 20 frontend tests; lint and build clean.
+- Browser: accounts on 9/9 (register, sign in, sign out, delete, 375 px, logs); accounts off 30/30 (the earlier checks plus "no sign-in anywhere").
+Not done:
+- Carousel port, its font and its browser checks: the source file is missing (D-097). "My questions" (D-096). No dark or high-contrast mode exists to check.
+Next day first task:
+- Port the carousel once the source file is in `docs/`; then Day 26 deployment and demo.
+Who did what:
+- Claude Code: code, tests, docs.
+
+### Day 26 (extra) — 2026-12-02 — Site pages and menus (branch feat/site-pages, not yet merged)
+Done:
+- Day 25 committed and pushed to `main` first (f3b17fb).
+- Header with text-size and answer-language controls, search, main menu and an IP Categories drop-down (D-093); Home, Sources, Prior art, Help and FAQ pages; topic links open Ask with the category and its example questions.
+- API: `GET /links`, `notice` added to `GET /sources` (SRS first). Status note on IP-002 (D-094, R-028).
+Numbers:
+- 200 Python tests; 13 frontend tests (`npm test`); lint and build clean.
+- Browser test 29/29 (the 17 earlier checks on the new layout plus menu, topic links, Sources filters, header search, Prior art, Help, text size, language, 320 and 375 px).
+Not done:
+- Sign in / sign up, My Cases, Case Builder, Expert Portal, notification bell (not chosen). Interface labels stay English (D-082). Visual redesign: the owner will give instructions.
+Next day first task:
+- Day 26: deployment or local run with backup video, pinned versions, architecture diagram, results slides, demo script, rehearsals.
+Who did what:
+- Claude Code: code, tests, docs. The design reference screenshots came from the owner.
 
 ### Day 25 — 2026-11-30 — Final testing, bug fixes, feature freeze (Gate G7)
 Done:

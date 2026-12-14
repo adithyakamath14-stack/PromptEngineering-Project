@@ -1,15 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import CitationChip from './CitationChip.jsx'
+import PdfLines from './PdfLines.jsx'
 import SourcePanel from './SourcePanel.jsx'
 import TrustBlock from './TrustBlock.jsx'
 import { guided } from '../api.js'
 import { citationKey } from '../lib/answer.js'
 import { TOPICS, byTopic, resultTitle } from '../lib/guided.js'
+import { MACHINE_NOTE, translator } from '../lib/hindi.js'
 
 const NETWORK_ERROR = 'Could not reach the server. Check that it is running and try again.'
 
 // FR-C and FR-H1: one question at a time; every statement of the result cites a document page.
-export default function GuidedPanel({ flow, active }) {
+// `suggestions` (from a PDF, FR-D3) pre-selects an answer and shows its line; the user still confirms.
+export default function GuidedPanel({ flow, active, suggestions, language }) {
+  const t = translator(language)
+  const hindi = language === 'hi'
   const [steps, setSteps] = useState([]) // answered questions, oldest first: { id, value }
   const [reply, setReply] = useState(null)
   const [choice, setChoice] = useState('')
@@ -31,14 +36,14 @@ export default function GuidedPanel({ flow, active }) {
         if (result.status === 200 && result.body?.status) {
           setSteps(nextSteps)
           setReply(result.body)
-          setChoice('')
+          setChoice(suggestions?.[result.body.next_question?.id]?.option ?? '')
         } else {
           setError(result.body?.message || 'The server could not process these answers. Please try again.')
         }
       })
       .catch(() => latest() && setError(NETWORK_ERROR))
       .finally(() => latest() && setBusy(false))
-  }, [flow.path])
+  }, [flow.path, suggestions])
 
   useEffect(() => {
     send([])
@@ -72,6 +77,9 @@ export default function GuidedPanel({ flow, active }) {
   const citation = reply?.citations.find((c) => citationKey(c.doc_id, c.page) === selected)
   const question = reply?.status === 'need_more' ? reply.next_question : null
 
+  const found = question && suggestions?.[question.id]
+  const Wrapper = suggestions ? 'div' : 'main' // inside another page it is not the main content
+
   function submit(event) {
     event.preventDefault()
     if (!choice) {
@@ -82,18 +90,33 @@ export default function GuidedPanel({ flow, active }) {
   }
 
   return (
-    <main className={citation ? 'layout app-sheet-open' : 'layout'}>
-      <section className={`classify bubble guided-${flow.path}`} aria-label={flow.title} aria-busy={busy}>
-        {!reply && busy && <p className="loading">Loading the first question</p>}
+    <Wrapper className={citation ? 'layout app-sheet-open' : 'layout'}>
+      <section className={`classify bubble guided-${flow.path}`} aria-label={flow.title} aria-busy={busy} lang={hindi ? 'hi' : undefined}>
+        {hindi && <p className="status-note">{MACHINE_NOTE}</p>}
+        {!reply && busy && <p className="loading">{t('Loading the first question')}</p>}
 
         {question && (
           <form onSubmit={submit} className="classify-form">
-            <p className="who">Question {steps.length + 1}</p>
+            <p className="who">
+              {t('Question')} {steps.length + 1}
+            </p>
             <fieldset>
               <legend ref={heading} tabIndex={-1}>
-                {question.text}
+                {t(question.text)}
               </legend>
-              {question.help && <p className="muted">{question.help}</p>}
+              {question.help && <p className="muted">{t(question.help)}</p>}
+              {found && (
+                <div className="from-pdf">
+                  <p>
+                    {t(
+                      found.option
+                        ? 'Pre-selected from your PDF. Check it before you continue.'
+                        : 'These lines of your PDF may help. Nothing is pre-selected.',
+                    )}
+                  </p>
+                  <PdfLines lines={found.evidence} language={language} />
+                </div>
+              )}
               {question.options.map((option) => (
                 <label key={option.id} className="choice">
                   <input
@@ -106,38 +129,38 @@ export default function GuidedPanel({ flow, active }) {
                       setError('')
                     }}
                   />
-                  <span>{option.label}</span>
+                  <span>{t(option.label)}</span>
                 </label>
               ))}
             </fieldset>
             <button type="submit" className="button button-primary" disabled={busy}>
-              Continue
+              {t('Continue')}
             </button>
           </form>
         )}
 
         {reply && reply.status !== 'need_more' && (
           <div className="classify-result">
-            <p className="who">Result</p>
+            <p className="who">{t('Result')}</p>
             <h2 ref={heading} tabIndex={-1}>
-              {resultTitle(reply)}
+              {t(resultTitle(reply))}
             </h2>
             {reply.notices.map((note) => (
               <p className="status-note" key={note}>
-                Status note: {note}
+                {t('Status note:')} {t(note)}
               </p>
             ))}
-            {reply.reason && <p>{reply.reason}</p>}
+            {reply.reason && <p>{t(reply.reason)}</p>}
             {TOPICS.map(({ id, title }) => {
               const items = byTopic(reply.statements, id)
               if (!items.length) return null
               return (
                 <section key={id}>
-                  <h3>{title}</h3>
+                  <h3>{t(title)}</h3>
                   <ul>
                     {items.map((s) => (
                       <li key={`${s.doc_id}-${s.page}-${s.text}`}>
-                        {s.text}{' '}
+                        {t(s.text)}{' '}
                         <CitationChip
                           docId={s.doc_id}
                           page={s.page}
@@ -153,35 +176,35 @@ export default function GuidedPanel({ flow, active }) {
                 </section>
               )
             })}
-            <TrustBlock escalation={reply.escalation} pointers={reply.pointers} />
-            <p className="bubble-disclaimer">{reply.disclaimer}</p>
+            <TrustBlock escalation={reply.escalation} pointers={reply.pointers} language={language} />
+            <p className="bubble-disclaimer">{t(reply.disclaimer)}</p>
           </div>
         )}
 
         {error && (
           <p className="error-text" role="alert">
-            {error}
+            {t(error)}
           </p>
         )}
         <div className="classify-actions">
           {steps.length > 0 && (
             <>
               <button type="button" className="button" disabled={busy} onClick={() => load(steps.slice(0, -1))}>
-                Previous question
+                {t('Previous question')}
               </button>
               <button type="button" className="button" disabled={busy} onClick={() => load([])}>
-                Start again
+                {t('Start again')}
               </button>
             </>
           )}
           {!question && !reply && !busy && (
             <button type="button" className="button" onClick={() => load(steps)}>
-              Try again
+              {t('Try again')}
             </button>
           )}
         </div>
       </section>
       <SourcePanel citation={citation} onClose={close} headingRef={panelHeading} />
-    </main>
+    </Wrapper>
   )
 }

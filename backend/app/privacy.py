@@ -14,6 +14,16 @@ import hashlib
 import json
 
 NOTICE_DATE = "2026-11-29"
+ACCOUNT_HEADING = "Accounts"
+UPLOAD_HEADING = "Product description PDFs"
+UPLOAD_ITEMS = [
+    "A PDF you upload on the \"Check a PDF\" page is read by this server to find points to check. It is not sent to "
+    "Google or to any language model.",
+    "The file and its text are not saved and not written to the usage record; the record notes only that a file was "
+    "checked and which official pages were shown.",
+    "A question you then choose to send from that page is a fixed sentence with no text from your file, and is handled "
+    "like any other question.",
+]
 LINKS = [
     {"title": "Google: Gemini API Additional Terms of Service", "url": "https://ai.google.dev/gemini-api/terms"},
     {"title": "Google: Gemini API abuse monitoring",
@@ -140,10 +150,43 @@ def _hindi(days: int, contact: str, logging_on: bool) -> dict:
     }
 
 
-def notice(retention_days: int, contact: str = "", logging_on: bool = True) -> dict:
-    """The GET /privacy body (docs/SRS.md section 6)."""
+CONTACT_PENDING = "[privacy contact: to be confirmed by the team]"
+
+
+def _account_section(session_days: int, contact: str) -> list[str]:
+    """Shown only when accounts are switched on (FR-U4)."""
+    return [
+        "Accounts are optional. Everything except the account page works without one.",
+        "If you create one we store your email address (in lower case), a one-way hash of your password and the "
+        "date the account was created. Nothing else is stored with it.",
+        "These are used only to sign you in. Your questions and the usage record are not linked to your account.",
+        f"Signing in sets a cookie that lasts up to {session_days} days; the server keeps only a hash of it. "
+        "Signing out removes it.",
+        "The account is kept until you delete it on the Account page, which removes the email address, the "
+        "password hash and your sign-ins.",
+        "There is no email check and no password reset in this demonstration. Use a password you do not use "
+        "elsewhere.",
+        f"Questions about your account data: {contact or CONTACT_PENDING}",
+    ]
+
+
+def notice(retention_days: int, contact: str = "", logging_on: bool = True,
+           account_days: int | None = None) -> dict:
+    """The GET /privacy body (docs/SRS.md section 6). `account_days` is the session length when accounts are
+    switched on, otherwise None and the notice does not mention accounts."""
     contact = contact.strip()
     text = {"en": _english(retention_days, contact, logging_on), "hi": _hindi(retention_days, contact, logging_on)}
+    # No machine translation, as for the accounts section below.
+    text["en"]["sections"].append({"heading": UPLOAD_HEADING, "items": UPLOAD_ITEMS})
+    text["hi"]["sections"].append(
+        {"heading": f"{UPLOAD_HEADING} (Hindi translation pending; English text)", "items": UPLOAD_ITEMS})
+    if account_days is not None:
+        items = _account_section(account_days, contact)
+        text["en"]["sections"].append({"heading": ACCOUNT_HEADING, "items": items})
+        # No machine translation: the English text is shown, marked, until a Hindi reader has checked a draft
+        # (docs/TODO-hindi-privacy.md).
+        text["hi"]["sections"].append(
+            {"heading": f"{ACCOUNT_HEADING} (Hindi translation pending; English text)", "items": items})
     digest = hashlib.sha256(json.dumps(text, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:8]
     return {"version": f"{NOTICE_DATE}-{digest}", "retention_days": retention_days, "contact": contact,
             "links": LINKS, "text": text}

@@ -9,6 +9,7 @@ legal advice, and it does **not** claim compliance with any law.
 |---|---|---|
 | Question, product details, retrieved passages | Google Gemini API (answer; Hindi translation). Nothing is sent for a question the relevance gate refuses, except a Hindi question, which is translated first | By Google, see §2. The app cannot delete it |
 | Classification and benefit-sharing answers | This server only | Not stored |
+| Uploaded product description PDF (FR-D) | This server only; never a language model | Not stored: read from memory and discarded. The usage record notes the time, outcome and official pages shown, not the file, its name or its text |
 | Audit entry: time, random id, endpoint, status, outcome, mode, jurisdiction, category, language, cited pages, confidence, cache hit, latency, notice version | `data/audit/audit.jsonl` (gitignored) | `AUDIT_RETENTION_DAYS` (30). Old entries are removed at start-up and on the first write of a day, so an idle server removes them late |
 | Question text | Same file, only with the optional consent; emails, PAN-like codes and numbers of 9+ digits masked (names are not) | Same, or until the user deletes it |
 | Answers | Server memory (cache) | Until restart; the cache key is a digest, not the question |
@@ -69,6 +70,7 @@ download them in a browser from MeitY or the e-Gazette and review this table.
 | Question ≤ 1000 characters; ingredient ≤ 100, at most 30; flow answers ≤ 40 characters; POST body ≤ 16 KB | `backend/app/schemas.py`, `main.py` |
 | Rate limit per client address per minute: `/ask` 20, other POSTs 60 (429 with `Retry-After`) | `backend/app/ratelimit.py` |
 | CORS allow-list (`FRONTEND_ORIGINS`); `nosniff` and `no-store` headers | `main.py` |
+| PDF upload: 25 MB, 100 pages, 1,000,000 characters, 10 a minute per address, consent required; password-protected and unreadable files refused | `src/ingestion/upload.py`, `main.py` |
 | API key only in `.env`; removed from LLM error messages; never sent to the browser | `src/rag/generate.py` |
 | Server log: no question text, no client address; an unexpected error is logged by type and code path | `main.py` |
 | ChromaDB telemetry off | `src/retrieval/vector_store.py` |
@@ -79,6 +81,8 @@ authentication; anyone who knows a random 128-bit audit id can delete that quest
 protect the shared Gemini daily quota from many clients. A review against a named AI-application standard (FR-P4) was
 not done.
 
+The PDF is parsed by PyMuPDF inside the API process. The limits above bound size, not every way a crafted file could slow or crash a parser; isolate the parsing before offering uploads to the public.
+
 ## 5. Before anyone outside the team uses it
 
 1. Set `PRIVACY_CONTACT` in `.env` to a real person who has agreed to answer, and restart.
@@ -87,6 +91,18 @@ not done.
    technically).
 4. Have the Hindi notice read by a Hindi speaker.
 5. Serve over HTTPS and restrict who can read `data/audit/`.
+
+## 5a. Optional accounts (SRS FR-U; off unless `AUTH_ENABLED=1`)
+
+| Data | Where | Kept |
+|---|---|---|
+| Email (lower case), argon2id password hash, creation time | `data/auth/users.db` (SQLite, gitignored) | Until the user deletes the account |
+| SHA-256 of each session token, expiry | same file | `SESSION_DAYS` (7); expired rows are removed at the next sign-in |
+| Session token | `ipsakti_session` cookie: httpOnly, SameSite=Lax, path `/api`, Secure over HTTPS | Same |
+
+Nothing links an account to a question or to the usage log. The notice gains an "Accounts" section (English; Hindi draft in `TODO-hindi-privacy.md`), so switching accounts on asks every visitor to accept the notice again. The contact is the placeholder "[privacy contact: to be confirmed by the team]" until `PRIVACY_CONTACT` is set. No claim is made about the Digital Personal Data Protection Act or its Rules.
+
+Known limits: no email verification (anyone can register someone else's address) and no password reset; the registration reply shows that an email is already registered; attempts are limited per network address only; stored email addresses are not encrypted at rest.
 
 ## 6. How it was checked
 

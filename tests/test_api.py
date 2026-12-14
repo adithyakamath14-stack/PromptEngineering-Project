@@ -166,3 +166,15 @@ def test_language_is_passed_on_and_cached_separately(client):
         assert client.post("/ask", json={"question": "same question", "language": language}).status_code == 200
     assert [c["language"] for c in client.calls] == ["en", "hi"]
     assert client.post("/ask", json={"question": "q", "language": "fr"}).status_code == 400
+
+
+def test_sources_carry_the_status_notice(client):
+    assert client.get("/sources").json()[0]["notice"] == ""
+
+
+def test_links_list_only_verified_rows(client):
+    rows = client.get("/links").json()
+    assert rows and all(r["url"].startswith("https://") for r in rows)
+    assert {"link_id", "title", "authority", "url", "topic", "note"} == set(rows[0])
+    assert "tkdl_site" not in {r["link_id"] for r in rows}            # to_verify in data/links.csv
+    assert {"prior_art", "tkdl"} <= {r["topic"] for r in rows}

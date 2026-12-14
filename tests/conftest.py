@@ -29,7 +29,9 @@ class ConsentingClient(TestClient):
 def isolate(monkeypatch, tmp_path, ask_limit=0, other_limit=0):
     """No test writes the real audit log or is rate limited by an earlier one."""
     monkeypatch.setattr(M, "AUDIT", M.audit.AuditLog(tmp_path / "audit.jsonl", 30))
-    monkeypatch.setattr(M, "LIMITS", {"/ask": M.RateLimiter(ask_limit), "other": M.RateLimiter(other_limit)})
+    monkeypatch.setattr(M, "LIMITS", {"/ask": M.RateLimiter(ask_limit), "auth": M.RateLimiter(0),
+                                      "/analyze": M.RateLimiter(0),
+                                      "other": M.RateLimiter(other_limit)})
 
 
 @pytest.fixture

@@ -1,4 +1,4 @@
-import { CATEGORIES, JURISDICTIONS, LANGUAGES } from '../lib/labels.js'
+import { CATEGORIES, JURISDICTIONS } from '../lib/labels.js'
 
 // FR-F2 (jurisdiction + category) and FR-F3 (optional product details). Wired to the API on Day 18.
 export default function FilterBar({ filters, onChange }) {
@@ -19,24 +19,6 @@ export default function FilterBar({ filters, onChange }) {
                 onChange={set('jurisdiction')}
               />
               <span>{j.label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset className="segmented">
-        <legend>Answer language</legend>
-        <div>
-          {LANGUAGES.map((l) => (
-            <label key={l.value} lang={l.value}>
-              <input
-                type="radio"
-                name="language"
-                value={l.value}
-                checked={filters.language === l.value}
-                onChange={set('language')}
-              />
-              <span>{l.label}</span>
             </label>
           ))}
         </div>
