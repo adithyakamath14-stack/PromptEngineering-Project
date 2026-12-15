@@ -7,6 +7,8 @@ Gemini via google-genai. Settings from .env: GEMINI_API_KEY, GEMINI_MODEL (defau
 GEMINI_FALLBACK_MODEL (default gemini-3.1-flash-lite; empty = none), LLM_TIMEOUT_S (default 20).
 Timings (PROJECT_LOG D-037, D-047): 3.5-flash-lite 1.3 s, 3.1-flash-lite 3.3 s, 3.5-flash 89-115 s on the
 same prompt, so the slow model cannot be a fallback under a 20 s timeout.
+Phase 2 (token reduction): every successful call made inside a `metered()` block is recorded (model, token counts
+from `usage_metadata`, seconds), so a request can report the Gemini tokens it used. Nothing else changes.
 Transient errors (500, 502, 503, 504, timeouts) are retried once, then the fallback model is tried. A 429
 (quota / rate limit) is not retried on the same model - it will not reset in seconds - so the fallback (a
 different model, its own quota) is tried at once. Never logs the API key.
@@ -17,6 +19,8 @@ import logging
 import os
 import re
 import time
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 from src.ingestion.registry import ROOT
 
@@ -27,10 +31,43 @@ RE_API_KEY = re.compile(r"AIza[0-9A-Za-z_-]{20,}")
 
 log = logging.getLogger("ip_sakti.llm")
 _client = None
+_calls: ContextVar[list | None] = ContextVar("llm_calls", default=None)
 
 
 class LLMUnavailable(RuntimeError):
     """The LLM could not produce an answer (no key, quota, outage, timeout). Callers fall back to retrieval-only."""
+
+
+@contextmanager
+def metered():
+    """Collect the LLM calls made inside the block: `with metered() as calls: ...` -> list of dicts."""
+    calls: list[dict] = []
+    token = _calls.set(calls)
+    try:
+        yield calls
+    finally:
+        _calls.reset(token)
+
+
+def record(call: dict) -> None:
+    calls = _calls.get()
+    if calls is not None:
+        calls.append(call)
+
+
+def token_totals(calls: list[dict]) -> dict:
+    """Sum of the recorded calls: prompt, output (incl. thinking) and total tokens."""
+    total = lambda key: sum(c.get(key) or 0 for c in calls)  # noqa: E731
+    return {"calls": len(calls), "prompt": total("prompt_tokens"),
+            "output": total("output_tokens") + total("thinking_tokens"), "total": total("total_tokens")}
+
+
+def _usage(resp) -> dict:
+    u = getattr(resp, "usage_metadata", None)
+    get = lambda name: getattr(u, name, None) if u is not None else None  # noqa: E731
+    prompt, output, thoughts = get("prompt_token_count"), get("candidates_token_count"), get("thoughts_token_count")
+    total = get("total_token_count") or sum(n or 0 for n in (prompt, output, thoughts))
+    return {"prompt_tokens": prompt, "output_tokens": output, "thinking_tokens": thoughts, "total_tokens": total}
 
 
 def _settings() -> dict:
@@ -87,9 +124,11 @@ def generate(system: str, user: str, temperature: float = 0.1, max_output_tokens
     for model in [m for m in (cfg["model"], cfg["fallback"]) if m]:
         for attempt in range(1, MAX_ATTEMPTS + 1):
             try:
+                t0 = time.perf_counter()
                 resp = client.models.generate_content(model=model, contents=user, config=config)
                 text = (resp.text or "").strip()
                 if text:
+                    record({"model": model, **_usage(resp), "seconds": round(time.perf_counter() - t0, 2)})
                     return text
                 errors.append(f"{model}: empty response")
                 break                                   # empty/blocked: retrying the same model won't help
