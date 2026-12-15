@@ -80,6 +80,24 @@ Source: `hindi_day25.json` (`python scripts/eval_hindi.py`). Shown in English be
 | Browser bug bash (17 checks: keyboard, input limits, injection, source panel, outage, server restart, 320 and 375 px) | 17 / 17; one cosmetic fault found and fixed |
 | Privacy checks on the live server logs and audit log (2026-11-30) | no question or key found |
 
+## 9. Phase 2: fewer Gemini tokens (main model, 2026-12-15)
+
+All 81 questions, three settings asked one after the other per question with gemini-3.5-flash-lite (`scripts/eval_pruning.py`, `data/eval/results_pruning.json`; 243 answers, 251 requests, 0 errors, no fallback). Tokens are Gemini's own `prompt_token_count`.
+
+| Setting | Prompt tokens / question (median, first request) | Change vs off | Answerable answered (/71) | Unanswerable refused (/10) | First answer had an invalid citation | Median time |
+|---|---|---|---|---|---|---|
+| Day 25 as recorded (backup model gemini-3.1-flash-lite) | not recorded | — | 64 | 10 | — | 2.4–2.6 s |
+| off: top-5, no pruning (main model, today) | 2,398 | — | 59 | 10 | 4 | 2.9 s |
+| embed 0.7: top-5, pruned | 2,088 | −15.4% per request, −18.1% in total | 61 | 10 | 1 | 5.1 s (pruning 2.0 s) |
+| widen: top-10, pruned at 0.8 | 3,067 | +26.5% per request, +24.4% in total | 65 | **9** | 3 (1 citation removed) | 7.8 s (pruning 4.2 s) |
+| + semantic cache (paraphrase pass) | — | — | not run: paraphrases not yet written by the team | | | |
+
+- **embed 0.7** answered every question that off answered, plus two: Q63 (advertising: correct, cites the annotated ADV-001 p.4) and Q04 (patenting a classical formulation: **wrong**, it answers from the drugs-law definition of "patent or proprietary medicine", AYUSH-001 p.8, not from patent law). Right document 60 of 61; annotated page 60.
+- **widen** answered every question that off answered, plus seven: Q06, Q14, Q21, Q52 (annotated pages cited), Q56 (right document, pages 7 and 9, not the annotated page 6), Q32 (**outdated** penalties from a 2012 guideline; the amended Act, BD-001 p.24, says one lakh to fifty lakh rupees) and Q12 (**out of scope, should be refused**: answered from the FDA new-drug guidance US-001 p.8 for a question about supplements).
+- off today answers 59 of 71 against 64 on Day 25: the model differs (Day 25 used the backup model); pruning is compared with off, not with Day 25.
+- Pruning time is 2.0 s (top-5) and 4.2 s (top-10) median on the laptop CPU, which is most of the slower times.
+- Not done: the manual re-read of the 27 Day-25 answers under pruning; the cache paraphrase pass.
+
 ## 8. Not tested
 
 - Penalty and eligibility questions, and the Day 25 answers, on the **main** model (daily quota exhausted).

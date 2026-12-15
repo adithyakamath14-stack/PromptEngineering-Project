@@ -248,6 +248,24 @@ Who did what:
 - ...
 ```
 
+### Phase 2 — 2026-12-15 — Full 81-question evaluation (branch feature/pruning)
+Done:
+- `scripts/eval_pruning.py`: 81 questions x off / embed 0.7 / widen (top-10, 0.8), interleaved per question, gemini-3.5-flash-lite, keeps Windows awake while running. 243 answers, 251 Gemini requests, 0 errors, no fallback; about 400 requests used today in all. Results: `data/eval/results_pruning.json`, docs/RESULTS.md section 9, PHASE2_PRUNING_LOG section 8.
+Numbers:
+| Setting | Prompt tokens / question (median, first request) | Change vs off | Answerable answered (/71) | Unanswerable refused (/10) | First answer had an invalid citation | Median time |
+|---|---|---|---|---|---|---|
+| Day 25 as recorded (backup model gemini-3.1-flash-lite) | not recorded | — | 64 | 10 | — | 2.4–2.6 s |
+| off: top-5, no pruning (main model, today) | 2,398 | — | 59 | 10 | 4 | 2.9 s |
+| embed 0.7: top-5, pruned | 2,088 | −15.4% per request, −18.1% in total | 61 | 10 | 1 | 5.1 s (pruning 2.0 s) |
+| widen: top-10, pruned at 0.8 | 3,067 | +26.5% per request, +24.4% in total | 65 | **9** | 3 (1 citation removed) | 7.8 s (pruning 4.2 s) |
+| + semantic cache (paraphrase pass) | — | — | not run: paraphrases not yet written by the team | | | |
+- embed lost no answer that off gave; it added Q63 (right) and Q04 (wrong: drugs-law definition used for a patent question).
+- widen lost none either and added seven: four right (Q06, Q14, Q21, Q52), Q56 plausible (right document, not the annotated page), Q32 outdated, and Q12 out of scope answered (the refusal check drops to 9/10).
+Decisions:
+- Keep `PRUNE_MODE=embed` at 0.7 as an option (no answer lost, −15% tokens per request, +2 s); it does not reach the 25% target. Do not ship widening: it costs +26% tokens and answered an out-of-scope question.
+Not done:
+- Manual re-read of the 27 Day-25 answers under pruning; cache paraphrase pass (team to write paraphrases).
+
 ### Phase 2 — 2026-12-15 — "Prune then widen", measurement only (branch feature/pruning)
 Done:
 - `scripts/widen_check.py`: the 7 answerable questions Day 25 refused (Q04, Q06, Q14, Q21, Q27, Q32, Q42) asked three ways with gemini-3.5-flash-lite: the Day-25 setup again (top-5, no pruning), top-10 pruned at 0.7, top-10 pruned at 0.8. App defaults unchanged. Results in `data/eval/widen_estimate.json` (no Gemini) and `data/eval/widen_check.json`.

@@ -160,12 +160,14 @@ SEMCACHE_MAX=500
 
 | Setting | Prompt tokens / question (median) | Change vs Day 25 | Answerable answered (/71) | Unanswerable refused (/10) | Invalid citations | Manual check (/27) | Median time |
 |---|---|---|---|---|---|---|---|
-| Day 25 (no pruning) | | — | 64 | 10 | 0 | 15 correct, 6 partly, 3 wrong, 3 wrongly refused | 2.4–2.6 s |
-| `embed` pruning, threshold A | | | | | | | |
-| `embed` pruning, threshold B | | | | | | | |
-| `embed` pruning, threshold C (optional) | | | | | | | |
-| best + widen (top-10) | | | | | | | |
-| + semantic cache (paraphrase pass) | 0 on hits | | | | | | |
+| Day 25 (no pruning, backup model, as recorded) | not recorded | — | 64 | 10 | 0 | 15 correct, 6 partly, 3 wrong, 3 wrongly refused | 2.4–2.6 s |
+| off, main model, re-run 2026-12-15 | 2,398 | baseline | 59 | 10 | 4 first answers (regenerated) | not done | 2.9 s |
+| `embed` pruning, threshold 0.7 | 2,088 | −15.4% per request (−18.1% total) | 61 (Q04 new and wrong, Q63 new and right) | 10 | 1 first answer | not done | 5.1 s |
+| `embed` 0.75 / 0.8 at top-5 | not run on 81 (0.75 lost Q36 in the trial) | | | | | | |
+| best + widen (top-10, 0.8) | 3,067 | +26.5% per request (+24.4% total) | 65 (Q32 outdated, Q04 still refused) | **9** (Q12 answered) | 3 first answers, 1 citation removed | not done | 7.8 s |
+| + semantic cache (paraphrase pass) | 0 on hits | | not run (paraphrases not written) | | | | |
+
+Full results and notes: docs/RESULTS.md section 9.
 
 Also report: the cache hit rate on paraphrases and wrong hits (target 0); how often the safety valve fired; how often a proviso was kept that the model would otherwise have removed.
 **Report what we measure, even if a setting is worse.** Do not quote numbers from papers or repos as our results.
