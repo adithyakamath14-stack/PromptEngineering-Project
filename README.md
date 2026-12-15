@@ -88,6 +88,33 @@ The page shows "Ready" once the API is up. With jurisdiction "Both" each questio
 (India and International), so answers stay separate. The API address is `VITE_API_URL` (see `frontend/.env.example`);
 allowed page origins are `FRONTEND_ORIGINS` (see `.env.example`).
 
+## Check a product description (PDF)
+`#/product` ("Check a PDF" in the menu). The API reads the text of one PDF (English, at most 100 pages and 25 MB, no
+scans), suggests answers to the classification questions with the quoted lines, and lists points to check with cited
+statements. No language model sees the file and nothing of it is kept. It matches words, so it can miss things.
+Contract: `docs/SRS.md` §6 (`POST /analyze`), FR-D. Without the web page:
+```bash
+python -m src.rag.describe path/to/description.pdf
+```
+
+## Saving Gemini tokens (optional, Phase 2)
+Two switches in `.env`, both off by default (with them off the app behaves exactly as on Day 25):
+```
+PRUNE_MODE=embed     # send only the sentences of each passage that match the question
+SEMCACHE=true        # reuse a checked answer for a question with the same meaning
+```
+- **Pruning** (`src/rag/prune.py`) never drops a proviso or exception ("Provided that", "subject to", "except", "unless", "notwithstanding", "Explanation"), the heading sentence, list items of a kept rule, or sentences with numbers from the question, and sends everything when more than 90% would go. Citations can only point to the pages sent. Measured on 20 questions: prompt tokens −15.6% per request, same answers and refusals, about 1–1.6 s of extra time on a laptop CPU.
+- **Semantic cache** (`src/rag/semantic_cache.py`) reuses an answer only when the questions are at least 0.92 similar AND name the same sections/rules and numbers AND every other setting matches ("Section 3(p)" never gets the answer for "Section 3(j)"). Only checked answers are kept, in memory, without the question text.
+- Each answer shows "Context: X → Y tokens (−Z%)" or that it was reused; the Ask page shows the tokens saved this session.
+- Measure again: `python scripts/measure_pruning.py` (no Gemini), `python scripts/quick_check_pruning.py` (40 Gemini requests), `python scripts/tune_semcache.py` (no Gemini).
+
+Both features use **bge-small-en-v1.5** by BAAI (MIT licence, https://huggingface.co/BAAI/bge-small-en-v1.5), the embedding model the retriever already loads: no extra download.
+
+## Hindi
+The answer language switch (top of the page) also turns the classification, benefit-sharing and PDF report text into
+Hindi from `frontend/src/lib/hindi.json`. It has not been read by a Hindi speaker. `tests/test_hindi_guided.py` fails
+when a rule or question changes without its Hindi.
+
 ## API (FastAPI)
 ```bash
 uvicorn backend.app.main:app --port 8001     # warm-up 15-60 s (models load once)
@@ -157,6 +184,21 @@ Settings (`.env.example`): `PRIVACY_CONTACT` (**set it before anyone else uses t
 (gitignored). The free Gemini tier lets Google use and read what is sent: do not enter personal or unpublished
 information.
 
+## Optional accounts (off by default)
+Everything works without an account. To switch accounts on:
+```powershell
+# .env
+AUTH_ENABLED=1
+# frontend\.env.local
+VITE_AUTH_ENABLED=1
+```
+Then restart both servers (`pip install -r requirements.txt` first, for `argon2-cffi`). The page calls `/api/auth/*` on
+its own address; `vite` and `vite preview` proxy `/api` to `VITE_API_URL`. A deployed site needs the same rule in its
+web server (same origin, HTTPS). Data: `data/auth/users.db`. Contract: `docs/SRS.md` §6, FR-U.
+
+## Look and decoration
+Colours are tokens in `frontend/src/styles/theme.css` (contrast checked by `npm test`). The herbs (`components/herbs/`) and the vessels on the sign-in page (`components/jar-pour/`) are drawn in code, decorative only. The pour is a simulation written for this project: `engine.js` (waves, liquids, springs), `scene.js` (one vessel), `paint.js` (to SVG).
+
 ## Tests
 ```bash
 pip install -r requirements-dev.txt
@@ -172,7 +214,12 @@ cd frontend
 npm install
 npm run dev        # http://localhost:5180 (fixed port; needs the API running)
 npm run lint       # oxlint (ships with the Vite template)
+npm test           # Node's built-in test runner on src/lib (routes, topics, text size, search)
 ```
+Pages are addressed by the URL hash: `#/` home, `#/ask?category=patent`, `#/classify`, `#/abs`, `#/sources?q=nagoya`,
+`#/prior-art`, `#/help`. The IP Categories menu and its example questions are in `frontend/src/lib/topics.js`;
+every example must be an evaluation question that was answered with citations (`npm test` checks it).
+`GET /sources` and `GET /links` feed the Sources, Prior art and Help pages.
 
 ## Working conventions
 - **Branches:** `main` is always runnable. Work on `day-NN-<topic>` (e.g. `day-03-extract`) or `feat/<topic>` / `fix/<topic>`; merge to `main` only after the day's "Done when" check passes.

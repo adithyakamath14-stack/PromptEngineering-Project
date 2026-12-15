@@ -110,6 +110,21 @@ Append a new entry at the TOP of "Daily log" at the end of every working session
 | D-090 | Day 25 | Companion passage: for questions about cultivation, when BD-001 p.9 is retrieved the passage of p.10 with the certificate-of-origin condition is given to the model too | Q08 and P07 stated the exemption without its condition; both state and cite it after the change |
 | D-091 | Day 25 | Status note on IP-003: the 2012 guideline predates the Biological Diversity (Amendment) Act, 2023 (BD-001 p.9) | Q05 repeated the older approval statement |
 | D-092 | Day 25 | Feature freeze. The page-completion change that would address R-024 is not made | It changes every prompt and needs a full re-evaluation that today's quota could not cover |
+| D-093 | Day 26 extra | Site pages without accounts: home, Sources, Prior art, Help and FAQ, an IP Categories menu, text-size control, header search; pages are addressed by the URL hash (no router library) | Owner's reference design; accounts, My Cases, Case Builder, Expert Portal and the notification bell were not chosen (new personal data and workflow the day before deployment) |
+| D-094 | Day 26 extra | Example questions for each topic are only questions that were answered with citations in the Day 25 evaluation; Q22 (patent examination deadline) is excluded; status note on IP-002 for the 31-month rule 24B | Q22's answer gave 48 months from the 2021 consolidated rules; IP-007 p.22 substitutes 31 months |
+| D-095 | Day 26 extra | Optional accounts behind `AUTH_ENABLED` / `VITE_AUTH_ENABLED`, both off: stdlib `sqlite3` in its own file, argon2id (`argon2-cffi`), server-side sessions, custom header against CSRF, `/api` proxied by vite | Owner asked for login; this replaces the earlier "no accounts" choice (D-093). The app and the usage log stay anonymous |
+| D-096 | Day 26 extra | "My questions" (account-linked stored questions) not built | It needs user ids in the anonymous usage log, `/ask` to carry the session (it goes to the API directly), and a new notice: not a small change |
+| D-097 | Day 26 extra | Category carousel: card data and illustrations prepared (`lib/categoryCards.js`, `public/illustrations/`); the component is not ported because `docs/dish-orbit-carousel-source.txt` is not in the repository | No stand-in was written for the owner's component |
+| D-098 | Day 26 extra | Warm herbal theme over the existing class names; no new npm package, no Tailwind or shadcn. Herbs only in the side margins (hidden below 900px) | Owner's design; text must never sit on artwork |
+| D-099 | Day 26 extra | `<JarStage vessel status onSealed>` built around still, CSS-moved vessel drawings; the pour engine and its unit tests are not done because `docs/coffee-pour-menu-source.txt` is not in the repository | No invented engine passed off as the owner's component; the props are the contract for the port. Check that component's licence before porting |
+| D-100 | Day 26 extra | On screens under 640px the sign-in page opens scrolled to its title, form first and jar below | The site header is about 800px tall on a phone, so a shorter stage alone could not keep the form in view |
+| D-101 | Day 26 extra | The pour simulation is written new from the owner's description, with no code of the "Coffee Pour Menu" component (its source is not in the repository); replaces the still drawings of D-099 | Owner wanted the animated jar. It is not a port: nothing of that component to credit or license, but it will not behave exactly like it |
+| D-102 | Day 26 extra | PDF product descriptions are analysed by fixed word patterns on this server; no language model reads the file and nothing is kept; the SRS "no user document upload" line is replaced by FR-D | The free Gemini tier asks for no confidential material and a description may hold an unpublished formulation |
+| D-103 | Day 26 extra | The report suggests classification answers (user confirms each) and offers fixed questions for /ask; it does not classify by itself or write prose about the file | FR-C4 honesty; nothing from the file can reach the model |
+| D-105 | Phase 2 (2026-12-15) | Local chat model plan (Qwen3 via Ollama) dropped before testing: judged too heavy for our laptops. Replaced by context pruning (Provence) + semantic cache to reduce Gemini tokens. | Brief: `docs/PHASE2_PRUNING_LOG.md`; its decisions are D-P2-01 to D-P2-05 and those logged in its §11 |
+| D-107 | Phase 2 (2026-12-15) | Reduced scope for the deadline: embed pruning (`PRUNE_MODE`, threshold 0.7) and semantic cache (`SEMCACHE`, 0.92), both off by default; SRS v2.1 adds optional `tokens` and `cache` to `/ask`. Widen, full evaluation and greyed-out sentences cut. | 0.3–0.5 cut almost nothing; 0.75 lost an answer; 0.92 had 0 false hits on 3,240 question pairs |
+| D-106 | Phase 2 (2026-12-15) | Provence dropped: licence restrictive. Embed-mode pruning chosen (bge-small-en-v1.5, already used for retrieval, MIT, from Hugging Face): no new download, no licence risk. | Licence file of the pinned revision: CC BY-NC-ND 4.0 with added conditions (owner's decision, option 2) |
+| D-104 | Day 26 extra | Guided flows and the PDF report get fixed Hindi text shipped with the page (`hindi.json`), not runtime translation; replaces "guided flows are English only" | The owner reported Hindi missing; the text is fixed, so no quota, no data sent and the same wording every time |
 | D-056 | Day 17 | The app uses its own ports: API **8001**, web **5180** (`strictPort`); API URL from `VITE_API_URL`; CORS default `FRONTEND_ORIGINS` = localhost/127.0.0.1:5180. Resolves R-012, R-013 | 8000 and 5173 are held by other processes on the dev machine |
 | D-057 | Day 17 | Unexpected-error handling moved into a middleware inside CORS | An app-level `Exception` handler runs outside CORS: the browser showed a 500 as a network failure (test added first, failed, then fixed) |
 | D-058 | Day 17 | Browser client: 100 s timeout on `/ask`; a 200 without the expected fields is treated as an error; `/health` polled until ready | Backend worst case is about 80 s of LLM retries; another program could answer on the address |
@@ -190,6 +205,12 @@ Status: ☑ verified · ◐ partly verified (see note) · ☒ not found.
 | R-013 | Port 5173 is held by another project's Vite server (hostelhub, running since 2026-11-18); Vite would move to 5174, which the API's CORS list does not allow | F | closed Day 17 — the app uses port 5180 (D-056) |
 | R-012 | Port 8000 on the dev machine is held by another python process (PID 35384, running since 2026-11-18, not part of this project) | B/F | closed Day 17 — API runs on 8001 (D-056); the process on 8000 is unrelated |
 | R-014 | Product-detail questions give weak answers: retrieval ignores the product, so passages for non-ASU licences (e.g. AYUSH-002 p.61, p.296) can be listed for a herbal product | M1 | open — the Day 21 wizard classifies products with fixed rules; free-text product questions to `/ask` are unchanged, so demo products through the wizard |
+| R-030 | The look of every page changed the day before deployment; screenshots, slides and any backup video made earlier no longer match | owner | open — record after the theme is accepted, or keep it off the demo branch |
+| R-031 | PDF report is word matching: it can miss subjects, misread wording or quote an irrelevant line; patterns tried on two invented descriptions and unit cases only, not on real product sheets or by an expert | owner | open — tried 2026-12-03 on five product profiles from the CSIR Compendium of Technologies 2021 (pages kept outside the repository): the form heading "IPR STATUS DETAILS (PATENTS/COPYRIGHT/TRADEMARK ...)" wrongly raises the brand point (4 of 5) and sometimes patents; capital headings are joined to the next sentence; "IP has been filed" and "US market" are missed on the saffron capsule. Not yet fixed |
+| R-032 | Untrusted PDFs are parsed inside the API process (size, page and text limits only) | owner | open — isolate before public use |
+| R-033 | The Hindi of the rules, questions and notices was written by Claude and not read by a Hindi speaker; a changed meaning in a legal statement would not be caught by the number check | M2 | open — have `frontend/src/lib/hindi.json` read before the demo, or demo the guided flows in English |
+| R-029 | Accounts in deployment: needs `/api` on the same origin over HTTPS; SQLite on a host with temporary disks loses accounts; no email check or reset | owner | open — decide whether to switch accounts on for the demo (recommended: off) |
+| R-028 | A superseded value can be given when the consolidated 2021 Patents Rules (IP-002) are cited (Q22 gave 48 months for rule 24B; IP-007 says 31). The evaluation marked it correct because IP-002 p.43 is an annotated page. Other rules changed by IP-006/007/008 may behave the same | M1 | open — a status note was added; check each amended rule against IP-006 to IP-008 |
 | R-024 | The model is given parts of a page; when the answer is in another passage of that page it says the documents lack it (P04, P08, P10) | M1 | open — candidate: pass all passages of the best pages, then re-evaluate; until then do not demo those questions |
 | R-025 | Tables lose their columns in text extraction; Q03 (AYUSH-002 p.180) is answered wrongly with support "high" | M1 | open — check any table answer against the PDF; do not demo Q03 |
 | R-026 | Other conditions printed on a neighbouring page may be dropped; only the cultivated-plants one is guarded (D-090) | M1/M2 | open — expert review |
@@ -226,6 +247,159 @@ Next day first task:
 Who did what:
 - ...
 ```
+
+### Phase 2 — 2026-12-15 — Full 81-question evaluation (branch feature/pruning)
+Done:
+- `scripts/eval_pruning.py`: 81 questions x off / embed 0.7 / widen (top-10, 0.8), interleaved per question, gemini-3.5-flash-lite, keeps Windows awake while running. 243 answers, 251 Gemini requests, 0 errors, no fallback; about 400 requests used today in all. Results: `data/eval/results_pruning.json`, docs/RESULTS.md section 9, PHASE2_PRUNING_LOG section 8.
+Numbers:
+| Setting | Prompt tokens / question (median, first request) | Change vs off | Answerable answered (/71) | Unanswerable refused (/10) | First answer had an invalid citation | Median time |
+|---|---|---|---|---|---|---|
+| Day 25 as recorded (backup model gemini-3.1-flash-lite) | not recorded | — | 64 | 10 | — | 2.4–2.6 s |
+| off: top-5, no pruning (main model, today) | 2,398 | — | 59 | 10 | 4 | 2.9 s |
+| embed 0.7: top-5, pruned | 2,088 | −15.4% per request, −18.1% in total | 61 | 10 | 1 | 5.1 s (pruning 2.0 s) |
+| widen: top-10, pruned at 0.8 | 3,067 | +26.5% per request, +24.4% in total | 65 | **9** | 3 (1 citation removed) | 7.8 s (pruning 4.2 s) |
+| + semantic cache (paraphrase pass) | — | — | not run: paraphrases not yet written by the team | | | |
+- embed lost no answer that off gave; it added Q63 (right) and Q04 (wrong: drugs-law definition used for a patent question).
+- widen lost none either and added seven: four right (Q06, Q14, Q21, Q52), Q56 plausible (right document, not the annotated page), Q32 outdated, and Q12 out of scope answered (the refusal check drops to 9/10).
+Decisions:
+- Keep `PRUNE_MODE=embed` at 0.7 as an option (no answer lost, −15% tokens per request, +2 s); it does not reach the 25% target. Do not ship widening: it costs +26% tokens and answered an out-of-scope question.
+Not done:
+- Manual re-read of the 27 Day-25 answers under pruning; cache paraphrase pass (team to write paraphrases).
+
+### Phase 2 — 2026-12-15 — "Prune then widen", measurement only (branch feature/pruning)
+Done:
+- `scripts/widen_check.py`: the 7 answerable questions Day 25 refused (Q04, Q06, Q14, Q21, Q27, Q32, Q42) asked three ways with gemini-3.5-flash-lite: the Day-25 setup again (top-5, no pruning), top-10 pruned at 0.7, top-10 pruned at 0.8. App defaults unchanged. Results in `data/eval/widen_estimate.json` (no Gemini) and `data/eval/widen_check.json`.
+Numbers:
+- Retrieval is the cause: none of the 7 had an annotated relevant page in its top-5; top-10 brings one in for 3 (Q06 IP-004 p.14, Q14 AYUSH-001 p.7, Q21 IP-002 p.134), none for the other 4.
+- Stricter thresholds cannot bring the tokens back to the Day-25 level: estimated median 3,396 at 0.7 and 3,316 at 0.75, 0.8 and 0.85 alike (the safety rules keep a floor per passage), against 2,418 for top-5 unpruned.
+
+| Question | Day-25 setup today | top-10, 0.7 | top-10, 0.8 | Prompt tokens (first request): Day-25 setup / 0.7 / 0.8 |
+|---|---|---|---|---|
+| Q04 classical-text formulation | refused | refused | answered, IP-009 p.9 (right document, not the annotated page; partial: about plant extracts) | 2,710 / 3,708 / 3,708 |
+| Q06 trade mark refusal grounds | refused | answered, IP-004 p.14 (annotated; first answer had an invalid citation, regenerated) | answered, IP-004 p.14 | 2,147 / 2,805 / 2,718 |
+| Q14 definition of ASU drug | refused | answered, AYUSH-001 p.7 (annotated) | answered, AYUSH-001 p.7 | 2,382 / 3,896 / 3,598 |
+| Q21 Form 27 working statement | refused | answered, IP-002 p.134 (annotated) | answered, IP-002 p.134 | 2,496 / 3,619 / 3,619 |
+| Q27 descriptive brand name | refused | refused | refused | 2,533 / 3,441 / 3,441 |
+| Q32 BD Act penalties | refused | answered, BD-002 p.60 + IP-003 p.3: **outdated** | same, **outdated** | 2,277 / 3,016 / 3,016 |
+| Q42 new drug under NDCT Rules | refused | refused | refused | 2,384 / 3,694 / 3,044 |
+
+- Q32 is wrong, not fixed: it states imprisonment up to five years or a fine up to ten lakh rupees, quoted by the 2012 guideline IP-003 p.3 from the old Act; the amended Act (BD-001 p.24, section 55) now provides a penalty of not less than one lakh and up to fifty lakh rupees. The answer carried the IP-003 status note (predates the 2023 amendment), but the figures are outdated. BD-001 p.24 was not in the top-10.
+- All final citations passed the post-check (pages sent); 1 regeneration (Q06 at 0.7).
+- Totals: prompt tokens +60.2% (0.7, regeneration included) and +36.7% (0.8) against the Day-25 setup; 22 Gemini requests.
+- Result: widening fixed 3 of 7 (Q06, Q14, Q21, each citing an annotated page) at 37% more prompt tokens (0.8; 60% at 0.7); 2 more were answered but not fixed (Q04 partial, Q32 outdated); Q27 and Q42 still refused.
+Not done:
+- Widening is not in the app; if adopted it needs its own switch and the full evaluation (it may change answers that were right). The Q32 finding points at a separate risk: old guidelines quoting superseded penalties can be retrieved instead of the current Act.
+
+### Phase 2 — 2026-12-15 — Greyed-out removed sentences in the source panel (branch feature/pruning)
+Done:
+- With pruning on, a citation whose passage lost sentences has `sentences` `[{text, sent}]` (SRS v2.1 first); the source panel shows the whole passage with the sentences not sent to the model greyed out (screen readers hear "not sent to the model"), and a line "N of M sentences sent". Passages sent whole and pruning off: no field, the 300-character snippet as before.
+- New safety rule found while checking it live: EU-001 p.3 condition (e) continues after "; " ("in particular the product proves not to be harmful …") and that rest of the clause was being cut. A lower-case piece after a kept piece ending in ";" is now kept (`prune.continues`).
+Numbers:
+- Live API (pruning on, 2 Gemini requests): a trade-mark question cited two passages sent whole (no field); the EU question showed EU-001 p.3 with 5 of 6 sentences sent (before the new rule) and p.2 with 3 of 9.
+- Estimate after the new rule (all 81 questions, `data/eval/pruning_tokens.json`): at 0.7 median cut 14.9% (was 16.2%), total 16.9% (was 18.5%); valve once. The Gemini quick check (−15.6% per request) was run before this rule; expect slightly less.
+- Tests: 487 Python, 51 frontend; ruff, oxlint, build clean. Not looked at in a browser (no browser tool on this machine): unit tests only for the panel.
+
+### Phase 2 — 2026-12-15 — Semantic answer cache (branch feature/pruning)
+Done:
+- `src/rag/semantic_cache.py` (brought back from the archived `feature/local-first` commit 3b253af) wired into `/ask` behind `SEMCACHE` (default false; `SEMCACHE_THRESHOLD=0.92`, `SEMCACHE_MAX=500`). A stored answer is reused only if the bge similarity of the two questions is >= 0.92 AND they name the same legal references AND the same numbers AND every other request field (jurisdiction, category, language, mode, top_k, product) and `PRUNE_MODE` are equal. English questions only; cleared when chunks.jsonl changes; in memory; no question text kept.
+- Only answers that passed the citation post-check are stored: never refusals, `503`s or failed Hindi translations. A lookup or store error never costs an answer. A hit has `cache {kind, similarity}` and no `tokens` (SRS v2.1 first); the UI says the answer was reused.
+Numbers:
+- Threshold (`scripts/tune_semcache.py`, real bge, 3,240 pairs of different eval questions): false hits 4 at 0.85, 1 at 0.88–0.89, 0 from 0.90; closest different pair Q36/Q77 0.891. The one same-meaning pair (Q38/Q66) 0.960, a hit up to 0.95. 0.92 chosen.
+- Real-model smoke check: a reworded NBA question hit at 0.993; "Section 3(j)" vs a stored "Section 3(p)" scored 0.954 (above the threshold) and missed only because of the legal-reference rule.
+- Tests: 483 Python (41 new), 49 frontend; ruff, oxlint, build clean. No Gemini calls.
+Not done:
+- Paraphrase hit rate: `data/eval/paraphrases.csv` lists 30 questions but the paraphrase column is empty; it must be written by the team (not by an LLM). Until then the hit rate on paraphrases is not measured.
+Run: `$env:PRUNE_MODE="embed"; $env:SEMCACHE="true"; uvicorn backend.app.main:app --port 8001`
+
+### Phase 2 — 2026-12-15 — Embed-mode context pruning (branch feature/pruning, reduced scope)
+Done:
+- `src/rag/prune.py`: regex sentence splitter (no split after Sec., No., e.g., i.e., viz., cl., r., s., numbers such as "14.21.", clause labels such as "(a)") and pruning with bge-small-en-v1.5 (already used by retrieval; no download). Always kept: the best sentence of each passage, sentences at or above the threshold, provisos and exceptions ("Provided that", "subject to", "except", "unless", "notwithstanding", "Explanation"), the heading sentence, sentences with numbers from the question, and list items "(b) …; (c) …" that follow a kept sentence. Safety valve: if more than 90% would go, the passages are sent whole. Condition passages (D-090) are never pruned.
+- Wired into the pipeline behind `PRUNE_MODE` (off | embed, default off; `PRUNE_EMBED_THRESHOLD=0.7`, `PRUNE_MAX_CUT=0.9`). doc_id, page and section never change; the post-check allows exactly the pages sent; snippets use the original text; any pruning error sends the passages unpruned. With off, the prompt and output are the Day 25 ones (tested).
+- `/ask` has `tokens {prompt, prompt_before_pruning}` only when pruning ran (SRS v2.1 first); the answer shows "Context: X → Y tokens (−Z%)". `generate.metered()` records Gemini `usage_metadata` per request.
+Numbers:
+- Local estimate (bge WordPiece tokenizer, whole prompt, all 81 questions, `data/eval/pruning_tokens.json`): median prompt 2,348 tokens (system prompt 780). Median cut by threshold: 0.3 → 0.0%, 0.4 → 0.0%, 0.5 → 2.7%, 0.6 → 8.7%, 0.7 → 16.2% (total 18.5%), 0.75 → 19.0%. Valve fired once (Q37, an out-of-scope question). bge similarities of retrieved sentences sit around 0.4–0.8, so thresholds below 0.6 remove almost nothing.
+- Earlier trial (15 questions, `data/eval/prune_trial*.json`): 0.75 made Gemini refuse Q36 (EU registration) and needed 2 regenerations; the cause was the list of conditions (b)–(e) being cut from Article 16a. The list-item rule fixed Q36 at 0.7. Chosen threshold: 0.7.
+- Quick check with Gemini (`data/eval/pruning_quick_check.json`, 20 questions not used in the trial, gemini-3.5-flash-lite, threshold 0.7):
+
+| | off | embed 0.7 |
+|---|---|---|
+| Answerable answered | 14/16 | 14/16 (same questions) |
+| Unanswerable refused | 4/4 | 4/4 |
+| First answer had an invalid citation | 2 (regenerated, 3 citations removed) | 0 |
+| Gemini requests | 22 | 20 |
+| Prompt tokens, median per question | 2,458.5 | 2,071.5 |
+| Prompt tokens, total | 53,924 | 41,638 (−22.8%; −15.6% per request) |
+| Output tokens, total | 4,319 | 3,293 |
+| Median time | 5.6 s | 6.9 s (pruning 1.6 s median on this CPU) |
+
+- Tests: 442 Python (39 new), 48 frontend (2 new); ruff, oxlint and build clean. Gemini requests today: about 116 (74 trial, 42 quick check).
+Not done:
+- Semantic cache, "prune then widen", the full 81-question evaluation with Gemini, the manual re-read of the 27 Day-25 answers, greyed-out removed sentences in the source panel, saved-tokens counter, README/slides.
+- The 25% target of docs/PHASE2_PRUNING_LOG.md section 7 is not met at the per-request level (15.6%); larger cuts (0.75) lost an answer.
+- Pruning adds about 1–1.6 s per question on this laptop (sentence encoding on CPU).
+- Q10 and Q52 were answered on Day 25 (backup model) but refused today with pruning off too (main model): a model difference, not pruning.
+Run: `PRUNE_MODE=embed uvicorn backend.app.main:app --port 8001` and `cd frontend && npm run dev`.
+
+### Day 26 (extra 4) — 2026-12-03 — Product description PDF (same branch, not committed)
+Done:
+- `POST /analyze` and the "Check a PDF" page (FR-D, D-102, D-103): `src/ingestion/upload.py`, `src/rag/describe.py`; classification pre-filled from the PDF; points to check with verified cited statements and a fixed question each. Privacy notice has a new section (Hindi pending), so its version changed and users accept again.
+Numbers:
+- Python tests 261 pass (31 new); frontend 43, lint and build clean; headless browser against the real API and corpus 10/10 with two invented sample PDFs and an invalid Gemini key.
+- The five fixed questions passed the relevance gate; asked once of the real model: four useful cited answers. The first trade mark wording answered about convention-country applications, a second was refused; the final wording answers from IP-004 p.17 with confidence "low".
+Not done:
+- Later (2026-12-03): the owner asked for a larger upload; the limit is now 25 MB (was 5 MB) and then 100 pages (was 20), with the text cap raised to 1,000,000 characters.
+- Later (2026-12-03): the owner found classification results staying in English with Hindi chosen; added fixed Hindi (D-104, R-033). 403 Python and 46 frontend tests pass; headless browser 7/7 in Hindi (classification, checklist, PDF report).
+- Scanned PDFs and Hindi descriptions are not read. Not tried on a real product sheet (R-031). The accounts and herbal-theme browser suites were not re-run after this change.
+
+
+### Day 26 (extra 3) — 2026-12-02 — Herbal theme, jar sign-in page (branch feature/category-carousel-login, not committed)
+Done:
+- Theme tokens and restyle of every page; four herb drawings in the margins (FR-F9).
+- Sign-in / Create account as tabs with `<JarStage>` (still art, CSS motion), show/hide password, error summary (FR-U6). The account API is unchanged from the previous entry.
+Numbers:
+- 230 Python tests; 28 frontend tests; lint and build clean.
+- Browser: accounts off 31/31, accounts on 16/16; one real Hindi question answered and rendered.
+Problems:
+- The new card border removed the India/International stripe; fixed and now checked.
+- That Hindi question (trade mark validity) cited a certificate form page (IP-005 p.96) with support Low; retrieval, not the theme. Check before demoing it.
+Not done:
+- Loading jar on Ask. The carousel is still blocked (D-097).
+Later the same day:
+- Owner: the jar imagination was missing. Pour simulation written (D-101): 40 frontend tests (12 of the engine); browser 17/17 with accounts on (built and under the dev server) and 31/31 with accounts off. A pour takes about 7 s to come to rest.
+- Owner asked for a second glass jar so layers show on "Create account" (`clear-jar`; the kalash stays available, unused). Fixed: a quick success closed the lid on an empty jar.
+Next day first task:
+- Owner to look at the jar; commit; then Day 26 deployment and demo.
+Who did what:
+- Claude Code: code, tests, docs.
+
+### Day 26 (extra 2) — 2026-12-02 — Optional login; carousel blocked (branch feature/category-carousel-login, not committed)
+Done:
+- Optional accounts, API and web page, off by default (D-095, SRS FR-U first). Privacy notice section when on; Hindi draft kept out of the app.
+- Prepared for the carousel: card data derived from `/sources` and 13 original SVG illustrations (not yet shown anywhere).
+Numbers:
+- 230 Python tests (30 new); 20 frontend tests; lint and build clean.
+- Browser: accounts on 9/9 (register, sign in, sign out, delete, 375 px, logs); accounts off 30/30 (the earlier checks plus "no sign-in anywhere").
+Not done:
+- Carousel port, its font and its browser checks: the source file is missing (D-097). "My questions" (D-096). No dark or high-contrast mode exists to check.
+Next day first task:
+- Port the carousel once the source file is in `docs/`; then Day 26 deployment and demo.
+Who did what:
+- Claude Code: code, tests, docs.
+
+### Day 26 (extra) — 2026-12-02 — Site pages and menus (branch feat/site-pages, not yet merged)
+Done:
+- Day 25 committed and pushed to `main` first (f3b17fb).
+- Header with text-size and answer-language controls, search, main menu and an IP Categories drop-down (D-093); Home, Sources, Prior art, Help and FAQ pages; topic links open Ask with the category and its example questions.
+- API: `GET /links`, `notice` added to `GET /sources` (SRS first). Status note on IP-002 (D-094, R-028).
+Numbers:
+- 200 Python tests; 13 frontend tests (`npm test`); lint and build clean.
+- Browser test 29/29 (the 17 earlier checks on the new layout plus menu, topic links, Sources filters, header search, Prior art, Help, text size, language, 320 and 375 px).
+Not done:
+- Sign in / sign up, My Cases, Case Builder, Expert Portal, notification bell (not chosen). Interface labels stay English (D-082). Visual redesign: the owner will give instructions.
+Next day first task:
+- Day 26: deployment or local run with backup video, pinned versions, architecture diagram, results slides, demo script, rehearsals.
+Who did what:
+- Claude Code: code, tests, docs. The design reference screenshots came from the owner.
 
 ### Day 25 — 2026-11-30 — Final testing, bug fixes, feature freeze (Gate G7)
 Done:

@@ -166,3 +166,41 @@ def test_language_is_passed_on_and_cached_separately(client):
         assert client.post("/ask", json={"question": "same question", "language": language}).status_code == 200
     assert [c["language"] for c in client.calls] == ["en", "hi"]
     assert client.post("/ask", json={"question": "q", "language": "fr"}).status_code == 400
+
+
+def test_sources_carry_the_status_notice(client):
+    assert client.get("/sources").json()[0]["notice"] == ""
+
+
+def test_links_list_only_verified_rows(client):
+    rows = client.get("/links").json()
+    assert rows and all(r["url"].startswith("https://") for r in rows)
+    assert {"link_id", "title", "authority", "url", "topic", "note"} == set(rows[0])
+    assert "tkdl_site" not in {r["link_id"] for r in rows}            # to_verify in data/links.csv
+    assert {"prior_art", "tkdl"} <= {r["topic"] for r in rows}
+
+
+def test_ask_tokens_appear_only_when_the_pipeline_reports_them(client, monkeypatch):
+    import backend.app.main as M
+    answer = M.pipeline.answer
+
+    def with_tokens(*a, **kw):
+        return {**answer(*a, **kw), "tokens": {"prompt": 1953, "prompt_before_pruning": 2348}}
+    monkeypatch.setattr(M.pipeline, "answer", with_tokens)
+    body = client.post("/ask", json={"question": "Do I need NBA approval for a token test?"}).json()
+    assert body["tokens"] == {"prompt": 1953, "prompt_before_pruning": 2348}
+
+
+def test_ask_citation_sentences_pass_through_only_when_present(client, monkeypatch):
+    import backend.app.main as M
+    answer = M.pipeline.answer
+
+    def pruned(*a, **kw):
+        out = answer(*a, **kw)
+        cit = {**out["citations"][0], "sentences": [{"text": "Kept.", "sent": True}, {"text": "Cut.", "sent": False}]}
+        return {**out, "citations": [cit]}
+    body = client.post("/ask", json={"question": "Do I need NBA approval, unpruned?"}).json()
+    assert "sentences" not in body["citations"][0]
+    monkeypatch.setattr(M.pipeline, "answer", pruned)
+    body = client.post("/ask", json={"question": "Do I need NBA approval, pruned?"}).json()
+    assert body["citations"][0]["sentences"][1] == {"text": "Cut.", "sent": False}

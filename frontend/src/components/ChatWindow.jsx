@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import MessageBubble, { QuestionBubble } from './MessageBubble.jsx'
+import { savingsLine, sessionSavings } from '../lib/tokens.js'
 
 function EmptyState({ examples, onExample }) {
   return (
@@ -38,6 +39,7 @@ export default function ChatWindow({ exchanges, examples, selected, onSelect, on
     )
   }
 
+  const savings = sessionSavings(exchanges)
   return (
     <section className="chat" aria-label="Conversation">
       {exchanges.map((x, i) => (
@@ -59,6 +61,7 @@ export default function ChatWindow({ exchanges, examples, selected, onSelect, on
           ))}
         </div>
       ))}
+      {savings && <p className="muted session-savings">{savingsLine(savings)}</p>}
     </section>
   )
 }

@@ -14,6 +14,8 @@ google-genai>=1.0
 fastapi>=0.110
 uvicorn[standard]>=0.29
 pydantic>=2.6
+# optional accounts (FR-U): password hashing
+argon2-cffi>=23.1
 
 # OCR (only if you hit scanned PDFs). Also needs the Tesseract binary:
 #   Ubuntu: sudo apt install tesseract-ocr    Windows: UB-Mannheim installer

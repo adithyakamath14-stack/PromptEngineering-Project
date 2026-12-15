@@ -1,4 +1,6 @@
-"""FastAPI backend — SRS section 6: POST /ask, /classify, /abs, /privacy/erase; GET /health, /sources, /privacy.
+"""FastAPI backend — SRS section 6.
+
+POST /ask, /classify, /abs, /analyze, /privacy/erase; GET /health, /sources, /privacy.
 
 Run from the project root:
     uvicorn backend.app.main:app --port 8001          # start-up warms the models (about 15-60 s on CPU)
@@ -6,8 +8,10 @@ Run from the project root:
 
 Settings (.env): FRONTEND_ORIGINS (comma-separated CORS origins, default the Vite dev server),
 ANSWER_CACHE_SIZE (default 256; 0 disables), WARMUP (default 1; 0 skips model warm-up, used by tests).
+Phase 2: SEMCACHE (default false) reuses the answer of an earlier question with the same meaning
+(src/rag/semantic_cache.py; SEMCACHE_THRESHOLD 0.92, SEMCACHE_MAX 500).
 Privacy and security (Day 24, docs/PRIVACY.md): AUDIT_LOG (default 1), AUDIT_PATH, AUDIT_RETENTION_DAYS (30),
-PRIVACY_CONTACT, ASK_RATE_PER_MIN (20), RATE_PER_MIN (60); 0 switches a limit off.
+PRIVACY_CONTACT, ASK_RATE_PER_MIN (20), ANALYZE_RATE_PER_MIN (10), RATE_PER_MIN (60); 0 switches a limit off.
 Errors use {"error": code, "message": text}: 400 invalid input, 403 consent required, 411/413 body size,
 429 rate limited, 503 LLM unavailable (body also carries the retrieved passages as citations), 500 unexpected.
 No stack traces or keys are sent to the client. The server log holds no question text and no client address:
@@ -27,14 +31,16 @@ from pathlib import Path
 from threading import Lock
 
 from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from backend.app import audit, privacy
+from backend.app import audit, auth, privacy
 from backend.app.ratelimit import RateLimiter
 from backend.app.schemas import (
+    AnalyzeResponse,
     AskRequest,
     AskResponse,
     ClassifyRequest,
@@ -45,13 +51,16 @@ from backend.app.schemas import (
     Health,
     LLMUnavailableResponse,
     PrivacyNotice,
+    SiteLink,
     Source,
 )
 from src.ingestion.registry import ROOT, load_registry
-from src.rag import abs_helper, pipeline, rules, trust
+from src.ingestion.upload import MAX_PDF_BYTES, UploadError, read_pdf
+from src.rag import abs_helper, describe, pipeline, rules, trust
 from src.rag import classify as classification
 from src.rag import translate as translation
 from src.rag.prompt import DISCLAIMER
+from src.rag.semantic_cache import SemanticCache, bge_encoder
 from src.retrieval.corpus import load_chunks
 
 log = logging.getLogger("ip_sakti.api")
@@ -65,16 +74,21 @@ except ImportError:
 
 STATE: dict = {"chunks": [], "sources": [], "rules": {}, "abs_rules": {}, "error": None, "warmup": None}
 SOURCE_FIELDS = ("doc_id", "title", "authority", "jurisdiction", "category", "doc_type", "date", "official_url",
-                 "notes")
+                 "notes", "notice")
 MAX_BODY_BYTES = 16 * 1024
 AUDIT_ON = os.environ.get("AUDIT_LOG", "1") != "0"
 RETENTION_DAYS = max(1, int(os.environ.get("AUDIT_RETENTION_DAYS", "30")))
 AUDIT = audit.AuditLog(
     Path(os.environ.get("AUDIT_PATH") or ROOT / "data" / "audit" / "audit.jsonl") if AUDIT_ON else None,
     RETENTION_DAYS)
-PRIVACY = privacy.notice(RETENTION_DAYS, os.environ.get("PRIVACY_CONTACT", ""), AUDIT_ON)
+AUTH = auth.settings_from_env(ROOT)             # optional accounts, off unless AUTH_ENABLED=1 (FR-U)
+PRIVACY = privacy.notice(RETENTION_DAYS, os.environ.get("PRIVACY_CONTACT", ""), AUDIT_ON,
+                         AUTH.session_days if AUTH.enabled else None)
 LIMITS = {"/ask": RateLimiter(int(os.environ.get("ASK_RATE_PER_MIN", "20"))),
+          "/analyze": RateLimiter(int(os.environ.get("ANALYZE_RATE_PER_MIN", "10"))),
+          "auth": RateLimiter(int(os.environ.get("AUTH_RATE_PER_MIN", "10"))),
           "other": RateLimiter(int(os.environ.get("RATE_PER_MIN", "60")))}
+AUTH_ATTEMPTS = ("/api/auth/login", "/api/auth/register")
 
 
 class AnswerCache:
@@ -111,6 +125,23 @@ class AnswerCache:
 
 
 CACHE = AnswerCache(int(os.environ.get("ANSWER_CACHE_SIZE", "256")))
+
+
+def semantic_cache() -> SemanticCache | None:
+    """The semantic cache when SEMCACHE is on (built on first use, with the retriever's bge model)."""
+    if os.environ.get("SEMCACHE", "false").strip().lower() not in ("1", "true", "yes", "on"):
+        return None
+    if STATE.get("semcache") is None:
+        STATE["semcache"] = SemanticCache(bge_encoder(), float(os.environ.get("SEMCACHE_THRESHOLD") or 0.92),
+                                          int(os.environ.get("SEMCACHE_MAX") or 500))
+    return STATE["semcache"]
+
+
+def semantic_context(req: AskRequest) -> dict:
+    """Everything but the question must be equal for a stored answer to be reused, the pruning mode included."""
+    d = req.model_dump(exclude={"question", "consent_version", "store_question"})
+    d["prune_mode"] = (os.environ.get("PRUNE_MODE") or "off").strip().lower()
+    return d
 
 
 @asynccontextmanager
@@ -156,7 +187,8 @@ def refuse_early(request: Request) -> JSONResponse | None:
     """Rate and size limits for POST requests, applied before the body is read (FR-P3)."""
     if request.method != "POST":
         return None
-    limiter = LIMITS["/ask" if request.url.path == "/ask" else "other"]
+    path = request.url.path
+    limiter = LIMITS[path if path in ("/ask", "/analyze") else "auth" if path in AUTH_ATTEMPTS else "other"]
     wait = limiter.check(request.client.host if request.client else "unknown")
     if wait:
         reply = error(429, "rate_limited", f"Too many requests. Please wait {wait} seconds and try again.")
@@ -165,8 +197,10 @@ def refuse_early(request: Request) -> JSONResponse | None:
     length = request.headers.get("content-length", "")
     if not length.isdigit():
         return error(411, "length_required", "The request must state its Content-Length.")
-    if int(length) > MAX_BODY_BYTES:
-        return error(413, "too_large", f"The request is larger than {MAX_BODY_BYTES // 1024} KB.")
+    limit = MAX_PDF_BYTES if path == "/analyze" else MAX_BODY_BYTES      # only the PDF upload may be large
+    if int(length) > limit:
+        size = f"{limit // (1024 * 1024)} MB" if limit > 1024 * 1024 else f"{limit // 1024} KB"
+        return error(413, "too_large", f"The request is larger than {size}.")
     return None
 
 
@@ -205,6 +239,9 @@ async def invalid_input(request: Request, exc: RequestValidationError):
 @app.exception_handler(StarletteHTTPException)
 async def http_error(request: Request, exc: StarletteHTTPException):
     return error(exc.status_code, f"http_{exc.status_code}", str(exc.detail))
+
+
+app.include_router(auth.router(lambda: AUTH, lambda: PRIVACY["version"]))
 
 
 @app.get("/health", response_model=Health, responses={503: {"model": ErrorResponse}})
@@ -254,6 +291,12 @@ def guided(endpoint: str, run, answers: dict, rule_set: dict):
     return out
 
 
+@app.get("/links", response_model=list[SiteLink])
+def links():
+    """Verified official links (search portals, registries, TKDL) for the Prior Art and Help pages."""
+    return [{k: r[k] for k in (*trust.LINK_FIELDS, "topic")} for r in trust.verified_links()]
+
+
 @app.post("/classify", response_model=GuidedResponse,
           responses={400: {"model": ErrorResponse}, 503: {"model": ErrorResponse}})
 def classify(req: ClassifyRequest):
@@ -266,6 +309,39 @@ def classify(req: ClassifyRequest):
 def benefit_sharing(req: ClassifyRequest):
     """FR-H1: the next question, or a cited access-and-benefit-sharing checklist. No LLM."""
     return guided("/abs", abs_helper.checklist, req.answers, STATE["abs_rules"])
+
+
+def analyse_pdf(data: bytes) -> dict:
+    return describe.describe(read_pdf(data), STATE["rules"])
+
+
+@app.post("/analyze", response_model=AnalyzeResponse,
+          responses={code: {"model": ErrorResponse} for code in (400, 403, 413, 415, 429, 503)},
+          openapi_extra={"requestBody": {"required": True, "content": {
+              "application/pdf": {"schema": {"type": "string", "format": "binary"}}}}})
+async def analyze(request: Request, consent_version: str | None = None):
+    """FR-D: what a PDF product description says and what to check. No LLM; the file is not kept or logged."""
+    t0 = time.perf_counter()
+
+    def record(status: int, outcome: str, **fields) -> None:        # nothing from the file
+        AUDIT.write(endpoint="/analyze", status=status, outcome=outcome,
+                    latency_ms=round(1000 * (time.perf_counter() - t0)), **fields)
+
+    if consent_version != PRIVACY["version"]:
+        record(403, "consent_required")
+        return error(403, "consent_required", "Please read and accept the privacy notice (GET /privacy) first.")
+    if request.headers.get("content-type", "").split(";")[0].strip().lower() != "application/pdf":
+        return error(415, "unsupported_type", "Send the PDF itself, with Content-Type application/pdf.")
+    if STATE["error"]:
+        return error(503, "corpus_unavailable", STATE["error"])
+    data = await request.body()
+    try:
+        out = await run_in_threadpool(analyse_pdf, data)
+    except UploadError as e:
+        record(400, "invalid_pdf")
+        return error(400, "invalid_pdf", str(e))
+    record(200, "analyzed", cited=[f"{c['doc_id']} p.{c['page']}" for t in out["topics"] for c in t["citations"]])
+    return out
 
 
 def record_ask(req: AskRequest, status: int, outcome: str, t0: float, **fields) -> str | None:
@@ -303,6 +379,20 @@ def ask(req: AskRequest):
         stored = record_ask(req, 200, "answered" if hit["sufficient_evidence"] else "refused", t0,
                             **answered_fields(hit, True))
         return {**hit, "latency_ms": round(1000 * (time.perf_counter() - t0)), "audit_id": stored}
+    semcache = semantic_cache()
+    if semcache is not None:
+        try:
+            similar = semcache.lookup(req.question, semantic_context(req))
+        except Exception as e:  # the cache must never cost an answer
+            log.warning("semantic cache lookup failed: %s", type(e).__name__)
+            similar = None
+        if similar is not None:
+            log.info("ask semantic-cache-hit mode=%s similarity=%.3f", req.mode, similar.similarity)
+            body = {**similar.value, "tokens": None, "cache": {"kind": "semantic", "similarity": similar.similarity},
+                    "latency_ms": round(1000 * (time.perf_counter() - t0))}
+            body = AskResponse(**body).model_dump()
+            stored = record_ask(req, 200, "answered", t0, **answered_fields(body, True))
+            return {**body, "audit_id": stored}
     try:
         out = pipeline.answer(req.question, mode=req.mode, k=req.top_k,
                               jurisdiction=None if req.jurisdiction == "ALL" else req.jurisdiction,
@@ -324,9 +414,14 @@ def ask(req: AskRequest):
                        mode=out["mode"], confidence=out.get("confidence"), escalation=out.get("escalation"),
                        pointers=out.get("pointers", []), language=out.get("language", "en"),
                        question_en=out.get("question_en"), answer_en=out.get("answer_en"),
-                       translation_notice=out.get("translation_notice")).model_dump()
+                       translation_notice=out.get("translation_notice"), tokens=out.get("tokens")).model_dump()
     if out.get("translation_notice") != translation.HINDI["unverified"]:   # let a failed translation be retried
         CACHE.put(key, body)
+        if semcache is not None and body["sufficient_evidence"]:          # answers that passed the post-check only
+            try:
+                semcache.store(req.question, semantic_context(req), body)
+            except Exception as e:
+                log.warning("semantic cache store failed: %s", type(e).__name__)
     log.info("ask mode=%s sufficient=%s citations=%d latency=%dms", out["mode"], out["sufficient_evidence"],
              len(out["citations"]), out["latency_ms"])
     stored = record_ask(req, 200, "answered" if body["sufficient_evidence"] else "refused", t0,

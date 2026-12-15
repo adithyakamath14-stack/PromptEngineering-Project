@@ -1,0 +1,286 @@
+{
+ "created": "2026-12-15 09:34:39",
+ "summary": {
+  "median_tokens_top5_off": 2418,
+  "median_tokens_top10_off": 4052,
+  "questions_with_new_relevant_page_in_top10": 3,
+  "0.7": 3396,
+  "0.75": 3316,
+  "0.8": 3316,
+  "0.85": 3316,
+  "estimate": "bge-small WordPiece tokenizer, whole prompt"
+ },
+ "rows": [
+  {
+   "qid": "Q04",
+   "gate": true,
+   "relevant_in_top5": [],
+   "relevant_in_top10": [],
+   "tokens_top5_off": 2670,
+   "tokens_top10_off": 4332,
+   "0.7": {
+    "tokens": 3655,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.75": {
+    "tokens": 3655,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.8": {
+    "tokens": 3655,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.85": {
+    "tokens": 3655,
+    "valve": false,
+    "relevant_sent": []
+   }
+  },
+  {
+   "qid": "Q06",
+   "gate": true,
+   "relevant_in_top5": [],
+   "relevant_in_top10": [
+    [
+     "IP-004",
+     14
+    ]
+   ],
+   "tokens_top5_off": 2059,
+   "tokens_top10_off": 3679,
+   "0.7": {
+    "tokens": 2695,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "IP-004",
+      14
+     ]
+    ]
+   },
+   "0.75": {
+    "tokens": 2608,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "IP-004",
+      14
+     ]
+    ]
+   },
+   "0.8": {
+    "tokens": 2608,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "IP-004",
+      14
+     ]
+    ]
+   },
+   "0.85": {
+    "tokens": 2608,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "IP-004",
+      14
+     ]
+    ]
+   }
+  },
+  {
+   "qid": "Q14",
+   "gate": true,
+   "relevant_in_top5": [],
+   "relevant_in_top10": [
+    [
+     "AYUSH-001",
+     7
+    ]
+   ],
+   "tokens_top5_off": 2403,
+   "tokens_top10_off": 4052,
+   "0.7": {
+    "tokens": 3909,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "AYUSH-001",
+      7
+     ]
+    ]
+   },
+   "0.75": {
+    "tokens": 3909,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "AYUSH-001",
+      7
+     ]
+    ]
+   },
+   "0.8": {
+    "tokens": 3579,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "AYUSH-001",
+      7
+     ]
+    ]
+   },
+   "0.85": {
+    "tokens": 3579,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "AYUSH-001",
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "qid": "Q21",
+   "gate": true,
+   "relevant_in_top5": [],
+   "relevant_in_top10": [
+    [
+     "IP-002",
+     134
+    ]
+   ],
+   "tokens_top5_off": 2418,
+   "tokens_top10_off": 3918,
+   "0.7": {
+    "tokens": 3316,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "IP-002",
+      134
+     ]
+    ]
+   },
+   "0.75": {
+    "tokens": 3316,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "IP-002",
+      134
+     ]
+    ]
+   },
+   "0.8": {
+    "tokens": 3316,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "IP-002",
+      134
+     ]
+    ]
+   },
+   "0.85": {
+    "tokens": 3316,
+    "valve": false,
+    "relevant_sent": [
+     [
+      "IP-002",
+      134
+     ]
+    ]
+   }
+  },
+  {
+   "qid": "Q27",
+   "gate": true,
+   "relevant_in_top5": [],
+   "relevant_in_top10": [],
+   "tokens_top5_off": 2780,
+   "tokens_top10_off": 4474,
+   "0.7": {
+    "tokens": 3396,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.75": {
+    "tokens": 3396,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.8": {
+    "tokens": 3396,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.85": {
+    "tokens": 3396,
+    "valve": false,
+    "relevant_sent": []
+   }
+  },
+  {
+   "qid": "Q32",
+   "gate": true,
+   "relevant_in_top5": [],
+   "relevant_in_top10": [],
+   "tokens_top5_off": 2137,
+   "tokens_top10_off": 3745,
+   "0.7": {
+    "tokens": 2782,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.75": {
+    "tokens": 2782,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.8": {
+    "tokens": 2782,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.85": {
+    "tokens": 2782,
+    "valve": false,
+    "relevant_sent": []
+   }
+  },
+  {
+   "qid": "Q42",
+   "gate": true,
+   "relevant_in_top5": [],
+   "relevant_in_top10": [],
+   "tokens_top5_off": 2737,
+   "tokens_top10_off": 4748,
+   "0.7": {
+    "tokens": 4028,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.75": {
+    "tokens": 3263,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.8": {
+    "tokens": 3152,
+    "valve": false,
+    "relevant_sent": []
+   },
+   "0.85": {
+    "tokens": 3152,
+    "valve": false,
+    "relevant_sent": []
+   }
+  }
+ ]
+}

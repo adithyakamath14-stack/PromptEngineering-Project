@@ -1,5 +1,6 @@
 import { citationKey } from '../lib/answer.js'
 import { dateText, jurisdictionName } from '../lib/labels.js'
+import { prunedPassage } from '../lib/tokens.js'
 
 // FR-F4: title, authority, date, page, section, snippet and the official URL of one citation.
 // On narrow screens it is a bottom sheet that only shows while a citation is selected.
@@ -13,6 +14,7 @@ export default function SourcePanel({ citation, onClose, headingRef }) {
     )
   }
   const officialUrl = /^https?:\/\//.test(citation.url) ? citation.url : null
+  const pruned = prunedPassage(citation)
 
   return (
     <aside className="source-panel" aria-label="Source">
@@ -42,7 +44,25 @@ export default function SourcePanel({ citation, onClose, headingRef }) {
         )}
       </dl>
       <h3>Passage</h3>
-      <blockquote>{citation.snippet}…</blockquote>
+      {pruned ? (
+        <>
+          <p className="muted pruned-note">{pruned.note}</p>
+          <blockquote className="pruned-passage">
+            {pruned.sentences.map((s, i) =>
+              s.sent ? (
+                <span key={i}>{s.text} </span>
+              ) : (
+                <span key={i} className="pruned-out">
+                  <span className="visually-hidden">(not sent to the model) </span>
+                  {s.text}{' '}
+                </span>
+              ),
+            )}
+          </blockquote>
+        </>
+      ) : (
+        <blockquote>{citation.snippet}…</blockquote>
+      )}
       {officialUrl && (
         <a className="official-link" href={officialUrl} target="_blank" rel="noopener noreferrer">
           Open official document (new tab)

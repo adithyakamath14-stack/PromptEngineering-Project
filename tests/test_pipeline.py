@@ -224,3 +224,102 @@ def test_the_condition_passage_exists_in_the_corpus():
         pytest.skip("corpus not built")
     out = with_companions("cultivated plants", [EXEMPTION], load_chunks)
     assert len(out) == 2 and out[1]["page"] == 10 and "certificate of origin" in out[1]["text"]
+
+
+# --- Phase 2: context pruning (src/rag/prune.py), fake encoder, no model ------------------------------------------
+LONG = [
+    {**RESULTS[0], "chunk_id": "BD-001_p9_c1", "text": "Prior approval of the NBA is needed before a patent is "
+     "filed. The office canteen opens at noon. Provided that the NBA may grant approval later."},
+    {**RESULTS[1], "chunk_id": "IP-003_p10_c1", "text": "Examiners check NBA approval for patent applications. "
+     "The building has four floors and a lift."},
+]
+
+
+@pytest.fixture
+def embed(fake, monkeypatch):
+    from tests.test_prune import FakeEncoder
+    monkeypatch.setattr(P, "search", lambda q, mode, k, jurisdiction, category: {
+        "results": LONG, "gate_score": 0.75, "sufficient_evidence": True})
+    monkeypatch.setattr(P.pruning, "_default_encoder", lambda: (FakeEncoder(), ""))
+    monkeypatch.setenv("PRUNE_MODE", "embed")
+    monkeypatch.setenv("PRUNE_EMBED_THRESHOLD", "0.6")
+    return fake
+
+
+def test_prune_off_is_the_day25_path(fake, monkeypatch):
+    def never(*a, **kw):
+        raise AssertionError("prune called with PRUNE_MODE=off")
+    monkeypatch.setattr(P.pruning, "prune", never)
+    outs = []
+    for value in (None, "off"):
+        if value is None:
+            monkeypatch.delenv("PRUNE_MODE", raising=False)
+        else:
+            monkeypatch.setenv("PRUNE_MODE", value)
+        fake["replies"] = ["NBA approval is needed [BD-001 p.9]."]
+        outs.append({k: v for k, v in P.answer("q").items() if k != "latency_ms"})
+    assert outs[0] == outs[1] and "prune" not in outs[0]
+    assert fake["prompts"][0] == fake["prompts"][1] == P.build_user_message("q", RESULTS, None)
+
+
+def test_prune_embed_keeps_doc_page_section_and_original_snippet(embed):
+    embed["replies"] = ["Approval is needed [BD-001 p.9] and checked [IP-003 p.10]."]
+    out = P.answer("Is NBA approval needed for a patent?")
+    prompt = embed["prompts"][0]
+    assert "DOC_ID=BD-001 | page=9 | section=Section 6" in prompt and "DOC_ID=IP-003 | page=10" in prompt
+    assert "canteen" not in prompt and "four floors" not in prompt
+    assert "Provided that the NBA may grant approval later." in prompt          # proviso kept
+    assert [(c["doc_id"], c["page"], c["section"]) for c in out["citations"]] == [
+        ("BD-001", 9, "Section 6"), ("IP-003", 10, "")]
+    assert out["citations"][0]["snippet"].startswith("Prior approval of the NBA") and \
+        "canteen" in out["citations"][0]["snippet"]                              # snippet from the original text
+    assert out["prune"]["tokens_after"] < out["prune"]["tokens_before"] and not out["prune"]["valve"]
+
+
+def test_prune_embed_allowed_pages_are_the_pages_sent(embed):
+    embed["replies"] = ["Needed [BD-001 p.99].", "Needed [BD-001 p.9]."]
+    out = P.answer("Is NBA approval needed for a patent?")
+    assert out["citation_check"]["regenerated"]
+    assert "citing only these pages: [BD-001 p.9], [IP-003 p.10]" in embed["prompts"][1]
+
+
+def test_prune_failure_sends_the_passages_whole(embed, monkeypatch):
+    class Broken:
+        def encode(self, *a, **kw):
+            raise RuntimeError("model not loaded")
+    monkeypatch.setattr(P.pruning, "_default_encoder", lambda: (Broken(), ""))
+    embed["replies"] = ["Needed [BD-001 p.9]."]
+    out = P.answer("Is NBA approval needed for a patent?")
+    assert "canteen" in embed["prompts"][0] and out["prune"]["error"] == "model not loaded"
+    assert out["sufficient_evidence"]
+
+
+def test_unknown_prune_mode_falls_back_to_off(fake, monkeypatch):
+    monkeypatch.setenv("PRUNE_MODE", "provence")
+    fake["replies"] = ["NBA approval is needed [BD-001 p.9]."]
+    out = P.answer("q")
+    assert "prune" not in out and fake["prompts"][0] == P.build_user_message("q", RESULTS, None)
+
+
+def test_tokens_reported_only_when_pruning_ran(embed, monkeypatch):
+    from src.rag.generate import record
+
+    def counted(system, user):
+        record({"model": "fake", "prompt_tokens": 1000})
+        return "Approval is needed [BD-001 p.9]."
+    monkeypatch.setattr(P, "generate", counted)
+    out = P.answer("Is NBA approval needed for a patent?")
+    removed = out["prune"]["tokens_before"] - out["prune"]["tokens_after"]
+    assert removed > 0 and out["tokens"] == {"prompt": 1000, "prompt_before_pruning": 1000 + removed}
+    monkeypatch.setenv("PRUNE_MODE", "off")
+    assert "tokens" not in P.answer("Is NBA approval needed for a patent?")
+
+
+def test_pruned_citations_carry_their_sentences_and_unpruned_ones_do_not(embed, monkeypatch):
+    embed["replies"] = ["Approval is needed [BD-001 p.9]."]
+    cit = P.answer("Is NBA approval needed for a patent?")["citations"][0]
+    assert [(s["sent"], s["text"][:16]) for s in cit["sentences"]] == [
+        (True, "Prior approval o"), (False, "The office cante"), (True, "Provided that th")]
+    monkeypatch.setenv("PRUNE_MODE", "off")
+    embed["replies"] = ["Approval is needed [BD-001 p.9]."]
+    assert "sentences" not in P.answer("Is NBA approval needed for a patent?")["citations"][0]

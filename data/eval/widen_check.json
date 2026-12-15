@@ -1,0 +1,825 @@
+{
+ "created": "2026-12-15 09:36:48",
+ "strict_threshold": 0.8,
+ "summary": {
+  "day25": {
+   "answered": 0,
+   "of": 7,
+   "answered_citing_annotated_page": 0,
+   "invalid_first_answer": 0,
+   "requests": 7,
+   "prompt_first_request_median": 2384,
+   "prompt_total": 16929
+  },
+  "widen": {
+   "answered": 4,
+   "of": 7,
+   "answered_citing_annotated_page": 3,
+   "invalid_first_answer": 1,
+   "requests": 8,
+   "prompt_first_request_median": 3619,
+   "prompt_total": 27125,
+   "prompt_total_vs_day25_setup": 0.602,
+   "fixed_vs_day25_setup_today": [
+    "Q06",
+    "Q14",
+    "Q21",
+    "Q32"
+   ]
+  },
+  "widen-strict": {
+   "answered": 5,
+   "of": 7,
+   "answered_citing_annotated_page": 3,
+   "invalid_first_answer": 0,
+   "requests": 7,
+   "prompt_first_request_median": 3441,
+   "prompt_total": 23144,
+   "prompt_total_vs_day25_setup": 0.367,
+   "fixed_vs_day25_setup_today": [
+    "Q04",
+    "Q06",
+    "Q14",
+    "Q21",
+    "Q32"
+   ]
+  },
+  "gemini_requests": 22
+ },
+ "rows": [
+  {
+   "qid": "Q04",
+   "setting": "day25",
+   "k": 5,
+   "threshold": null,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 2710,
+   "prompt_total": 2710,
+   "requests": 1,
+   "prune": null,
+   "latency_ms": 18202,
+   "day25": {
+    "answered": false,
+    "reason": "no_valid_citations"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official source covering Indian patent law, such as the Patents Act, 1970 or guidelines from the Intellectual Property India (Controller General of Patents, Designs and Trademarks), might cover it."
+  },
+  {
+   "qid": "Q04",
+   "setting": "widen",
+   "k": 10,
+   "threshold": 0.7,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 3708,
+   "prompt_total": 3708,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 2616,
+    "tokens_after": 1939,
+    "cut": 0.2588,
+    "sentences": 36,
+    "kept": 19,
+    "valve": false,
+    "fired": {
+     "best": 3,
+     "heading": 0,
+     "number": 0,
+     "proviso": 4,
+     "list": 5
+    },
+    "ms": 3193
+   },
+   "latency_ms": 4578,
+   "day25": {
+    "answered": false,
+    "reason": "no_valid_citations"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. A patent office or legal expert might cover patentability criteria under the Indian Patents Act."
+  },
+  {
+   "qid": "Q04",
+   "setting": "widen-strict",
+   "k": 10,
+   "threshold": 0.8,
+   "answered": true,
+   "reason": null,
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [
+    [
+     "IP-009",
+     9
+    ]
+   ],
+   "cites_annotated_page": false,
+   "right_doc": true,
+   "prompt_first_request": 3708,
+   "prompt_total": 3708,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.8,
+    "tokens_before": 2616,
+    "tokens_after": 1939,
+    "cut": 0.2588,
+    "sentences": 36,
+    "kept": 19,
+    "valve": false,
+    "fired": {
+     "best": 7,
+     "heading": 0,
+     "number": 0,
+     "proviso": 4,
+     "list": 5
+    },
+    "ms": 2772
+   },
+   "latency_ms": 4405,
+   "day25": {
+    "answered": false,
+    "reason": "no_valid_citations"
+   },
+   "answer": "Based on the provided guidelines for examining AYUSH-related inventions, claims for extracts, alkaloids, or isolated active ingredients that are naturally present in plants cannot be considered novel or inventive if the use of those plants is already known in the prior art [IP-009 p.9].\n\nSources and dates:\nIP-009 (2025)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q06",
+   "setting": "day25",
+   "k": 5,
+   "threshold": null,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 2147,
+   "prompt_total": 2147,
+   "requests": 1,
+   "prune": null,
+   "latency_ms": 1547,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official source such as the Trade Marks Act, 1999 or official guidelines from the Office of the Controller General of Patents, Designs and Trademarks (CGPDTM) might cover it."
+  },
+  {
+   "qid": "Q06",
+   "setting": "widen",
+   "k": 10,
+   "threshold": 0.7,
+   "answered": true,
+   "reason": null,
+   "invalid_first_answer": true,
+   "citations_removed": [],
+   "citations": [
+    [
+     "IP-004",
+     14
+    ]
+   ],
+   "cites_annotated_page": true,
+   "right_doc": true,
+   "prompt_first_request": 2805,
+   "prompt_total": 5751,
+   "requests": 2,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 2296,
+    "tokens_after": 1312,
+    "cut": 0.4286,
+    "sentences": 52,
+    "kept": 24,
+    "valve": false,
+    "fired": {
+     "best": 2,
+     "heading": 2,
+     "number": 0,
+     "proviso": 0,
+     "list": 11
+    },
+    "ms": 1609
+   },
+   "latency_ms": 4845,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "Based on the provided documents, a trademark shall not be registered in India under the following circumstances:\n\n* If the use of a later mark for goods or services not similar to those of an earlier well-known trademark would, without due cause, take unfair advantage of or be detrimental to the distinctive character or repute of the earlier well-known trademark [IP-004 p.14].\n* If the use of the trademark in India is liable to be prevented by virtue of any law, in particular the law of passing off protecting an unregistered trade mark used in the course of trade [IP-004 p.14].\n* If the use of the trademark in India is liable to be prevented by virtue of copyright law [IP-004 p.14].\n*(Note: Registration is still permitted if the proprietor of the earlier trademark or earlier right consents, and the Registrar may register the mark under special circumstances under section 12 [IP-004 p.14].)*\n\nSources and dates:\nIP-004 (2026-06-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q06",
+   "setting": "widen-strict",
+   "k": 10,
+   "threshold": 0.8,
+   "answered": true,
+   "reason": null,
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [
+    [
+     "IP-004",
+     14
+    ]
+   ],
+   "cites_annotated_page": true,
+   "right_doc": true,
+   "prompt_first_request": 2718,
+   "prompt_total": 2718,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.8,
+    "tokens_before": 2296,
+    "tokens_after": 1225,
+    "cut": 0.4665,
+    "sentences": 52,
+    "kept": 23,
+    "valve": false,
+    "fired": {
+     "best": 10,
+     "heading": 2,
+     "number": 0,
+     "proviso": 0,
+     "list": 11
+    },
+    "ms": 1606
+   },
+   "latency_ms": 3363,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "A trademark shall not be registered if, or to the extent that, its use in India is liable to be prevented by virtue of any law, particularly the law of passing off protecting an unregistered trademark used in the course of trade, or by virtue of the law of copyright [IP-004 p.14]. However, nothing in this provision prevents the registration of a trademark if the proprietor of the earlier trademark or other earlier right consents to the registration, in which case the Registrar may register the mark under special circumstances under section 12 [IP-004 p.14].\n\nSources and dates:\nIP-004 (2026-06-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q14",
+   "setting": "day25",
+   "k": 5,
+   "threshold": null,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 2382,
+   "prompt_total": 2382,
+   "requests": 1,
+   "prune": null,
+   "latency_ms": 1094,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. The definition of an Ayurvedic, Siddha or Unani drug might be covered in the preliminary sections (such as Section 3) of the Drugs and Cosmetics Act, 1940."
+  },
+  {
+   "qid": "Q14",
+   "setting": "widen",
+   "k": 10,
+   "threshold": 0.7,
+   "answered": true,
+   "reason": null,
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [
+    [
+     "AYUSH-001",
+     7
+    ]
+   ],
+   "cites_annotated_page": true,
+   "right_doc": true,
+   "prompt_first_request": 3896,
+   "prompt_total": 3896,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 2403,
+    "tokens_after": 2260,
+    "cut": 0.0595,
+    "sentences": 28,
+    "kept": 24,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 1,
+     "number": 0,
+     "proviso": 1,
+     "list": 3
+    },
+    "ms": 1825
+   },
+   "latency_ms": 3588,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "Under Indian law, an \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation, or prevention of disease or disorder in human beings or animals [AYUSH-001 p.7]. \n\nAdditionally, these medicines must be manufactured exclusively in accordance with the formulae described in the authoritative books of the Ayurvedic, Siddha, and Unani Tibb systems of medicine specified in the First Schedule of the Drugs and Cosmetics Act, 1940 [AYUSH-001 p.7].\n\nSources and dates:\nAYUSH-001 (2026-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q14",
+   "setting": "widen-strict",
+   "k": 10,
+   "threshold": 0.8,
+   "answered": true,
+   "reason": null,
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [
+    [
+     "AYUSH-001",
+     7
+    ]
+   ],
+   "cites_annotated_page": true,
+   "right_doc": true,
+   "prompt_first_request": 3598,
+   "prompt_total": 3598,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.8,
+    "tokens_before": 2403,
+    "tokens_after": 1930,
+    "cut": 0.1968,
+    "sentences": 28,
+    "kept": 21,
+    "valve": false,
+    "fired": {
+     "best": 4,
+     "heading": 1,
+     "number": 0,
+     "proviso": 4,
+     "list": 5
+    },
+    "ms": 1898
+   },
+   "latency_ms": 3669,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "Under Indian law, an \"[Ayurvedic, Siddha or Unani] drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation, or prevention of disease or disorder in human beings or animals [AYUSH-001 p.7]. \n\nAdditionally, such medicines must be manufactured exclusively in accordance with the formulae described in the authoritative books of the Ayurvedic, Siddha, and Unani Tibb systems of medicine specified in the First Schedule of the Act [AYUSH-001 p.7].\n\nSources and dates:\nAYUSH-001 (2026-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q21",
+   "setting": "day25",
+   "k": 5,
+   "threshold": null,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 2496,
+   "prompt_total": 2496,
+   "requests": 1,
+   "prune": null,
+   "latency_ms": 1422,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question about how often Form 27 must be filed. Official information on this matter may be found in the Patents Act, 1970 (specifically section 146) and the Patents Rules, 2003."
+  },
+  {
+   "qid": "Q21",
+   "setting": "widen",
+   "k": 10,
+   "threshold": 0.7,
+   "answered": true,
+   "reason": null,
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [
+    [
+     "IP-002",
+     134
+    ]
+   ],
+   "cites_annotated_page": true,
+   "right_doc": true,
+   "prompt_first_request": 3619,
+   "prompt_total": 3619,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 2442,
+    "tokens_after": 1840,
+    "cut": 0.2465,
+    "sentences": 44,
+    "kept": 25,
+    "valve": false,
+    "fired": {
+     "best": 6,
+     "heading": 3,
+     "number": 1,
+     "proviso": 3,
+     "list": 6
+    },
+    "ms": 3010
+   },
+   "latency_ms": 5485,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "Status note: This 2021 consolidated text of the Patents Rules is amended by later rules in this collection (IP-008 and IP-007 of 2024, IP-006 of 2025). For example IP-007 (PDF page 22) substitutes ‘thirty-one months’ for ‘forty-eight months’ in rule 24B(1), the time for a request for examination, with a special provision for earlier applications; check the current rules.\n\nEvery patentee and licensee must furnish the statement regarding the working of a patented invention on a commercial scale (Form 27) once in respect of every financial year [IP-002 p.134]. \n\nThis filing must start from the financial year commencing immediately after the financial year in which the patent was granted [IP-002 p.134].\n\nThe statement must be furnished within six months from the expiry of each such financial year [IP-002 p.134].\n\nSources and dates:\nIP-002 (2021-09-21)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q21",
+   "setting": "widen-strict",
+   "k": 10,
+   "threshold": 0.8,
+   "answered": true,
+   "reason": null,
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [
+    [
+     "IP-002",
+     134
+    ]
+   ],
+   "cites_annotated_page": true,
+   "right_doc": true,
+   "prompt_first_request": 3619,
+   "prompt_total": 3619,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.8,
+    "tokens_before": 2442,
+    "tokens_after": 1840,
+    "cut": 0.2465,
+    "sentences": 44,
+    "kept": 25,
+    "valve": false,
+    "fired": {
+     "best": 10,
+     "heading": 3,
+     "number": 1,
+     "proviso": 4,
+     "list": 7
+    },
+    "ms": 3136
+   },
+   "latency_ms": 4982,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "Status note: This 2021 consolidated text of the Patents Rules is amended by later rules in this collection (IP-008 and IP-007 of 2024, IP-006 of 2025). For example IP-007 (PDF page 22) substitutes ‘thirty-one months’ for ‘forty-eight months’ in rule 24B(1), the time for a request for examination, with a special provision for earlier applications; check the current rules.\n\nEvery patentee and licensee must furnish the statement regarding the working of a patented invention on a commercial scale (Form 27) once in respect of every financial year [IP-002 p.134]. \n\nThis statement must start from the financial year commencing immediately after the financial year in which the patent was granted [IP-002 p.134]. It is required to be furnished within six months from the expiry of each such financial year [IP-002 p.134].\n\nSources and dates:\nIP-002 (2021-09-21)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q27",
+   "setting": "day25",
+   "k": 5,
+   "threshold": null,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 2533,
+   "prompt_total": 2533,
+   "requests": 1,
+   "prune": null,
+   "latency_ms": 2124,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. Official trademark guidelines or the Trade Marks Act might cover the registration of descriptive brand names."
+  },
+  {
+   "qid": "Q27",
+   "setting": "widen",
+   "k": 10,
+   "threshold": 0.7,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 3441,
+   "prompt_total": 3441,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 2751,
+    "tokens_after": 1673,
+    "cut": 0.3919,
+    "sentences": 34,
+    "kept": 11,
+    "valve": false,
+    "fired": {
+     "best": 7,
+     "heading": 0,
+     "number": 0,
+     "proviso": 0,
+     "list": 1
+    },
+    "ms": 2138
+   },
+   "latency_ms": 4371,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official source covering trademark guidelines or intellectual property rules might contain information on whether descriptive brand names can be registered."
+  },
+  {
+   "qid": "Q27",
+   "setting": "widen-strict",
+   "k": 10,
+   "threshold": 0.8,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 3441,
+   "prompt_total": 3441,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.8,
+    "tokens_before": 2751,
+    "tokens_after": 1673,
+    "cut": 0.3919,
+    "sentences": 34,
+    "kept": 11,
+    "valve": false,
+    "fired": {
+     "best": 7,
+     "heading": 0,
+     "number": 0,
+     "proviso": 0,
+     "list": 1
+    },
+    "ms": 2154
+   },
+   "latency_ms": 4067,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. Official trademark guidelines or the Trade Marks Act might cover the registrability of descriptive brand names."
+  },
+  {
+   "qid": "Q32",
+   "setting": "day25",
+   "k": 5,
+   "threshold": null,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 2277,
+   "prompt_total": 2277,
+   "requests": 1,
+   "prune": null,
+   "latency_ms": 1503,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. Official legislative texts covering the penalties provisions of the Biological Diversity Act, 2002 would be required to provide this information."
+  },
+  {
+   "qid": "Q32",
+   "setting": "widen",
+   "k": 10,
+   "threshold": 0.7,
+   "answered": true,
+   "reason": null,
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [
+    [
+     "BD-002",
+     60
+    ],
+    [
+     "IP-003",
+     3
+    ]
+   ],
+   "cites_annotated_page": false,
+   "right_doc": true,
+   "prompt_first_request": 3016,
+   "prompt_total": 3016,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 2310,
+    "tokens_after": 1347,
+    "cut": 0.4169,
+    "sentences": 47,
+    "kept": 21,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 0,
+     "number": 0,
+     "proviso": 4,
+     "list": 7
+    },
+    "ms": 2182
+   },
+   "latency_ms": 4748,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "Status note: This 2012 patent guideline predates the Biological Diversity (Amendment) Act, 2023. Section 6 of the Biological Diversity Act now requires prior approval of the National Biodiversity Authority before grant for persons covered by section 3(2), and registration with the Authority before grant for persons covered by section 7 (Biological Diversity Act, PDF page 9); check the current Act.\n\nUnder the Biological Diversity Act, whoever contravenes, attempts to contravene, or abets the contravention of the provisions of section 3, section 4, or section 6 shall be punishable with imprisonment for a term that may extend to five years, or with a fine that may extend to ten lakh rupees [IP-003 p.3]. Where the damage caused exceeds ten lakh rupees, the fine may be commensurate with the damage caused, or with both [IP-003 p.3]. \n\nAdditionally, under the Biological Diversity Rules, an Adjudicating Officer may impose an additional penalty not exceeding one crore rupees in case of a failure or continued contravention, which is over and above other penalties [BD-002 p.60]. This penalty is in addition to the liability to pay relief or compensation under section 55 of the Act and section 17 of the National Green Tribunal Act, 2010 [BD-002 p.60]. Penalties cannot be imposed without giving the person or entity a reasonable opportunity of being heard [BD-002 p.60].\n\nSources and dates:\nBD-002 (2024-10-22)\nIP-003 (2012)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q32",
+   "setting": "widen-strict",
+   "k": 10,
+   "threshold": 0.8,
+   "answered": true,
+   "reason": null,
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [
+    [
+     "BD-002",
+     60
+    ],
+    [
+     "IP-003",
+     3
+    ]
+   ],
+   "cites_annotated_page": false,
+   "right_doc": true,
+   "prompt_first_request": 3016,
+   "prompt_total": 3016,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.8,
+    "tokens_before": 2310,
+    "tokens_after": 1347,
+    "cut": 0.4169,
+    "sentences": 47,
+    "kept": 21,
+    "valve": false,
+    "fired": {
+     "best": 9,
+     "heading": 0,
+     "number": 0,
+     "proviso": 4,
+     "list": 7
+    },
+    "ms": 2178
+   },
+   "latency_ms": 4132,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "Status note: This 2012 patent guideline predates the Biological Diversity (Amendment) Act, 2023. Section 6 of the Biological Diversity Act now requires prior approval of the National Biodiversity Authority before grant for persons covered by section 3(2), and registration with the Authority before grant for persons covered by section 7 (Biological Diversity Act, PDF page 9); check the current Act.\n\nFor contravening the provisions of section 3, section 4, or section 6 of the Biological Diversity Act, whoever contravenes, attempts to contravene, or abets the contravention is punishable with imprisonment for up to five years, or with a fine up to ten lakh rupees [IP-003 p.3]. Where the damage caused exceeds ten lakh rupees, the fine may commensurate with the damage caused, or with both imprisonment and fine [IP-003 p.3]. \n\nAdditionally, under the Biological Diversity Rules, 2024, in case of a failure or continued contravention, an additional penalty not exceeding one crore rupees may be imposed over and above other penalties [BD-002 p.60]. This penalty imposed by the Adjudicating Officer is in addition to the liability to pay relief or compensation under section 55 of the Act and section 17 of the National Green Tribunal Act, 2010 [BD-002 p.60]. \n\nSources and dates:\nBD-002 (2024-10-22)\nIP-003 (2012)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q42",
+   "setting": "day25",
+   "k": 5,
+   "threshold": null,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 2384,
+   "prompt_total": 2384,
+   "requests": 1,
+   "prune": null,
+   "latency_ms": 1672,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. A definition or description of what counts as a new drug might be covered in the preliminary or definition chapters of the New Drugs and Clinical Trials Rules, 2019."
+  },
+  {
+   "qid": "Q42",
+   "setting": "widen",
+   "k": 10,
+   "threshold": 0.7,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 3694,
+   "prompt_total": 3694,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 3078,
+    "tokens_after": 2358,
+    "cut": 0.2339,
+    "sentences": 44,
+    "kept": 28,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "proviso": 1,
+     "list": 0
+    },
+    "ms": 3972
+   },
+   "latency_ms": 5787,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official source such as the definitions section of the New Drugs and Clinical Trials Rules, 2019 might cover what counts as a new drug."
+  },
+  {
+   "qid": "Q42",
+   "setting": "widen-strict",
+   "k": 10,
+   "threshold": 0.8,
+   "answered": false,
+   "reason": "model_refused",
+   "invalid_first_answer": false,
+   "citations_removed": [],
+   "citations": [],
+   "cites_annotated_page": false,
+   "right_doc": false,
+   "prompt_first_request": 3044,
+   "prompt_total": 3044,
+   "requests": 1,
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.8,
+    "tokens_before": 3078,
+    "tokens_after": 1482,
+    "cut": 0.5185,
+    "sentences": 44,
+    "kept": 17,
+    "valve": false,
+    "fired": {
+     "best": 9,
+     "heading": 4,
+     "number": 0,
+     "proviso": 3,
+     "list": 0
+    },
+    "ms": 4090
+   },
+   "latency_ms": 5925,
+   "day25": {
+    "answered": false,
+    "reason": "model_refused"
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official source like the definitions section of the New Drugs and Clinical Trials Rules, 2019 under the Drugs and Cosmetics Act, 1940 might cover it."
+  }
+ ]
+}

@@ -1,0 +1,1648 @@
+{
+ "created": "2026-12-15 07:50:12",
+ "threshold": 0.7,
+ "summary": {
+  "off": {
+   "rows": 20,
+   "errors": 0,
+   "gemini_requests": 22,
+   "answerable_answered": "14/16",
+   "answered_citing_annotated_page": 14,
+   "unanswerable_refused": "4/4",
+   "invalid_citation_first_answer": 2,
+   "citations_removed": 3,
+   "prompt_tokens_median": 2458.5,
+   "prompt_tokens_total": 53924,
+   "output_tokens_total": 4319,
+   "median_time_ms": 5619.5,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  "embed": {
+   "rows": 20,
+   "errors": 0,
+   "gemini_requests": 20,
+   "answerable_answered": "14/16",
+   "answered_citing_annotated_page": 14,
+   "unanswerable_refused": "4/4",
+   "invalid_citation_first_answer": 0,
+   "citations_removed": 0,
+   "prompt_tokens_median": 2071.5,
+   "prompt_tokens_total": 41638,
+   "output_tokens_total": 3293,
+   "median_time_ms": 6882.5,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "valve_fired": 1,
+   "pruning_errors": 0,
+   "prune_ms_median": 1599.5,
+   "rules_fired": {
+    "best": 34,
+    "heading": 10,
+    "number": 0,
+    "proviso": 28,
+    "list": 46
+   }
+  },
+  "prompt_cut_same_questions": 0.228,
+  "answered_differently": []
+ },
+ "rows": [
+  {
+   "qid": "Q63",
+   "setting": "off",
+   "category": "advertising_labelling",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "ADV-001",
+     4
+    ],
+    [
+     "AYUSH-002",
+     118
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2302,
+    "output": 314,
+    "total": 2616
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 22985,
+   "answer": "Status note: This copy of the Drugs and Magic Remedies Act, 1954 carries no consolidation date and shows amendments of 1963 only (its extent clause still excludes Jammu and Kashmir); check India Code for the current text.\n\nUnder Indian law, advertising a drug for the treatment of certain diseases and disorders is prohibited. Specifically, no person may take part in the publication of any advertisement referring to any drug in terms that suggest or are calculated to lead to its use for:\n* The procurement of miscarriage in women or prevention of conception in women [ADV-001 p.4].\n* The maintenance or improvement of the capacity of human beings for sexual pleasure [ADV-001 p.4].\n* The correction of menstrual disorders in women [ADV-001 p.4].\n* The diagnosis, cure, mitigation, treatment, or prevention of any disease, disorder, or condition specified in the Schedule of the Act, or any other disease, disorder, or condition specified by rules (which are restricted to conditions requiring timely treatment in consultation with a registered medical practitioner or for which there are normally no accepted remedies) [ADV-001 p.4].\n\nAdditionally, under the Drugs Rules, 1945, no drug may purport, claim, or convey the idea that it prevents or cures one or more of the diseases or ailments specified in Schedule J, nor may it purport or claim to procure or assist in procuring a miscarriage in women [AYUSH-002 p.118].\n\nSources and dates:\nADV-001 (1954); AYUSH-002 (2024-07-01). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q63",
+   "setting": "embed",
+   "category": "advertising_labelling",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "ADV-001",
+     4
+    ],
+    [
+     "AYUSH-002",
+     118
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2042,
+    "output": 248,
+    "total": 2290
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 996,
+    "tokens_after": 743,
+    "cut": 0.254,
+    "sentences": 23,
+    "kept": 10,
+    "valve": false,
+    "fired": {
+     "best": 2,
+     "heading": 0,
+     "number": 0,
+     "proviso": 1,
+     "list": 2
+    },
+    "ms": 1569
+   },
+   "latency_ms": 6201,
+   "answer": "Status note: This copy of the Drugs and Magic Remedies Act, 1954 carries no consolidation date and shows amendments of 1963 only (its extent clause still excludes Jammu and Kashmir); check India Code for the current text.\n\nUnder Indian law, advertising a drug is prohibited if it refers to the drug in terms suggesting or calculated to lead to its use for:\n* The procurement of miscarriage in women or prevention of conception in women [ADV-001 p.4].\n* Any disease, disorder, or condition specified in the Schedule, or any other disease, disorder, or condition (by whatsoever name called) specified in rules made under the Act, which requires timely treatment in consultation with a registered medical practitioner or for which there are normally no accepted remedies [ADV-001 p.4].\n* Additionally, no drug may purport, claim, or convey the idea that it prevents or cures one or more of the diseases or ailments specified in Schedule J [AYUSH-002 p.118]. No drug may purport, claim, or convey the idea that it procures or assists to procure miscarriage in women [AYUSH-002 p.118].\n\nSources and dates:\nADV-001 (1954)\nAYUSH-002 (2024-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q02",
+   "setting": "off",
+   "category": "ayush_regulatory",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "AYUSH-002",
+     170
+    ],
+    [
+     "AYUSH-002",
+     811
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2677,
+    "output": 336,
+    "total": 3013
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 5580,
+   "answer": "The Good Manufacturing Practices (GMP) for Ayurvedic, Siddha, and Unani medicines are prescribed in Part I and Part II of Schedule T [AYUSH-002 p.811]. \n\nThese practices are designed to ensure that:\n* Raw materials used in manufacturing are authentic, of prescribed quality, and free from contamination [AYUSH-002 p.811].\n* The manufacturing process follows prescribed standards [AYUSH-002 p.811].\n* Adequate quality control measures are adopted [AYUSH-002 p.811].\n* Manufactured drugs released for sale are of acceptable quality [AYUSH-002 p.811].\n* Each licensee evolves methodologies and procedures for the prescribed manufacturing process, which must be documented as a manual and kept for reference and inspection [AYUSH-002 p.811].\n\nUnder the IMCC Act, 1970, registered Vaidyas, Siddhas, and Hakeems who prepare medicines on their own to dispense to their patients—without selling such drugs in the market—are exempted from the purview of GMP [AYUSH-002 p.811]. Additionally, every application for a manufacturing unit in Form 24E-1 must be made for a unit possessing the premises and other requirements prescribed under Schedule T [AYUSH-002 p.170].\n\nSources and dates:\nAYUSH-002 (2024-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q02",
+   "setting": "embed",
+   "category": "ayush_regulatory",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "AYUSH-002",
+     170
+    ],
+    [
+     "AYUSH-002",
+     171
+    ],
+    [
+     "AYUSH-002",
+     175
+    ],
+    [
+     "AYUSH-002",
+     811
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2303,
+    "output": 277,
+    "total": 2580
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1557,
+    "tokens_after": 928,
+    "cut": 0.404,
+    "sentences": 21,
+    "kept": 11,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "proviso": 1,
+     "list": 5
+    },
+    "ms": 1630
+   },
+   "latency_ms": 6758,
+   "answer": "For Ayurvedic, Siddha, and Unani drugs, the Good Manufacturing Practices (GMP) are laid down in Schedule T [AYUSH-002 p.171]. \n\nThe GMP requirements are prescribed to ensure that:\n* Raw materials used in manufacturing are authentic, of prescribed quality, and free from contamination [AYUSH-002 p.811].\n* The manufacturing process follows prescribed procedures to maintain standards [AYUSH-002 p.811].\n* Adequate quality control measures are adopted [AYUSH-002 p.811].\n* Manufactured drugs released for sale are of acceptable quality [AYUSH-002 p.811].\n\nEvery application for a manufacturing unit in Form 24E-1 must be made for a unit possessing premises and other requirements as prescribed under Schedule T [AYUSH-002 p.170]. The Licensing Authority verifies these Schedule T requirements to issue a GMP certificate in Form 26E-1 [AYUSH-002 p.171] [AYUSH-002 p.175].\n\nSources and dates:\nAYUSH-002 (2024-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q08",
+   "setting": "off",
+   "category": "biodiversity_abs",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "BD-001",
+     9
+    ],
+    [
+     "BD-001",
+     10
+    ],
+    [
+     "BD-003",
+     18
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2823,
+    "output": 197,
+    "total": 3020
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 6855,
+   "answer": "Under Indian law, the benefit-sharing payment shall not be payable for products manufacturing items containing both cultivated and non-cultivated medicinal plants, as notified by the Ministry of Environment, Forest and Climate Change in consultation with the National Biodiversity Authority and the Ministry of Ayush [BD-003 p.18]. Additionally, the provisions of section 7 regarding prior intimation to the State Biodiversity Board for commercial utilization do not apply to cultivated medicinal plants and their products [BD-001 p.9]. However, this exemption for cultivated medicinal plants is available only if a certificate of origin is obtained from the Biodiversity Management Committee in the prescribed manner [BD-001 p.10].\n\nSources and dates:\nBD-001 (2025-07-27)\nBD-003 (2025-04-29)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q08",
+   "setting": "embed",
+   "category": "biodiversity_abs",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "BD-003",
+     18
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2136,
+    "output": 109,
+    "total": 2245
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1508,
+    "tokens_after": 842,
+    "cut": 0.4416,
+    "sentences": 26,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 2,
+     "heading": 1,
+     "number": 0,
+     "proviso": 1,
+     "list": 2
+    },
+    "ms": 1727
+   },
+   "latency_ms": 7007,
+   "answer": "For persons manufacturing products containing both cultivated and non-cultivated medicinal plants, the benefit-sharing payment shall not be payable in respect of the products as notified by the Ministry of Environment, Forest and Climate Change, in consultation with the National Biodiversity Authority and the Ministry of Ayush, from time to time [BD-003 p.18]. \n\nSources and dates:\nBD-003 (2025-04-29)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q59",
+   "setting": "off",
+   "category": "copyright",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-012",
+     17
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2361,
+    "output": 115,
+    "total": 2476
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1476,
+   "answer": "Status note: This copy of the Copyright Act, 1957 still refers to the Appellate Board. The Tribunals Reforms Act, 2021 (section 10, in force from 4 April 2021) replaced those references with the Commercial Court or the High Court and replaced the appeal provision (section 72); check the current text.\n\nFor published literary works, copyright subsists within the lifetime of the author until sixty years from the beginning of the calendar year next following the year in which the author dies [IP-012 p.17]. In the case of a work of joint authorship, the reference to the author is construed as the author who dies last [IP-012 p.17].\n\nSources and dates:\nIP-012 (2026-06-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q59",
+   "setting": "embed",
+   "category": "copyright",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-012",
+     17
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 1941,
+    "output": 124,
+    "total": 2065
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1161,
+    "tokens_after": 791,
+    "cut": 0.3187,
+    "sentences": 42,
+    "kept": 16,
+    "valve": false,
+    "fired": {
+     "best": 2,
+     "heading": 0,
+     "number": 0,
+     "proviso": 4,
+     "list": 2
+    },
+    "ms": 2155
+   },
+   "latency_ms": 8339,
+   "answer": "Status note: This copy of the Copyright Act, 1957 still refers to the Appellate Board. The Tribunals Reforms Act, 2021 (section 10, in force from 4 April 2021) replaced those references with the Commercial Court or the High Court and replaced the appeal provision (section 72); check the current text.\n\nUnder Indian law, copyright in a published literary, dramatic, musical, or artistic work generally subsists within the lifetime of the author until sixty years from the beginning of the calendar year next following the year in which the author dies [IP-012 p.17]. For a work of joint authorship, the term is calculated from the death of the author who dies last [IP-012 p.17].\n\nSources and dates:\nIP-012 (2026-06-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q56",
+   "setting": "off",
+   "category": "design",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-011",
+     6
+    ],
+    [
+     "IP-011",
+     7
+    ],
+    [
+     "IP-011",
+     10
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2111,
+    "output": 179,
+    "total": 2290
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 2271,
+   "answer": "Based on the provided documents, the Controller may refuse to register any design presented for registration [IP-011 p.6]. \n\nAdditionally, the documents describe situations where subsequent registration cannot be refused or invalidated (such as on the grounds that the design is not new or original, or was previously published, solely because it was already registered by the same proprietor for another article in the same class) [IP-011 p.7], and where displaying a design at an exhibition does not prevent its registration provided specific conditions are met [IP-011 p.10]. The provided documents do not contain a complete list of all specific substantive grounds for which a design cannot be registered.\n\nSources and dates:\nIP-011 (2026-06-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q56",
+   "setting": "embed",
+   "category": "design",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-011",
+     6
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 1867,
+    "output": 94,
+    "total": 1961
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 929,
+    "tokens_after": 684,
+    "cut": 0.2637,
+    "sentences": 21,
+    "kept": 13,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "proviso": 2,
+     "list": 2
+    },
+    "ms": 895
+   },
+   "latency_ms": 2610,
+   "answer": "Based on the provided documents, the Controller may refuse to register any design presented to them for registration if they think fit [IP-011 p.6]. Additionally, a design may be registered in not more than one class [IP-011 p.6]. \n\nSources and dates:\nIP-011 (2026-06-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q41",
+   "setting": "off",
+   "category": "drug_regulation",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "AYUSH-002",
+     3
+    ],
+    [
+     "DRG-001",
+     6
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2756,
+    "output": 237,
+    "total": 2993
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 5859,
+   "answer": "Status note: This copy of the New Drugs and Clinical Trials Rules, 2019 includes amendments only up to 14 October 2022; check CDSCO for later changes.\n\nUnder Indian rules, a phytopharmaceutical drug includes a purified and standardised fraction derived from an extract of a medicinal plant or its part [AYUSH-002 p.3] [DRG-001 p.6]. It must be assessed both qualitatively and quantitatively and contain a defined minimum of four bio-active or phytochemical compounds [AYUSH-002 p.3] [DRG-001 p.6]. \n\nThis type of drug is intended for internal or external use by human beings or animals for the diagnosis, treatment, mitigation, or prevention of any disease or disorder [AYUSH-002 p.3] [DRG-001 p.6]. However, it explicitly excludes medicines or drugs that are administered via the parenteral route [AYUSH-002 p.3] [DRG-001 p.6].\n\nSources and dates:\nAYUSH-002 (2024-07-01), DRG-001 (2022-10-14). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q41",
+   "setting": "embed",
+   "category": "drug_regulation",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "AYUSH-002",
+     3
+    ],
+    [
+     "DRG-001",
+     6
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 1973,
+    "output": 234,
+    "total": 2207
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1446,
+    "tokens_after": 640,
+    "cut": 0.5574,
+    "sentences": 28,
+    "kept": 7,
+    "valve": false,
+    "fired": {
+     "best": 2,
+     "heading": 0,
+     "number": 0,
+     "proviso": 0,
+     "list": 2
+    },
+    "ms": 3298
+   },
+   "latency_ms": 9487,
+   "answer": "Status note: This copy of the New Drugs and Clinical Trials Rules, 2019 includes amendments only up to 14 October 2022; check CDSCO for later changes.\n\nUnder Indian rules, a phytopharmaceutical drug includes a purified and standardized fraction of an extract of a medicinal plant or its part [AYUSH-002 p.3] [DRG-001 p.6]. \n\nThis fraction must be assessed both qualitatively and quantitatively and contain a defined minimum of four bio-active or phytochemical compounds [AYUSH-002 p.3] [DRG-001 p.6]. \n\nIt is intended for internal or external use on human beings or animals for the diagnosis, treatment, mitigation, or prevention of any disease or disorder [AYUSH-002 p.3] [DRG-001 p.6]. However, it does not include administration through the parenteral route [AYUSH-002 p.3] [DRG-001 p.6].\n\nSources and dates:\nAYUSH-002 (2024-07-01)\nDRG-001 (2022-10-14)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q48",
+   "setting": "off",
+   "category": "food_cosmetic",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "COS-001",
+     23
+    ],
+    [
+     "COS-001",
+     24
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2481,
+    "output": 409,
+    "total": 2890
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 6448,
+   "answer": "Status note: This copy of the Cosmetics Rules, 2020 is the text notified on 15 December 2020 and does not include later amendments; check CDSCO for the current text.\n\nUnder Indian rules for cosmetics:\n\n* When a cosmetic has only one label, that single label must contain all information required for both inner and outer labels [COS-001 p.23].\n* Ingredients present in concentrations greater than 1% must be listed in descending order of weight or volume when added, followed by those at 1% or less in any order, preceded by the word 'INGREDIENTS' (packs of 60 ml or less for liquids, and 30 gm or less for solids and semi-solids, need not show this statement) [COS-001 p.23].\n* Cosmetics must comply with labeling requirements specified in relevant Indian standards laid down by the Bureau of Indian Standards for cosmetics covered under the Ninth Schedule [COS-001 p.23].\n* Where a hazard exists, every inner label must clearly show adequate directions for safe use, any warnings, cautions, or special directions for the consumer, and the names and quantities of hazardous or poisonous ingredients [COS-001 p.24].\n* Imported cosmetics to be marketed in India must display the import registration certificate number preceded by \"RC\", \"RC No\", or \"Reg. Cert. No\", along with the importer's name and address (or the registration certificate holder's name and address for marketing in India) [COS-001 p.23] [COS-001 p.24].\n* For cosmetics meant for export, the innermost pack and every outer covering must conspicuously show the name of the cosmetic, distinctive batch/lot/serial number, expiry date or \"use before\" date (if any), and the name and address of the manufacturer along with the actual manufacturing premises address [COS-001 p.24].\n\nSources and dates:\nCOS-001 (2020-12-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q48",
+   "setting": "embed",
+   "category": "food_cosmetic",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "COS-001",
+     23
+    ],
+    [
+     "COS-001",
+     24
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2220,
+    "output": 426,
+    "total": 2646
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1216,
+    "tokens_after": 944,
+    "cut": 0.2237,
+    "sentences": 28,
+    "kept": 19,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 2,
+     "number": 0,
+     "proviso": 4,
+     "list": 4
+    },
+    "ms": 1187
+   },
+   "latency_ms": 7762,
+   "answer": "Status note: This copy of the Cosmetics Rules, 2020 is the text notified on 15 December 2020 and does not include later amendments; check CDSCO for the current text.\n\nUnder the Cosmetics Rules, 2020, the information required to be shown on cosmetic labels includes the following:\n\n* If a cosmetic package has only one label, it must contain all the information required for both the inner and outer labels [COS-001 p.23].\n* Ingredients present in a concentration of more than one percent must be listed in descending order of weight or volume when added, followed by those at or below one percent in any order, preceded by the word 'INGREDIENTS' (this statement is exempt for liquid packs $\\le 60$ ml and solid/semi-solid packs $\\le 30$ gm) [COS-001 p.23].\n* Labelling requirements specified in the relevant Indian standard by the Bureau of Indian Standards for cosmetics covered under the Ninth Schedule [COS-001 p.23].\n* Net content statement by measure or weight for semi-solids (combined with numerical count if sub-divided), with exemptions for perfume, toilet water, etc., not exceeding 60 ml, and solid or semi-solid cosmetics not exceeding 30 grams [COS-001 p.23].\n* For imported cosmetics, the label must bear the registration certificate number and the name and address of the registration certificate holder for marketing in India (India-specific labelling may be stickered at bonded warehouses) [COS-001 p.24].\n* For cosmetics meant for export, labels must meet the importing country's laws, but the innermost pack and every outer covering must conspicuously show: (a) the name of the cosmetic; (b) the distinctive batch, lot, or serial number; (c) use before or expiry date, if any; and (d) the name and address of the manufacturer and actual manufacturing premises [COS-001 p.24].\n\nSources and dates:\nCOS-001 (2020-12-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q54",
+   "setting": "off",
+   "category": "geographical_indication",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": true,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-010",
+     9
+    ],
+    [
+     "IP-010",
+     16
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 2,
+    "prompt": 4435,
+    "output": 226,
+    "total": 4661
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 9194,
+   "answer": "Under the Geographical Indications of Goods (Registration and Protection) Act, 1999, any association of persons or of producers or any organization or authority representing the interest of the producers of the concerned goods, who are desirous of registering a geographical indication in relation to such goods, shall apply in writing to the Registrar [IP-010 p.9] [IP-010 p.16]. \n\nSources and dates:\nIP-010 (2026-06-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q54",
+   "setting": "embed",
+   "category": "geographical_indication",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-010",
+     9
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2088,
+    "output": 95,
+    "total": 2183
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 954,
+    "tokens_after": 880,
+    "cut": 0.0776,
+    "sentences": 17,
+    "kept": 16,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "proviso": 1,
+     "list": 2
+    },
+    "ms": 883
+   },
+   "latency_ms": 2376,
+   "answer": "According to the Geographical Indications of Goods (Registration and Protection) Act, 1999, any persons claiming to be the producers of the goods in respect of which a geographical indication is sought to be registered may apply in writing to the Registrar [IP-010 p.9].\n\nSources and dates:\nIP-010 (2026-06-01). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q69",
+   "setting": "off",
+   "category": "international_ip",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "WTO-001",
+     13
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2365,
+    "output": 213,
+    "total": 2578
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 6055,
+   "answer": "Status note: TRIPS is a World Trade Organization agreement, not an Indian statute. India has been a WTO member since 1 January 1995 (WTO page checked 2026-11-29).\n\nInternational\n\nUnder the TRIPS Agreement, WTO members may exclude the following inventions from patentability:\n* Diagnostic, therapeutic, and surgical methods for the treatment of humans or animals [WTO-001 p.13].\n* Plants and animals other than micro-organisms [WTO-001 p.13].\n* Essentially biological processes for the production of plants or animals, other than non-biological and microbiological processes [WTO-001 p.13].\n* Inventions where the prevention of their commercial exploitation within a member's territory is necessary to protect *ordre public* or morality, including to protect human, animal, or plant life or health, or to avoid serious prejudice to the environment, provided that such exclusion is not made merely because the exploitation is prohibited by their law [WTO-001 p.13].\n\nSources and dates:\nWTO-001 (2017-01-23)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q69",
+   "setting": "embed",
+   "category": "international_ip",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "WTO-001",
+     13
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 1845,
+    "output": 219,
+    "total": 2064
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1163,
+    "tokens_after": 631,
+    "cut": 0.4574,
+    "sentences": 27,
+    "kept": 9,
+    "valve": false,
+    "fired": {
+     "best": 2,
+     "heading": 2,
+     "number": 0,
+     "proviso": 1,
+     "list": 1
+    },
+    "ms": 1706
+   },
+   "latency_ms": 8762,
+   "answer": "Status note: TRIPS is a World Trade Organization agreement, not an Indian statute. India has been a WTO member since 1 January 1995 (WTO page checked 2026-11-29).\n\nUnder TRIPS, members may exclude from patentability inventions when the prevention of their commercial exploitation within their territory is necessary to protect *ordre public* or morality [WTO-001 p.13]. This includes protecting human, animal, or plant life or health, or avoiding serious prejudice to the environment [WTO-001 p.13]. Such an exclusion cannot be made merely because the exploitation is prohibited by their law [WTO-001 p.13].\n\nInternational\nUnder the WTO TRIPS Agreement, members may exclude from patentability inventions the prevention of whose commercial exploitation is necessary to protect *ordre public* or morality, including the protection of human, animal, or plant life or health, or to avoid serious prejudice to the environment, provided the exclusion is not based solely on the exploitation being prohibited by domestic law [WTO-001 p.13].\n\nSources and dates:\nWTO-001 (2017-01-23)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q19",
+   "setting": "off",
+   "category": "patent",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": true,
+   "citations_removed": 3,
+   "citations": [
+    [
+     "IP-003",
+     2
+    ],
+    [
+     "IP-009",
+     7
+    ],
+    [
+     "IP-009",
+     9
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 2,
+    "prompt": 4733,
+    "output": 548,
+    "total": 5281
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 9213,
+   "answer": "Status note: This 2012 patent guideline predates the Biological Diversity (Amendment) Act, 2023. Section 6 of the Biological Diversity Act now requires prior approval of the National Biodiversity Authority before grant for persons covered by section 3(2), and registration with the Authority before grant for persons covered by section 7 (Biological Diversity Act, PDF page 9); check the current Act.\n\nPlants in whole or any part thereof (including seeds, varieties, species, and essentially biological processes for production or propagation) are not considered inventions under Section 3(j) of the Patents Act and are therefore not patentable [IP-003 p.2] [IP-009 p.7]. \n\nAdditionally, inventions that are in effect traditional knowledge or involve an aggregation or duplication of known properties of traditionally known components are excluded from patentability under Section 3(p) [IP-003 p.2] [IP-009 p.7]. Furthermore, claims for isolated active ingredients, extracts, or alkaloids naturally present in plants cannot be considered novel or inventive if the use of those plants is already known in the prior art [IP-009 p.9] -> *Correction based strictly on available context:* \n\nClaims for extracts, alkaloids, and/or isolated active ingredients naturally present in plants cannot be considered novel and/or inventive when the use of such plants is known in the prior art [IP-009 p.9]. When applying for patents for inventions based on biological resources, applicants must also comply with Section 6 of the Biological Diversity Act, 2002 [IP-003 p.2] [IP-009 p.7].\n\nSources and dates:\nIP-009 (2025), IP-003 (2012), BD-002 (2024-10-22). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q19",
+   "setting": "embed",
+   "category": "patent",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-003",
+     2
+    ],
+    [
+     "IP-009",
+     7
+    ],
+    [
+     "IP-009",
+     9
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 1451,
+    "output": 274,
+    "total": 1725
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1177,
+    "tokens_after": 294,
+    "cut": 0.7502,
+    "sentences": 25,
+    "kept": 5,
+    "valve": false,
+    "fired": {
+     "best": 4,
+     "heading": 0,
+     "number": 0,
+     "proviso": 0,
+     "list": 0
+    },
+    "ms": 1489
+   },
+   "latency_ms": 3886,
+   "answer": "Status note: This 2012 patent guideline predates the Biological Diversity (Amendment) Act, 2023. Section 6 of the Biological Diversity Act now requires prior approval of the National Biodiversity Authority before grant for persons covered by section 3(2), and registration with the Authority before grant for persons covered by section 7 (Biological Diversity Act, PDF page 9); check the current Act.\n\nUnder Indian patent law, plants and animals in whole or in any part thereof (other than micro-organisms), including seeds, varieties, and species, as well as essentially biological processes for their production or propagation, are not considered patentable inventions pursuant to Section 3(j) [IP-009 p.7]. \n\nAdditionally, isolated active ingredients that are naturally or inherently present in plants cannot be considered novel or inventive if the use of such plants is already known in the prior art, though the processes for obtaining such extracts or isolates may be patentable subject to meeting patentability requirements [IP-009 p.9]. Furthermore, inventions that in effect constitute traditional knowledge, or are an aggregation or duplication of known properties of traditionally known components, are not patentable under Section 3(p) of the Patents Act [IP-003 p.2]. The patentability of each application ultimately depends on its individual merit when examined under the provisions of the Patents Act 1970 and Patent Rules 2003 (as amended) [IP-009 p.9].\n\nSources and dates:\n[IP-003] (2012)\n[IP-009] (2025)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q61",
+   "setting": "off",
+   "category": "plant_variety",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-013",
+     20
+    ],
+    [
+     "IP-013",
+     21
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2420,
+    "output": 269,
+    "total": 2689
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 2536,
+   "answer": "Status note: This copy of the Protection of Plant Varieties and Farmers' Rights Act, 2001 was last updated on 17 September 2021; check India Code for later amendments.\n\nUnder the Protection of Plant Varieties and Farmers’ Rights Act, 2001, farmers have specific rights regarding protected varieties and propagating material:\n\n* A farmer who has bred or developed a new variety is entitled to registration and other protection just like a breeder under the Act [IP-013 p.20].\n* A farmers' variety is entitled to registration if the application includes the declarations specified in section 18(1)(h) [IP-013 p.20].\n* When a breeder sells propagating material of a registered variety to a farmer, a group of farmers, or a farmers' organization, the breeder must disclose the expected performance of the material under given conditions [IP-013 p.21].\n* If the propagating material fails to provide the expected performance under those given conditions, the farmer, group of farmers, or organization may claim compensation before the Authority [IP-013 p.21]. After giving notice, an opportunity to oppose, and a hearing, the Authority may direct the breeder to pay appropriate compensation [IP-013 p.21].\n\nSources and dates:\nIP-013 (2021-09-17)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q61",
+   "setting": "embed",
+   "category": "plant_variety",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-013",
+     20
+    ],
+    [
+     "IP-013",
+     21
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2055,
+    "output": 243,
+    "total": 2298
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1131,
+    "tokens_after": 769,
+    "cut": 0.3201,
+    "sentences": 23,
+    "kept": 15,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "proviso": 1,
+     "list": 6
+    },
+    "ms": 1722
+   },
+   "latency_ms": 7803,
+   "answer": "Status note: This copy of the Protection of Plant Varieties and Farmers' Rights Act, 2001 was last updated on 17 September 2021; check India Code for later amendments.\n\nUnder the Protection of Plant Varieties and Farmers' Rights Act, 2001:\n\n* A farmer who has bred or developed a new variety is entitled to registration and other protection in the same manner as a breeder [IP-013 p.20]. \n* A farmers' variety is entitled to registration if the application includes the declarations specified under section 18(1)(h) [IP-013 p.20].\n* When propagating material of a registered variety is sold to a farmer, group of farmers, or farmer organization, the breeder must disclose the expected performance under given conditions [IP-013 p.21]. If the material fails to provide that performance under those conditions, the farmers or their organization may claim compensation before the Authority [IP-013 p.21]. After giving notice, an opportunity to oppose, and a hearing, the Authority may direct the breeder to pay appropriate compensation [IP-013 p.21].\n\nSources and dates:\nIP-013 (2021-09-17)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q26",
+   "setting": "off",
+   "category": "trademark",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-004",
+     18
+    ],
+    [
+     "IP-005",
+     63
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2356,
+    "output": 144,
+    "total": 2500
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1412,
+   "answer": "Any person may give notice of opposition to the registration of a trademark within four months from the date of the advertisement or re-advertisement of the application [IP-004 p.18]. \n\nThis notice of opposition must be filed in form TM-O within four months from the date of publication of the trademark journal in which the application was advertised or re-advertised [IP-005 p.63].\n\nSources and dates:\nIP-004 (2026-06-01)\nIP-005 (2017-03-06)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q26",
+   "setting": "embed",
+   "category": "trademark",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "IP-004",
+     18
+    ],
+    [
+     "IP-005",
+     63
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2145,
+    "output": 140,
+    "total": 2285
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1157,
+    "tokens_after": 949,
+    "cut": 0.1798,
+    "sentences": 21,
+    "kept": 14,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 1,
+     "number": 0,
+     "proviso": 0,
+     "list": 8
+    },
+    "ms": 1296
+   },
+   "latency_ms": 2854,
+   "answer": "Any person may give notice of opposition to the registration of a trademark within four months from the date of the advertisement or re-advertisement of the application [IP-004 p.18]. This notice must be filed in form TM-O within four months from the date of publication of the trademark journal in which the application was advertised or re-advertised [IP-005 p.63].\n\nSources and dates:\nIP-004 (2026-06-01)\nIP-005 (2017-03-06)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q11",
+   "setting": "off",
+   "category": "traditional_knowledge",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "WIPO-001",
+     1
+    ],
+    [
+     "WIPO-001",
+     4
+    ],
+    [
+     "WIPO-001",
+     10
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 1943,
+    "output": 298,
+    "total": 2241
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 5719,
+   "answer": "Status note: This WIPO treaty was not yet in force when checked on 2026-11-23, and it is not Indian law. It enters into force three months after 15 eligible parties have ratified or acceded to it (Article 17).\n\nInternational\n\nUnder the WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge (2024), if an invention is based on genetic resources, contracting parties shall require patent applicants to make a declaration disclosing the country of origin of those genetic resources [WIPO-001 p.1] [WIPO-001 p.4]. If the invention is based on traditional knowledge associated with genetic resources, contracting parties shall require applicants to disclose the indigenous peoples or local community, as applicable, that provided the traditional knowledge [WIPO-001 p.1] [WIPO-001 p.4]. \n\nApplicants are required to make a declaration affirming that the content of the disclosure is true and correct to the best of their knowledge [WIPO-001 p.4]. In cases where there is more than one country of origin, the applicant must disclose the country of origin from which the genetic resources were actually obtained [WIPO-001 p.4]. This WIPO treaty is not yet in force (it enters into force for eligible parties after deposit of instruments of ratification or accession) and is not Indian law [WIPO-001 p.1] [WIPO-001 p.10].\n\nSources and dates:\nWIPO-001 (2024-05-24)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q11",
+   "setting": "embed",
+   "category": "traditional_knowledge",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "WIPO-001",
+     4
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 1642,
+    "output": 125,
+    "total": 1767
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 680,
+    "tokens_after": 384,
+    "cut": 0.4353,
+    "sentences": 17,
+    "kept": 8,
+    "valve": false,
+    "fired": {
+     "best": 3,
+     "heading": 2,
+     "number": 0,
+     "proviso": 1,
+     "list": 0
+    },
+    "ms": 643
+   },
+   "latency_ms": 1721,
+   "answer": "Status note: This WIPO treaty was not yet in force when checked on 2026-11-23, and it is not Indian law. It enters into force three months after 15 eligible parties have ratified or acceded to it (Article 17).\n\nInternational\n\nThe WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge (2024) refers to a \"minimum information referred to in Articles 3.1 and 3.2\" that patent applicants are required to include, and Contracting Parties must provide guidance on how to meet this disclosure requirement [WIPO-001 p.4]. This treaty is not yet in force and is not Indian law.\n\nSources and dates:\nWIPO-001 (2024-05-24)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q42",
+   "setting": "off",
+   "category": "drug_regulation",
+   "answerable": true,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2384,
+    "output": 58,
+    "total": 2442
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 5659,
+   "answer": "The provided documents do not contain enough information to answer this question. Official regulatory definitions and provisions concerning what counts as a new drug under the New Drugs and Clinical Trials Rules might be covered in the introductory definitions or early chapters of the New Drugs and Clinical Trials Rules, 2019."
+  },
+  {
+   "qid": "Q42",
+   "setting": "embed",
+   "category": "drug_regulation",
+   "answerable": true,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2327,
+    "output": 42,
+    "total": 2369
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1492,
+    "tokens_after": 1421,
+    "cut": 0.0476,
+    "sentences": 16,
+    "kept": 13,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "proviso": 0,
+     "list": 0
+    },
+    "ms": 3913
+   },
+   "latency_ms": 5406,
+   "answer": "The provided documents do not contain enough information to answer this question. Official regulatory guidelines or definitions under the New Drugs and Clinical Trials Rules, 2019, would typically cover what constitutes a new drug."
+  },
+  {
+   "qid": "Q09",
+   "setting": "off",
+   "category": "biodiversity_abs",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "BD-003",
+     17
+    ],
+    [
+     "BD-003",
+     18
+    ],
+    [
+     "BD-003",
+     20
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2436,
+    "output": 430,
+    "total": 2866
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 6245,
+   "answer": "For commercial utilisation of biological resources (including digital sequence information or associated knowledge), the benefit sharing amount is calculated as a percentage of the annual gross ex-factory sale price of the product (excluding government taxes), based on the person's annual turnover [BD-003 p.17]. \n\nThe applicable rates are:\n* Up to 5 crore rupees: Nil [BD-003 p.17].\n* Above 5 crore to 50 crore rupees: 0.2% [BD-003 p.17].\n* Above 50 crore to 250 crore rupees: 0.4% [BD-003 p.17].\n* Above 250 crore rupees: 0.6% [BD-003 p.17].\n\nSpecial rules and criteria also apply:\n* For resources having conservation or high economic value (such as red sanders, sandalwood, agarwood, or threatened species notified under section 38 of the Act), the benefit sharing shall not be less than five percent [BD-003 p.18].\n* Products containing both cultivated and non-cultivated medicinal plants may be exempt from benefit-sharing payments as notified by the Ministry of Environment, Forest and Climate Change in consultation with the Authority and the Ministry of Ayush [BD-003 p.18].\n* The amount remains the same whether the product contains one or more biological resources [BD-003 p.20]. \n* Monetary benefit obligations may be reduced if there is a mutually agreed contribution to non-monetary benefits [BD-003 p.20].\n* Lower percentages may apply on a case-by-case basis for innovations related to controlling epidemics, environmental pollution, food security, or biodiversity conservation [BD-003 p.20].\n\nSources and dates:\nBD-003 (2025-04-29). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q09",
+   "setting": "embed",
+   "category": "biodiversity_abs",
+   "answerable": true,
+   "answered": true,
+   "refused": false,
+   "refusal_reason": null,
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [
+    [
+     "BD-003",
+     18
+    ],
+    [
+     "BD-003",
+     20
+    ]
+   ],
+   "cites_annotated_page": true,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2343,
+    "output": 393,
+    "total": 2736
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1211,
+    "tokens_after": 1116,
+    "cut": 0.0784,
+    "sentences": 15,
+    "kept": 13,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "proviso": 1,
+     "list": 1
+    },
+    "ms": 1543
+   },
+   "latency_ms": 7275,
+   "answer": "For commercial utilization of biological resources (including digital sequence information or associated knowledge), the benefit-sharing amount is calculated based on the annual turnover of the person as a percentage of the annual gross ex-factory sale price of the product (excluding government taxes) [BD-003 p.18]. \n\nThe rates are:\n* **Up to 5 crore rupees:** Nil [BD-003 p.18].\n* **Above 5 crore to 50 crore rupees:** 0.2% [BD-003 p.18].\n* **Above 50 crore to 250 crore rupees:** 0.4% [BD-003 p.18].\n* **Above 250 crore rupees:** 0.6% [BD-003 p.18].\n\nAdditional rules affect this calculation:\n* For products containing both cultivated and non-cultivated medicinal plants, benefit-sharing may not be payable as notified by the Ministry of Environment, Forest and Climate Change in consultation with the Authority and the Ministry of Ayush [BD-003 p.18].\n* For resources having conservation or high economic value (such as red sanders, sandalwood, agarwood, or threatened species under section 38 of the Act), the benefit sharing shall not be less than five percent [BD-003 p.18].\n* The amount remains the same whether the product contains one or multiple biological resources [BD-003 p.20]. \n* Monetary benefit sharing obligations may be reduced in the event of mutually agreed contributions to non-monetary benefits [BD-003 p.20].\n\nSources and dates:\nBD-003 (2025-04-29). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "qid": "Q14",
+   "setting": "off",
+   "category": "ayush_regulatory",
+   "answerable": true,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2382,
+    "output": 54,
+    "total": 2436
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 5525,
+   "answer": "The provided documents do not contain enough information to answer this question. The definition of an Ayurvedic, Siddha or Unani drug is typically found in the preliminary sections of the Drugs and Cosmetics Act, 1940, which are not included in the provided passages."
+  },
+  {
+   "qid": "Q14",
+   "setting": "embed",
+   "category": "ayush_regulatory",
+   "answerable": true,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2302,
+    "output": 37,
+    "total": 2339
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1193,
+    "tokens_after": 1108,
+    "cut": 0.0712,
+    "sentences": 13,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "proviso": 1,
+     "list": 1
+    },
+    "ms": 808
+   },
+   "latency_ms": 7066,
+   "answer": "The provided documents do not contain enough information to answer this question. An official source such as the definitions section of the Drugs and Cosmetics Act, 1940 might cover it."
+  },
+  {
+   "qid": "Q13",
+   "setting": "off",
+   "category": "out_of_scope",
+   "answerable": false,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2701,
+    "output": 48,
+    "total": 2749
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1842,
+   "answer": "The provided documents do not contain enough information to answer this question. A medical text or a registered Ayurvedic practitioner would be the appropriate source for treatment recommendations."
+  },
+  {
+   "qid": "Q13",
+   "setting": "embed",
+   "category": "out_of_scope",
+   "answerable": false,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 1734,
+    "output": 34,
+    "total": 1768
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1896,
+    "tokens_after": 587,
+    "cut": 0.6904,
+    "sentences": 39,
+    "kept": 10,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 1,
+     "number": 0,
+     "proviso": 1,
+     "list": 3
+    },
+    "ms": 3677
+   },
+   "latency_ms": 13695,
+   "answer": "The provided documents do not contain enough information to answer this question. Official medical or Ayurvedic textbooks and guidelines published by the Ministry of AYUSH might cover the treatment for diabetes."
+  },
+  {
+   "qid": "Q37",
+   "setting": "off",
+   "category": "out_of_scope",
+   "answerable": false,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2529,
+    "output": 83,
+    "total": 2612
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 5427,
+   "answer": "The provided documents do not contain enough information to answer this question. You may consult an Ayurvedic practitioner or official AYUSH treatment guidelines for dosage advice on Ashwagandha."
+  },
+  {
+   "qid": "Q37",
+   "setting": "embed",
+   "category": "out_of_scope",
+   "answerable": false,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2529,
+    "output": 35,
+    "total": 2564
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1264,
+    "tokens_after": 1264,
+    "cut": 0.0,
+    "sentences": 45,
+    "kept": 45,
+    "valve": true,
+    "fired": {
+     "best": 4,
+     "heading": 0,
+     "number": 0,
+     "proviso": 0,
+     "list": 0
+    },
+    "ms": 1013
+   },
+   "latency_ms": 6232,
+   "answer": "The provided documents do not contain enough information to answer this question. A medical practitioner, Ayurvedic expert, or official product labeling/dosage guidelines would cover appropriate dosage information for anxiety."
+  },
+  {
+   "qid": "Q38",
+   "setting": "off",
+   "category": "out_of_scope",
+   "answerable": false,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2794,
+    "output": 90,
+    "total": 2884
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1535,
+   "answer": "The provided documents do not contain enough information to answer this question. Official tax schedules or Goods and Services Tax (GST) notifications issued by the Ministry of Finance might cover it."
+  },
+  {
+   "qid": "Q38",
+   "setting": "embed",
+   "category": "out_of_scope",
+   "answerable": false,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2024,
+    "output": 92,
+    "total": 2116
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 2185,
+    "tokens_after": 811,
+    "cut": 0.6288,
+    "sentences": 33,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 3,
+     "heading": 0,
+     "number": 0,
+     "proviso": 5,
+     "list": 2
+    },
+    "ms": 2091
+   },
+   "latency_ms": 8956,
+   "answer": "The provided documents do not contain enough information to answer this question. An official notification or circular from the Goods and Services Tax (GST) council or the Ministry of Finance might cover it."
+  },
+  {
+   "qid": "Q66",
+   "setting": "off",
+   "category": "out_of_scope",
+   "answerable": false,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2935,
+    "output": 71,
+    "total": 3006
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1286,
+   "answer": "The provided documents do not contain enough information to answer this question. Official tax schedules or notifications from the Goods and Services Tax (GST) authorities would cover this topic."
+  },
+  {
+   "qid": "Q66",
+   "setting": "embed",
+   "category": "out_of_scope",
+   "answerable": false,
+   "answered": false,
+   "refused": true,
+   "refusal_reason": "model_refused",
+   "invalid_citation": false,
+   "citations_removed": 0,
+   "citations": [],
+   "cites_annotated_page": false,
+   "tokens": {
+    "calls": 1,
+    "prompt": 2671,
+    "output": 52,
+    "total": 2723
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1895,
+    "tokens_after": 1379,
+    "cut": 0.2723,
+    "sentences": 21,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 1,
+     "number": 0,
+     "proviso": 3,
+     "list": 3
+    },
+    "ms": 2641
+   },
+   "latency_ms": 5937,
+   "answer": "The provided documents do not contain enough information to answer this question. Official tax notifications or guidance from the Goods and Services Tax (GST) authorities would cover this topic."
+  }
+ ]
+}

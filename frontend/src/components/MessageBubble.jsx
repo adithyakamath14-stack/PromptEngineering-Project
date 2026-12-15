@@ -1,5 +1,6 @@
 import { citationKey } from '../lib/answer.js'
 import { dateText, jurisdictionName } from '../lib/labels.js'
+import { cacheLine, tokenLine } from '../lib/tokens.js'
 import AnswerText from './AnswerText.jsx'
 import CitationChip from './CitationChip.jsx'
 import TrustBlock from './TrustBlock.jsx'
@@ -110,6 +111,8 @@ export default function MessageBubble({ reply, activeKey, onSelect, onRetry, bus
           <div className="answer" lang={body.language === 'hi' ? 'hi' : 'en'}>
             <AnswerText text={body.answer} sectionName={jurisdictionName(jurisdiction)} known={known} {...chips} />
           </div>
+          {body.tokens && <p className="muted token-line">{tokenLine(body.tokens)}</p>}
+          {body.cache && <p className="muted token-line">{cacheLine(body.cache)}</p>}
           {body.answer_en && body.answer_en !== body.answer && (
             <details className="source-text" lang="en">
               <summary>English source text (authoritative)</summary>

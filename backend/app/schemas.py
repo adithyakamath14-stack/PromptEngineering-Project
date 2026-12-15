@@ -45,6 +45,11 @@ class AskRequest(BaseModel):
         return v.strip()
 
 
+class PassageSentence(BaseModel):
+    text: str
+    sent: bool                      # false: left out of the request to the model by pruning
+
+
 class Citation(BaseModel):
     doc_id: str
     title: str
@@ -56,6 +61,7 @@ class Citation(BaseModel):
     snippet: str
     url: str
     score: float | None = None
+    sentences: list[PassageSentence] | None = Field(default=None, exclude_if=lambda v: v is None)  # pruned only
 
 
 class Link(BaseModel):
@@ -77,6 +83,16 @@ class Escalation(BaseModel):
     links: list[Link]
 
 
+class Tokens(BaseModel):
+    prompt: int
+    prompt_before_pruning: int
+
+
+class CacheInfo(BaseModel):
+    kind: Literal["semantic"]
+    similarity: float
+
+
 class AskResponse(BaseModel):
     answer: str
     sufficient_evidence: bool
@@ -91,6 +107,8 @@ class AskResponse(BaseModel):
     question_en: str | None = None
     answer_en: str | None = None
     translation_notice: str | None = None
+    tokens: Tokens | None = Field(default=None, exclude_if=lambda v: v is None)   # only with PRUNE_MODE=embed
+    cache: CacheInfo | None = Field(default=None, exclude_if=lambda v: v is None)  # only on a semantic-cache hit
     audit_id: str | None = None
 
 
@@ -131,6 +149,37 @@ class GuidedResponse(BaseModel):
     disclaimer: str
     escalation: "Escalation | None" = None
     pointers: "list[Link]" = []
+
+
+class UploadLine(BaseModel):
+    """A line of the user's own PDF."""
+    page: int
+    text: str
+
+
+class Suggestion(BaseModel):
+    option: str | None
+    evidence: list[UploadLine]
+
+
+class TopicToCheck(BaseModel):
+    id: Literal["claims", "biological", "patent", "brand", "export"]
+    title: str
+    note: str
+    evidence: list[UploadLine]
+    statements: list[Statement]
+    citations: list[Citation]
+    notices: list[str]
+    question: str
+    jurisdiction: Jurisdiction
+    category: Category | None
+
+
+class AnalyzeResponse(BaseModel):
+    pages: int
+    suggestions: dict[str, Suggestion]
+    topics: list[TopicToCheck]
+    disclaimer: str
 
 
 class ErrorResponse(BaseModel):
@@ -197,3 +246,13 @@ class Source(BaseModel):
     date: str
     official_url: str
     notes: str
+    notice: str = ""
+
+
+class SiteLink(BaseModel):
+    link_id: str
+    title: str
+    authority: str
+    url: str
+    topic: str
+    note: str

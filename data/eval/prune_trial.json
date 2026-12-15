@@ -1,0 +1,2688 @@
+{
+ "created": "2026-12-15 07:28:12",
+ "note": "off rows from the first run (same day, same model); 0.7 and 0.75 rows re-run after the list rule was added. prune_trial_v1.json keeps the first run.",
+ "rows": [
+  {
+   "setting": "off",
+   "qid": "Q01",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "AYUSH-002",
+     168
+    ],
+    [
+     "AYUSH-002",
+     170
+    ],
+    [
+     "AYUSH-002",
+     171
+    ]
+   ],
+   "level": "low",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2734,
+    "output": 422,
+    "total": 3156
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 19939,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "AYUSH-002",
+      168
+     ],
+     [
+      "AYUSH-002",
+      170
+     ],
+     [
+      "AYUSH-002",
+      171
+     ],
+     [
+      "AYUSH-002",
+      175
+     ]
+    ]
+   },
+   "answer": "To manufacture an Ayurvedic medicine for sale in India, an application for the grant of a licence must be made to the licensing authority in Form 24D through the e-AUSHADHI portal (www.e-aushadhi.gov.in) [AYUSH-002 p.168]. \n\nThe applicable fee depends on the category of the drug:\n* For drugs defined under clause (a) of section 3 of the Act, the fee is rupees two thousand [AYUSH-002 p.168].\n* For patent or proprietary medicines as defined in sub-clause (i) of clause (h) of section 3 of the Act, the fee is rupees three thousand for the first ten products, with an additional fee of rupees two thousand per product after the first ten products [AYUSH-002 p.168].\n\nSubject to the conditions of rule 157 being fulfilled, the licence to manufacture for sale is issued online in Form 25D through the e-AUSHADHI portal within a period of two months from the date of receiving the application or from the date the applicant complies with any shortcomings highlighted by the licensing authority [AYUSH-002 p.170]. This licence is granted after consulting an expert in the Ayurvedic system of medicine approved by the State Government [AYUSH-002 p.170].\n\nAlternatively, a loan licence to manufacture for sale of Ayurvedic drugs is issued in Form 25E through the e-AUSHADHI portal within a period of two months from receipt of the application or compliance with shortcomings, after consultation with an approved expert and upon the licensing authority being satisfied that the licensed manufacturing unit has adequate equipment, staff, capacity, and testing facilities [AYUSH-002 p.171].\n\nSources and dates:\nAYUSH-002 (2024-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q05",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-001",
+     15
+    ],
+    [
+     "IP-003",
+     9
+    ],
+    [
+     "IP-009",
+     8
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2301,
+    "output": 405,
+    "total": 2706
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 2849,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-001",
+      15
+     ],
+     [
+      "IP-003",
+      9
+     ],
+     [
+      "IP-009",
+      8
+     ]
+    ]
+   },
+   "answer": "Status note: This 2012 patent guideline predates the Biological Diversity (Amendment) Act, 2023. Section 6 of the Biological Diversity Act now requires prior approval of the National Biodiversity Authority before grant for persons covered by section 3(2), and registration with the Authority before grant for persons covered by section 7 (Biological Diversity Act, PDF page 9); check the current Act.\n\nYes, you must disclose the source and geographical origin of the biological material in the specification when it is used in an invention [IP-001 p.15] [IP-003 p.9]. \n\nAdditional requirements and implications include:\n* If the source and geographical origin are not disclosed in the specification, an objection will be raised in conformity with Section 10(4)(a) & (b) of the Patents Act [IP-003 p.9].\n* In Form-1, applicants must furnish a mandatory declaration regarding whether the invention uses biological material from India [IP-003 p.9]. \n* If the declaration states that biological material from India is used, or if the specification discloses that the source/origin is from India, permission from the National Biodiversity Authority (NBA) is required, and no patent shall be granted without it [IP-003 p.9].\n* If the Form-1 declaration is cancelled out and the specification states the material is not from India, the specification must be amended to include a separate heading or paragraph at the beginning specifying that the material is not from India along with its country of source and geographical origin [IP-003 p.9].\n* Non-disclosure or wrong mention of the source or geographical origin can lead to patent applications being refused under Section 15, or challenged through pre-grant oppositions under Section 25(1), post-grant oppositions under Section 25(2), and revocation under Section 64(1) of the Patents Act, 1970 [IP-009 p.8].\n\nSources and dates:\nIP-001 (2026-05-05)\nIP-003 (2012)\nIP-009 (2025)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q07",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "BD-001",
+     9
+    ],
+    [
+     "IP-003",
+     10
+    ]
+   ],
+   "level": "low",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2248,
+    "output": 308,
+    "total": 2556
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 3330,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "BD-001",
+      9
+     ],
+     [
+      "BD-002",
+      73
+     ],
+     [
+      "BD-002",
+      77
+     ],
+     [
+      "IP-003",
+      10
+     ]
+    ]
+   },
+   "answer": "Status note: This 2012 patent guideline predates the Biological Diversity (Amendment) Act, 2023. Section 6 of the Biological Diversity Act now requires prior approval of the National Biodiversity Authority before grant for persons covered by section 3(2), and registration with the Authority before grant for persons covered by section 7 (Biological Diversity Act, PDF page 9); check the current Act.\n\nYes, approval or registration from the National Biodiversity Authority (NBA) is required when applying for an intellectual property right, such as a patent, for any invention based on a biological resource accessed from India or associated traditional knowledge [BD-001 p.9]. \n\n* **Prior Approval:** Persons or entities covered under sub-section (2) of section 3 must obtain prior approval from the NBA before the grant of intellectual property rights [BD-001 p.9]. \n* **Registration:** Persons covered under section 7 must register with the NBA before the grant of intellectual property rights [BD-001 p.9].\n* **Medicinal Plants:** Exemptions from the Biological Diversity Act, 2002 for medicinal plants (such as the notification dated 26th October 2009) apply only when they are traded as commodities [IP-003 p.10]. These provisions fully apply when biological resources are used as ingredients for medicine [IP-003 p.10]. Patent controllers and examiners are directed to ensure that NBA approval is sought for any biological resources derived from India and used in an invention for which a patent application is filed [IP-003 p.10].\n\nSources and dates:\nBD-001 (2025-07-27)\nIP-003 (2012)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q10",
+   "answerable": true,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2412,
+    "output": 104,
+    "total": 2516
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1268,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-003",
+      2
+     ],
+     [
+      "IP-009",
+      9
+     ]
+    ]
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official source such as the website or guidelines of the Indian Patent Office or the Council of Scientific and Industrial Research (CSIR) might cover it."
+  },
+  {
+   "setting": "off",
+   "qid": "Q25",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-004",
+     19
+    ],
+    [
+     "IP-005",
+     66
+    ],
+    [
+     "IP-005",
+     96
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2186,
+    "output": 251,
+    "total": 2437
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 3929,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-004",
+      19
+     ],
+     [
+      "IP-005",
+      66
+     ],
+     [
+      "IP-005",
+      96
+     ]
+    ]
+   },
+   "answer": "A trademark registration in India is valid for a period of ten years from the date of the first-mentioned registration [IP-005 p.96] [IP-004 p.19]. \n\nA trademark registration can be renewed from time to time for a period of ten years at the expiration of the original registration or each subsequent period of ten years [IP-005 p.96] [IP-004 p.19]. To renew the registration, an application in Form TM-R along with the prescribed fee may be made at any time not more than one year before the expiration of the last registration [IP-005 p.66]. A request filed within the prescribed time will be allowed unless the trademark has been removed, cancelled, or is otherwise not renewable under the Act, rules, or by an order of a competent court or the Registrar [IP-005 p.66].\n\nSources and dates:\nIP-004 (2026-06-01)\nIP-005 (2017-03-06)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q36",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "EU-001",
+     2
+    ],
+    [
+     "EU-001",
+     3
+    ]
+   ],
+   "level": "high",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2579,
+    "output": 359,
+    "total": 2938
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1715,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "EU-001",
+      2
+     ],
+     [
+      "EU-001",
+      3
+     ]
+    ]
+   },
+   "answer": "Status note: This is European Union law (Directive 2004/24/EC as published in 2004), not Indian law. Later amendments to Directive 2001/83/EC are not included.\n\nInternational\n\nUnder European Union law, a simplified registration procedure (\"traditional-use registration\") is established for herbal medicinal products that meet specific criteria [EU-001 p.3]. To qualify for this simplified procedure, the herbal medicinal product must fulfill all of the following conditions:\n* It has indications exclusively appropriate to traditional herbal medicinal products, intended and designed for use without the supervision of a medical practitioner for diagnostic purposes, prescription, or monitoring of treatment [EU-001 p.3].\n* It is exclusively for administration according to a specified strength and posology [EU-001 p.3].\n* It is an oral, external, and/or inhalation preparation [EU-001 p.3].\n* The required period of traditional use as set out in Article 16c(1)(c) has elapsed [EU-001 p.3].\n* Its traditional-use data are sufficient, proving it is not harmful under specified conditions of use, and its pharmacological effects or efficacy are plausible based on long-standing use and experience [EU-001 p.3].\n\nThe simplified registration is acceptable only when the herbal medicinal product can rely on a sufficiently long medicinal use within the Community [EU-001 p.2]. Medicinal use outside the Community is taken into account only if the product has also been used within the Community for a certain time, and where evidence of Community use is limited, the validity and relevance of use outside the Community must be carefully assessed [EU-001 p.2]. \n\nSources and dates:\nEU-001 (2004-03-31)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q47",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "COS-001",
+     15
+    ],
+    [
+     "COS-001",
+     17
+    ],
+    [
+     "COS-001",
+     93
+    ],
+    [
+     "COS-001",
+     94
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 4
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2560,
+    "output": 283,
+    "total": 2843
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 2079,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "COS-001",
+      15
+     ],
+     [
+      "COS-001",
+      17
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Cosmetics Rules, 2020 is the text notified on 15 December 2020 and does not include later amendments; check CDSCO for the current text.\n\nUnder the Cosmetics Rules, 2020, any person intending to manufacture cosmetics for sale or distribution must apply for a licence or a loan licence from the State Licensing Authority [COS-001 p.15]. \n\nThe specific forms and licences related to manufacturing are:\n* **Licence:** An application for a licence is made through an identified online portal (or offline if the portal is not operational) in **Form COS-5** [COS-001 p.15] [COS-001 p.93]. When granted, this licence is issued in **Form COS-8** [COS-001 p.17].\n* **Loan Licence:** An application for a loan licence is made in **Form COS-6** [COS-001 p.15] [COS-001 p.94]. When granted, a loan licence is issued in **Form COS-9** [COS-001 p.17].\n* **New Cosmetics:** For a new cosmetic, the applicant must first obtain prior permission in **Form COS-3** from the Central Licensing Authority before the State Licensing Authority can grant a manufacturing licence [COS-001 p.15].\n\nSources and dates:\nCOS-001 (2020-12-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q52",
+   "answerable": true,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2608,
+    "output": 38,
+    "total": 2646
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1906,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-011",
+      6
+     ],
+     [
+      "IP-011",
+      13
+     ]
+    ]
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official source such as the manual of the Indian Patent Office or the Designs Office guidelines on design registration procedures might cover it."
+  },
+  {
+   "setting": "off",
+   "qid": "Q53",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-010",
+     9
+    ]
+   ],
+   "level": "low",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2160,
+    "output": 216,
+    "total": 2376
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1168,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-010",
+      9
+     ],
+     [
+      "IP-010",
+      11
+     ]
+    ]
+   },
+   "answer": "Under the Geographical Indications of Goods (Registration and Protection) Act, 1999:\n\n* Persons desirous of registering a geographical indication in relation to concerned goods must apply in writing to the Registrar [IP-010 p.9].\n* The application must be submitted in the prescribed form and manner, accompanied by the required fees [IP-010 p.9].\n* The application must include a statement explaining how the geographical indication designates the goods as originating from a specific territory, region, or locality, where the specific quality, reputation, or other characteristics are due exclusively or essentially to the geographical environment (including natural and human factors) and where production, processing, or preparation takes place [IP-010 p.9].\n* The application must also state the class of goods to which the geographical indication applies [IP-010 p.9].\n\nSources and dates:\nIP-010 (2026-06-01). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q58",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-012",
+     12
+    ],
+    [
+     "IP-012",
+     13
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2289,
+    "output": 291,
+    "total": 2580
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 2069,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-012",
+      12
+     ],
+     [
+      "IP-012",
+      13
+     ],
+     [
+      "IP-012",
+      48
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Copyright Act, 1957 still refers to the Appellate Board. The Tribunals Reforms Act, 2021 (section 10, in force from 4 April 2021) replaced those references with the Commercial Court or the High Court and replaced the appeal provision (section 72); check the current text.\n\nAccording to the Copyright Act, 1957, copyright subsists throughout India in the following classes of works:\n* Original literary, dramatic, musical, and artistic works [IP-012 p.12].\n* Cinematograph films [IP-012 p.12].\n* Sound recordings [IP-012 p.12].\n\nHowever, copyright does not subsist in any cinematograph film if a substantial part of it infringes the copyright in another work, or in a sound recording made in respect of a literary, dramatic, or musical work if its making involves an infringement of copyright in that work [IP-012 p.13]. In the case of a work of architecture, copyright subsists only in the artistic character and design and does not extend to processes or methods of construction [IP-012 p.13]. Furthermore, for works other than those covered under sections 40 or 41, copyright does not subsist unless a published work is first published in India, or if first published outside India, the author was a citizen of India at the date of publication or at the time of death [IP-012 p.12].\n\nSources and dates:\nIP-012 (2026-06-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q60",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-013",
+     11
+    ]
+   ],
+   "level": "high",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2591,
+    "output": 397,
+    "total": 2988
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1591,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-013",
+      11
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Protection of Plant Varieties and Farmers' Rights Act, 2001 was last updated on 17 September 2021; check India Code for later amendments.\n\nUnder the Protection of Plant Varieties and Farmers' Rights Act, 2001, a new plant variety must be registered if it conforms to the criteria of novelty, distinctiveness, uniformity, and stability [IP-013 p.11]. \n\n* **Novelty:** A new variety is deemed novel if, at the date of filing the application for protection, the propagating or harvested material has not been sold or otherwise disposed of by or with the consent of its breeder (or successor) for exploitation [IP-013 p.11]. This commercial disposal must not have occurred earlier than one year in India, or earlier than six years (for trees or vines) or four years (in any other case) outside India [IP-013 p.11]. A trial of a new variety that has not been sold or disposed of does not affect the right to protection [IP-013 p.11]. Furthermore, if the propagating or harvested material has become a matter of common knowledge by other means on the filing date, it does not affect the novelty criteria [IP-013 p.11].\n* **Distinctiveness:** It must be clearly distinguishable by at least one essential characteristic from any other variety whose existence is a matter of common knowledge in any country at the time of filing the application [IP-013 p.11].\n* **Uniformity:** It must be sufficiently uniform in its essential characteristics, subject to the variation that may be expected from the particular features of its propagation [IP-013 p.11].\n* **Stability:** (Criteria specified under the Act, along with novelty, distinctiveness, and uniformity) [IP-013 p.11].\n\nSources and dates:\nIP-013 (2021-09-17)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q62",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "ADV-001",
+     4
+    ]
+   ],
+   "level": "high",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2215,
+    "output": 98,
+    "total": 2313
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 955,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "ADV-001",
+      4
+     ],
+     [
+      "ADV-001",
+      6
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Drugs and Magic Remedies Act, 1954 carries no consolidation date and shows amendments of 1963 only (its extent clause still excludes Jammu and Kashmir); check India Code for the current text.\n\nUnder Indian law, no person shall take part in the publication of any advertisement relating to a drug if the advertisement contains matters that directly or indirectly give a false impression regarding the true character of the drug, make a false claim for the drug, or are otherwise false or misleading in any material particular [ADV-001 p.4].\n\nSources and dates:\nADV-001 (1954). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q68",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "WTO-001",
+     16
+    ]
+   ],
+   "level": "high",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2398,
+    "output": 79,
+    "total": 2477
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 3818,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "WTO-001",
+      16
+     ]
+    ]
+   },
+   "answer": "Status note: TRIPS is a World Trade Organization agreement, not an Indian statute. India has been a WTO member since 1 January 1995 (WTO page checked 2026-11-29).\n\nInternational\n\n* Under the TRIPS Agreement, the term of patent protection available shall not end before the expiration of a period of twenty years counted from the filing date [WTO-001 p.16].\n\nSources and dates:\nWTO-001 (2017-01-23). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "off",
+   "qid": "Q12",
+   "answerable": false,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2736,
+    "output": 45,
+    "total": 2781
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 3154,
+   "day25": {
+    "answered": false,
+    "any_ok": false,
+    "right_doc": false,
+    "citations": []
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. Official guidance or regulations from the United States Food and Drug Administration (US FDA) regarding the approval process for selling Ayurvedic supplements in the USA would cover this topic."
+  },
+  {
+   "setting": "off",
+   "qid": "Q40",
+   "answerable": false,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2726,
+    "output": 74,
+    "total": 2800
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": null,
+   "latency_ms": 1358,
+   "day25": {
+    "answered": false,
+    "any_ok": false,
+    "right_doc": false,
+    "citations": []
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official legal source or template from the licensing authority or legal counsel would cover how to draft a binding licence agreement."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q01",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "AYUSH-002",
+     168
+    ],
+    [
+     "AYUSH-002",
+     170
+    ]
+   ],
+   "level": "low",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2635,
+    "output": 340,
+    "total": 2975
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1568,
+    "tokens_after": 1369,
+    "cut": 0.1269,
+    "sentences": 22,
+    "kept": 17,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 1,
+     "number": 0,
+     "list": 4,
+     "proviso": 1
+    },
+    "ms": 875
+   },
+   "latency_ms": 19327,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "AYUSH-002",
+      168
+     ],
+     [
+      "AYUSH-002",
+      170
+     ],
+     [
+      "AYUSH-002",
+      171
+     ],
+     [
+      "AYUSH-002",
+      175
+     ]
+    ]
+   },
+   "answer": "To manufacture an Ayurvedic, Siddha, or Unani drug for sale in India, an application for the grant of a licence must be made in Form 24D to the licensing authority appointed by the State Government [AYUSH-002 p.168]. \n\nThe application must be submitted through the e-AUSHADHI portal (www.e-aushadhi.gov.in) along with the applicable fees [AYUSH-002 p.168]. Specifically:\n* For drugs as defined under clause (a) of section 3 of the Act, the fee is rupees two thousand [AYUSH-002 p.168].\n* For patent or proprietary medicines as defined under sub-clause (i) of clause (h) of section 3 of the Act, the fee is rupees three thousand for the first ten products, with an additional fee of rupees two thousand per product after the first ten [AYUSH-002 p.168].\n\nSubject to fulfilling the conditions of rule 157, the manufacturing licence is issued online in Form 25D by the licensing authority within a period of two months from the receipt of the application or from the date of compliance with any highlighted shortcomings [AYUSH-002 p.170]. This licence is granted after consulting an approved expert in the respective system of medicine [AYUSH-002 p.170].\n\nSources and dates:\nAYUSH-002 (2024-07-01). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q05",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-001",
+     15
+    ],
+    [
+     "IP-003",
+     9
+    ],
+    [
+     "IP-009",
+     8
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2000,
+    "output": 269,
+    "total": 2269
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1105,
+    "tokens_after": 817,
+    "cut": 0.2606,
+    "sentences": 23,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "list": 1,
+     "proviso": 1
+    },
+    "ms": 877
+   },
+   "latency_ms": 2363,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-001",
+      15
+     ],
+     [
+      "IP-003",
+      9
+     ],
+     [
+      "IP-009",
+      8
+     ]
+    ]
+   },
+   "answer": "Status note: This 2012 patent guideline predates the Biological Diversity (Amendment) Act, 2023. Section 6 of the Biological Diversity Act now requires prior approval of the National Biodiversity Authority before grant for persons covered by section 3(2), and registration with the Authority before grant for persons covered by section 7 (Biological Diversity Act, PDF page 9); check the current Act.\n\nYes, when an invention uses biological material, you must disclose the source and geographical origin of that biological material in the specification [IP-001 p.15]. \n\nIf the source and geographical origin of the biological material used in the invention are not disclosed in the specification, an objection will be raised in conformity with section 10(4)(a) and (b) of the Patents Act [IP-003 p.9]. \n\nFurthermore, non-disclosure or the wrong mention of the source or geographical origin of biological material in the complete specification serves as a ground for pre-grant opposition under Section 25(1), post-grant opposition under Section 25(2), and revocation under Section 64(1) of the Patents Act, 1970 [IP-009 p.8]. Applications can also be refused under Section 15 if they do not comply with the provisions of the Patents Act [IP-009 p.8].\n\nSources and dates:\nIP-001 (2026-05-05)\nIP-003 (2012)\nIP-009 (2025)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q07",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "BD-001",
+     9
+    ],
+    [
+     "IP-003",
+     10
+    ]
+   ],
+   "level": "low",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2035,
+    "output": 218,
+    "total": 2253
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1057,
+    "tokens_after": 851,
+    "cut": 0.1949,
+    "sentences": 10,
+    "kept": 6,
+    "valve": false,
+    "fired": {
+     "best": 1,
+     "heading": 0,
+     "number": 0,
+     "list": 1,
+     "proviso": 0
+    },
+    "ms": 344
+   },
+   "latency_ms": 5178,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "BD-001",
+      9
+     ],
+     [
+      "BD-002",
+      73
+     ],
+     [
+      "BD-002",
+      77
+     ],
+     [
+      "IP-003",
+      10
+     ]
+    ]
+   },
+   "answer": "Status note: This 2012 patent guideline predates the Biological Diversity (Amendment) Act, 2023. Section 6 of the Biological Diversity Act now requires prior approval of the National Biodiversity Authority before grant for persons covered by section 3(2), and registration with the Authority before grant for persons covered by section 7 (Biological Diversity Act, PDF page 9); check the current Act.\n\nBased on Indian biodiversity laws:\n\n* Any person or entity covered under sub-section (2) of section 3 applying for an intellectual property right (such as a patent) in or outside India for any invention based on a biological resource accessed from India, or associated traditional knowledge, must obtain prior approval from the National Biodiversity Authority (NBA) before the grant of the intellectual property right [BD-001 p.9].\n* Controllers and Examiners are instructed to ensure strict compliance and that approval from the NBA is sought for any biological resources derived from India and used in an invention for which a patent application is filed [IP-003 p.10].\n* Persons covered under section 7 are required to register with the NBA before the grant of such intellectual property rights [BD-001 p.9].\n\nSources and dates:\nBD-001 (2025-07-27)\nIP-003 (2012)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q10",
+   "answerable": true,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1586,
+    "output": 40,
+    "total": 1626
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1229,
+    "tokens_after": 412,
+    "cut": 0.6648,
+    "sentences": 28,
+    "kept": 5,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 0,
+     "number": 0,
+     "list": 0,
+     "proviso": 0
+    },
+    "ms": 1054
+   },
+   "latency_ms": 1792,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-003",
+      2
+     ],
+     [
+      "IP-009",
+      9
+     ]
+    ]
+   },
+   "answer": "The provided documents do not contain enough information to answer what the Traditional Knowledge Digital Library is or who can access it. Official documentation from the Indian Patent Office or the Ministry of AYUSH might cover this."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q25",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-004",
+     19
+    ],
+    [
+     "IP-005",
+     66
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1936,
+    "output": 169,
+    "total": 2105
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1177,
+    "tokens_after": 815,
+    "cut": 0.3076,
+    "sentences": 21,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "list": 1,
+     "proviso": 0
+    },
+    "ms": 1007
+   },
+   "latency_ms": 5298,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-004",
+      19
+     ],
+     [
+      "IP-005",
+      66
+     ],
+     [
+      "IP-005",
+      96
+     ]
+    ]
+   },
+   "answer": "* The registration of a trade mark is for a period of ten years [IP-004 p.19].\n* It may be renewed from time to time in accordance with the provisions of section 25 of the Trade Marks Act, 1999 [IP-004 p.19]. \n* An application for renewal is made in Form TM-R with the specified fee, and can be submitted at any time not more than one year before the expiration of the last registration [IP-005 p.66].\n\nSources and dates:\nIP-004 (2026-06-01), IP-005 (2017-03-06). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q36",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "EU-001",
+     2
+    ],
+    [
+     "EU-001",
+     3
+    ]
+   ],
+   "level": "high",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1979,
+    "output": 292,
+    "total": 2271
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1267,
+    "tokens_after": 679,
+    "cut": 0.4641,
+    "sentences": 34,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 1,
+     "heading": 1,
+     "number": 0,
+     "list": 5,
+     "proviso": 0
+    },
+    "ms": 1016
+   },
+   "latency_ms": 2616,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "EU-001",
+      2
+     ],
+     [
+      "EU-001",
+      3
+     ]
+    ]
+   },
+   "answer": "Status note: This is European Union law (Directive 2004/24/EC as published in 2004), not Indian law. Later amendments to Directive 2001/83/EC are not included.\n\nInternational\n\nUnder European Union law, a simplified registration procedure (known as \"traditional-use registration\") is established for herbal medicinal products that meet specific criteria [EU-001 p.3]. These criteria include:\n* Having indications exclusively appropriate to traditional herbal medicinal products, intended and designed for use without a medical practitioner's supervision for diagnosis, prescription, or monitoring of treatment [EU-001 p.3].\n* Being exclusively for administration according to a specified strength and posology [EU-001 p.3].\n* Being an oral, external, and/or inhalation preparation [EU-001 p.3].\n* Having elapsed the required period of traditional use and possessing sufficient data on traditional use [EU-001 p.3].\n\nTo promote harmonisation, Member States should recognise registrations of traditional herbal medicinal products granted by another Member State when based on Community herbal monographs or substances, preparations, or combinations contained in an established list [EU-001 p.2]. Additionally, a Committee for Herbal Medicinal Products is established within the European Agency for the Evaluation of Medicinal Products to carry out tasks concerning the simplified registration and authorisation of these medicinal products [EU-001 p.2]. \n\nSources and dates:\nEU-001 (2004-03-31)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q47",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "COS-001",
+     15
+    ],
+    [
+     "COS-001",
+     17
+    ],
+    [
+     "COS-001",
+     93
+    ],
+    [
+     "COS-001",
+     94
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 4
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2252,
+    "output": 285,
+    "total": 2537
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1841,
+    "tokens_after": 1313,
+    "cut": 0.2868,
+    "sentences": 26,
+    "kept": 15,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "list": 4,
+     "proviso": 1
+    },
+    "ms": 1592
+   },
+   "latency_ms": 2897,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "COS-001",
+      15
+     ],
+     [
+      "COS-001",
+      17
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Cosmetics Rules, 2020 is the text notified on 15 December 2020 and does not include later amendments; check CDSCO for the current text.\n\nTo manufacture cosmetics for sale or distribution in India, a person must apply for a licence or a loan licence to the State Licensing Authority [COS-001 p.15]. \n\nThe application must be made through an identified online portal (or offline while the portal is not operational) [COS-001 p.15]:\n* **Form COS-5** is used to apply for a standard manufacturing licence [COS-001 p.15] [COS-001 p.93].\n* **Form COS-6** is used to apply for a loan licence [COS-001 p.15] [COS-001 p.94].\n\nApplications must be accompanied by the specified fee and documents [COS-001 p.15]. For new cosmetics, prior permission must first be obtained from the Central Licensing Authority in Form COS-3 before the State Licensing Authority can grant a manufacturing licence [COS-001 p.15]. Once granted, standard manufacturing licences are issued in **Form COS-8**, and loan licences are issued in **Form COS-9** [COS-001 p.17].\n\nSources and dates:\nCOS-001 (2020-12-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q52",
+   "answerable": true,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1760,
+    "output": 65,
+    "total": 1825
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1698,
+    "tokens_after": 556,
+    "cut": 0.6726,
+    "sentences": 43,
+    "kept": 10,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 0,
+     "number": 0,
+     "list": 1,
+     "proviso": 4
+    },
+    "ms": 1577
+   },
+   "latency_ms": 6419,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-011",
+      6
+     ],
+     [
+      "IP-011",
+      13
+     ]
+    ]
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. Official design registration guidelines and application procedures under the Designs Act might cover it."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q53",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-010",
+     9
+    ],
+    [
+     "IP-010",
+     11
+    ]
+   ],
+   "level": "low",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1979,
+    "output": 305,
+    "total": 2284
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 944,
+    "tokens_after": 773,
+    "cut": 0.1811,
+    "sentences": 15,
+    "kept": 13,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 1,
+     "number": 0,
+     "list": 4,
+     "proviso": 1
+    },
+    "ms": 715
+   },
+   "latency_ms": 3126,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-010",
+      9
+     ],
+     [
+      "IP-010",
+      11
+     ]
+    ]
+   },
+   "answer": "To register a geographical indication, persons desirous of registering a geographical indication in relation to the concerned goods must apply in writing to the Registrar in the prescribed form and manner, accompanied by the required fees [IP-010 p.9]. \n\nThe application must contain:\n* A statement explaining how the geographical indication designates the goods as originating from a specific territory, region, or locality, where the specific quality, reputation, or other characteristics are due exclusively or essentially to the geographical environment (including natural and human factors), and where the production, processing, or preparation takes place [IP-010 p.9].\n* The class of goods to which the geographical indication will apply [IP-010 p.9].\n\nOnce an application for registration has been accepted, and either no opposition is made within the allowed time or any opposition is decided in the applicant's favour, the Registrar registers the geographical indication and any mentioned authorised users, unless the Central Government directs otherwise [IP-010 p.11]. The date of the application is deemed to be the date of registration [IP-010 p.11]. Upon registration, the Registrar issues a certificate sealed with the seal of the Geographical Indications Registry to each registered applicant and authorised user [IP-010 p.11].\n\nSources and dates:\nIP-010 (2026-06-01). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q58",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-012",
+     12
+    ],
+    [
+     "IP-012",
+     17
+    ],
+    [
+     "IP-012",
+     19
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2142,
+    "output": 341,
+    "total": 2483
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1108,
+    "tokens_after": 986,
+    "cut": 0.1101,
+    "sentences": 21,
+    "kept": 16,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "list": 6,
+     "proviso": 2
+    },
+    "ms": 885
+   },
+   "latency_ms": 2492,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-012",
+      12
+     ],
+     [
+      "IP-012",
+      13
+     ],
+     [
+      "IP-012",
+      48
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Copyright Act, 1957 still refers to the Appellate Board. The Tribunals Reforms Act, 2021 (section 10, in force from 4 April 2021) replaced those references with the Commercial Court or the High Court and replaced the appeal provision (section 72); check the current text.\n\nUnder the Copyright Act, 1957, copyright subsists throughout India in the following classes of works:\n* Original literary, dramatic, musical, and artistic works [IP-012 p.12].\n* Cinematograph films [IP-012 p.12].\n\nFor published works, copyright generally requires that the work is first published in India, or if first published outside India, the author was a citizen of India at the time of publication (or at the time of death if the author was dead at that date) [IP-012 p.12]. Certain exceptions apply to works under sections 40 and 41 [IP-012 p.12]. \n\nAdditionally, the Act specifies terms for certain categories of works where copyright subsists, including:\n* Published literary, dramatic, musical, and artistic works published within the author's lifetime [IP-012 p.17].\n* Anonymous and pseudonymous literary, dramatic, musical, or artistic works (other than photographs) [IP-012 p.17].\n* Government works where the Government is the first owner [IP-012 p.19].\n* Works of public undertakings where a public undertaking is the first owner [IP-012 p.19].\n* Works of international organisations to which section 41 provisions apply [IP-012 p.19].\n\nSources and dates:\nIP-012 (2026-06-15)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q60",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-013",
+     11
+    ],
+    [
+     "IP-013",
+     14
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2471,
+    "output": 267,
+    "total": 2738
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1295,
+    "tokens_after": 1173,
+    "cut": 0.0942,
+    "sentences": 29,
+    "kept": 25,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 1,
+     "number": 0,
+     "list": 10,
+     "proviso": 3
+    },
+    "ms": 1015
+   },
+   "latency_ms": 6824,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-013",
+      11
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Protection of Plant Varieties and Farmers' Rights Act, 2001 was last updated on 17 September 2021; check India Code for later amendments.\n\nUnder Indian law, a new plant variety shall be registered if it conforms to the criteria of novelty, distinctiveness, uniformity, and stability [IP-013 p.11]. \n\nFor the purposes of registration, a new variety is deemed to be:\n* **Novel:** If, at the date of filing the application, the propagating or harvested material of the variety has not been sold or otherwise disposed of for exploitation with the consent of the breeder or their successor in India earlier than one year, or outside India earlier than six years for trees and vines or four years in any other case [IP-013 p.11]. Trials that have not involved selling or disposing of the variety do not affect the right to protection, and the variety becoming a matter of common knowledge by other means on the filing date does not affect novelty [IP-013 p.11] [IP-013 p.14].\n* **Uniform:** If it is sufficiently uniform in its essential characteristics, subject to the variation expected from its particular features of propagation [IP-013 p.14].\n\nSources and dates:\nIP-013 (2021-09-17)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q62",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "ADV-001",
+     4
+    ]
+   ],
+   "level": "high",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1711,
+    "output": 81,
+    "total": 1792
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 945,
+    "tokens_after": 480,
+    "cut": 0.4921,
+    "sentences": 29,
+    "kept": 8,
+    "valve": false,
+    "fired": {
+     "best": 1,
+     "heading": 0,
+     "number": 0,
+     "list": 0,
+     "proviso": 2
+    },
+    "ms": 928
+   },
+   "latency_ms": 5055,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "ADV-001",
+      4
+     ],
+     [
+      "ADV-001",
+      6
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Drugs and Magic Remedies Act, 1954 carries no consolidation date and shows amendments of 1963 only (its extent clause still excludes Jammu and Kashmir); check India Code for the current text.\n\nUnder Indian law, no person shall take part in the publication of any advertisement relating to a drug if the advertisement contains any matters that directly or indirectly give a false impression regarding the true character of the drug [ADV-001 p.4].\n\nSources and dates:\nADV-001 (1954)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q68",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "WTO-001",
+     16
+    ]
+   ],
+   "level": "high",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2027,
+    "output": 77,
+    "total": 2104
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1092,
+    "tokens_after": 724,
+    "cut": 0.337,
+    "sentences": 17,
+    "kept": 7,
+    "valve": false,
+    "fired": {
+     "best": 3,
+     "heading": 2,
+     "number": 0,
+     "list": 0,
+     "proviso": 0
+    },
+    "ms": 916
+   },
+   "latency_ms": 6730,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "WTO-001",
+      16
+     ]
+    ]
+   },
+   "answer": "Status note: TRIPS is a World Trade Organization agreement, not an Indian statute. India has been a WTO member since 1 January 1995 (WTO page checked 2026-11-29).\n\nInternational\n\nUnder the TRIPS Agreement, the term of patent protection shall not end before the expiration of a period of twenty years counted from the filing date [WTO-001 p.16].\n\nSources and dates:\nWTO-001 (2017-01-23). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q12",
+   "answerable": false,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2165,
+    "output": 97,
+    "total": 2262
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1800,
+    "tokens_after": 863,
+    "cut": 0.5206,
+    "sentences": 26,
+    "kept": 9,
+    "valve": false,
+    "fired": {
+     "best": 3,
+     "heading": 1,
+     "number": 0,
+     "list": 1,
+     "proviso": 2
+    },
+    "ms": 1930
+   },
+   "latency_ms": 2992,
+   "day25": {
+    "answered": false,
+    "any_ok": false,
+    "right_doc": false,
+    "citations": []
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. Official United States Food and Drug Administration (FDA) guidance or publications would cover the process for selling dietary supplements or herbal products in the USA."
+  },
+  {
+   "setting": "0.7",
+   "qid": "Q40",
+   "answerable": false,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2422,
+    "output": 75,
+    "total": 2497
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.7,
+    "tokens_before": 1530,
+    "tokens_after": 1149,
+    "cut": 0.249,
+    "sentences": 23,
+    "kept": 16,
+    "valve": false,
+    "fired": {
+     "best": 4,
+     "heading": 2,
+     "number": 0,
+     "list": 4,
+     "proviso": 4
+    },
+    "ms": 1173
+   },
+   "latency_ms": 2349,
+   "day25": {
+    "answered": false,
+    "any_ok": false,
+    "right_doc": false,
+    "citations": []
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official legal template or standard contract guidelines from the Ministry of AYUSH or a legal advisory source might cover it."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q01",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "AYUSH-002",
+     168
+    ],
+    [
+     "AYUSH-002",
+     170
+    ],
+    [
+     "AYUSH-002",
+     171
+    ]
+   ],
+   "level": "low",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2249,
+    "output": 227,
+    "total": 2476
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1568,
+    "tokens_after": 898,
+    "cut": 0.4273,
+    "sentences": 22,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 1,
+     "heading": 1,
+     "number": 0,
+     "list": 5,
+     "proviso": 1
+    },
+    "ms": 1204
+   },
+   "latency_ms": 6361,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "AYUSH-002",
+      168
+     ],
+     [
+      "AYUSH-002",
+      170
+     ],
+     [
+      "AYUSH-002",
+      171
+     ],
+     [
+      "AYUSH-002",
+      175
+     ]
+    ]
+   },
+   "answer": "To manufacture an Ayurvedic, Siddha, or Unani drug for sale in India, an application for the grant of a manufacturing licence must be made in Form 24D along with a fee of rupees two thousand [AYUSH-002 p.168]. \n\nThe licence to manufacture for sale any Ayurvedic, Siddha, or Unani drug is issued in Form 25D [AYUSH-002 p.170]. Additionally, loan licences to manufacture for sale Ayurvedic, Siddha, or Unani drugs are issued in Form 25E [AYUSH-002 p.171]. Applications and processing for these licences are handled through the e-AUSHADHI portal (www.e-aushadhi.gov.in) [AYUSH-002 p.170] [AYUSH-002 p.171].\n\nSources and dates:\nAYUSH-002 (2024-07-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q05",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-001",
+     15
+    ],
+    [
+     "IP-003",
+     9
+    ],
+    [
+     "IP-009",
+     8
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": true,
+    "removed": [],
+    "valid": 3
+   },
+   "tokens": {
+    "calls": 2,
+    "prompt": 3931,
+    "output": 804,
+    "total": 4735
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1105,
+    "tokens_after": 747,
+    "cut": 0.324,
+    "sentences": 23,
+    "kept": 10,
+    "valve": false,
+    "fired": {
+     "best": 0,
+     "heading": 0,
+     "number": 0,
+     "list": 1,
+     "proviso": 0
+    },
+    "ms": 894
+   },
+   "latency_ms": 10961,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-001",
+      15
+     ],
+     [
+      "IP-003",
+      9
+     ],
+     [
+      "IP-009",
+      8
+     ]
+    ]
+   },
+   "answer": "Status note: This 2012 patent guideline predates the Biological Diversity (Amendment) Act, 2023. Section 6 of the Biological Diversity Act now requires prior approval of the National Biodiversity Authority before grant for persons covered by section 3(2), and registration with the Authority before grant for persons covered by section 7 (Biological Diversity Act, PDF page 9); check the current Act.\n\nYes, an applicant must disclose the source and geographical origin of the biological material in the complete specification when it is used in an invention [IP-001 p.15], [IP-003 p.9], [IP-009 p.8]. \n\nIf the biological material used in the invention is from India, necessary permission from the National Biodiversity Authority (NBA) is required, and no patent shall be granted without it [IP-003 p.9]. In Form-1 of the Patent Rules 2003, the applicant must furnish a declaration stating that the invention uses biological material from India and that necessary permission from the competent authority will be submitted before the patent is granted [IP-003 p.9]. If the Form-1 declaration regarding the use of biological material from India is cancelled out, but the specification indicates the source or origin is from India, NBA permission is still required [IP-003 p.9].\n\nIf the biological material is not from India, the specification must be amended to include a separate heading or paragraph at the beginning of the description stating that the biological material is not from India, while clearly specifying the country of source and geographical origin [IP-003 p.9]. \n\nFailing to disclose or wrongly mentioning the source or geographical origin can lead to patent applications being refused under section 15, grounds for pre-grant and post-grant oppositions under Sections 25(1) and 25(2), and revocation under Section 64(1) of the Patents Act, 1970 [IP-009 p.8]. Furthermore, if the source and geographical origin are not disclosed, an objection will be raised in conformity with section 10(4) (a) & (b) of the Patents Act [IP-003 p.9].\n\nSources and dates:\nIP-001 (2026-05-05)\nIP-003 (2012)\nIP-009 (2025)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q07",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "BD-001",
+     9
+    ],
+    [
+     "IP-003",
+     10
+    ]
+   ],
+   "level": "low",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2035,
+    "output": 213,
+    "total": 2248
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1057,
+    "tokens_after": 851,
+    "cut": 0.1949,
+    "sentences": 10,
+    "kept": 6,
+    "valve": false,
+    "fired": {
+     "best": 1,
+     "heading": 0,
+     "number": 0,
+     "list": 1,
+     "proviso": 0
+    },
+    "ms": 336
+   },
+   "latency_ms": 4972,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "BD-001",
+      9
+     ],
+     [
+      "BD-002",
+      73
+     ],
+     [
+      "BD-002",
+      77
+     ],
+     [
+      "IP-003",
+      10
+     ]
+    ]
+   },
+   "answer": "Status note: This 2012 patent guideline predates the Biological Diversity (Amendment) Act, 2023. Section 6 of the Biological Diversity Act now requires prior approval of the National Biodiversity Authority before grant for persons covered by section 3(2), and registration with the Authority before grant for persons covered by section 7 (Biological Diversity Act, PDF page 9); check the current Act.\n\nYes, persons or entities covered under sub-section (2) of section 3 who apply for an intellectual property right (such as a patent) in or outside India for any invention based on research or information on a biological resource accessed from India—or associated traditional knowledge—must obtain prior approval from the National Biodiversity Authority (NBA) before the intellectual property right is granted [BD-001 p.9]. \n\nAdditionally, persons covered under section 7 must register with the NBA before the grant of such intellectual property rights [BD-001 p.9]. Patent controllers and examiners are also instructed to ensure strict compliance and that NBA approval is sought for any biological resources derived from India and used in an invention for which a patent application is filed [IP-003 p.10].\n\nSources and dates:\nBD-001 (2025-07-27)\nIP-003 (2012)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q10",
+   "answerable": true,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1586,
+    "output": 105,
+    "total": 1691
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1229,
+    "tokens_after": 412,
+    "cut": 0.6648,
+    "sentences": 28,
+    "kept": 5,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 0,
+     "number": 0,
+     "list": 0,
+     "proviso": 0
+    },
+    "ms": 1052
+   },
+   "latency_ms": 2084,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-003",
+      2
+     ],
+     [
+      "IP-009",
+      9
+     ]
+    ]
+   },
+   "answer": "The provided documents do not contain enough information to answer what the Traditional Knowledge Digital Library is or who can access it. Official sources such as the Council of Scientific and Industrial Research (CSIR) or the Ministry of AYUSH might cover it."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q25",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-004",
+     19
+    ],
+    [
+     "IP-005",
+     66
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1936,
+    "output": 222,
+    "total": 2158
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1177,
+    "tokens_after": 815,
+    "cut": 0.3076,
+    "sentences": 21,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 1,
+     "heading": 2,
+     "number": 0,
+     "list": 2,
+     "proviso": 1
+    },
+    "ms": 1024
+   },
+   "latency_ms": 2366,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-004",
+      19
+     ],
+     [
+      "IP-005",
+      66
+     ],
+     [
+      "IP-005",
+      96
+     ]
+    ]
+   },
+   "answer": "A trademark registration is valid for a period of ten years after the commencement of the Trade Marks Act, 1999 [IP-004 p.19]. \n\nA trademark registration can be renewed from time to time by an application made by the registered proprietor in the prescribed manner and within the prescribed period, subject to the payment of the prescribed fee [IP-004 p.19]. The renewal extends the registration for a period of ten years from the date of expiration of the original registration or the last renewal [IP-004 p.19]. An application for renewal can be made using Form TM-R along with the fee specified in the first schedule at any time not more than one year before the expiration of the last registration [IP-005 p.66].\n\nSources and dates:\nIP-004 (2026-06-01)\nIP-005 (2017-03-06)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q36",
+   "answerable": true,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1900,
+    "output": 264,
+    "total": 2164
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1267,
+    "tokens_after": 610,
+    "cut": 0.5185,
+    "sentences": 34,
+    "kept": 10,
+    "valve": false,
+    "fired": {
+     "best": 4,
+     "heading": 1,
+     "number": 0,
+     "list": 4,
+     "proviso": 0
+    },
+    "ms": 992
+   },
+   "latency_ms": 5734,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "EU-001",
+      2
+     ],
+     [
+      "EU-001",
+      3
+     ]
+    ]
+   },
+   "answer": "The provided documents do not contain enough information to answer this question."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q47",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "COS-001",
+     15
+    ],
+    [
+     "COS-001",
+     17
+    ]
+   ],
+   "level": "high",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2090,
+    "output": 208,
+    "total": 2298
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1841,
+    "tokens_after": 1128,
+    "cut": 0.3873,
+    "sentences": 26,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 2,
+     "heading": 0,
+     "number": 0,
+     "list": 4,
+     "proviso": 2
+    },
+    "ms": 1621
+   },
+   "latency_ms": 3461,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "COS-001",
+      15
+     ],
+     [
+      "COS-001",
+      17
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Cosmetics Rules, 2020 is the text notified on 15 December 2020 and does not include later amendments; check CDSCO for the current text.\n\nTo manufacture cosmetics for sale or distribution in India, a person must apply for and obtain a licence or a loan licence from the State Licensing Authority [COS-001 p.15]. \n\nThe specific forms used for these applications are:\n* Form COS-5 for a licence [COS-001 p.15].\n* Form COS-6 for a loan licence [COS-001 p.15].\n\nThe licences themselves are granted in Form COS-8 for a standard licence and Form COS-9 for a loan licence [COS-001 p.17]. Additionally, if the application involves a new cosmetic, prior permission must be obtained in Form COS-3 from the Central Licensing Authority before the State Licensing Authority can grant a manufacturing licence [COS-001 p.15].\n\nSources and dates:\nCOS-001 (2020-12-15). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q52",
+   "answerable": true,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1760,
+    "output": 71,
+    "total": 1831
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1698,
+    "tokens_after": 556,
+    "cut": 0.6726,
+    "sentences": 43,
+    "kept": 10,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 0,
+     "number": 0,
+     "list": 1,
+     "proviso": 4
+    },
+    "ms": 1545
+   },
+   "latency_ms": 6227,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-011",
+      6
+     ],
+     [
+      "IP-011",
+      13
+     ]
+    ]
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official source or patent and design office guideline covering intellectual property registration procedures for industrial designs might cover it."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q53",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-010",
+     9
+    ],
+    [
+     "IP-010",
+     11
+    ]
+   ],
+   "level": "low",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 2
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 1932,
+    "output": 338,
+    "total": 2270
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 944,
+    "tokens_after": 724,
+    "cut": 0.2331,
+    "sentences": 15,
+    "kept": 12,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 1,
+     "number": 0,
+     "list": 5,
+     "proviso": 1
+    },
+    "ms": 780
+   },
+   "latency_ms": 6720,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-010",
+      9
+     ],
+     [
+      "IP-010",
+      11
+     ]
+    ]
+   },
+   "answer": "Under the Geographical Indications of Goods (Registration and Protection) Act, 1999, an application for registration must include a statement explaining how the geographical indication designates the goods as originating from a specific territory, region, or locality [IP-010 p.9]. This statement must show that the specific quality, reputation, or other characteristics of the goods are due exclusively or essentially to the geographical environment, including its inherent natural and human factors, and that the production, processing, or preparation takes place in that territory [IP-010 p.9]. The application must also state the class of goods to which the geographical indication applies [IP-010 p.9].\n\nOnce an application for registration has been accepted, the registration proceeds under the following conditions:\n* If the application is not opposed and the time for notice of opposition expires, the Registrar shall register the geographical indication and any mentioned authorised users, unless the Central Government directs otherwise [IP-010 p.11].\n* If the application is opposed and the decision favors the applicant, the Registrar shall register them similarly [IP-010 p.11].\n* The effective date of registration is deemed to be the date the application was made [IP-010 p.11].\n* Upon registration, the Registrar issues a certificate sealed with the seal of the Geographical Indications Registry to each registered applicant and authorised user [IP-010 p.11].\n\nSources and dates:\nIP-010 (2026-06-01)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q58",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-012",
+     12
+    ],
+    [
+     "IP-012",
+     13
+    ],
+    [
+     "IP-012",
+     48
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 3
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2079,
+    "output": 323,
+    "total": 2402
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1108,
+    "tokens_after": 926,
+    "cut": 0.1643,
+    "sentences": 21,
+    "kept": 15,
+    "valve": false,
+    "fired": {
+     "best": 4,
+     "heading": 1,
+     "number": 0,
+     "list": 6,
+     "proviso": 3
+    },
+    "ms": 886
+   },
+   "latency_ms": 6175,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-012",
+      12
+     ],
+     [
+      "IP-012",
+      13
+     ],
+     [
+      "IP-012",
+      48
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Copyright Act, 1957 still refers to the Appellate Board. The Tribunals Reforms Act, 2021 (section 10, in force from 4 April 2021) replaced those references with the Commercial Court or the High Court and replaced the appeal provision (section 72); check the current text.\n\nUnder the Copyright Act, 1957, copyright subsists throughout India in the following classes of works:\n* Original literary, dramatic, musical, and artistic works [IP-012 p.12].\n* Cinematograph films [IP-012 p.12].\n\nCertain conditions and limitations apply:\n* For a published work, it must be first published in India, or if first published outside India, the author must be a citizen of India at the time of publication (or at the time of death if the author was dead) [IP-012 p.12].\n* Copyright does not subsist in a cinematograph film if a substantial part of it infringes the copyright in another work [IP-012 p.13].\n* Copyright does not subsist in any sound recording made in respect of a literary, dramatic, or musical work if making it infringed the copyright in that work [IP-012 p.13].\n* In the case of an architectural work, copyright subsists only in the artistic character and design, and does not extend to construction processes or methods [IP-012 p.13].\n* Copyright does not subsist in any work where copyright did not subsist immediately before the commencement of the Act under a repealed Act [IP-012 p.48].\n\nSources and dates:\nIP-012 (2026-06-15). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q60",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "IP-013",
+     11
+    ]
+   ],
+   "level": "high",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2214,
+    "output": 290,
+    "total": 2504
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1295,
+    "tokens_after": 921,
+    "cut": 0.2888,
+    "sentences": 29,
+    "kept": 20,
+    "valve": false,
+    "fired": {
+     "best": 2,
+     "heading": 1,
+     "number": 0,
+     "list": 10,
+     "proviso": 3
+    },
+    "ms": 1022
+   },
+   "latency_ms": 7435,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "IP-013",
+      11
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Protection of Plant Varieties and Farmers' Rights Act, 2001 was last updated on 17 September 2021; check India Code for later amendments.\n\nUnder the Protection of Plant Varieties and Farmers' Rights Act, 2001, a new variety must conform to the criteria of novelty, distinctiveness, uniformity, and stability [IP-013 p.11]. \n\nThe specific criteria are defined as follows:\n* **Novelty:** At the date of filing the application, the propagating or harvested material of the variety must not have been sold or otherwise disposed of by or with the consent of its breeder (or successor) for exploitation earlier than one year in India [IP-013 p.11]. Outside India, the period is earlier than six years for trees or vines, or earlier than four years in any other case [IP-013 p.11]. Trials of a new variety that have not been sold or disposed of do not affect protection rights [IP-013 p.11]. Furthermore, a variety becoming a matter of common knowledge before the application date does not affect its novelty criteria [IP-013 p.11].\n* **Uniformity:** Subject to any variation expected from its particular features of propagation, the variety must be sufficiently uniform in its essential characteristics [IP-013 p.11].\n\nSources and dates:\nIP-013 (2021-09-17)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q62",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "ADV-001",
+     4
+    ]
+   ],
+   "level": "medium",
+   "check": {
+    "regenerated": true,
+    "removed": [],
+    "valid": 1
+   },
+   "tokens": {
+    "calls": 2,
+    "prompt": 3516,
+    "output": 207,
+    "total": 3723
+   },
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 945,
+    "tokens_after": 480,
+    "cut": 0.4921,
+    "sentences": 29,
+    "kept": 8,
+    "valve": false,
+    "fired": {
+     "best": 3,
+     "heading": 0,
+     "number": 0,
+     "list": 0,
+     "proviso": 2
+    },
+    "ms": 896
+   },
+   "latency_ms": 7960,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "ADV-001",
+      4
+     ],
+     [
+      "ADV-001",
+      6
+     ]
+    ]
+   },
+   "answer": "Status note: This copy of the Drugs and Magic Remedies Act, 1954 carries no consolidation date and shows amendments of 1963 only (its extent clause still excludes Jammu and Kashmir); check India Code for the current text.\n\nUnder the Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954, no person may take part in the publication of any advertisement relating to a drug if the advertisement contains any matters that directly or indirectly give a false impression regarding the true character of the drug [ADV-001 p.4].\n\nSources and dates:\nADV-001 (1954)\nRules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q68",
+   "answerable": true,
+   "answered": true,
+   "right_doc": true,
+   "any_ok": true,
+   "citations": [
+    [
+     "WTO-001",
+     16
+    ]
+   ],
+   "level": "high",
+   "check": {
+    "regenerated": false,
+    "removed": [],
+    "valid": 1
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2027,
+    "output": 81,
+    "total": 2108
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1092,
+    "tokens_after": 724,
+    "cut": 0.337,
+    "sentences": 17,
+    "kept": 7,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 2,
+     "number": 0,
+     "list": 0,
+     "proviso": 0
+    },
+    "ms": 951
+   },
+   "latency_ms": 5188,
+   "day25": {
+    "answered": true,
+    "any_ok": true,
+    "right_doc": true,
+    "citations": [
+     [
+      "WTO-001",
+      16
+     ]
+    ]
+   },
+   "answer": "Status note: TRIPS is a World Trade Organization agreement, not an Indian statute. India has been a WTO member since 1 January 1995 (WTO page checked 2026-11-29).\n\nInternational\n\n* Under the TRIPS Agreement, the term of protection available for a patent shall not end before the expiration of a period of twenty years counted from the filing date [WTO-001 p.16].\n\nSources and dates:\nWTO-001 (2017-01-23). Rules may have changed since these dates - verify the current status."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q12",
+   "answerable": false,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2165,
+    "output": 48,
+    "total": 2213
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1800,
+    "tokens_after": 863,
+    "cut": 0.5206,
+    "sentences": 26,
+    "kept": 9,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 1,
+     "number": 0,
+     "list": 1,
+     "proviso": 2
+    },
+    "ms": 1854
+   },
+   "latency_ms": 6779,
+   "day25": {
+    "answered": false,
+    "any_ok": false,
+    "right_doc": false,
+    "citations": []
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. Official United States Food and Drug Administration (FDA) guidance or regulations would cover the approval process for dietary supplements or herbal products in the USA."
+  },
+  {
+   "setting": "0.75",
+   "qid": "Q40",
+   "answerable": false,
+   "answered": false,
+   "right_doc": false,
+   "any_ok": false,
+   "citations": [],
+   "level": null,
+   "check": {
+    "reason": "model_refused"
+   },
+   "tokens": {
+    "calls": 1,
+    "prompt": 2307,
+    "output": 70,
+    "total": 2377
+   },
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "prune": {
+    "mode": "embed",
+    "threshold": 0.75,
+    "tokens_before": 1530,
+    "tokens_after": 978,
+    "cut": 0.3608,
+    "sentences": 23,
+    "kept": 15,
+    "valve": false,
+    "fired": {
+     "best": 5,
+     "heading": 2,
+     "number": 0,
+     "list": 4,
+     "proviso": 4
+    },
+    "ms": 1155
+   },
+   "latency_ms": 5495,
+   "day25": {
+    "answered": false,
+    "any_ok": false,
+    "right_doc": false,
+    "citations": []
+   },
+   "answer": "The provided documents do not contain enough information to answer this question. An official legal source or a qualified legal practitioner would be required to draft a legally binding licence agreement."
+  }
+ ]
+}

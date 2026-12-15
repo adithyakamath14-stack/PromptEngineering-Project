@@ -27,7 +27,8 @@ function Notice({ notice, language, onLanguage }) {
       <div className="notice-text" lang={language}>
         <h2>{text.title}</h2>
         {text.sections.map((s) => (
-          <section key={s.heading}>
+          // the account section has no Hindi translation yet, so it is marked as English
+          <section key={s.heading} lang={s.heading.startsWith('Accounts') ? 'en' : undefined}>
             <h3>{s.heading}</h3>
             <ul>
               {s.items.map((item) => (

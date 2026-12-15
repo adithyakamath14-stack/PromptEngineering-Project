@@ -106,3 +106,16 @@ def test_chapter_iv_passages_carry_the_exclusion_of_ayurvedic_drugs():
     assert "does NOT apply to Ayurvedic" in format_passage(1, passage)
     for other in ({**passage, "page": 35}, {**passage, "page": 31}, {**passage, "doc_id": "IP-001"}):
         assert "scope=" not in format_passage(1, other)
+
+
+def test_metered_records_gemini_token_counts(llm, monkeypatch):
+    class Usage:
+        prompt_token_count, candidates_token_count, thoughts_token_count, total_token_count = 1200, 80, 20, 1300
+    llm["script"] = ["outside metered(): nothing recorded, no error"]
+    assert G.generate("s", "u").startswith("outside")
+    monkeypatch.setattr(Reply, "usage_metadata", Usage(), raising=False)
+    llm["script"] = ["answer"]
+    with G.metered() as calls:
+        assert G.generate("s", "u") == "answer"
+    assert calls[0]["model"] == "primary" and calls[0]["prompt_tokens"] == 1200
+    assert G.token_totals(calls) == {"calls": 1, "prompt": 1200, "output": 100, "total": 1300}

@@ -1,6 +1,6 @@
 # Software Requirements Specification — IP-SAKTI Sahayak
-Problem Statement: SIH26045 (`docs/PROBLEM_STATEMENT.md`) · Version 2.0 (2026-11-29, D-053)
-History: v1.0 Day 1 draft; v1.1 Day 10 added `hybrid` mode (D-036); v2.0 widened scope to the full problem statement.
+Problem Statement: SIH26045 (`docs/PROBLEM_STATEMENT.md`) · Version 2.1 (2026-12-15, D-107)
+History: v1.0 Day 1 draft; v1.1 Day 10 added `hybrid` mode (D-036); v2.0 widened scope to the full problem statement; v2.1 optional `tokens` and `cache` fields in the `/ask` response (Phase 2, both absent with the default settings).
 Items marked *planned* are requirements that are not implemented yet; see `docs/PROJECT_LOG.md` for status.
 
 ## 1. Introduction
@@ -92,6 +92,9 @@ Backend: Python 3.10+ on Linux/Windows/macOS. Frontend: modern browser. LLM: Gem
 | FR-F4 | Render answers with clickable citations that open a source panel (document title, authority, date, page, section, snippet, official URL). | Must |
 | FR-F5 | Loading indicator, error and empty states, permanent disclaimer banner. | Must |
 | FR-F6 | Language selector (Hindi/English) — see FR-M. | Must |
+| FR-F7 | Site pages reached by address (`#/home`, `#/ask`, `#/classify`, `#/abs`, `#/sources`, `#/prior-art`, `#/help`): home with entry points and topics; an IP Categories menu that opens the question page with a category chosen and example questions for it; Sources (the verified documents with dates, status notes and official links, searchable); Prior art (verified official search links); Help and FAQ with the known limits of the answers. | Should |
+| FR-F8 | Text size control (smaller, normal, larger) kept in the browser; search box in the header that filters the Sources page. Saved cases and an expert portal are not part of this version. | Should |
+| FR-F9 | One warm herbal theme (tokens in `styles/theme.css`, text pairs at WCAG AA). Herb drawings in the side margins are decoration only: hidden from assistive technology, never over content, not shown below 900px, still under reduced motion. No health or medicinal claim, product name or government emblem in any artwork. | Should |
 ### 4.6 Evaluation (FR-E)
 | ID | Requirement | Priority |
 |---|---|---|
@@ -132,7 +135,7 @@ No named facilitator contact is configured, so escalation is described generical
 | FR-T3 | Path to escalate to a human IP facilitator (shown on low confidence, refusal and "cannot determine"); contact details must be real and verified, otherwise described generically. | Must |
 
 ### 4.11 Multilingual and voice (FR-M) — Hindi built Day 23
-Translation uses Gemini because the project has no Bhashini access (FR-M2: one function, `translate()`). The guided flows (FR-C, FR-H1) and the interface labels are English only.
+Translation uses Gemini because the project has no Bhashini access (FR-M2: one function, `translate()`). With Hindi chosen, the guided flows (FR-C, FR-H1) and the PDF report (FR-D) show fixed Hindi text kept in `frontend/src/lib/hindi.json`: no translation service is called, the page says the Hindi is unreviewed and the English authoritative, and quoted passages, document codes and link titles stay in English. The other interface labels are English only.
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-M1 | Ask and answer in Hindi in addition to English; citations, document titles and quoted passages stay as in the source. | Must |
@@ -148,6 +151,26 @@ Method, sources and open points: `docs/PRIVACY.md`. The Act's text was checked o
 | FR-P2 | Audit log of requests (time, mode, jurisdiction, cited pages, refusal, latency) without storing personal data; question text stored only with consent. | Should |
 | FR-P3 | Security: input limits, CORS allow-list, no secrets in responses or logs, rate limiting. | Must |
 | FR-P4 | Review against a recognised AI-application standard (which one: to_verify). | Could |
+
+### 4.13 Optional accounts (FR-U) — off unless AUTH_ENABLED
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-U1 | Everything works without an account. Accounts are switched on by `AUTH_ENABLED=1` (API) and `VITE_AUTH_ENABLED=1` (web page); when off, the API has no account endpoints and the page looks as before. | Must |
+| FR-U2 | An account holds only an email address (lower case, unique), an argon2id password hash and its creation time, in a SQLite file of its own. Questions and the usage log are not linked to accounts. | Must |
+| FR-U3 | Server-side sessions: a random token in an httpOnly, SameSite=Lax cookie (Secure over HTTPS); only a hash of the token and its expiry are stored. Account requests that change data need an `X-Requested-With` header. Sign-in and registration are rate limited. One message for a wrong email or password. | Must |
+| FR-U4 | Registration needs consent to the privacy notice, which describes the account data; the account can be deleted by its owner. No email or password is written to any log. | Must |
+| FR-U6 | Sign in and Create account are two tabs of one page, with a decorative vessel beside the form that reacts to the tab, a failed attempt and success. The form works fully without the animation and under reduced motion. The vessel is filled by a small physics simulation (waves, drips, settling layers, floating leaf; PROJECT_LOG D-101) that stops when at rest or hidden; under reduced motion the end state is shown at once. | Could |
+| FR-U5 | Not in this version: email verification, password reset, saved questions per account. | Roadmap |
+
+### 4.14 Product description upload (FR-D)
+The user gives a PDF describing their product and gets a report on it. The PDF is read by this server only; no language model sees it, because an unpublished formulation must not reach the third-party service (PRIVACY.md section 2).
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-D1 | Accept one PDF with a text layer, at most 25 MB and 100 pages; refuse anything else with a plain reason. Scanned pages and Hindi text are not read in this version. | Should |
+| FR-D2 | Keep nothing: the file and its text are not written to disk, to the usage log or to the server log, and are never sent to the LLM. | Must |
+| FR-D3 | Suggest answers to the classification questions (FR-C1) from fixed word patterns, each with the quoted line and page of the user's PDF. A suggestion is only pre-selected; the user confirms every answer. Where the patterns disagree or are weak, nothing is selected. | Should |
+| FR-D4 | List topics to check (claims, biological resources, patents and traditional knowledge, trade mark, export), each with the quoted line, verified cited statements where they exist (FR-C3), and a fixed question the user may send to the question page. That question holds no text from the PDF. | Should |
+| FR-D5 | Say that word matching can miss or misread things, and that a topic not listed is not cleared. | Must |
 
 ## 5. Non-functional requirements
 | ID | Requirement | Target |
@@ -196,18 +219,58 @@ Response 200:
 }
 ```
 Trust fields (Day 22): `confidence` is null for refusals; it measures search support, not legal correctness (method in `src/rag/trust.py`). `escalation` is present on refusals, low confidence and 503, otherwise null. `pointers` are verified official search and registry links (`data/links.csv`), possibly empty.
+Tokens (v2.1, Phase 2, optional): only when context pruning is on (`PRUNE_MODE=embed`) and the model was asked, the response has `tokens` `{"prompt": int, "prompt_before_pruning": int}`: `prompt` is Gemini's own `prompt_token_count` for the answer request; `prompt_before_pruning` adds back the context tokens that pruning removed (counted with the bge-small tokenizer, so it is an estimate). With pruning off the field is absent and the response is as before.
+
+Semantic cache (v2.1, Phase 2, optional): with `SEMCACHE=true` an English question that means the same as an earlier answered one (bge similarity >= `SEMCACHE_THRESHOLD`, default 0.92) gets that stored answer without a new model request, but only if both name the same legal references and numbers and every other request field (jurisdiction, category, language, mode, top_k, product) and `PRUNE_MODE` are equal; only answers that passed the citation check are stored (never refusals or `503`s), the store is in memory and keeps no question text, and it empties when the index is rebuilt. Such a reply has `cache` `{"kind": "semantic", "similarity": float}` and no `tokens`; otherwise `cache` is absent.
+
+Pruned passages (v2.1, Phase 2, optional): when pruning shortened a cited passage, that citation also has `sentences` `[{"text": str, "sent": bool}]`: the whole passage in sentences, `sent=false` for those left out of the request to the model (the source panel greys them out). Absent for passages sent whole and with pruning off.
+
 Privacy (Day 24): without the current `consent_version` the reply is `403` `consent_required` and nothing is searched or sent to the LLM. The response (and the `503` body) has `audit_id`: a reference to the stored question text, null unless `store_question` was true.
 
-Limits (Day 24), for every POST: `411` no Content-Length, `413` body over 16 KB, `429` `rate_limited` with a `Retry-After` header (per client address, per minute; default 20 for `/ask`, 60 for the other POSTs). Product ingredients are at most 100 characters each.
+Limits (Day 24), for every POST: `411` no Content-Length, `413` body over 16 KB (`/analyze`: 25 MB, 10 per minute), `429` `rate_limited` with a `Retry-After` header (per client address, per minute; default 20 for `/ask`, 60 for the other POSTs). Product ingredients are at most 100 characters each.
 
 Errors: `400` invalid input, `503` LLM unavailable (body still contains `citations` retrieved), `500` unexpected. Error body: `{"error": "code", "message": "..."}`.
 
 Languages (Day 23, FR-M): a question in Devanagari is first translated to English (retrieval and the answer are English), whatever `language` says. The response also has `language`, `question_en` (the English question used, null if not translated), `answer_en` (the authoritative English answer when `language` is `hi`, else null) and `translation_notice` (machine-translation warning, or why English is shown; null for `en`). With `hi`, citations, document titles, passages and status-note prefixes stay as in the source; a translation that fails the checks of `src/rag/translate.py` is replaced by the English answer. If the question itself cannot be translated the reply is `503` with no citations.
 
+### Accounts: /api/auth/* (FR-U, only when AUTH_ENABLED=1, otherwise 404)
+The web page reaches these through its own address (`/api` is proxied to the API), so the cookie is same-origin.
+
+| Method and path | Body | Reply |
+|---|---|---|
+| POST /api/auth/register | `{"email", "password" (8-128), "consent_version"}` | `201` `{"email", "created_at"}` and the session cookie; `403` consent_required; `409` email_taken |
+| POST /api/auth/login | `{"email", "password"}` | `200` same body and cookie; `401` "Invalid email or password" |
+| POST /api/auth/logout | none | `200` `{"ok": true}`, cookie cleared |
+| GET /api/auth/me | none | `200` `{"email", "created_at"}`; `401` not signed in |
+| DELETE /api/auth/account | none | `200` `{"ok": true}`; `401` not signed in |
+
+POST and DELETE need the header `X-Requested-With` (`403` without it). Register and login: 10 per minute per address by default.
+
+### GET /sources, GET /links (site pages, plan Day 26 extra)
+`GET /sources` → the verified documents: `doc_id, title, authority, jurisdiction, category, doc_type, date, official_url, notes, notice` (`notice` is the status warning shown with answers, `""` if none).
+
+`GET /links` → verified official links from `data/links.csv`: `[{"link_id", "title", "authority", "url", "topic", "note"}]`, used by the Prior Art and Help pages. Rows that are not `verified` are never returned.
+
 ### GET /privacy, POST /privacy/erase (Day 24, FR-P)
 `GET /privacy` → `{"version", "retention_days", "contact", "links": [{"title", "url"}], "text": {"en": T, "hi": T}}` with `T = {"title", "sections": [{"heading", "items": ["..."]}], "consent", "store"}`. `version` changes whenever the text changes.
 
 `POST /privacy/erase` `{"ids": ["audit_id", ...]}` (1-100) → `{"erased": n}`: removes the stored question text of those audit entries.
+
+### POST /analyze?consent_version=... (FR-D)
+Body: the PDF itself, `Content-Type: application/pdf` (not a form upload). `consent_version` as for `/ask`.
+Response 200:
+```json
+{
+  "pages": 2,
+  "suggestions": {"use": {"option": "treat | null", "evidence": [{"page": 1, "text": "line from the user's PDF"}]}},
+  "topics": [{"id": "claims | biological | patent | brand | export", "title": "...", "note": "...",
+              "evidence": [{"page": 1, "text": "..."}],
+              "statements": ["as in /classify"], "citations": ["as in /ask"], "notices": ["..."],
+              "question": "fixed question for /ask", "jurisdiction": "IN | INTL", "category": "CR-4 value or null"}],
+  "disclaimer": "string"
+}
+```
+`suggestions` has an entry only for `/classify` question ids with matching lines. Errors: `400` `invalid_pdf` (not a PDF, password protected, too many pages, no readable text), `403` consent_required, `413` over 25 MB, `415` other content type, `429`, `503` corpus unavailable. No language model.
 
 ### POST /classify (Day 21, FR-C)
 Stateless: the client sends every answer given so far; the server returns the next question or the result. No language model is used.
@@ -292,4 +355,4 @@ The problem statement allows a staged build.
 | 2. Statement coverage | Corpus extension (CR-6, CR-7, CR-9), classification (FR-C), jurisdiction separation (FR-J), helpers and trust (FR-H1–H3, FR-T), Hindi (FR-M1–M3), privacy and audit (FR-P1–P3) | plan Days 19–26 |
 | 3. Roadmap (not built in this hackathon unless time remains) | Relational knowledge graph; agentic multi-source orchestration; paid-source connectors (FR-H4); voice and more languages (FR-M4); pharmacopoeial standards, registry records, case law (CR-8) | documented only |
 
-**Out of scope:** definitive legal advice, user accounts, user document upload, model fine-tuning, non-Indian national law beyond the export-market summaries of CR-7.
+**Out of scope:** definitive legal advice, user accounts, keeping uploaded documents or sending them to a language model (FR-D reads and discards them), model fine-tuning, non-Indian national law beyond the export-market summaries of CR-7.

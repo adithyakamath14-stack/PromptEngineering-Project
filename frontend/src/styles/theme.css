@@ -1,0 +1,42 @@
+/* Design tokens of the warm herbal theme. Colours live here only; every text/background pair is checked against
+   WCAG AA in lib/theme.test.js. Gold and the lighter leaf and clay are for decoration, never for small text. */
+:root {
+  /* palette */
+  --parchment: #f4e9d4;
+  --panel: #fbf3e4;
+  --panel-raised: #fffaf0;
+  --ink: #2f2a1f;
+  --ink-muted: #665540;
+  --leaf: #4f7a3a;
+  --leaf-dark: #2f5230;
+  --gold: #d9a21b;
+  --clay: #b5623a;
+  --clay-dark: #86401f;
+
+  /* names the style rules use */
+  --bg: var(--parchment);
+  --surface: var(--panel);
+  --text: var(--ink);
+  --muted: var(--ink-muted);
+  --accent: #2f5230;            /* links, primary buttons, focus ring */
+  --accent-soft: #e5e8c9;
+  --on-accent: #fffaf0;
+  --line: #dcc9a2;              /* decorative edges */
+  --line-strong: #8c7650;       /* edges of inputs (3:1 against the panels) */
+  --warn-bg: #fae0a0;
+  --warn-line: #9a6c05;
+  --error: #96221a;
+  --error-bg: #f7ddd2;
+  --error-line: #a8452f;
+  --intl: #35508a;
+  --medium: #6b4600;
+
+  --radius: 12px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+
+  --shadow-soft: 0 1px 2px rgb(74 52 20 / 8%), 0 6px 18px rgb(74 52 20 / 9%);
+  --shadow-lift: 0 2px 4px rgb(74 52 20 / 10%), 0 14px 34px rgb(74 52 20 / 16%);
+  --inner-light: inset 0 1px 0 rgb(255 255 255 / 70%);
+  --stage: radial-gradient(120% 90% at 50% 8%, #fffaf0 0%, #fbf3e4 45%, #f1dfbb 100%);
+}

@@ -1,3 +1,5 @@
+import { translator } from '../lib/hindi.js'
+
 const LEVEL = { high: 'High', medium: 'Medium', low: 'Low' }
 
 function LinkList({ links }) {
@@ -20,7 +22,8 @@ function LinkList({ links }) {
 }
 
 // FR-T2 search support, FR-T3 the way to a person, FR-H2/H3 official search and registry pages.
-export default function TrustBlock({ confidence, escalation, pointers }) {
+export default function TrustBlock({ confidence, escalation, pointers, language }) {
+  const t = translator(language)
   return (
     <>
       {confidence && (
@@ -34,14 +37,14 @@ export default function TrustBlock({ confidence, escalation, pointers }) {
       )}
       {escalation && (
         <div className="escalation">
-          <h3>Ask a person</h3>
-          <p>{escalation.message}</p>
+          <h3>{t('Ask a person')}</h3>
+          <p>{t(escalation.message)}</p>
           <LinkList links={escalation.links} />
         </div>
       )}
       {pointers?.length > 0 && (
         <div className="pointers">
-          <h3>Official search and registry pages</h3>
+          <h3>{t('Official search and registry pages')}</h3>
           <LinkList links={pointers} />
         </div>
       )}
