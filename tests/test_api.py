@@ -189,3 +189,18 @@ def test_ask_tokens_appear_only_when_the_pipeline_reports_them(client, monkeypat
     monkeypatch.setattr(M.pipeline, "answer", with_tokens)
     body = client.post("/ask", json={"question": "Do I need NBA approval for a token test?"}).json()
     assert body["tokens"] == {"prompt": 1953, "prompt_before_pruning": 2348}
+
+
+def test_ask_citation_sentences_pass_through_only_when_present(client, monkeypatch):
+    import backend.app.main as M
+    answer = M.pipeline.answer
+
+    def pruned(*a, **kw):
+        out = answer(*a, **kw)
+        cit = {**out["citations"][0], "sentences": [{"text": "Kept.", "sent": True}, {"text": "Cut.", "sent": False}]}
+        return {**out, "citations": [cit]}
+    body = client.post("/ask", json={"question": "Do I need NBA approval, unpruned?"}).json()
+    assert "sentences" not in body["citations"][0]
+    monkeypatch.setattr(M.pipeline, "answer", pruned)
+    body = client.post("/ask", json={"question": "Do I need NBA approval, pruned?"}).json()
+    assert body["citations"][0]["sentences"][1] == {"text": "Cut.", "sent": False}

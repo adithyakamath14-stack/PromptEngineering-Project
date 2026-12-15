@@ -313,3 +313,13 @@ def test_tokens_reported_only_when_pruning_ran(embed, monkeypatch):
     assert removed > 0 and out["tokens"] == {"prompt": 1000, "prompt_before_pruning": 1000 + removed}
     monkeypatch.setenv("PRUNE_MODE", "off")
     assert "tokens" not in P.answer("Is NBA approval needed for a patent?")
+
+
+def test_pruned_citations_carry_their_sentences_and_unpruned_ones_do_not(embed, monkeypatch):
+    embed["replies"] = ["Approval is needed [BD-001 p.9]."]
+    cit = P.answer("Is NBA approval needed for a patent?")["citations"][0]
+    assert [(s["sent"], s["text"][:16]) for s in cit["sentences"]] == [
+        (True, "Prior approval o"), (False, "The office cante"), (True, "Provided that th")]
+    monkeypatch.setenv("PRUNE_MODE", "off")
+    embed["replies"] = ["Approval is needed [BD-001 p.9]."]
+    assert "sentences" not in P.answer("Is NBA approval needed for a patent?")["citations"][0]

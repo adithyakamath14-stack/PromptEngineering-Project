@@ -11,8 +11,9 @@ What is always kept (never pruned away):
   - sentences that contain a number or section/rule reference from the question ("3(p)", "Rule 158", "2002");
   - every sentence with a proviso or exception ("Provided that", "subject to", "except", "unless",
     "notwithstanding", "Explanation");
-  - list items ("(b) ...; (c) ...;") that follow a kept sentence: the conditions of a kept rule stay with it (added
-    on Day 27, when cutting the conditions of EU-001 Article 16a made Gemini refuse Q36);
+  - list items ("(b) ...; (c) ...;") that follow a kept sentence, and the rest of a clause cut at "; " (it starts in
+    lower case): the conditions of a kept rule stay with it (cutting the conditions of EU-001 Article 16a made
+    Gemini refuse Q36);
   - companion passages (D-090 condition passages, `exempt`), sent whole.
 Safety valve: if pruning would remove more than PRUNE_MAX_CUT of the context tokens, nothing is pruned.
 
@@ -105,6 +106,11 @@ def is_item(sentence: str) -> bool:
     return bool(RE_ITEM.match(sentence.strip()))
 
 
+def continues(previous: str, sentence: str) -> bool:
+    """The rest of a clause cut at "; ": "(e) the data are sufficient;" + "in particular the product ..."."""
+    return previous.rstrip().endswith(";") and sentence[:1].islower()
+
+
 def is_heading(sentence: str) -> bool:
     return bool(RE_HEADING.match(sentence.strip()))
 
@@ -171,8 +177,8 @@ def keep_indices(sentences: list[str], scores, threshold: float, numbers: list[s
             add(i, "number")
         if is_proviso(s):
             add(i, "proviso")
-    for i, s in enumerate(sentences):                   # the items of a kept list stay with it, in a run
-        if i - 1 in keep and is_item(s):
+    for i, s in enumerate(sentences):                   # the items of a kept list stay with it, in a run,
+        if i - 1 in keep and (is_item(s) or continues(sentences[i - 1], s)):   # with the rest of each clause
             add(i, "list")
     return sorted(keep), fired
 
@@ -217,7 +223,7 @@ def prune(question: str, passages: list[dict], threshold: float = 0.7, max_cut: 
             fired[rule] += n
         n_kept -= len(sentences) - len(kept)
         out[i] = {**passages[i], "text": join_kept(sentences, kept), "text_full": passages[i]["text"],
-                  "kept_sentences": kept, "n_sentences": len(sentences)}
+                  "kept_sentences": kept, "n_sentences": len(sentences), "sentences": sentences}
     before = sum(count(r["text"]) for r in passages)
     after = sum(count(r["text"]) for r in out)
     cut = 1 - after / before if before else 0.0
@@ -232,5 +238,21 @@ def prune(question: str, passages: list[dict], threshold: float = 0.7, max_cut: 
 
 def full_text(passages: list[dict]) -> list[dict]:
     """The same passages with their original text (for citation snippets)."""
-    return [{k: v for k, v in r.items() if k not in ("text_full", "kept_sentences", "n_sentences")}
+    return [{k: v for k, v in r.items() if k not in ("text_full", "kept_sentences", "n_sentences", "sentences")}
             | {"text": r.get("text_full", r["text"])} for r in passages]
+
+
+def with_sentences(citations: list[dict], passages: list[dict]) -> list[dict]:
+    """Add `sentences` [{text, sent}] to each citation whose passage was pruned (the source panel greys out the
+    sentences that were not sent). The passage is the best-ranked one of that page, as in citation_objects."""
+    best: dict[tuple[str, int], dict] = {}
+    for r in passages:
+        best.setdefault((r["doc_id"], r["page"]), r)
+    out = []
+    for c in citations:
+        r = best.get((c["doc_id"], c["page"]))
+        if r is not None and "kept_sentences" in r and len(r["kept_sentences"]) < r["n_sentences"]:
+            kept = set(r["kept_sentences"])
+            c = {**c, "sentences": [{"text": s, "sent": i in kept} for i, s in enumerate(r["sentences"])]}
+        out.append(c)
+    return out

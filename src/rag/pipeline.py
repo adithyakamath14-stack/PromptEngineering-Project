@@ -258,7 +258,8 @@ def answer_pruned(question: str, mode: str, k: int, jurisdiction: str | None, ca
     confidence = trust.confidence(valid, sent, regenerated, bool(removed))
     return done("low_confidence" if confidence["level"] == "low" else None,
                 answer=with_status_notes(text, valid), sufficient_evidence=True,
-                citations=citation_objects(valid, pruning.full_text(sent)), citation_check=check_info,
+                citations=pruning.with_sentences(citation_objects(valid, pruning.full_text(sent)), sent),
+                citation_check=check_info,
                 confidence=confidence)
 
 

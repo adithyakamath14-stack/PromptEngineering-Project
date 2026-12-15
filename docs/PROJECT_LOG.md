@@ -248,6 +248,15 @@ Who did what:
 - ...
 ```
 
+### Phase 2 — 2026-12-15 — Greyed-out removed sentences in the source panel (branch feature/pruning)
+Done:
+- With pruning on, a citation whose passage lost sentences has `sentences` `[{text, sent}]` (SRS v2.1 first); the source panel shows the whole passage with the sentences not sent to the model greyed out (screen readers hear "not sent to the model"), and a line "N of M sentences sent". Passages sent whole and pruning off: no field, the 300-character snippet as before.
+- New safety rule found while checking it live: EU-001 p.3 condition (e) continues after "; " ("in particular the product proves not to be harmful …") and that rest of the clause was being cut. A lower-case piece after a kept piece ending in ";" is now kept (`prune.continues`).
+Numbers:
+- Live API (pruning on, 2 Gemini requests): a trade-mark question cited two passages sent whole (no field); the EU question showed EU-001 p.3 with 5 of 6 sentences sent (before the new rule) and p.2 with 3 of 9.
+- Estimate after the new rule (all 81 questions, `data/eval/pruning_tokens.json`): at 0.7 median cut 14.9% (was 16.2%), total 16.9% (was 18.5%); valve once. The Gemini quick check (−15.6% per request) was run before this rule; expect slightly less.
+- Tests: 487 Python, 51 frontend; ruff, oxlint, build clean. Not looked at in a browser (no browser tool on this machine): unit tests only for the panel.
+
 ### Phase 2 — 2026-12-15 — Semantic answer cache (branch feature/pruning)
 Done:
 - `src/rag/semantic_cache.py` (brought back from the archived `feature/local-first` commit 3b253af) wired into `/ask` behind `SEMCACHE` (default false; `SEMCACHE_THRESHOLD=0.92`, `SEMCACHE_MAX=500`). A stored answer is reused only if the bge similarity of the two questions is >= 0.92 AND they name the same legal references AND the same numbers AND every other request field (jurisdiction, category, language, mode, top_k, product) and `PRUNE_MODE` are equal. English questions only; cleared when chunks.jsonl changes; in memory; no question text kept.

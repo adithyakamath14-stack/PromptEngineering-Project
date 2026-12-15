@@ -223,6 +223,8 @@ Tokens (v2.1, Phase 2, optional): only when context pruning is on (`PRUNE_MODE=e
 
 Semantic cache (v2.1, Phase 2, optional): with `SEMCACHE=true` an English question that means the same as an earlier answered one (bge similarity >= `SEMCACHE_THRESHOLD`, default 0.92) gets that stored answer without a new model request, but only if both name the same legal references and numbers and every other request field (jurisdiction, category, language, mode, top_k, product) and `PRUNE_MODE` are equal; only answers that passed the citation check are stored (never refusals or `503`s), the store is in memory and keeps no question text, and it empties when the index is rebuilt. Such a reply has `cache` `{"kind": "semantic", "similarity": float}` and no `tokens`; otherwise `cache` is absent.
 
+Pruned passages (v2.1, Phase 2, optional): when pruning shortened a cited passage, that citation also has `sentences` `[{"text": str, "sent": bool}]`: the whole passage in sentences, `sent=false` for those left out of the request to the model (the source panel greys them out). Absent for passages sent whole and with pruning off.
+
 Privacy (Day 24): without the current `consent_version` the reply is `403` `consent_required` and nothing is searched or sent to the LLM. The response (and the `503` body) has `audit_id`: a reference to the stored question text, null unless `store_question` was true.
 
 Limits (Day 24), for every POST: `411` no Content-Length, `413` body over 16 KB (`/analyze`: 25 MB, 10 per minute), `429` `rate_limited` with a `Retry-After` header (per client address, per minute; default 20 for `/ask`, 60 for the other POSTs). Product ingredients are at most 100 characters each.

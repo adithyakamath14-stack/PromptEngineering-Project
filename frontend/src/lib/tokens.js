@@ -31,3 +31,14 @@ export function savingsLine({ tokens, reused }) {
   if (reused) parts.push(`${reused} answer${reused === 1 ? '' : 's'} reused without a new request`)
   return `This session: ${parts.join(' · ')}`
 }
+
+// Phase 2: the cited passage in sentences when pruning shortened it (API `sentences`), else null.
+export function prunedPassage(citation) {
+  const sentences = Array.isArray(citation?.sentences) ? citation.sentences : []
+  if (!sentences.length) return null
+  const sent = sentences.filter((s) => s.sent).length
+  return {
+    sentences,
+    note: `Greyed sentences were left out of the request to the model (${sent} of ${sentences.length} sentences sent).`,
+  }
+}

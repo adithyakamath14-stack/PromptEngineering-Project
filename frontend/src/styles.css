@@ -75,6 +75,8 @@ select, input[type='text'] { font: inherit; color: inherit; min-height: 40px; pa
 .source-panel dt { color: var(--muted); }
 .source-panel dd { margin: 0; }
 .source-panel blockquote { border-left: 3px solid var(--accent); padding-left: 12px; font-size: 0.875rem; }
+.source-panel .pruned-note { font-size: 0.8125rem; }
+.source-panel .pruned-out { color: var(--muted); }
 .official-link { min-height: 40px; display: flex; align-items: center; }
 
 /* conversation (Day 16) */

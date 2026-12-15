@@ -45,6 +45,11 @@ class AskRequest(BaseModel):
         return v.strip()
 
 
+class PassageSentence(BaseModel):
+    text: str
+    sent: bool                      # false: left out of the request to the model by pruning
+
+
 class Citation(BaseModel):
     doc_id: str
     title: str
@@ -56,6 +61,7 @@ class Citation(BaseModel):
     snippet: str
     url: str
     score: float | None = None
+    sentences: list[PassageSentence] | None = Field(default=None, exclude_if=lambda v: v is None)  # pruned only
 
 
 class Link(BaseModel):

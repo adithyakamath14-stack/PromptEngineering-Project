@@ -236,3 +236,27 @@ def test_settings_default_off(monkeypatch):
     monkeypatch.setenv("PRUNE_MODE", "provence")
     with pytest.raises(ValueError):
         PR.settings()
+
+
+def test_with_sentences_only_for_pruned_passages():
+    pruned, _ = run("patent NBA approval", [passage("A patent needs NBA approval. Rooms have chairs and tables.",
+                                                    page=1, cid="a"),
+                                            passage("One sentence only about NBA approval.", page=2, cid="b"),
+                                            passage("NBA approval first. Then the patent approval.", page=3, cid="c")],
+                    threshold=0.6)
+    cits = [{"doc_id": "IP-001", "page": p} for p in (1, 2, 7, 3)]
+    out = PR.with_sentences(cits, pruned)
+    assert out[0]["sentences"] == [{"text": "A patent needs NBA approval.", "sent": True},
+                                   {"text": "Rooms have chairs and tables.", "sent": False}]
+    assert "sentences" not in out[1] and "sentences" not in out[2]
+    assert pruned[2]["kept_sentences"] == [0, 1] and "sentences" not in out[3]       # pruned, but nothing cut
+    assert "sentences" not in PR.full_text(pruned)[0]
+
+
+def test_rest_of_a_kept_clause_is_kept():                 # EU-001_p3: condition (e) goes on after "; "
+    p = passage("A patent approval needs these conditions: (d) the period of use has elapsed; (e) the data on use "
+                "are sufficient; in particular the product proves not to be harmful in use. The room has chairs.")
+    out, stats = run("What does patent approval need?", [p], threshold=0.6)
+    assert out[0]["kept_sentences"] == [0, 1, 2] and "not to be harmful" in out[0]["text"]
+    assert PR.continues("(e) the data are sufficient;", "in particular the product")
+    assert not PR.continues("The data are sufficient.", "in particular the product")
