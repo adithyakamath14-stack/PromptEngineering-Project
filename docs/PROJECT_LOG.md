@@ -247,6 +247,35 @@ Who did what:
 - ...
 ```
 
+### Phase 2 — 2026-12-15 — Embed-mode context pruning (branch feature/pruning, reduced scope)
+Done:
+- `src/rag/prune.py`: regex sentence splitter (no split after Sec., No., e.g., i.e., viz., cl., r., s., numbers such as "14.21.", clause labels such as "(a)") and pruning with bge-small-en-v1.5 (already used by retrieval; no download). Always kept: the best sentence of each passage, sentences at or above the threshold, provisos and exceptions ("Provided that", "subject to", "except", "unless", "notwithstanding", "Explanation"), the heading sentence, sentences with numbers from the question, and list items "(b) …; (c) …" that follow a kept sentence. Safety valve: if more than 90% would go, the passages are sent whole. Condition passages (D-090) are never pruned.
+- Wired into the pipeline behind `PRUNE_MODE` (off | embed, default off; `PRUNE_EMBED_THRESHOLD=0.7`, `PRUNE_MAX_CUT=0.9`). doc_id, page and section never change; the post-check allows exactly the pages sent; snippets use the original text; any pruning error sends the passages unpruned. With off, the prompt and output are the Day 25 ones (tested).
+- `/ask` has `tokens {prompt, prompt_before_pruning}` only when pruning ran (SRS v2.1 first); the answer shows "Context: X → Y tokens (−Z%)". `generate.metered()` records Gemini `usage_metadata` per request.
+Numbers:
+- Local estimate (bge WordPiece tokenizer, whole prompt, all 81 questions, `data/eval/pruning_tokens.json`): median prompt 2,348 tokens (system prompt 780). Median cut by threshold: 0.3 → 0.0%, 0.4 → 0.0%, 0.5 → 2.7%, 0.6 → 8.7%, 0.7 → 16.2% (total 18.5%), 0.75 → 19.0%. Valve fired once (Q37, an out-of-scope question). bge similarities of retrieved sentences sit around 0.4–0.8, so thresholds below 0.6 remove almost nothing.
+- Earlier trial (15 questions, `data/eval/prune_trial*.json`): 0.75 made Gemini refuse Q36 (EU registration) and needed 2 regenerations; the cause was the list of conditions (b)–(e) being cut from Article 16a. The list-item rule fixed Q36 at 0.7. Chosen threshold: 0.7.
+- Quick check with Gemini (`data/eval/pruning_quick_check.json`, 20 questions not used in the trial, gemini-3.5-flash-lite, threshold 0.7):
+
+| | off | embed 0.7 |
+|---|---|---|
+| Answerable answered | 14/16 | 14/16 (same questions) |
+| Unanswerable refused | 4/4 | 4/4 |
+| First answer had an invalid citation | 2 (regenerated, 3 citations removed) | 0 |
+| Gemini requests | 22 | 20 |
+| Prompt tokens, median per question | 2,458.5 | 2,071.5 |
+| Prompt tokens, total | 53,924 | 41,638 (−22.8%; −15.6% per request) |
+| Output tokens, total | 4,319 | 3,293 |
+| Median time | 5.6 s | 6.9 s (pruning 1.6 s median on this CPU) |
+
+- Tests: 442 Python (39 new), 48 frontend (2 new); ruff, oxlint and build clean. Gemini requests today: about 116 (74 trial, 42 quick check).
+Not done:
+- Semantic cache, "prune then widen", the full 81-question evaluation with Gemini, the manual re-read of the 27 Day-25 answers, greyed-out removed sentences in the source panel, saved-tokens counter, README/slides.
+- The 25% target of docs/PHASE2_PRUNING_LOG.md section 7 is not met at the per-request level (15.6%); larger cuts (0.75) lost an answer.
+- Pruning adds about 1–1.6 s per question on this laptop (sentence encoding on CPU).
+- Q10 and Q52 were answered on Day 25 (backup model) but refused today with pruning off too (main model): a model difference, not pruning.
+Run: `PRUNE_MODE=embed uvicorn backend.app.main:app --port 8001` and `cd frontend && npm run dev`.
+
 ### Day 26 (extra 4) — 2026-12-03 — Product description PDF (same branch, not committed)
 Done:
 - `POST /analyze` and the "Check a PDF" page (FR-D, D-102, D-103): `src/ingestion/upload.py`, `src/rag/describe.py`; classification pre-filled from the PDF; points to check with verified cited statements and a fixed question each. Privacy notice has a new section (Hindi pending), so its version changed and users accept again.
