@@ -247,6 +247,18 @@ Who did what:
 - ...
 ```
 
+### Phase 2 — 2026-12-15 — Semantic answer cache (branch feature/pruning)
+Done:
+- `src/rag/semantic_cache.py` (brought back from the archived `feature/local-first` commit 3b253af) wired into `/ask` behind `SEMCACHE` (default false; `SEMCACHE_THRESHOLD=0.92`, `SEMCACHE_MAX=500`). A stored answer is reused only if the bge similarity of the two questions is >= 0.92 AND they name the same legal references AND the same numbers AND every other request field (jurisdiction, category, language, mode, top_k, product) and `PRUNE_MODE` are equal. English questions only; cleared when chunks.jsonl changes; in memory; no question text kept.
+- Only answers that passed the citation post-check are stored: never refusals, `503`s or failed Hindi translations. A lookup or store error never costs an answer. A hit has `cache {kind, similarity}` and no `tokens` (SRS v2.1 first); the UI says the answer was reused.
+Numbers:
+- Threshold (`scripts/tune_semcache.py`, real bge, 3,240 pairs of different eval questions): false hits 4 at 0.85, 1 at 0.88–0.89, 0 from 0.90; closest different pair Q36/Q77 0.891. The one same-meaning pair (Q38/Q66) 0.960, a hit up to 0.95. 0.92 chosen.
+- Real-model smoke check: a reworded NBA question hit at 0.993; "Section 3(j)" vs a stored "Section 3(p)" scored 0.954 (above the threshold) and missed only because of the legal-reference rule.
+- Tests: 483 Python (41 new), 49 frontend; ruff, oxlint, build clean. No Gemini calls.
+Not done:
+- Paraphrase hit rate: `data/eval/paraphrases.csv` lists 30 questions but the paraphrase column is empty; it must be written by the team (not by an LLM). Until then the hit rate on paraphrases is not measured.
+Run: `$env:PRUNE_MODE="embed"; $env:SEMCACHE="true"; uvicorn backend.app.main:app --port 8001`
+
 ### Phase 2 — 2026-12-15 — Embed-mode context pruning (branch feature/pruning, reduced scope)
 Done:
 - `src/rag/prune.py`: regex sentence splitter (no split after Sec., No., e.g., i.e., viz., cl., r., s., numbers such as "14.21.", clause labels such as "(a)") and pruning with bge-small-en-v1.5 (already used by retrieval; no download). Always kept: the best sentence of each passage, sentences at or above the threshold, provisos and exceptions ("Provided that", "subject to", "except", "unless", "notwithstanding", "Explanation"), the heading sentence, sentences with numbers from the question, and list items "(b) …; (c) …" that follow a kept sentence. Safety valve: if more than 90% would go, the passages are sent whole. Condition passages (D-090) are never pruned.
