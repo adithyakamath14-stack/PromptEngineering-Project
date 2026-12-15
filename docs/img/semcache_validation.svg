@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="viz-root" width="1000" height="730" viewBox="0 0 1000 730" role="img" aria-labelledby="t d">
+<style>
+.viz-root { --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666; --grid: #e6e6e6;
+  --s-miss: #257de0; --s-reused: #f47230; --s-blocked: #00b894; --ref: #666666; }
+@media (prefers-color-scheme: dark) {
+  .viz-root { --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #333333;
+    --s-miss: #338ced; --s-reused: #e76624; --s-blocked: #00a888; --ref: #9c9c9c; }
+}
+.viz-root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.bg { fill: var(--surface-1); }
+.title { font-size: 20px; font-weight: 650; fill: var(--text-primary); }
+.sub, .axis, .note, .rowsub { font-size: 12px; fill: var(--text-secondary); }
+.rowname, .label, .panel { font-size: 13px; fill: var(--text-primary); }
+.rowname, .panel { font-weight: 600; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.ref { stroke: var(--ref); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.miss { fill: var(--s-miss); } .reused { fill: var(--s-reused); } .blocked { fill: var(--s-blocked); }
+.mark { stroke: var(--surface-1); stroke-width: 2; }
+.hit { fill: transparent; }
+.line-main { fill: none; stroke: var(--text-primary); stroke-width: 2; }
+.line-ctx { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; }
+.dot-main { fill: var(--text-primary); stroke: var(--surface-1); stroke-width: 2; }
+</style>
+<title id="t">Semantic cache validation: which question pairs get a reused answer</title>
+<desc id="d">At threshold 0.92: 3239 pairs of different evaluation questions, highest similarity 0.891, none reused. Guard pairs: 6 of 9 blocked by the section/number rule, 0 reused.</desc>
+<rect class="bg" width="1000" height="730"/>
+<text x="24.0" y="38.0" class="title" text-anchor="start">Semantic cache: which question pairs get a reused answer</text>
+<text x="24.0" y="62.0" class="sub" text-anchor="start">An answer is reused only if the two questions score at least 0.92 (bge-small-en-v1.5 similarity) AND name the same sections, rules, forms and numbers.</text>
+<g><title>not reused: below the threshold</title><circle cx="29.0" cy="92.0" r="9" class="hit"/><circle cx="29.0" cy="92.0" r="4" class="mark miss"/></g>
+<text x="40.0" y="96.0" class="label" text-anchor="start">Not reused: below the threshold</text>
+<g><title>not reused: a section, rule, form or number differs</title><circle cx="281.6" cy="92.0" r="9" class="hit"/><rect x="276.6" y="87.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<text x="292.6" y="96.0" class="label" text-anchor="start">Not reused: a section, rule, form or number differs</text>
+<g><title>reused</title><circle cx="666.2" cy="92.0" r="9" class="hit"/><circle cx="666.2" cy="92.0" r="5" class="mark reused"/></g>
+<text x="677.2" y="96.0" class="label" text-anchor="start">Reused</text>
+<line x1="300.0" y1="122" x2="300.0" y2="384" class="grid"/>
+<text x="300.0" y="402.0" class="axis" text-anchor="middle">0.70</text>
+<line x1="410.0" y1="122" x2="410.0" y2="384" class="grid"/>
+<text x="410.0" y="402.0" class="axis" text-anchor="middle">0.75</text>
+<line x1="520.0" y1="122" x2="520.0" y2="384" class="grid"/>
+<text x="520.0" y="402.0" class="axis" text-anchor="middle">0.80</text>
+<line x1="630.0" y1="122" x2="630.0" y2="384" class="grid"/>
+<text x="630.0" y="402.0" class="axis" text-anchor="middle">0.85</text>
+<line x1="740.0" y1="122" x2="740.0" y2="384" class="grid"/>
+<text x="740.0" y="402.0" class="axis" text-anchor="middle">0.90</text>
+<line x1="850.0" y1="122" x2="850.0" y2="384" class="grid"/>
+<text x="850.0" y="402.0" class="axis" text-anchor="middle">0.95</text>
+<line x1="960.0" y1="122" x2="960.0" y2="384" class="grid"/>
+<text x="960.0" y="402.0" class="axis" text-anchor="middle">1.00</text>
+<text x="630.0" y="422.0" class="axis" text-anchor="middle">Similarity of the two questions</text>
+<text x="24.0" y="152.0" class="rowname" text-anchor="start">Different eval questions</text>
+<text x="24.0" y="168.0" class="rowsub" text-anchor="start">3,239 pairs; must not be reused</text>
+<text x="24.0" y="182.0" class="rowsub" text-anchor="start">3,030 pairs below 0.70 not drawn</text>
+<line x1="24" y1="192.0" x2="960" y2="192.0" class="grid"/>
+<text x="24.0" y="216.0" class="rowname" text-anchor="start">Same meaning</text>
+<text x="24.0" y="232.0" class="rowsub" text-anchor="start">eval Q38 and Q66</text>
+<text x="24.0" y="246.0" class="rowsub" text-anchor="start">team paraphrases: not written yet</text>
+<line x1="24" y1="256.0" x2="960" y2="256.0" class="grid"/>
+<text x="24.0" y="280.0" class="rowname" text-anchor="start">Only a section or number differs</text>
+<text x="24.0" y="296.0" class="rowsub" text-anchor="start">9 pairs written by Claude</text>
+<text x="24.0" y="310.0" class="rowsub" text-anchor="start">must not be reused</text>
+<line x1="24" y1="320.0" x2="960" y2="320.0" class="grid"/>
+<text x="24.0" y="344.0" class="rowname" text-anchor="start">Demo rewordings</text>
+<text x="24.0" y="360.0" class="rowsub" text-anchor="start">6 pairs written by Claude</text>
+<text x="24.0" y="374.0" class="rowsub" text-anchor="start">illustration, not a measurement</text>
+<line x1="784.0" y1="114" x2="784.0" y2="384" class="ref"/>
+<text x="790.0" y="124.0" class="note" text-anchor="start">threshold 0.92</text>
+<g><title>Q36 / Q77: 0.891, not reused: below the threshold</title><circle cx="719.3" cy="142.0" r="9" class="hit"/><circle cx="719.3" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q77 / Q78: 0.874, not reused: below the threshold</title><circle cx="683.5" cy="175.0" r="9" class="hit"/><circle cx="683.5" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q54 / Q55: 0.856, not reused: below the threshold</title><circle cx="644.1" cy="169.0" r="9" class="hit"/><circle cx="644.1" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q62 / Q63: 0.855, not reused: below the threshold</title><circle cx="640.6" cy="163.0" r="9" class="hit"/><circle cx="640.6" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q36 / Q53: 0.828, not reused: below the threshold</title><circle cx="580.5" cy="157.0" r="9" class="hit"/><circle cx="580.5" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q53 / Q54: 0.824, not reused: below the threshold</title><circle cx="572.1" cy="151.0" r="9" class="hit"/><circle cx="572.1" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q05 / Q29: 0.821, not reused: below the threshold</title><circle cx="565.1" cy="145.0" r="9" class="hit"/><circle cx="565.1" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q11 / Q34: 0.820, not reused: below the threshold</title><circle cx="564.0" cy="178.0" r="9" class="hit"/><circle cx="564.0" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q36 / Q80: 0.818, not reused: below the threshold</title><circle cx="558.5" cy="172.0" r="9" class="hit"/><circle cx="558.5" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q14 / Q18: 0.815, not reused: below the threshold</title><circle cx="551.9" cy="166.0" r="9" class="hit"/><circle cx="551.9" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q47: 0.812, not reused: below the threshold</title><circle cx="547.1" cy="160.0" r="9" class="hit"/><circle cx="547.1" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q36 / Q78: 0.810, not reused: below the threshold</title><circle cx="542.9" cy="154.0" r="9" class="hit"/><circle cx="542.9" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q53 / Q77: 0.810, not reused: below the threshold</title><circle cx="541.1" cy="148.0" r="9" class="hit"/><circle cx="541.1" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q06 / Q25: 0.809, not reused: below the threshold</title><circle cx="540.0" cy="142.0" r="9" class="hit"/><circle cx="540.0" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q52 / Q80: 0.807, not reused: below the threshold</title><circle cx="534.7" cy="175.0" r="9" class="hit"/><circle cx="534.7" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q03: 0.806, not reused: below the threshold</title><circle cx="534.1" cy="169.0" r="9" class="hit"/><circle cx="534.1" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q25 / Q55: 0.804, not reused: below the threshold</title><circle cx="529.5" cy="163.0" r="9" class="hit"/><circle cx="529.5" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q36: 0.803, not reused: below the threshold</title><circle cx="526.6" cy="157.0" r="9" class="hit"/><circle cx="526.6" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q53 / Q80: 0.802, not reused: below the threshold</title><circle cx="524.6" cy="151.0" r="9" class="hit"/><circle cx="524.6" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q68 / Q70: 0.799, not reused: below the threshold</title><circle cx="518.9" cy="145.0" r="9" class="hit"/><circle cx="518.9" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q43 / Q46: 0.799, not reused: below the threshold</title><circle cx="518.2" cy="178.0" r="9" class="hit"/><circle cx="518.2" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q38: 0.799, not reused: below the threshold</title><circle cx="517.8" cy="172.0" r="9" class="hit"/><circle cx="517.8" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q12: 0.797, not reused: below the threshold</title><circle cx="513.0" cy="166.0" r="9" class="hit"/><circle cx="513.0" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q67: 0.795, not reused: below the threshold</title><circle cx="509.4" cy="160.0" r="9" class="hit"/><circle cx="509.4" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q25 / Q26: 0.792, not reused: below the threshold</title><circle cx="502.8" cy="154.0" r="9" class="hit"/><circle cx="502.8" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q27 / Q80: 0.789, not reused: below the threshold</title><circle cx="495.6" cy="148.0" r="9" class="hit"/><circle cx="495.6" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q47 / Q50: 0.789, not reused: below the threshold</title><circle cx="495.4" cy="142.0" r="9" class="hit"/><circle cx="495.4" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q20: 0.787, not reused: below the threshold</title><circle cx="492.1" cy="175.0" r="9" class="hit"/><circle cx="492.1" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q08 / Q09: 0.785, not reused: below the threshold</title><circle cx="486.8" cy="169.0" r="9" class="hit"/><circle cx="486.8" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q06 / Q26: 0.784, not reused: below the threshold</title><circle cx="485.9" cy="163.0" r="9" class="hit"/><circle cx="485.9" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q11 / Q33: 0.783, not reused: below the threshold</title><circle cx="482.8" cy="157.0" r="9" class="hit"/><circle cx="482.8" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q39: 0.782, not reused: below the threshold</title><circle cx="480.8" cy="151.0" r="9" class="hit"/><circle cx="480.8" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q16 / Q38: 0.781, not reused: below the threshold</title><circle cx="479.1" cy="145.0" r="9" class="hit"/><circle cx="479.1" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q64 / Q65: 0.781, not reused: below the threshold</title><circle cx="479.1" cy="178.0" r="9" class="hit"/><circle cx="479.1" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q80: 0.781, not reused: below the threshold</title><circle cx="478.4" cy="172.0" r="9" class="hit"/><circle cx="478.4" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q42 / Q46: 0.779, not reused: below the threshold</title><circle cx="474.0" cy="166.0" r="9" class="hit"/><circle cx="474.0" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q36 / Q52: 0.779, not reused: below the threshold</title><circle cx="473.8" cy="160.0" r="9" class="hit"/><circle cx="473.8" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q12 / Q36: 0.778, not reused: below the threshold</title><circle cx="471.6" cy="154.0" r="9" class="hit"/><circle cx="471.6" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q58 / Q59: 0.777, not reused: below the threshold</title><circle cx="469.2" cy="148.0" r="9" class="hit"/><circle cx="469.2" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q15 / Q16: 0.775, not reused: below the threshold</title><circle cx="465.2" cy="142.0" r="9" class="hit"/><circle cx="465.2" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q52: 0.774, not reused: below the threshold</title><circle cx="463.0" cy="175.0" r="9" class="hit"/><circle cx="463.0" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q10 / Q30: 0.773, not reused: below the threshold</title><circle cx="461.5" cy="169.0" r="9" class="hit"/><circle cx="461.5" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q47 / Q49: 0.772, not reused: below the threshold</title><circle cx="458.8" cy="163.0" r="9" class="hit"/><circle cx="458.8" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q53 / Q55: 0.772, not reused: below the threshold</title><circle cx="457.5" cy="157.0" r="9" class="hit"/><circle cx="457.5" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q02: 0.771, not reused: below the threshold</title><circle cx="456.2" cy="151.0" r="9" class="hit"/><circle cx="456.2" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q27 / Q53: 0.771, not reused: below the threshold</title><circle cx="455.5" cy="145.0" r="9" class="hit"/><circle cx="455.5" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q15 / Q17: 0.768, not reused: below the threshold</title><circle cx="450.7" cy="178.0" r="9" class="hit"/><circle cx="450.7" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q36: 0.768, not reused: below the threshold</title><circle cx="450.0" cy="172.0" r="9" class="hit"/><circle cx="450.0" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q48 / Q50: 0.767, not reused: below the threshold</title><circle cx="448.3" cy="166.0" r="9" class="hit"/><circle cx="448.3" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q36: 0.767, not reused: below the threshold</title><circle cx="447.4" cy="160.0" r="9" class="hit"/><circle cx="447.4" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q16 / Q66: 0.766, not reused: below the threshold</title><circle cx="445.6" cy="154.0" r="9" class="hit"/><circle cx="445.6" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q05 / Q19: 0.765, not reused: below the threshold</title><circle cx="442.3" cy="148.0" r="9" class="hit"/><circle cx="442.3" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q80: 0.764, not reused: below the threshold</title><circle cx="441.2" cy="142.0" r="9" class="hit"/><circle cx="441.2" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q39: 0.764, not reused: below the threshold</title><circle cx="440.8" cy="175.0" r="9" class="hit"/><circle cx="440.8" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q11 / Q73: 0.764, not reused: below the threshold</title><circle cx="439.9" cy="169.0" r="9" class="hit"/><circle cx="439.9" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q16: 0.763, not reused: below the threshold</title><circle cx="438.8" cy="163.0" r="9" class="hit"/><circle cx="438.8" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q12 / Q16: 0.761, not reused: below the threshold</title><circle cx="435.3" cy="157.0" r="9" class="hit"/><circle cx="435.3" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q31 / Q36: 0.761, not reused: below the threshold</title><circle cx="433.3" cy="151.0" r="9" class="hit"/><circle cx="433.3" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q12: 0.760, not reused: below the threshold</title><circle cx="431.6" cy="145.0" r="9" class="hit"/><circle cx="431.6" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q12 / Q80: 0.759, not reused: below the threshold</title><circle cx="429.6" cy="178.0" r="9" class="hit"/><circle cx="429.6" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q07: 0.757, not reused: below the threshold</title><circle cx="424.7" cy="172.0" r="9" class="hit"/><circle cx="424.7" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q17 / Q65: 0.756, not reused: below the threshold</title><circle cx="423.6" cy="166.0" r="9" class="hit"/><circle cx="423.6" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q04: 0.755, not reused: below the threshold</title><circle cx="422.1" cy="160.0" r="9" class="hit"/><circle cx="422.1" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q15 / Q65: 0.755, not reused: below the threshold</title><circle cx="420.1" cy="154.0" r="9" class="hit"/><circle cx="420.1" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q07 / Q19: 0.753, not reused: below the threshold</title><circle cx="417.7" cy="148.0" r="9" class="hit"/><circle cx="417.7" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q15: 0.753, not reused: below the threshold</title><circle cx="416.8" cy="142.0" r="9" class="hit"/><circle cx="416.8" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q19: 0.753, not reused: below the threshold</title><circle cx="416.2" cy="175.0" r="9" class="hit"/><circle cx="416.2" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q52 / Q53: 0.753, not reused: below the threshold</title><circle cx="416.2" cy="169.0" r="9" class="hit"/><circle cx="416.2" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q31 / Q53: 0.753, not reused: below the threshold</title><circle cx="415.9" cy="163.0" r="9" class="hit"/><circle cx="415.9" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q28 / Q80: 0.753, not reused: below the threshold</title><circle cx="415.7" cy="157.0" r="9" class="hit"/><circle cx="415.7" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q12 / Q38: 0.751, not reused: below the threshold</title><circle cx="413.3" cy="151.0" r="9" class="hit"/><circle cx="413.3" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q31 / Q80: 0.751, not reused: below the threshold</title><circle cx="411.3" cy="145.0" r="9" class="hit"/><circle cx="411.3" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q27 / Q52: 0.750, not reused: below the threshold</title><circle cx="411.1" cy="178.0" r="9" class="hit"/><circle cx="411.1" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q66 / Q67: 0.749, not reused: below the threshold</title><circle cx="408.7" cy="172.0" r="9" class="hit"/><circle cx="408.7" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q17: 0.749, not reused: below the threshold</title><circle cx="408.5" cy="166.0" r="9" class="hit"/><circle cx="408.5" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q44 / Q46: 0.749, not reused: below the threshold</title><circle cx="408.5" cy="160.0" r="9" class="hit"/><circle cx="408.5" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q56 / Q57: 0.749, not reused: below the threshold</title><circle cx="408.0" cy="154.0" r="9" class="hit"/><circle cx="408.0" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q17: 0.748, not reused: below the threshold</title><circle cx="406.5" cy="148.0" r="9" class="hit"/><circle cx="406.5" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q05 / Q07: 0.748, not reused: below the threshold</title><circle cx="406.3" cy="142.0" r="9" class="hit"/><circle cx="406.3" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q31: 0.746, not reused: below the threshold</title><circle cx="402.1" cy="175.0" r="9" class="hit"/><circle cx="402.1" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q52: 0.746, not reused: below the threshold</title><circle cx="401.2" cy="169.0" r="9" class="hit"/><circle cx="401.2" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q27 / Q36: 0.746, not reused: below the threshold</title><circle cx="400.8" cy="163.0" r="9" class="hit"/><circle cx="400.8" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q23: 0.746, not reused: below the threshold</title><circle cx="400.1" cy="157.0" r="9" class="hit"/><circle cx="400.1" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q65: 0.743, not reused: below the threshold</title><circle cx="393.9" cy="151.0" r="9" class="hit"/><circle cx="393.9" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q25 / Q80: 0.743, not reused: below the threshold</title><circle cx="393.7" cy="145.0" r="9" class="hit"/><circle cx="393.7" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q05: 0.741, not reused: below the threshold</title><circle cx="391.1" cy="178.0" r="9" class="hit"/><circle cx="391.1" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q27 / Q60: 0.741, not reused: below the threshold</title><circle cx="390.9" cy="172.0" r="9" class="hit"/><circle cx="390.9" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q14 / Q15: 0.741, not reused: below the threshold</title><circle cx="390.4" cy="166.0" r="9" class="hit"/><circle cx="390.4" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q68 / Q73: 0.741, not reused: below the threshold</title><circle cx="389.3" cy="160.0" r="9" class="hit"/><circle cx="389.3" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q02 / Q03: 0.741, not reused: below the threshold</title><circle cx="389.1" cy="154.0" r="9" class="hit"/><circle cx="389.1" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q39 / Q80: 0.740, not reused: below the threshold</title><circle cx="387.8" cy="148.0" r="9" class="hit"/><circle cx="387.8" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q15 / Q38: 0.739, not reused: below the threshold</title><circle cx="386.7" cy="142.0" r="9" class="hit"/><circle cx="386.7" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q66: 0.739, not reused: below the threshold</title><circle cx="386.5" cy="175.0" r="9" class="hit"/><circle cx="386.5" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q04: 0.739, not reused: below the threshold</title><circle cx="384.9" cy="169.0" r="9" class="hit"/><circle cx="384.9" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q17 / Q52: 0.739, not reused: below the threshold</title><circle cx="384.9" cy="163.0" r="9" class="hit"/><circle cx="384.9" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q53 / Q60: 0.738, not reused: below the threshold</title><circle cx="383.8" cy="157.0" r="9" class="hit"/><circle cx="383.8" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q77: 0.737, not reused: below the threshold</title><circle cx="382.3" cy="151.0" r="9" class="hit"/><circle cx="382.3" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q38 / Q67: 0.737, not reused: below the threshold</title><circle cx="382.1" cy="145.0" r="9" class="hit"/><circle cx="382.1" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q32 / Q71: 0.737, not reused: below the threshold</title><circle cx="381.2" cy="178.0" r="9" class="hit"/><circle cx="381.2" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q67: 0.737, not reused: below the threshold</title><circle cx="380.3" cy="172.0" r="9" class="hit"/><circle cx="380.3" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q31 / Q77: 0.735, not reused: below the threshold</title><circle cx="377.7" cy="166.0" r="9" class="hit"/><circle cx="377.7" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q38: 0.734, not reused: below the threshold</title><circle cx="374.1" cy="160.0" r="9" class="hit"/><circle cx="374.1" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q26 / Q28: 0.733, not reused: below the threshold</title><circle cx="372.4" cy="154.0" r="9" class="hit"/><circle cx="372.4" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q27 / Q77: 0.733, not reused: below the threshold</title><circle cx="372.4" cy="148.0" r="9" class="hit"/><circle cx="372.4" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q43 / Q44: 0.732, not reused: below the threshold</title><circle cx="371.1" cy="142.0" r="9" class="hit"/><circle cx="371.1" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q08 / Q77: 0.732, not reused: below the threshold</title><circle cx="370.4" cy="175.0" r="9" class="hit"/><circle cx="370.4" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q17: 0.731, not reused: below the threshold</title><circle cx="368.4" cy="169.0" r="9" class="hit"/><circle cx="368.4" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q08 / Q61: 0.730, not reused: below the threshold</title><circle cx="366.2" cy="163.0" r="9" class="hit"/><circle cx="366.2" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q12 / Q15: 0.730, not reused: below the threshold</title><circle cx="366.2" cy="157.0" r="9" class="hit"/><circle cx="366.2" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q66: 0.730, not reused: below the threshold</title><circle cx="366.0" cy="151.0" r="9" class="hit"/><circle cx="366.0" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q31 / Q60: 0.730, not reused: below the threshold</title><circle cx="365.8" cy="145.0" r="9" class="hit"/><circle cx="365.8" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q45 / Q46: 0.730, not reused: below the threshold</title><circle cx="365.8" cy="178.0" r="9" class="hit"/><circle cx="365.8" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q41 / Q43: 0.729, not reused: below the threshold</title><circle cx="363.1" cy="172.0" r="9" class="hit"/><circle cx="363.1" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q06 / Q80: 0.729, not reused: below the threshold</title><circle cx="362.7" cy="166.0" r="9" class="hit"/><circle cx="362.7" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q40: 0.728, not reused: below the threshold</title><circle cx="361.6" cy="160.0" r="9" class="hit"/><circle cx="361.6" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q17 / Q38: 0.728, not reused: below the threshold</title><circle cx="361.6" cy="154.0" r="9" class="hit"/><circle cx="361.6" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q17 / Q36: 0.728, not reused: below the threshold</title><circle cx="361.4" cy="148.0" r="9" class="hit"/><circle cx="361.4" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q15 / Q66: 0.727, not reused: below the threshold</title><circle cx="359.6" cy="142.0" r="9" class="hit"/><circle cx="359.6" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q12 / Q17: 0.726, not reused: below the threshold</title><circle cx="357.2" cy="175.0" r="9" class="hit"/><circle cx="357.2" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q23 / Q33: 0.726, not reused: below the threshold</title><circle cx="356.3" cy="169.0" r="9" class="hit"/><circle cx="356.3" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q15 / Q18: 0.725, not reused: below the threshold</title><circle cx="354.8" cy="163.0" r="9" class="hit"/><circle cx="354.8" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q13 / Q64: 0.724, not reused: below the threshold</title><circle cx="353.7" cy="157.0" r="9" class="hit"/><circle cx="353.7" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q33 / Q72: 0.724, not reused: below the threshold</title><circle cx="353.7" cy="151.0" r="9" class="hit"/><circle cx="353.7" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q09 / Q29: 0.724, not reused: below the threshold</title><circle cx="353.5" cy="145.0" r="9" class="hit"/><circle cx="353.5" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q20 / Q77: 0.723, not reused: below the threshold</title><circle cx="351.5" cy="178.0" r="9" class="hit"/><circle cx="351.5" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q36 / Q38: 0.723, not reused: below the threshold</title><circle cx="351.5" cy="172.0" r="9" class="hit"/><circle cx="351.5" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q41: 0.723, not reused: below the threshold</title><circle cx="349.9" cy="166.0" r="9" class="hit"/><circle cx="349.9" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q64 / Q67: 0.722, not reused: below the threshold</title><circle cx="349.3" cy="160.0" r="9" class="hit"/><circle cx="349.3" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q77 / Q80: 0.722, not reused: below the threshold</title><circle cx="348.0" cy="154.0" r="9" class="hit"/><circle cx="348.0" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q07 / Q12: 0.721, not reused: below the threshold</title><circle cx="346.0" cy="148.0" r="9" class="hit"/><circle cx="346.0" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q48 / Q51: 0.721, not reused: below the threshold</title><circle cx="345.3" cy="142.0" r="9" class="hit"/><circle cx="345.3" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q16 / Q67: 0.720, not reused: below the threshold</title><circle cx="344.4" cy="175.0" r="9" class="hit"/><circle cx="344.4" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q39 / Q52: 0.720, not reused: below the threshold</title><circle cx="344.2" cy="169.0" r="9" class="hit"/><circle cx="344.2" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q15 / Q80: 0.720, not reused: below the threshold</title><circle cx="344.0" cy="163.0" r="9" class="hit"/><circle cx="344.0" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q43 / Q77: 0.720, not reused: below the threshold</title><circle cx="344.0" cy="157.0" r="9" class="hit"/><circle cx="344.0" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q14 / Q41: 0.720, not reused: below the threshold</title><circle cx="343.1" cy="151.0" r="9" class="hit"/><circle cx="343.1" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q15: 0.719, not reused: below the threshold</title><circle cx="340.7" cy="145.0" r="9" class="hit"/><circle cx="340.7" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q07 / Q20: 0.718, not reused: below the threshold</title><circle cx="340.3" cy="178.0" r="9" class="hit"/><circle cx="340.3" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q15 / Q36: 0.718, not reused: below the threshold</title><circle cx="340.3" cy="172.0" r="9" class="hit"/><circle cx="340.3" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q21 / Q22: 0.718, not reused: below the threshold</title><circle cx="339.6" cy="166.0" r="9" class="hit"/><circle cx="339.6" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q77: 0.718, not reused: below the threshold</title><circle cx="339.2" cy="160.0" r="9" class="hit"/><circle cx="339.2" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q12 / Q66: 0.718, not reused: below the threshold</title><circle cx="338.7" cy="154.0" r="9" class="hit"/><circle cx="338.7" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q05 / Q72: 0.717, not reused: below the threshold</title><circle cx="337.8" cy="148.0" r="9" class="hit"/><circle cx="337.8" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q14: 0.717, not reused: below the threshold</title><circle cx="336.7" cy="142.0" r="9" class="hit"/><circle cx="336.7" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q07 / Q39: 0.716, not reused: below the threshold</title><circle cx="335.2" cy="175.0" r="9" class="hit"/><circle cx="335.2" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q16 / Q17: 0.716, not reused: below the threshold</title><circle cx="334.3" cy="169.0" r="9" class="hit"/><circle cx="334.3" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q42 / Q45: 0.715, not reused: below the threshold</title><circle cx="333.9" cy="163.0" r="9" class="hit"/><circle cx="333.9" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q08 / Q31: 0.715, not reused: below the threshold</title><circle cx="332.6" cy="157.0" r="9" class="hit"/><circle cx="332.6" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q19 / Q69: 0.714, not reused: below the threshold</title><circle cx="331.0" cy="151.0" r="9" class="hit"/><circle cx="331.0" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q07 / Q80: 0.714, not reused: below the threshold</title><circle cx="330.1" cy="145.0" r="9" class="hit"/><circle cx="330.1" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q43 / Q79: 0.714, not reused: below the threshold</title><circle cx="330.1" cy="178.0" r="9" class="hit"/><circle cx="330.1" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q07: 0.714, not reused: below the threshold</title><circle cx="329.7" cy="172.0" r="9" class="hit"/><circle cx="329.7" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q17 / Q80: 0.713, not reused: below the threshold</title><circle cx="328.8" cy="166.0" r="9" class="hit"/><circle cx="328.8" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q43: 0.713, not reused: below the threshold</title><circle cx="327.9" cy="160.0" r="9" class="hit"/><circle cx="327.9" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q43: 0.713, not reused: below the threshold</title><circle cx="327.5" cy="154.0" r="9" class="hit"/><circle cx="327.5" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q42 / Q43: 0.712, not reused: below the threshold</title><circle cx="327.1" cy="148.0" r="9" class="hit"/><circle cx="327.1" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q14: 0.712, not reused: below the threshold</title><circle cx="326.6" cy="142.0" r="9" class="hit"/><circle cx="326.6" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q40 / Q80: 0.712, not reused: below the threshold</title><circle cx="326.6" cy="175.0" r="9" class="hit"/><circle cx="326.6" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q31: 0.712, not reused: below the threshold</title><circle cx="326.4" cy="169.0" r="9" class="hit"/><circle cx="326.4" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q13: 0.712, not reused: below the threshold</title><circle cx="326.0" cy="163.0" r="9" class="hit"/><circle cx="326.0" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q15 / Q41: 0.712, not reused: below the threshold</title><circle cx="326.0" cy="157.0" r="9" class="hit"/><circle cx="326.0" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q05 / Q23: 0.712, not reused: below the threshold</title><circle cx="325.5" cy="151.0" r="9" class="hit"/><circle cx="325.5" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q25 / Q28: 0.711, not reused: below the threshold</title><circle cx="325.1" cy="145.0" r="9" class="hit"/><circle cx="325.1" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q39 / Q67: 0.711, not reused: below the threshold</title><circle cx="324.6" cy="178.0" r="9" class="hit"/><circle cx="324.6" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q20 / Q27: 0.711, not reused: below the threshold</title><circle cx="323.8" cy="172.0" r="9" class="hit"/><circle cx="323.8" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q15: 0.711, not reused: below the threshold</title><circle cx="323.5" cy="166.0" r="9" class="hit"/><circle cx="323.5" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q14 / Q17: 0.711, not reused: below the threshold</title><circle cx="323.3" cy="160.0" r="9" class="hit"/><circle cx="323.3" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q31 / Q52: 0.710, not reused: below the threshold</title><circle cx="322.0" cy="154.0" r="9" class="hit"/><circle cx="322.0" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q78: 0.710, not reused: below the threshold</title><circle cx="321.3" cy="148.0" r="9" class="hit"/><circle cx="321.3" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q12 / Q67: 0.710, not reused: below the threshold</title><circle cx="321.3" cy="142.0" r="9" class="hit"/><circle cx="321.3" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q22 / Q26: 0.710, not reused: below the threshold</title><circle cx="321.3" cy="175.0" r="9" class="hit"/><circle cx="321.3" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q02 / Q17: 0.710, not reused: below the threshold</title><circle cx="321.1" cy="169.0" r="9" class="hit"/><circle cx="321.1" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q17 / Q41: 0.710, not reused: below the threshold</title><circle cx="321.1" cy="163.0" r="9" class="hit"/><circle cx="321.1" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q40: 0.709, not reused: below the threshold</title><circle cx="320.7" cy="157.0" r="9" class="hit"/><circle cx="320.7" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q77 / Q81: 0.709, not reused: below the threshold</title><circle cx="320.2" cy="151.0" r="9" class="hit"/><circle cx="320.2" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q14 / Q16: 0.709, not reused: below the threshold</title><circle cx="319.4" cy="145.0" r="9" class="hit"/><circle cx="319.4" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q08 / Q16: 0.708, not reused: below the threshold</title><circle cx="318.5" cy="178.0" r="9" class="hit"/><circle cx="318.5" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q53: 0.708, not reused: below the threshold</title><circle cx="318.0" cy="172.0" r="9" class="hit"/><circle cx="318.0" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q30 / Q35: 0.707, not reused: below the threshold</title><circle cx="316.1" cy="166.0" r="9" class="hit"/><circle cx="316.1" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q39: 0.707, not reused: below the threshold</title><circle cx="315.6" cy="160.0" r="9" class="hit"/><circle cx="315.6" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q05: 0.707, not reused: below the threshold</title><circle cx="315.0" cy="154.0" r="9" class="hit"/><circle cx="315.0" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q17 / Q77: 0.707, not reused: below the threshold</title><circle cx="314.5" cy="148.0" r="9" class="hit"/><circle cx="314.5" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q31 / Q50: 0.707, not reused: below the threshold</title><circle cx="314.5" cy="142.0" r="9" class="hit"/><circle cx="314.5" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q80: 0.706, not reused: below the threshold</title><circle cx="313.4" cy="175.0" r="9" class="hit"/><circle cx="313.4" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q48 / Q52: 0.706, not reused: below the threshold</title><circle cx="313.4" cy="169.0" r="9" class="hit"/><circle cx="313.4" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q65: 0.706, not reused: below the threshold</title><circle cx="313.0" cy="163.0" r="9" class="hit"/><circle cx="313.0" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q01 / Q53: 0.706, not reused: below the threshold</title><circle cx="312.8" cy="157.0" r="9" class="hit"/><circle cx="312.8" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q25 / Q47: 0.706, not reused: below the threshold</title><circle cx="312.8" cy="151.0" r="9" class="hit"/><circle cx="312.8" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q25 / Q74: 0.706, not reused: below the threshold</title><circle cx="312.8" cy="145.0" r="9" class="hit"/><circle cx="312.8" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q06 / Q56: 0.706, not reused: below the threshold</title><circle cx="312.1" cy="178.0" r="9" class="hit"/><circle cx="312.1" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q03 / Q20: 0.705, not reused: below the threshold</title><circle cx="311.0" cy="172.0" r="9" class="hit"/><circle cx="311.0" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q33 / Q34: 0.705, not reused: below the threshold</title><circle cx="311.0" cy="166.0" r="9" class="hit"/><circle cx="311.0" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q29 / Q72: 0.704, not reused: below the threshold</title><circle cx="309.7" cy="160.0" r="9" class="hit"/><circle cx="309.7" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q77: 0.704, not reused: below the threshold</title><circle cx="309.0" cy="154.0" r="9" class="hit"/><circle cx="309.0" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q07 / Q23: 0.704, not reused: below the threshold</title><circle cx="309.0" cy="148.0" r="9" class="hit"/><circle cx="309.0" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q36 / Q66: 0.703, not reused: below the threshold</title><circle cx="307.3" cy="142.0" r="9" class="hit"/><circle cx="307.3" cy="142.0" r="4" class="mark miss"/></g>
+<g><title>Q13 / Q15: 0.703, not reused: below the threshold</title><circle cx="306.6" cy="175.0" r="9" class="hit"/><circle cx="306.6" cy="175.0" r="4" class="mark miss"/></g>
+<g><title>Q05 / Q73: 0.703, not reused: below the threshold</title><circle cx="305.5" cy="169.0" r="9" class="hit"/><circle cx="305.5" cy="169.0" r="4" class="mark miss"/></g>
+<g><title>Q08 / Q78: 0.702, not reused: below the threshold</title><circle cx="304.6" cy="163.0" r="9" class="hit"/><circle cx="304.6" cy="163.0" r="4" class="mark miss"/></g>
+<g><title>Q36 / Q43: 0.702, not reused: below the threshold</title><circle cx="304.6" cy="157.0" r="9" class="hit"/><circle cx="304.6" cy="157.0" r="4" class="mark miss"/></g>
+<g><title>Q60 / Q77: 0.702, not reused: below the threshold</title><circle cx="304.2" cy="151.0" r="9" class="hit"/><circle cx="304.2" cy="151.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q41: 0.702, not reused: below the threshold</title><circle cx="304.0" cy="145.0" r="9" class="hit"/><circle cx="304.0" cy="145.0" r="4" class="mark miss"/></g>
+<g><title>Q07 / Q29: 0.702, not reused: below the threshold</title><circle cx="303.5" cy="178.0" r="9" class="hit"/><circle cx="303.5" cy="178.0" r="4" class="mark miss"/></g>
+<g><title>Q36 / Q65: 0.701, not reused: below the threshold</title><circle cx="302.4" cy="172.0" r="9" class="hit"/><circle cx="302.4" cy="172.0" r="4" class="mark miss"/></g>
+<g><title>Q23 / Q35: 0.701, not reused: below the threshold</title><circle cx="301.5" cy="166.0" r="9" class="hit"/><circle cx="301.5" cy="166.0" r="4" class="mark miss"/></g>
+<g><title>Q04 / Q12: 0.701, not reused: below the threshold</title><circle cx="301.3" cy="160.0" r="9" class="hit"/><circle cx="301.3" cy="160.0" r="4" class="mark miss"/></g>
+<g><title>Q05 / Q43: 0.701, not reused: below the threshold</title><circle cx="301.1" cy="154.0" r="9" class="hit"/><circle cx="301.1" cy="154.0" r="4" class="mark miss"/></g>
+<g><title>Q17 / Q18: 0.701, not reused: below the threshold</title><circle cx="301.1" cy="148.0" r="9" class="hit"/><circle cx="301.1" cy="148.0" r="4" class="mark miss"/></g>
+<g><title>Q12 / Q65: 0.700, not reused: below the threshold</title><circle cx="300.9" cy="142.0" r="9" class="hit"/><circle cx="300.9" cy="142.0" r="4" class="mark miss"/></g>
+<text x="723.3" y="124.0" class="note" text-anchor="end">closest different pair: Q36 / Q77, 0.891</text>
+<g><title>Q38~Q66: 0.960, reused</title><circle cx="871.6" cy="224.0" r="9" class="hit"/><circle cx="871.6" cy="224.0" r="5" class="mark reused"/></g>
+<text x="871.6" y="212.0" class="note" text-anchor="middle">Q38 / Q66, 0.960</text>
+<g><title>What does Section 3(p) of the Patents Act exclude from patentability? | What does Section 3(j) of the Patents Act exclude from patentability?: 0.957, not reused: a section, rule, form or number differs</title><circle cx="865.0" cy="281.0" r="9" class="hit"/><rect x="860.0" y="276.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<g><title>What does Section 3(d) of the Patents Act exclude? | What does Section 3(e) of the Patents Act exclude?: 0.956, not reused: a section, rule, form or number differs</title><circle cx="863.6" cy="295.0" r="9" class="hit"/><rect x="858.6" y="290.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<g><title>What does Rule 24B of the Patents Rules provide? | What does Rule 24C of the Patents Rules provide?: 0.945, not reused: a section, rule, form or number differs</title><circle cx="837.9" cy="288.0" r="9" class="hit"/><rect x="832.9" y="283.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<g><title>What does Article 5 of the Nagoya Protocol require? | What does Article 7 of the Nagoya Protocol require?: 0.908, not reused: below the threshold</title><circle cx="758.0" cy="295.0" r="9" class="hit"/><circle cx="758.0" cy="295.0" r="4" class="mark miss"/></g>
+<g><title>What does Section 55 of the Biological Diversity Act provide? | What does Section 58 of the Biological Diversity Act provide?: 0.916, not reused: below the threshold</title><circle cx="776.1" cy="288.0" r="9" class="hit"/><circle cx="776.1" cy="288.0" r="4" class="mark miss"/></g>
+<g><title>What is Form 24D of the Drugs Rules used for? | What is Form 25D of the Drugs Rules used for?: 0.926, not reused: a section, rule, form or number differs</title><circle cx="797.9" cy="288.0" r="9" class="hit"/><rect x="792.9" y="283.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<g><title>Can a registered design be protected for 10 years? | Can a registered design be protected for 15 years?: 0.930, not reused: a section, rule, form or number differs</title><circle cx="806.0" cy="295.0" r="9" class="hit"/><rect x="801.0" y="290.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<g><title>Is a trademark registration valid for 10 years in India? | Is a trademark registration valid for 20 years in India?: 0.956, not reused: a section, rule, form or number differs</title><circle cx="862.5" cy="288.0" r="9" class="hit"/><rect x="857.5" y="283.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<g><title>What does the First Schedule of the Drugs and Cosmetics Act list? | What does the Second Schedule of the Drugs and Cosmetics Act list?: 0.905, not reused: below the threshold</title><circle cx="750.1" cy="288.0" r="9" class="hit"/><circle cx="750.1" cy="288.0" r="4" class="mark miss"/></g>
+<text x="738.1" y="292.0" class="note" text-anchor="end">guards miss one pair (0.905): only the threshold stops it</text>
+<g><title>What licence do I need to manufacture an Ayurvedic medicine for sale in India? | Which licence is needed to manufacture an Ayurvedic medicine for sale in India?: 0.994, reused</title><circle cx="947.0" cy="352.0" r="9" class="hit"/><circle cx="947.0" cy="352.0" r="5" class="mark reused"/></g>
+<g><title>What licence do I need to manufacture an Ayurvedic medicine for sale in India? | What licence do I need to make an Ayurvedic medicine to sell in India?: 0.987, reused</title><circle cx="930.5" cy="359.0" r="9" class="hit"/><circle cx="930.5" cy="359.0" r="5" class="mark reused"/></g>
+<g><title>Can a new combination of known herbal ingredients be patented if it shows a synergistic effect? | Is a new combination of known herbal ingredients patentable if it has a synergistic effect?: 0.979, reused</title><circle cx="913.4" cy="352.0" r="9" class="hit"/><circle cx="913.4" cy="352.0" r="5" class="mark reused"/></g>
+<g><title>How long does copyright last in a published literary work? | How long does copyright protection last for a published literary work?: 0.961, reused</title><circle cx="874.0" cy="352.0" r="9" class="hit"/><circle cx="874.0" cy="352.0" r="5" class="mark reused"/></g>
+<g><title>What is the Traditional Knowledge Digital Library and who can access it? | What is the Traditional Knowledge Digital Library, and who is allowed to access it?: 0.985, reused</title><circle cx="926.3" cy="352.0" r="9" class="hit"/><circle cx="926.3" cy="352.0" r="5" class="mark reused"/></g>
+<g><title>What is the Traditional Knowledge Digital Library and who can access it? | What is the TKDL and who can access it?: 0.712, not reused: below the threshold</title><circle cx="325.5" cy="352.0" r="9" class="hit"/><circle cx="325.5" cy="352.0" r="4" class="mark miss"/></g>
+<text x="335.5" y="356.0" class="note" text-anchor="start">too different (0.712): asked again, not reused</text>
+<text x="24.0" y="454.0" class="panel" text-anchor="start">False hits among the 3,239 different-question pairs, by threshold</text>
+<text x="24.0" y="470.0" class="rowsub" text-anchor="start">pairs that would wrongly get another question's answer</text>
+<line x1="300" y1="628.0" x2="960" y2="628.0" class="grid"/>
+<text x="292.0" y="632.0" class="axis" text-anchor="end">0</text>
+<line x1="300" y1="595.5" x2="960" y2="595.5" class="grid"/>
+<text x="292.0" y="599.5" class="axis" text-anchor="end">5</text>
+<line x1="300" y1="563.0" x2="960" y2="563.0" class="grid"/>
+<text x="292.0" y="567.0" class="axis" text-anchor="end">10</text>
+<line x1="300" y1="530.5" x2="960" y2="530.5" class="grid"/>
+<text x="292.0" y="534.5" class="axis" text-anchor="end">15</text>
+<line x1="300" y1="498.0" x2="960" y2="498.0" class="grid"/>
+<text x="292.0" y="502.0" class="axis" text-anchor="end">20</text>
+<text x="300.0" y="646.0" class="axis" text-anchor="middle">0.80</text>
+<text x="373.3" y="646.0" class="axis" text-anchor="middle">0.82</text>
+<text x="446.7" y="646.0" class="axis" text-anchor="middle">0.84</text>
+<text x="520.0" y="646.0" class="axis" text-anchor="middle">0.86</text>
+<text x="593.3" y="646.0" class="axis" text-anchor="middle">0.88</text>
+<text x="666.7" y="646.0" class="axis" text-anchor="middle">0.90</text>
+<text x="740.0" y="646.0" class="axis" text-anchor="middle">0.92</text>
+<text x="813.3" y="646.0" class="axis" text-anchor="middle">0.94</text>
+<text x="886.7" y="646.0" class="axis" text-anchor="middle">0.96</text>
+<text x="960.0" y="646.0" class="axis" text-anchor="middle">0.98</text>
+<text x="630.0" y="666.0" class="axis" text-anchor="middle">Threshold</text>
+<polyline points="300.0,504.5 336.7,550.0 373.3,576.0 410.0,602.0 446.7,602.0 483.3,602.0 520.0,615.0 556.7,615.0 593.3,621.5 630.0,621.5 666.7,628.0 703.3,628.0 740.0,628.0 776.7,628.0 813.3,628.0 850.0,628.0 886.7,628.0 923.3,628.0 960.0,628.0" class="line-ctx"/>
+<polyline points="300.0,517.5 336.7,563.0 373.3,582.5 410.0,602.0 446.7,602.0 483.3,602.0 520.0,615.0 556.7,615.0 593.3,621.5 630.0,621.5 666.7,628.0 703.3,628.0 740.0,628.0 776.7,628.0 813.3,628.0 850.0,628.0 886.7,628.0 923.3,628.0 960.0,628.0" class="line-main"/>
+<g><title>threshold 0.80: 17 false hits with the guards, 19 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="300.0" cy="517.5" r="9" class="hit"/><circle cx="300.0" cy="517.5" r="4" class="dot-main"/></g>
+<g><title>threshold 0.81: 10 false hits with the guards, 12 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="336.7" cy="563.0" r="9" class="hit"/><circle cx="336.7" cy="563.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.82: 7 false hits with the guards, 8 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="373.3" cy="582.5" r="9" class="hit"/><circle cx="373.3" cy="582.5" r="4" class="dot-main"/></g>
+<g><title>threshold 0.83: 4 false hits with the guards, 4 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="410.0" cy="602.0" r="9" class="hit"/><circle cx="410.0" cy="602.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.84: 4 false hits with the guards, 4 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="446.7" cy="602.0" r="9" class="hit"/><circle cx="446.7" cy="602.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.85: 4 false hits with the guards, 4 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="483.3" cy="602.0" r="9" class="hit"/><circle cx="483.3" cy="602.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.86: 2 false hits with the guards, 2 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="520.0" cy="615.0" r="9" class="hit"/><circle cx="520.0" cy="615.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.87: 2 false hits with the guards, 2 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="556.7" cy="615.0" r="9" class="hit"/><circle cx="556.7" cy="615.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.88: 1 false hits with the guards, 1 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="593.3" cy="621.5" r="9" class="hit"/><circle cx="593.3" cy="621.5" r="4" class="dot-main"/></g>
+<g><title>threshold 0.89: 1 false hits with the guards, 1 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="630.0" cy="621.5" r="9" class="hit"/><circle cx="630.0" cy="621.5" r="4" class="dot-main"/></g>
+<g><title>threshold 0.90: 0 false hits with the guards, 0 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="666.7" cy="628.0" r="9" class="hit"/><circle cx="666.7" cy="628.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.91: 0 false hits with the guards, 0 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="703.3" cy="628.0" r="9" class="hit"/><circle cx="703.3" cy="628.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.92: 0 false hits with the guards, 0 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="740.0" cy="628.0" r="9" class="hit"/><circle cx="740.0" cy="628.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.93: 0 false hits with the guards, 0 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="776.7" cy="628.0" r="9" class="hit"/><circle cx="776.7" cy="628.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.94: 0 false hits with the guards, 0 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="813.3" cy="628.0" r="9" class="hit"/><circle cx="813.3" cy="628.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.95: 0 false hits with the guards, 0 on similarity alone; same-meaning pairs reused 1 of 1</title><circle cx="850.0" cy="628.0" r="9" class="hit"/><circle cx="850.0" cy="628.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.96: 0 false hits with the guards, 0 on similarity alone; same-meaning pairs reused 0 of 1</title><circle cx="886.7" cy="628.0" r="9" class="hit"/><circle cx="886.7" cy="628.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.97: 0 false hits with the guards, 0 on similarity alone; same-meaning pairs reused 0 of 1</title><circle cx="923.3" cy="628.0" r="9" class="hit"/><circle cx="923.3" cy="628.0" r="4" class="dot-main"/></g>
+<g><title>threshold 0.98: 0 false hits with the guards, 0 on similarity alone; same-meaning pairs reused 0 of 1</title><circle cx="960.0" cy="628.0" r="9" class="hit"/><circle cx="960.0" cy="628.0" r="4" class="dot-main"/></g>
+<text x="266.0" y="502.5" class="note" text-anchor="end">similarity only 19</text>
+<text x="266.0" y="529.5" class="label" text-anchor="end">with guards 17</text>
+<line x1="740.0" y1="494" x2="740.0" y2="628" class="ref"/>
+<text x="732.0" y="512.0" class="note" text-anchor="end">at 0.92: 0 false hits; same-meaning pairs reused 1 of 1</text>
+<text x="24.0" y="696.0" class="note" text-anchor="start">Guard pairs: 6 of 9 blocked by the section/number rule, 3 below the threshold, 0 reused. Pairs written by Claude are reported apart and never counted as a hit rate.</text>
+<text x="24.0" y="714.0" class="note" text-anchor="start">Source: scripts/tune_semcache.py -&gt; data/eval/semcache_threshold.json; chart: scripts/plot_semcache.py. Hover a dot to see its pair.</text>
+</svg>

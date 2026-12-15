@@ -1,0 +1,16 @@
+kind,question_a,question_b,written_by
+guard,What does Section 3(p) of the Patents Act exclude from patentability?,What does Section 3(j) of the Patents Act exclude from patentability?,Claude
+guard,What does Section 3(d) of the Patents Act exclude?,What does Section 3(e) of the Patents Act exclude?,Claude
+guard,What does Rule 24B of the Patents Rules provide?,What does Rule 24C of the Patents Rules provide?,Claude
+guard,What does Article 5 of the Nagoya Protocol require?,What does Article 7 of the Nagoya Protocol require?,Claude
+guard,What does Section 55 of the Biological Diversity Act provide?,What does Section 58 of the Biological Diversity Act provide?,Claude
+guard,What is Form 24D of the Drugs Rules used for?,What is Form 25D of the Drugs Rules used for?,Claude
+guard,Can a registered design be protected for 10 years?,Can a registered design be protected for 15 years?,Claude
+guard,Is a trademark registration valid for 10 years in India?,Is a trademark registration valid for 20 years in India?,Claude
+guard,What does the First Schedule of the Drugs and Cosmetics Act list?,What does the Second Schedule of the Drugs and Cosmetics Act list?,Claude
+demo,What licence do I need to manufacture an Ayurvedic medicine for sale in India?,Which licence is needed to manufacture an Ayurvedic medicine for sale in India?,Claude
+demo,What licence do I need to manufacture an Ayurvedic medicine for sale in India?,What licence do I need to make an Ayurvedic medicine to sell in India?,Claude
+demo,Can a new combination of known herbal ingredients be patented if it shows a synergistic effect?,Is a new combination of known herbal ingredients patentable if it has a synergistic effect?,Claude
+demo,How long does copyright last in a published literary work?,How long does copyright protection last for a published literary work?,Claude
+demo,What is the Traditional Knowledge Digital Library and who can access it?,"What is the Traditional Knowledge Digital Library, and who is allowed to access it?",Claude
+demo,What is the Traditional Knowledge Digital Library and who can access it?,What is the TKDL and who can access it?,Claude

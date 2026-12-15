@@ -1,5 +1,6 @@
 {
  "model": "BAAI/bge-small-en-v1.5",
+ "chosen_threshold": 0.92,
  "same_intent": [
   [
    "Q38",
@@ -147,6 +148,1405 @@
    "source": "SAME_INTENT",
    "similarity": 0.9598,
    "guards_match": true
+  }
+ ],
+ "negatives": {
+  "count": 3239,
+  "max": 0.8906,
+  "near_from": 0.7,
+  "below_near": 3030,
+  "near": [
+   {
+    "a": "Q36",
+    "b": "Q77",
+    "similarity": 0.8906,
+    "guards_match": true
+   },
+   {
+    "a": "Q77",
+    "b": "Q78",
+    "similarity": 0.8743,
+    "guards_match": true
+   },
+   {
+    "a": "Q54",
+    "b": "Q55",
+    "similarity": 0.8564,
+    "guards_match": true
+   },
+   {
+    "a": "Q62",
+    "b": "Q63",
+    "similarity": 0.8548,
+    "guards_match": true
+   },
+   {
+    "a": "Q36",
+    "b": "Q53",
+    "similarity": 0.8275,
+    "guards_match": true
+   },
+   {
+    "a": "Q53",
+    "b": "Q54",
+    "similarity": 0.8237,
+    "guards_match": true
+   },
+   {
+    "a": "Q05",
+    "b": "Q29",
+    "similarity": 0.8205,
+    "guards_match": true
+   },
+   {
+    "a": "Q11",
+    "b": "Q34",
+    "similarity": 0.82,
+    "guards_match": false
+   },
+   {
+    "a": "Q36",
+    "b": "Q80",
+    "similarity": 0.8175,
+    "guards_match": true
+   },
+   {
+    "a": "Q14",
+    "b": "Q18",
+    "similarity": 0.8145,
+    "guards_match": false
+   },
+   {
+    "a": "Q01",
+    "b": "Q47",
+    "similarity": 0.8123,
+    "guards_match": true
+   },
+   {
+    "a": "Q36",
+    "b": "Q78",
+    "similarity": 0.8104,
+    "guards_match": true
+   },
+   {
+    "a": "Q53",
+    "b": "Q77",
+    "similarity": 0.8096,
+    "guards_match": true
+   },
+   {
+    "a": "Q06",
+    "b": "Q25",
+    "similarity": 0.8091,
+    "guards_match": true
+   },
+   {
+    "a": "Q52",
+    "b": "Q80",
+    "similarity": 0.8067,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q03",
+    "similarity": 0.8064,
+    "guards_match": true
+   },
+   {
+    "a": "Q25",
+    "b": "Q55",
+    "similarity": 0.8043,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q36",
+    "similarity": 0.803,
+    "guards_match": true
+   },
+   {
+    "a": "Q53",
+    "b": "Q80",
+    "similarity": 0.8021,
+    "guards_match": true
+   },
+   {
+    "a": "Q68",
+    "b": "Q70",
+    "similarity": 0.7995,
+    "guards_match": true
+   },
+   {
+    "a": "Q43",
+    "b": "Q46",
+    "similarity": 0.7992,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q38",
+    "similarity": 0.799,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q12",
+    "similarity": 0.7968,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q67",
+    "similarity": 0.7952,
+    "guards_match": true
+   },
+   {
+    "a": "Q25",
+    "b": "Q26",
+    "similarity": 0.7922,
+    "guards_match": true
+   },
+   {
+    "a": "Q27",
+    "b": "Q80",
+    "similarity": 0.7889,
+    "guards_match": true
+   },
+   {
+    "a": "Q47",
+    "b": "Q50",
+    "similarity": 0.7888,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q20",
+    "similarity": 0.7873,
+    "guards_match": true
+   },
+   {
+    "a": "Q08",
+    "b": "Q09",
+    "similarity": 0.7849,
+    "guards_match": true
+   },
+   {
+    "a": "Q06",
+    "b": "Q26",
+    "similarity": 0.7845,
+    "guards_match": true
+   },
+   {
+    "a": "Q11",
+    "b": "Q33",
+    "similarity": 0.7831,
+    "guards_match": false
+   },
+   {
+    "a": "Q04",
+    "b": "Q39",
+    "similarity": 0.7822,
+    "guards_match": true
+   },
+   {
+    "a": "Q16",
+    "b": "Q38",
+    "similarity": 0.7814,
+    "guards_match": true
+   },
+   {
+    "a": "Q64",
+    "b": "Q65",
+    "similarity": 0.7814,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q80",
+    "similarity": 0.7811,
+    "guards_match": true
+   },
+   {
+    "a": "Q42",
+    "b": "Q46",
+    "similarity": 0.7791,
+    "guards_match": true
+   },
+   {
+    "a": "Q36",
+    "b": "Q52",
+    "similarity": 0.779,
+    "guards_match": true
+   },
+   {
+    "a": "Q12",
+    "b": "Q36",
+    "similarity": 0.778,
+    "guards_match": true
+   },
+   {
+    "a": "Q58",
+    "b": "Q59",
+    "similarity": 0.7769,
+    "guards_match": true
+   },
+   {
+    "a": "Q15",
+    "b": "Q16",
+    "similarity": 0.7751,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q52",
+    "similarity": 0.7741,
+    "guards_match": true
+   },
+   {
+    "a": "Q10",
+    "b": "Q30",
+    "similarity": 0.7734,
+    "guards_match": true
+   },
+   {
+    "a": "Q47",
+    "b": "Q49",
+    "similarity": 0.7722,
+    "guards_match": true
+   },
+   {
+    "a": "Q53",
+    "b": "Q55",
+    "similarity": 0.7716,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q02",
+    "similarity": 0.771,
+    "guards_match": true
+   },
+   {
+    "a": "Q27",
+    "b": "Q53",
+    "similarity": 0.7707,
+    "guards_match": true
+   },
+   {
+    "a": "Q15",
+    "b": "Q17",
+    "similarity": 0.7685,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q36",
+    "similarity": 0.7682,
+    "guards_match": true
+   },
+   {
+    "a": "Q48",
+    "b": "Q50",
+    "similarity": 0.7674,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q36",
+    "similarity": 0.767,
+    "guards_match": true
+   },
+   {
+    "a": "Q16",
+    "b": "Q66",
+    "similarity": 0.7662,
+    "guards_match": true
+   },
+   {
+    "a": "Q05",
+    "b": "Q19",
+    "similarity": 0.7647,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q80",
+    "similarity": 0.7642,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q39",
+    "similarity": 0.764,
+    "guards_match": true
+   },
+   {
+    "a": "Q11",
+    "b": "Q73",
+    "similarity": 0.7636,
+    "guards_match": false
+   },
+   {
+    "a": "Q01",
+    "b": "Q16",
+    "similarity": 0.7631,
+    "guards_match": true
+   },
+   {
+    "a": "Q12",
+    "b": "Q16",
+    "similarity": 0.7615,
+    "guards_match": true
+   },
+   {
+    "a": "Q31",
+    "b": "Q36",
+    "similarity": 0.7606,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q12",
+    "similarity": 0.7598,
+    "guards_match": true
+   },
+   {
+    "a": "Q12",
+    "b": "Q80",
+    "similarity": 0.7589,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q07",
+    "similarity": 0.7567,
+    "guards_match": true
+   },
+   {
+    "a": "Q17",
+    "b": "Q65",
+    "similarity": 0.7562,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q04",
+    "similarity": 0.7555,
+    "guards_match": true
+   },
+   {
+    "a": "Q15",
+    "b": "Q65",
+    "similarity": 0.7546,
+    "guards_match": true
+   },
+   {
+    "a": "Q07",
+    "b": "Q19",
+    "similarity": 0.7535,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q15",
+    "similarity": 0.7531,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q19",
+    "similarity": 0.7528,
+    "guards_match": true
+   },
+   {
+    "a": "Q52",
+    "b": "Q53",
+    "similarity": 0.7528,
+    "guards_match": true
+   },
+   {
+    "a": "Q31",
+    "b": "Q53",
+    "similarity": 0.7527,
+    "guards_match": true
+   },
+   {
+    "a": "Q28",
+    "b": "Q80",
+    "similarity": 0.7526,
+    "guards_match": true
+   },
+   {
+    "a": "Q12",
+    "b": "Q38",
+    "similarity": 0.7515,
+    "guards_match": true
+   },
+   {
+    "a": "Q31",
+    "b": "Q80",
+    "similarity": 0.7506,
+    "guards_match": true
+   },
+   {
+    "a": "Q27",
+    "b": "Q52",
+    "similarity": 0.7505,
+    "guards_match": true
+   },
+   {
+    "a": "Q66",
+    "b": "Q67",
+    "similarity": 0.7494,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q17",
+    "similarity": 0.7493,
+    "guards_match": true
+   },
+   {
+    "a": "Q44",
+    "b": "Q46",
+    "similarity": 0.7493,
+    "guards_match": true
+   },
+   {
+    "a": "Q56",
+    "b": "Q57",
+    "similarity": 0.7491,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q17",
+    "similarity": 0.7484,
+    "guards_match": true
+   },
+   {
+    "a": "Q05",
+    "b": "Q07",
+    "similarity": 0.7483,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q31",
+    "similarity": 0.7464,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q52",
+    "similarity": 0.746,
+    "guards_match": true
+   },
+   {
+    "a": "Q27",
+    "b": "Q36",
+    "similarity": 0.7458,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q23",
+    "similarity": 0.7455,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q65",
+    "similarity": 0.7427,
+    "guards_match": true
+   },
+   {
+    "a": "Q25",
+    "b": "Q80",
+    "similarity": 0.7426,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q05",
+    "similarity": 0.7414,
+    "guards_match": true
+   },
+   {
+    "a": "Q27",
+    "b": "Q60",
+    "similarity": 0.7413,
+    "guards_match": true
+   },
+   {
+    "a": "Q14",
+    "b": "Q15",
+    "similarity": 0.7411,
+    "guards_match": true
+   },
+   {
+    "a": "Q68",
+    "b": "Q73",
+    "similarity": 0.7406,
+    "guards_match": true
+   },
+   {
+    "a": "Q02",
+    "b": "Q03",
+    "similarity": 0.7405,
+    "guards_match": true
+   },
+   {
+    "a": "Q39",
+    "b": "Q80",
+    "similarity": 0.7399,
+    "guards_match": true
+   },
+   {
+    "a": "Q15",
+    "b": "Q38",
+    "similarity": 0.7394,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q66",
+    "similarity": 0.7393,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q04",
+    "similarity": 0.7386,
+    "guards_match": true
+   },
+   {
+    "a": "Q17",
+    "b": "Q52",
+    "similarity": 0.7386,
+    "guards_match": true
+   },
+   {
+    "a": "Q53",
+    "b": "Q60",
+    "similarity": 0.7381,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q77",
+    "similarity": 0.7374,
+    "guards_match": true
+   },
+   {
+    "a": "Q38",
+    "b": "Q67",
+    "similarity": 0.7373,
+    "guards_match": true
+   },
+   {
+    "a": "Q32",
+    "b": "Q71",
+    "similarity": 0.7369,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q67",
+    "similarity": 0.7365,
+    "guards_match": true
+   },
+   {
+    "a": "Q31",
+    "b": "Q77",
+    "similarity": 0.7353,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q38",
+    "similarity": 0.7337,
+    "guards_match": true
+   },
+   {
+    "a": "Q26",
+    "b": "Q28",
+    "similarity": 0.7329,
+    "guards_match": true
+   },
+   {
+    "a": "Q27",
+    "b": "Q77",
+    "similarity": 0.7329,
+    "guards_match": true
+   },
+   {
+    "a": "Q43",
+    "b": "Q44",
+    "similarity": 0.7323,
+    "guards_match": true
+   },
+   {
+    "a": "Q08",
+    "b": "Q77",
+    "similarity": 0.732,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q17",
+    "similarity": 0.7311,
+    "guards_match": true
+   },
+   {
+    "a": "Q08",
+    "b": "Q61",
+    "similarity": 0.7301,
+    "guards_match": true
+   },
+   {
+    "a": "Q12",
+    "b": "Q15",
+    "similarity": 0.7301,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q66",
+    "similarity": 0.73,
+    "guards_match": true
+   },
+   {
+    "a": "Q31",
+    "b": "Q60",
+    "similarity": 0.7299,
+    "guards_match": true
+   },
+   {
+    "a": "Q45",
+    "b": "Q46",
+    "similarity": 0.7299,
+    "guards_match": true
+   },
+   {
+    "a": "Q41",
+    "b": "Q43",
+    "similarity": 0.7287,
+    "guards_match": true
+   },
+   {
+    "a": "Q06",
+    "b": "Q80",
+    "similarity": 0.7285,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q40",
+    "similarity": 0.728,
+    "guards_match": true
+   },
+   {
+    "a": "Q17",
+    "b": "Q38",
+    "similarity": 0.728,
+    "guards_match": true
+   },
+   {
+    "a": "Q17",
+    "b": "Q36",
+    "similarity": 0.7279,
+    "guards_match": true
+   },
+   {
+    "a": "Q15",
+    "b": "Q66",
+    "similarity": 0.7271,
+    "guards_match": true
+   },
+   {
+    "a": "Q12",
+    "b": "Q17",
+    "similarity": 0.726,
+    "guards_match": true
+   },
+   {
+    "a": "Q23",
+    "b": "Q33",
+    "similarity": 0.7256,
+    "guards_match": true
+   },
+   {
+    "a": "Q15",
+    "b": "Q18",
+    "similarity": 0.7249,
+    "guards_match": false
+   },
+   {
+    "a": "Q13",
+    "b": "Q64",
+    "similarity": 0.7244,
+    "guards_match": true
+   },
+   {
+    "a": "Q33",
+    "b": "Q72",
+    "similarity": 0.7244,
+    "guards_match": true
+   },
+   {
+    "a": "Q09",
+    "b": "Q29",
+    "similarity": 0.7243,
+    "guards_match": true
+   },
+   {
+    "a": "Q20",
+    "b": "Q77",
+    "similarity": 0.7234,
+    "guards_match": true
+   },
+   {
+    "a": "Q36",
+    "b": "Q38",
+    "similarity": 0.7234,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q41",
+    "similarity": 0.7227,
+    "guards_match": true
+   },
+   {
+    "a": "Q64",
+    "b": "Q67",
+    "similarity": 0.7224,
+    "guards_match": true
+   },
+   {
+    "a": "Q77",
+    "b": "Q80",
+    "similarity": 0.7218,
+    "guards_match": true
+   },
+   {
+    "a": "Q07",
+    "b": "Q12",
+    "similarity": 0.7209,
+    "guards_match": true
+   },
+   {
+    "a": "Q48",
+    "b": "Q51",
+    "similarity": 0.7206,
+    "guards_match": true
+   },
+   {
+    "a": "Q16",
+    "b": "Q67",
+    "similarity": 0.7202,
+    "guards_match": true
+   },
+   {
+    "a": "Q39",
+    "b": "Q52",
+    "similarity": 0.7201,
+    "guards_match": true
+   },
+   {
+    "a": "Q15",
+    "b": "Q80",
+    "similarity": 0.72,
+    "guards_match": true
+   },
+   {
+    "a": "Q43",
+    "b": "Q77",
+    "similarity": 0.72,
+    "guards_match": true
+   },
+   {
+    "a": "Q14",
+    "b": "Q41",
+    "similarity": 0.7196,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q15",
+    "similarity": 0.7185,
+    "guards_match": true
+   },
+   {
+    "a": "Q07",
+    "b": "Q20",
+    "similarity": 0.7183,
+    "guards_match": true
+   },
+   {
+    "a": "Q15",
+    "b": "Q36",
+    "similarity": 0.7183,
+    "guards_match": true
+   },
+   {
+    "a": "Q21",
+    "b": "Q22",
+    "similarity": 0.718,
+    "guards_match": false
+   },
+   {
+    "a": "Q01",
+    "b": "Q77",
+    "similarity": 0.7178,
+    "guards_match": true
+   },
+   {
+    "a": "Q12",
+    "b": "Q66",
+    "similarity": 0.7176,
+    "guards_match": true
+   },
+   {
+    "a": "Q05",
+    "b": "Q72",
+    "similarity": 0.7172,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q14",
+    "similarity": 0.7167,
+    "guards_match": true
+   },
+   {
+    "a": "Q07",
+    "b": "Q39",
+    "similarity": 0.716,
+    "guards_match": true
+   },
+   {
+    "a": "Q16",
+    "b": "Q17",
+    "similarity": 0.7156,
+    "guards_match": true
+   },
+   {
+    "a": "Q42",
+    "b": "Q45",
+    "similarity": 0.7154,
+    "guards_match": true
+   },
+   {
+    "a": "Q08",
+    "b": "Q31",
+    "similarity": 0.7148,
+    "guards_match": true
+   },
+   {
+    "a": "Q19",
+    "b": "Q69",
+    "similarity": 0.7141,
+    "guards_match": true
+   },
+   {
+    "a": "Q07",
+    "b": "Q80",
+    "similarity": 0.7137,
+    "guards_match": true
+   },
+   {
+    "a": "Q43",
+    "b": "Q79",
+    "similarity": 0.7137,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q07",
+    "similarity": 0.7135,
+    "guards_match": true
+   },
+   {
+    "a": "Q17",
+    "b": "Q80",
+    "similarity": 0.7131,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q43",
+    "similarity": 0.7127,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q43",
+    "similarity": 0.7125,
+    "guards_match": true
+   },
+   {
+    "a": "Q42",
+    "b": "Q43",
+    "similarity": 0.7123,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q14",
+    "similarity": 0.7121,
+    "guards_match": true
+   },
+   {
+    "a": "Q40",
+    "b": "Q80",
+    "similarity": 0.7121,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q31",
+    "similarity": 0.712,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q13",
+    "similarity": 0.7118,
+    "guards_match": true
+   },
+   {
+    "a": "Q15",
+    "b": "Q41",
+    "similarity": 0.7118,
+    "guards_match": true
+   },
+   {
+    "a": "Q05",
+    "b": "Q23",
+    "similarity": 0.7116,
+    "guards_match": true
+   },
+   {
+    "a": "Q25",
+    "b": "Q28",
+    "similarity": 0.7114,
+    "guards_match": true
+   },
+   {
+    "a": "Q39",
+    "b": "Q67",
+    "similarity": 0.7112,
+    "guards_match": true
+   },
+   {
+    "a": "Q20",
+    "b": "Q27",
+    "similarity": 0.7108,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q15",
+    "similarity": 0.7107,
+    "guards_match": true
+   },
+   {
+    "a": "Q14",
+    "b": "Q17",
+    "similarity": 0.7106,
+    "guards_match": true
+   },
+   {
+    "a": "Q31",
+    "b": "Q52",
+    "similarity": 0.71,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q78",
+    "similarity": 0.7097,
+    "guards_match": true
+   },
+   {
+    "a": "Q12",
+    "b": "Q67",
+    "similarity": 0.7097,
+    "guards_match": true
+   },
+   {
+    "a": "Q22",
+    "b": "Q26",
+    "similarity": 0.7097,
+    "guards_match": true
+   },
+   {
+    "a": "Q02",
+    "b": "Q17",
+    "similarity": 0.7096,
+    "guards_match": true
+   },
+   {
+    "a": "Q17",
+    "b": "Q41",
+    "similarity": 0.7096,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q40",
+    "similarity": 0.7094,
+    "guards_match": true
+   },
+   {
+    "a": "Q77",
+    "b": "Q81",
+    "similarity": 0.7092,
+    "guards_match": true
+   },
+   {
+    "a": "Q14",
+    "b": "Q16",
+    "similarity": 0.7088,
+    "guards_match": true
+   },
+   {
+    "a": "Q08",
+    "b": "Q16",
+    "similarity": 0.7084,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q53",
+    "similarity": 0.7082,
+    "guards_match": true
+   },
+   {
+    "a": "Q30",
+    "b": "Q35",
+    "similarity": 0.7073,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q39",
+    "similarity": 0.7071,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q05",
+    "similarity": 0.7068,
+    "guards_match": true
+   },
+   {
+    "a": "Q17",
+    "b": "Q77",
+    "similarity": 0.7066,
+    "guards_match": true
+   },
+   {
+    "a": "Q31",
+    "b": "Q50",
+    "similarity": 0.7066,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q80",
+    "similarity": 0.7061,
+    "guards_match": true
+   },
+   {
+    "a": "Q48",
+    "b": "Q52",
+    "similarity": 0.7061,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q65",
+    "similarity": 0.7059,
+    "guards_match": true
+   },
+   {
+    "a": "Q01",
+    "b": "Q53",
+    "similarity": 0.7058,
+    "guards_match": true
+   },
+   {
+    "a": "Q25",
+    "b": "Q47",
+    "similarity": 0.7058,
+    "guards_match": true
+   },
+   {
+    "a": "Q25",
+    "b": "Q74",
+    "similarity": 0.7058,
+    "guards_match": true
+   },
+   {
+    "a": "Q06",
+    "b": "Q56",
+    "similarity": 0.7055,
+    "guards_match": true
+   },
+   {
+    "a": "Q03",
+    "b": "Q20",
+    "similarity": 0.705,
+    "guards_match": true
+   },
+   {
+    "a": "Q33",
+    "b": "Q34",
+    "similarity": 0.705,
+    "guards_match": true
+   },
+   {
+    "a": "Q29",
+    "b": "Q72",
+    "similarity": 0.7044,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q77",
+    "similarity": 0.7041,
+    "guards_match": true
+   },
+   {
+    "a": "Q07",
+    "b": "Q23",
+    "similarity": 0.7041,
+    "guards_match": true
+   },
+   {
+    "a": "Q36",
+    "b": "Q66",
+    "similarity": 0.7033,
+    "guards_match": true
+   },
+   {
+    "a": "Q13",
+    "b": "Q15",
+    "similarity": 0.703,
+    "guards_match": true
+   },
+   {
+    "a": "Q05",
+    "b": "Q73",
+    "similarity": 0.7025,
+    "guards_match": true
+   },
+   {
+    "a": "Q08",
+    "b": "Q78",
+    "similarity": 0.7021,
+    "guards_match": true
+   },
+   {
+    "a": "Q36",
+    "b": "Q43",
+    "similarity": 0.7021,
+    "guards_match": true
+   },
+   {
+    "a": "Q60",
+    "b": "Q77",
+    "similarity": 0.7019,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q41",
+    "similarity": 0.7018,
+    "guards_match": true
+   },
+   {
+    "a": "Q07",
+    "b": "Q29",
+    "similarity": 0.7016,
+    "guards_match": true
+   },
+   {
+    "a": "Q36",
+    "b": "Q65",
+    "similarity": 0.7011,
+    "guards_match": true
+   },
+   {
+    "a": "Q23",
+    "b": "Q35",
+    "similarity": 0.7007,
+    "guards_match": true
+   },
+   {
+    "a": "Q04",
+    "b": "Q12",
+    "similarity": 0.7006,
+    "guards_match": true
+   },
+   {
+    "a": "Q05",
+    "b": "Q43",
+    "similarity": 0.7005,
+    "guards_match": true
+   },
+   {
+    "a": "Q17",
+    "b": "Q18",
+    "similarity": 0.7005,
+    "guards_match": false
+   },
+   {
+    "a": "Q12",
+    "b": "Q65",
+    "similarity": 0.7004,
+    "guards_match": true
+   }
+  ]
+ },
+ "cases": [
+  {
+   "kind": "guard",
+   "question_a": "What does Section 3(p) of the Patents Act exclude from patentability?",
+   "question_b": "What does Section 3(j) of the Patents Act exclude from patentability?",
+   "written_by": "Claude",
+   "similarity": 0.9568,
+   "guards_match": false,
+   "reused": false
+  },
+  {
+   "kind": "guard",
+   "question_a": "What does Section 3(d) of the Patents Act exclude?",
+   "question_b": "What does Section 3(e) of the Patents Act exclude?",
+   "written_by": "Claude",
+   "similarity": 0.9562,
+   "guards_match": false,
+   "reused": false
+  },
+  {
+   "kind": "guard",
+   "question_a": "What does Rule 24B of the Patents Rules provide?",
+   "question_b": "What does Rule 24C of the Patents Rules provide?",
+   "written_by": "Claude",
+   "similarity": 0.9445,
+   "guards_match": false,
+   "reused": false
+  },
+  {
+   "kind": "guard",
+   "question_a": "What does Article 5 of the Nagoya Protocol require?",
+   "question_b": "What does Article 7 of the Nagoya Protocol require?",
+   "written_by": "Claude",
+   "similarity": 0.9082,
+   "guards_match": false,
+   "reused": false
+  },
+  {
+   "kind": "guard",
+   "question_a": "What does Section 55 of the Biological Diversity Act provide?",
+   "question_b": "What does Section 58 of the Biological Diversity Act provide?",
+   "written_by": "Claude",
+   "similarity": 0.9164,
+   "guards_match": false,
+   "reused": false
+  },
+  {
+   "kind": "guard",
+   "question_a": "What is Form 24D of the Drugs Rules used for?",
+   "question_b": "What is Form 25D of the Drugs Rules used for?",
+   "written_by": "Claude",
+   "similarity": 0.9263,
+   "guards_match": false,
+   "reused": false
+  },
+  {
+   "kind": "guard",
+   "question_a": "Can a registered design be protected for 10 years?",
+   "question_b": "Can a registered design be protected for 15 years?",
+   "written_by": "Claude",
+   "similarity": 0.93,
+   "guards_match": false,
+   "reused": false
+  },
+  {
+   "kind": "guard",
+   "question_a": "Is a trademark registration valid for 10 years in India?",
+   "question_b": "Is a trademark registration valid for 20 years in India?",
+   "written_by": "Claude",
+   "similarity": 0.9557,
+   "guards_match": false,
+   "reused": false
+  },
+  {
+   "kind": "guard",
+   "question_a": "What does the First Schedule of the Drugs and Cosmetics Act list?",
+   "question_b": "What does the Second Schedule of the Drugs and Cosmetics Act list?",
+   "written_by": "Claude",
+   "similarity": 0.9046,
+   "guards_match": true,
+   "reused": false
+  },
+  {
+   "kind": "demo",
+   "question_a": "What licence do I need to manufacture an Ayurvedic medicine for sale in India?",
+   "question_b": "Which licence is needed to manufacture an Ayurvedic medicine for sale in India?",
+   "written_by": "Claude",
+   "similarity": 0.9941,
+   "guards_match": true,
+   "reused": true
+  },
+  {
+   "kind": "demo",
+   "question_a": "What licence do I need to manufacture an Ayurvedic medicine for sale in India?",
+   "question_b": "What licence do I need to make an Ayurvedic medicine to sell in India?",
+   "written_by": "Claude",
+   "similarity": 0.9866,
+   "guards_match": true,
+   "reused": true
+  },
+  {
+   "kind": "demo",
+   "question_a": "Can a new combination of known herbal ingredients be patented if it shows a synergistic effect?",
+   "question_b": "Is a new combination of known herbal ingredients patentable if it has a synergistic effect?",
+   "written_by": "Claude",
+   "similarity": 0.9788,
+   "guards_match": true,
+   "reused": true
+  },
+  {
+   "kind": "demo",
+   "question_a": "How long does copyright last in a published literary work?",
+   "question_b": "How long does copyright protection last for a published literary work?",
+   "written_by": "Claude",
+   "similarity": 0.9609,
+   "guards_match": true,
+   "reused": true
+  },
+  {
+   "kind": "demo",
+   "question_a": "What is the Traditional Knowledge Digital Library and who can access it?",
+   "question_b": "What is the Traditional Knowledge Digital Library, and who is allowed to access it?",
+   "written_by": "Claude",
+   "similarity": 0.9847,
+   "guards_match": true,
+   "reused": true
+  },
+  {
+   "kind": "demo",
+   "question_a": "What is the Traditional Knowledge Digital Library and who can access it?",
+   "question_b": "What is the TKDL and who can access it?",
+   "written_by": "Claude",
+   "similarity": 0.7116,
+   "guards_match": true,
+   "reused": false
   }
  ],
  "closest_negatives": [

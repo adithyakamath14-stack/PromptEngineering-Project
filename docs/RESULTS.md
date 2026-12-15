@@ -98,6 +98,31 @@ All 81 questions, three settings asked one after the other per question with gem
 - Pruning time is 2.0 s (top-5) and 4.2 s (top-10) median on the laptop CPU, which is most of the slower times.
 - Not done: the manual re-read of the 27 Day-25 answers under pruning; the cache paraphrase pass.
 
+### Semantic cache validation (no Gemini, real bge model, 2026-12-15)
+
+Chart: `docs/img/semcache_validation.svg` (PNG for slides: `docs/img/semcache_validation.png`). Data:
+`data/eval/semcache_threshold.json` (`python scripts/tune_semcache.py`, then `python scripts/plot_semcache.py`).
+A pair gets a reused answer only if similarity >= 0.92 AND the same sections, rules, forms and numbers.
+
+| Pairs | Count | Highest similarity | Reused at 0.92 |
+|---|---|---|---|
+| Different evaluation questions (must not be reused) | 3,239 | 0.891 (Q36 / Q77) | **0** |
+| Same meaning in the evaluation set (Q38 / Q66, GST rate) | 1 | 0.960 | 1 |
+| Differ only in a section, rule, form or number (written by Claude; must not be reused) | 9 | 0.957 | **0**: 6 blocked by the section/number rule, 3 below 0.92 |
+| Demo rewordings (written by Claude; illustration, not a hit rate) | 6 | 0.994 | 5 ("What is the TKDL…" scored 0.712 and is asked again) |
+
+| Threshold | 0.80 | 0.83 | 0.86 | 0.88 | 0.90 | 0.92 | 0.96 |
+|---|---|---|---|---|---|---|---|
+| False hits, with the section/number rule | 17 | 4 | 2 | 1 | 0 | 0 | 0 |
+| False hits, similarity only | 19 | 4 | 2 | 1 | 0 | 0 | 0 |
+| Same-meaning pairs reused | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 0 / 1 |
+
+- Six of the nine guard pairs score 0.926–0.957: on similarity alone they would get each other's answer
+  ("Section 3(p)" vs "3(j)", "Rule 24B" vs "24C", "Form 24D" vs "25D", "10 years" vs "15/20 years").
+- **Gap found:** "First Schedule" vs "Second Schedule" is not seen by the section/number rule (no digit, no
+  "Schedule I"); the pair scores 0.905 and is stopped only by the threshold, a margin of 0.015.
+- The hit rate on real rewordings is not measured: `data/eval/paraphrases.csv` must be written by the team.
+
 ## 8. Not tested
 
 - Penalty and eligibility questions, and the Day 25 answers, on the **main** model (daily quota exhausted).

@@ -2,6 +2,10 @@
 import os
 
 os.environ["WARMUP"] = "0"           # must be set before the app module is imported
+# Phase 2 switches start at their defaults (off) whatever the developer's .env says (load_dotenv never overrides);
+# a test that needs one sets it with monkeypatch.setenv.
+os.environ["SEMCACHE"] = "false"
+os.environ["PRUNE_MODE"] = "off"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
