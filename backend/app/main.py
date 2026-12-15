@@ -8,6 +8,8 @@ Run from the project root:
 
 Settings (.env): FRONTEND_ORIGINS (comma-separated CORS origins, default the Vite dev server),
 ANSWER_CACHE_SIZE (default 256; 0 disables), WARMUP (default 1; 0 skips model warm-up, used by tests).
+Phase 2: SEMCACHE (default false) reuses the answer of an earlier question with the same meaning
+(src/rag/semantic_cache.py; SEMCACHE_THRESHOLD 0.92, SEMCACHE_MAX 500).
 Privacy and security (Day 24, docs/PRIVACY.md): AUDIT_LOG (default 1), AUDIT_PATH, AUDIT_RETENTION_DAYS (30),
 PRIVACY_CONTACT, ASK_RATE_PER_MIN (20), ANALYZE_RATE_PER_MIN (10), RATE_PER_MIN (60); 0 switches a limit off.
 Errors use {"error": code, "message": text}: 400 invalid input, 403 consent required, 411/413 body size,
@@ -58,6 +60,7 @@ from src.rag import abs_helper, describe, pipeline, rules, trust
 from src.rag import classify as classification
 from src.rag import translate as translation
 from src.rag.prompt import DISCLAIMER
+from src.rag.semantic_cache import SemanticCache, bge_encoder
 from src.retrieval.corpus import load_chunks
 
 log = logging.getLogger("ip_sakti.api")
@@ -122,6 +125,23 @@ class AnswerCache:
 
 
 CACHE = AnswerCache(int(os.environ.get("ANSWER_CACHE_SIZE", "256")))
+
+
+def semantic_cache() -> SemanticCache | None:
+    """The semantic cache when SEMCACHE is on (built on first use, with the retriever's bge model)."""
+    if os.environ.get("SEMCACHE", "false").strip().lower() not in ("1", "true", "yes", "on"):
+        return None
+    if STATE.get("semcache") is None:
+        STATE["semcache"] = SemanticCache(bge_encoder(), float(os.environ.get("SEMCACHE_THRESHOLD") or 0.92),
+                                          int(os.environ.get("SEMCACHE_MAX") or 500))
+    return STATE["semcache"]
+
+
+def semantic_context(req: AskRequest) -> dict:
+    """Everything but the question must be equal for a stored answer to be reused, the pruning mode included."""
+    d = req.model_dump(exclude={"question", "consent_version", "store_question"})
+    d["prune_mode"] = (os.environ.get("PRUNE_MODE") or "off").strip().lower()
+    return d
 
 
 @asynccontextmanager
@@ -359,6 +379,20 @@ def ask(req: AskRequest):
         stored = record_ask(req, 200, "answered" if hit["sufficient_evidence"] else "refused", t0,
                             **answered_fields(hit, True))
         return {**hit, "latency_ms": round(1000 * (time.perf_counter() - t0)), "audit_id": stored}
+    semcache = semantic_cache()
+    if semcache is not None:
+        try:
+            similar = semcache.lookup(req.question, semantic_context(req))
+        except Exception as e:  # the cache must never cost an answer
+            log.warning("semantic cache lookup failed: %s", type(e).__name__)
+            similar = None
+        if similar is not None:
+            log.info("ask semantic-cache-hit mode=%s similarity=%.3f", req.mode, similar.similarity)
+            body = {**similar.value, "tokens": None, "cache": {"kind": "semantic", "similarity": similar.similarity},
+                    "latency_ms": round(1000 * (time.perf_counter() - t0))}
+            body = AskResponse(**body).model_dump()
+            stored = record_ask(req, 200, "answered", t0, **answered_fields(body, True))
+            return {**body, "audit_id": stored}
     try:
         out = pipeline.answer(req.question, mode=req.mode, k=req.top_k,
                               jurisdiction=None if req.jurisdiction == "ALL" else req.jurisdiction,
@@ -383,6 +417,11 @@ def ask(req: AskRequest):
                        translation_notice=out.get("translation_notice"), tokens=out.get("tokens")).model_dump()
     if out.get("translation_notice") != translation.HINDI["unverified"]:   # let a failed translation be retried
         CACHE.put(key, body)
+        if semcache is not None and body["sufficient_evidence"]:          # answers that passed the post-check only
+            try:
+                semcache.store(req.question, semantic_context(req), body)
+            except Exception as e:
+                log.warning("semantic cache store failed: %s", type(e).__name__)
     log.info("ask mode=%s sufficient=%s citations=%d latency=%dms", out["mode"], out["sufficient_evidence"],
              len(out["citations"]), out["latency_ms"])
     stored = record_ask(req, 200, "answered" if body["sufficient_evidence"] else "refused", t0,

@@ -82,6 +82,11 @@ class Tokens(BaseModel):
     prompt_before_pruning: int
 
 
+class CacheInfo(BaseModel):
+    kind: Literal["semantic"]
+    similarity: float
+
+
 class AskResponse(BaseModel):
     answer: str
     sufficient_evidence: bool
@@ -97,6 +102,7 @@ class AskResponse(BaseModel):
     answer_en: str | None = None
     translation_notice: str | None = None
     tokens: Tokens | None = Field(default=None, exclude_if=lambda v: v is None)   # only with PRUNE_MODE=embed
+    cache: CacheInfo | None = Field(default=None, exclude_if=lambda v: v is None)  # only on a semantic-cache hit
     audit_id: str | None = None
 
 
