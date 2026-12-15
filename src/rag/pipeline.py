@@ -44,7 +44,7 @@ from src.rag.citations import (
     strip_invalid,
     strip_sources_block,
 )
-from src.rag.generate import LLMUnavailable, generate
+from src.rag.generate import LLMUnavailable, generate, metered
 from src.rag.prompt import (
     DISCLAIMER,
     INSUFFICIENT,
@@ -183,6 +183,18 @@ def in_language(out: dict, language: str) -> dict:
 
 def answer_english(question: str, mode: str, k: int, jurisdiction: str | None, category: str | None,
                    product: dict | None) -> dict:
+    with metered() as calls:
+        out = answer_pruned(question, mode, k, jurisdiction, category, product)
+    prune_stats = out.get("prune") or {}
+    if calls and calls[0].get("prompt_tokens") and "tokens_before" in prune_stats:
+        prompt = calls[0]["prompt_tokens"]          # Gemini's count for the (pruned) answer request
+        out["tokens"] = {"prompt": prompt,
+                         "prompt_before_pruning": prompt + prune_stats["tokens_before"] - prune_stats["tokens_after"]}
+    return out
+
+
+def answer_pruned(question: str, mode: str, k: int, jurisdiction: str | None, category: str | None,
+                  product: dict | None) -> dict:
     t0 = time.perf_counter()
     asu = asks_only_about_asu(question)          # then provisions that exclude those drugs are left out (D-083)
     retrieval = search(question, mode=mode, k=2 * k if asu else k, jurisdiction=jurisdiction, category=category)

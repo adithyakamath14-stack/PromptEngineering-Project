@@ -299,3 +299,17 @@ def test_unknown_prune_mode_falls_back_to_off(fake, monkeypatch):
     fake["replies"] = ["NBA approval is needed [BD-001 p.9]."]
     out = P.answer("q")
     assert "prune" not in out and fake["prompts"][0] == P.build_user_message("q", RESULTS, None)
+
+
+def test_tokens_reported_only_when_pruning_ran(embed, monkeypatch):
+    from src.rag.generate import record
+
+    def counted(system, user):
+        record({"model": "fake", "prompt_tokens": 1000})
+        return "Approval is needed [BD-001 p.9]."
+    monkeypatch.setattr(P, "generate", counted)
+    out = P.answer("Is NBA approval needed for a patent?")
+    removed = out["prune"]["tokens_before"] - out["prune"]["tokens_after"]
+    assert removed > 0 and out["tokens"] == {"prompt": 1000, "prompt_before_pruning": 1000 + removed}
+    monkeypatch.setenv("PRUNE_MODE", "off")
+    assert "tokens" not in P.answer("Is NBA approval needed for a patent?")

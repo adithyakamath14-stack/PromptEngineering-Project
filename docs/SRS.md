@@ -219,6 +219,8 @@ Response 200:
 }
 ```
 Trust fields (Day 22): `confidence` is null for refusals; it measures search support, not legal correctness (method in `src/rag/trust.py`). `escalation` is present on refusals, low confidence and 503, otherwise null. `pointers` are verified official search and registry links (`data/links.csv`), possibly empty.
+Tokens (v2.1, Phase 2, optional): only when context pruning is on (`PRUNE_MODE=embed`) and the model was asked, the response has `tokens` `{"prompt": int, "prompt_before_pruning": int}`: `prompt` is Gemini's own `prompt_token_count` for the answer request; `prompt_before_pruning` adds back the context tokens that pruning removed (counted with the bge-small tokenizer, so it is an estimate). With pruning off the field is absent and the response is as before.
+
 Privacy (Day 24): without the current `consent_version` the reply is `403` `consent_required` and nothing is searched or sent to the LLM. The response (and the `503` body) has `audit_id`: a reference to the stored question text, null unless `store_question` was true.
 
 Limits (Day 24), for every POST: `411` no Content-Length, `413` body over 16 KB (`/analyze`: 25 MB, 10 per minute), `429` `rate_limited` with a `Retry-After` header (per client address, per minute; default 20 for `/ask`, 60 for the other POSTs). Product ingredients are at most 100 characters each.

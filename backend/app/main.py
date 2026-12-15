@@ -380,7 +380,7 @@ def ask(req: AskRequest):
                        mode=out["mode"], confidence=out.get("confidence"), escalation=out.get("escalation"),
                        pointers=out.get("pointers", []), language=out.get("language", "en"),
                        question_en=out.get("question_en"), answer_en=out.get("answer_en"),
-                       translation_notice=out.get("translation_notice")).model_dump()
+                       translation_notice=out.get("translation_notice"), tokens=out.get("tokens")).model_dump()
     if out.get("translation_notice") != translation.HINDI["unverified"]:   # let a failed translation be retried
         CACHE.put(key, body)
     log.info("ask mode=%s sufficient=%s citations=%d latency=%dms", out["mode"], out["sufficient_evidence"],

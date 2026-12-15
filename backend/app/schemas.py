@@ -77,6 +77,11 @@ class Escalation(BaseModel):
     links: list[Link]
 
 
+class Tokens(BaseModel):
+    prompt: int
+    prompt_before_pruning: int
+
+
 class AskResponse(BaseModel):
     answer: str
     sufficient_evidence: bool
@@ -91,6 +96,7 @@ class AskResponse(BaseModel):
     question_en: str | None = None
     answer_en: str | None = None
     translation_notice: str | None = None
+    tokens: Tokens | None = Field(default=None, exclude_if=lambda v: v is None)   # only with PRUNE_MODE=embed
     audit_id: str | None = None
 
 

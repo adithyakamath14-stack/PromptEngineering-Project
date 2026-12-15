@@ -178,3 +178,14 @@ def test_links_list_only_verified_rows(client):
     assert {"link_id", "title", "authority", "url", "topic", "note"} == set(rows[0])
     assert "tkdl_site" not in {r["link_id"] for r in rows}            # to_verify in data/links.csv
     assert {"prior_art", "tkdl"} <= {r["topic"] for r in rows}
+
+
+def test_ask_tokens_appear_only_when_the_pipeline_reports_them(client, monkeypatch):
+    import backend.app.main as M
+    answer = M.pipeline.answer
+
+    def with_tokens(*a, **kw):
+        return {**answer(*a, **kw), "tokens": {"prompt": 1953, "prompt_before_pruning": 2348}}
+    monkeypatch.setattr(M.pipeline, "answer", with_tokens)
+    body = client.post("/ask", json={"question": "Do I need NBA approval for a token test?"}).json()
+    assert body["tokens"] == {"prompt": 1953, "prompt_before_pruning": 2348}

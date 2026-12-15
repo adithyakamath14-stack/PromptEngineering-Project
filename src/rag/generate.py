@@ -31,7 +31,7 @@ RE_API_KEY = re.compile(r"AIza[0-9A-Za-z_-]{20,}")
 
 log = logging.getLogger("ip_sakti.llm")
 _client = None
-_calls: ContextVar[list | None] = ContextVar("llm_calls", default=None)
+_calls: ContextVar[tuple] = ContextVar("llm_calls", default=())
 
 
 class LLMUnavailable(RuntimeError):
@@ -42,7 +42,7 @@ class LLMUnavailable(RuntimeError):
 def metered():
     """Collect the LLM calls made inside the block: `with metered() as calls: ...` -> list of dicts."""
     calls: list[dict] = []
-    token = _calls.set(calls)
+    token = _calls.set((*_calls.get(), calls))              # blocks nest: each one sees the calls made inside it
     try:
         yield calls
     finally:
@@ -50,8 +50,7 @@ def metered():
 
 
 def record(call: dict) -> None:
-    calls = _calls.get()
-    if calls is not None:
+    for calls in _calls.get():
         calls.append(call)
 
 
