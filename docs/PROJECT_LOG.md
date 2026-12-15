@@ -248,6 +248,30 @@ Who did what:
 - ...
 ```
 
+### Phase 2 — 2026-12-15 — "Prune then widen", measurement only (branch feature/pruning)
+Done:
+- `scripts/widen_check.py`: the 7 answerable questions Day 25 refused (Q04, Q06, Q14, Q21, Q27, Q32, Q42) asked three ways with gemini-3.5-flash-lite: the Day-25 setup again (top-5, no pruning), top-10 pruned at 0.7, top-10 pruned at 0.8. App defaults unchanged. Results in `data/eval/widen_estimate.json` (no Gemini) and `data/eval/widen_check.json`.
+Numbers:
+- Retrieval is the cause: none of the 7 had an annotated relevant page in its top-5; top-10 brings one in for 3 (Q06 IP-004 p.14, Q14 AYUSH-001 p.7, Q21 IP-002 p.134), none for the other 4.
+- Stricter thresholds cannot bring the tokens back to the Day-25 level: estimated median 3,396 at 0.7 and 3,316 at 0.75, 0.8 and 0.85 alike (the safety rules keep a floor per passage), against 2,418 for top-5 unpruned.
+
+| Question | Day-25 setup today | top-10, 0.7 | top-10, 0.8 | Prompt tokens (first request): Day-25 setup / 0.7 / 0.8 |
+|---|---|---|---|---|
+| Q04 classical-text formulation | refused | refused | answered, IP-009 p.9 (right document, not the annotated page; partial: about plant extracts) | 2,710 / 3,708 / 3,708 |
+| Q06 trade mark refusal grounds | refused | answered, IP-004 p.14 (annotated; first answer had an invalid citation, regenerated) | answered, IP-004 p.14 | 2,147 / 2,805 / 2,718 |
+| Q14 definition of ASU drug | refused | answered, AYUSH-001 p.7 (annotated) | answered, AYUSH-001 p.7 | 2,382 / 3,896 / 3,598 |
+| Q21 Form 27 working statement | refused | answered, IP-002 p.134 (annotated) | answered, IP-002 p.134 | 2,496 / 3,619 / 3,619 |
+| Q27 descriptive brand name | refused | refused | refused | 2,533 / 3,441 / 3,441 |
+| Q32 BD Act penalties | refused | answered, BD-002 p.60 + IP-003 p.3: **outdated** | same, **outdated** | 2,277 / 3,016 / 3,016 |
+| Q42 new drug under NDCT Rules | refused | refused | refused | 2,384 / 3,694 / 3,044 |
+
+- Q32 is wrong, not fixed: it states imprisonment up to five years or a fine up to ten lakh rupees, quoted by the 2012 guideline IP-003 p.3 from the old Act; the amended Act (BD-001 p.24, section 55) now provides a penalty of not less than one lakh and up to fifty lakh rupees. The answer carried the IP-003 status note (predates the 2023 amendment), but the figures are outdated. BD-001 p.24 was not in the top-10.
+- All final citations passed the post-check (pages sent); 1 regeneration (Q06 at 0.7).
+- Totals: prompt tokens +60.2% (0.7, regeneration included) and +36.7% (0.8) against the Day-25 setup; 22 Gemini requests.
+- Result: widening fixed 3 of 7 (Q06, Q14, Q21, each citing an annotated page) at 37% more prompt tokens (0.8; 60% at 0.7); 2 more were answered but not fixed (Q04 partial, Q32 outdated); Q27 and Q42 still refused.
+Not done:
+- Widening is not in the app; if adopted it needs its own switch and the full evaluation (it may change answers that were right). The Q32 finding points at a separate risk: old guidelines quoting superseded penalties can be retrieved instead of the current Act.
+
 ### Phase 2 — 2026-12-15 — Greyed-out removed sentences in the source panel (branch feature/pruning)
 Done:
 - With pruning on, a citation whose passage lost sentences has `sentences` `[{text, sent}]` (SRS v2.1 first); the source panel shows the whole passage with the sentences not sent to the model greyed out (screen readers hear "not sent to the model"), and a line "N of M sentences sent". Passages sent whole and pruning off: no field, the 300-character snippet as before.

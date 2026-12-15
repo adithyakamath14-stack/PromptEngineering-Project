@@ -100,7 +100,7 @@ One function used by the pipeline: `prune(question, passages, mode) -> (passages
 - `stats`: tokens before, tokens after, sentences kept/removed, pruning time in ms.
 - The bge-small model is the one the retriever already loaded (no second copy).
 
-### 5.3 "Prune then widen" (optional, measured on Day 30) — NOT BUILT (cut for the deadline, 2026-12-15)
+### 5.3 "Prune then widen" — MEASURED ONLY (2026-12-15, `scripts/widen_check.py`), not in the app; see PROJECT_LOG
 Pruning frees up space. Try retrieving **more** passages (e.g. top-10 instead of top-5) and pruning them, so Gemini sees **more pages for the same or fewer tokens**. This targets our Day-25 weakness: most false refusals came from retrieval misses and missing neighbouring pages. Setting: `PRUNE_WIDEN_K` (default = current top_k).
 
 ### 5.4 Semantic cache: `src/rag/semantic_cache.py`
