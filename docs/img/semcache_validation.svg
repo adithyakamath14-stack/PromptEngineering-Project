@@ -22,7 +22,7 @@
 .dot-main { fill: var(--text-primary); stroke: var(--surface-1); stroke-width: 2; }
 </style>
 <title id="t">Semantic cache validation: which question pairs get a reused answer</title>
-<desc id="d">At threshold 0.92: 3239 pairs of different evaluation questions, highest similarity 0.891, none reused. Guard pairs: 6 of 9 blocked by the section/number rule, 0 reused.</desc>
+<desc id="d">At threshold 0.92: 3239 pairs of different evaluation questions, highest similarity 0.891, none reused. Guard pairs: 7 of 11 blocked by the section/number rule, 0 reused.</desc>
 <rect class="bg" width="1000" height="730"/>
 <text x="24.0" y="38.0" class="title" text-anchor="start">Semantic cache: which question pairs get a reused answer</text>
 <text x="24.0" y="62.0" class="sub" text-anchor="start">An answer is reused only if the two questions score at least 0.92 (bge-small-en-v1.5 similarity) AND name the same sections, rules, forms and numbers.</text>
@@ -55,8 +55,8 @@
 <text x="24.0" y="232.0" class="rowsub" text-anchor="start">eval Q38 and Q66</text>
 <text x="24.0" y="246.0" class="rowsub" text-anchor="start">team paraphrases: not written yet</text>
 <line x1="24" y1="256.0" x2="960" y2="256.0" class="grid"/>
-<text x="24.0" y="280.0" class="rowname" text-anchor="start">Only a section or number differs</text>
-<text x="24.0" y="296.0" class="rowsub" text-anchor="start">9 pairs written by Claude</text>
+<text x="24.0" y="280.0" class="rowname" text-anchor="start">Only the provision or number differs</text>
+<text x="24.0" y="296.0" class="rowsub" text-anchor="start">11 pairs written by Claude</text>
 <text x="24.0" y="310.0" class="rowsub" text-anchor="start">must not be reused</text>
 <line x1="24" y1="320.0" x2="960" y2="320.0" class="grid"/>
 <text x="24.0" y="344.0" class="rowname" text-anchor="start">Demo rewordings</text>
@@ -276,16 +276,17 @@
 <text x="723.3" y="124.0" class="note" text-anchor="end">closest different pair: Q36 / Q77, 0.891</text>
 <g><title>Q38~Q66: 0.960, reused</title><circle cx="871.6" cy="224.0" r="9" class="hit"/><circle cx="871.6" cy="224.0" r="5" class="mark reused"/></g>
 <text x="871.6" y="212.0" class="note" text-anchor="middle">Q38 / Q66, 0.960</text>
-<g><title>What does Section 3(p) of the Patents Act exclude from patentability? | What does Section 3(j) of the Patents Act exclude from patentability?: 0.957, not reused: a section, rule, form or number differs</title><circle cx="865.0" cy="281.0" r="9" class="hit"/><rect x="860.0" y="276.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
-<g><title>What does Section 3(d) of the Patents Act exclude? | What does Section 3(e) of the Patents Act exclude?: 0.956, not reused: a section, rule, form or number differs</title><circle cx="863.6" cy="295.0" r="9" class="hit"/><rect x="858.6" y="290.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<g><title>What does Section 3(p) of the Patents Act exclude from patentability? | What does Section 3(j) of the Patents Act exclude from patentability?: 0.957, not reused: a section, rule, form or number differs</title><circle cx="865.0" cy="302.0" r="9" class="hit"/><rect x="860.0" y="297.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<g><title>What does Section 3(d) of the Patents Act exclude? | What does Section 3(e) of the Patents Act exclude?: 0.956, not reused: a section, rule, form or number differs</title><circle cx="863.6" cy="281.0" r="9" class="hit"/><rect x="858.6" y="276.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
 <g><title>What does Rule 24B of the Patents Rules provide? | What does Rule 24C of the Patents Rules provide?: 0.945, not reused: a section, rule, form or number differs</title><circle cx="837.9" cy="288.0" r="9" class="hit"/><rect x="832.9" y="283.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
 <g><title>What does Article 5 of the Nagoya Protocol require? | What does Article 7 of the Nagoya Protocol require?: 0.908, not reused: below the threshold</title><circle cx="758.0" cy="295.0" r="9" class="hit"/><circle cx="758.0" cy="295.0" r="4" class="mark miss"/></g>
 <g><title>What does Section 55 of the Biological Diversity Act provide? | What does Section 58 of the Biological Diversity Act provide?: 0.916, not reused: below the threshold</title><circle cx="776.1" cy="288.0" r="9" class="hit"/><circle cx="776.1" cy="288.0" r="4" class="mark miss"/></g>
 <g><title>What is Form 24D of the Drugs Rules used for? | What is Form 25D of the Drugs Rules used for?: 0.926, not reused: a section, rule, form or number differs</title><circle cx="797.9" cy="288.0" r="9" class="hit"/><rect x="792.9" y="283.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
 <g><title>Can a registered design be protected for 10 years? | Can a registered design be protected for 15 years?: 0.930, not reused: a section, rule, form or number differs</title><circle cx="806.0" cy="295.0" r="9" class="hit"/><rect x="801.0" y="290.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
-<g><title>Is a trademark registration valid for 10 years in India? | Is a trademark registration valid for 20 years in India?: 0.956, not reused: a section, rule, form or number differs</title><circle cx="862.5" cy="288.0" r="9" class="hit"/><rect x="857.5" y="283.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<g><title>Is a trademark registration valid for 10 years in India? | Is a trademark registration valid for 20 years in India?: 0.956, not reused: a section, rule, form or number differs</title><circle cx="862.5" cy="295.0" r="9" class="hit"/><rect x="857.5" y="290.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
 <g><title>What does the First Schedule of the Drugs and Cosmetics Act list? | What does the Second Schedule of the Drugs and Cosmetics Act list?: 0.905, not reused: below the threshold</title><circle cx="750.1" cy="288.0" r="9" class="hit"/><circle cx="750.1" cy="288.0" r="4" class="mark miss"/></g>
-<text x="738.1" y="292.0" class="note" text-anchor="end">guards miss one pair (0.905): only the threshold stops it</text>
+<g><title>What did the Patents (Amendment) Rules, 2024 change? | What did the Patents (Second Amendment) Rules, 2024 change?: 0.955, not reused: a section, rule, form or number differs</title><circle cx="859.9" cy="288.0" r="9" class="hit"/><rect x="854.9" y="283.0" width="10" height="10" rx="1.5" class="mark blocked"/></g>
+<g><title>What does the first proviso of a rule mean? | What does the second proviso of a rule mean?: 0.891, not reused: below the threshold</title><circle cx="720.9" cy="288.0" r="9" class="hit"/><circle cx="720.9" cy="288.0" r="4" class="mark miss"/></g>
 <g><title>What licence do I need to manufacture an Ayurvedic medicine for sale in India? | Which licence is needed to manufacture an Ayurvedic medicine for sale in India?: 0.994, reused</title><circle cx="947.0" cy="352.0" r="9" class="hit"/><circle cx="947.0" cy="352.0" r="5" class="mark reused"/></g>
 <g><title>What licence do I need to manufacture an Ayurvedic medicine for sale in India? | What licence do I need to make an Ayurvedic medicine to sell in India?: 0.987, reused</title><circle cx="930.5" cy="359.0" r="9" class="hit"/><circle cx="930.5" cy="359.0" r="5" class="mark reused"/></g>
 <g><title>Can a new combination of known herbal ingredients be patented if it shows a synergistic effect? | Is a new combination of known herbal ingredients patentable if it has a synergistic effect?: 0.979, reused</title><circle cx="913.4" cy="352.0" r="9" class="hit"/><circle cx="913.4" cy="352.0" r="5" class="mark reused"/></g>
@@ -341,6 +342,6 @@
 <text x="266.0" y="529.5" class="label" text-anchor="end">with guards 17</text>
 <line x1="740.0" y1="494" x2="740.0" y2="628" class="ref"/>
 <text x="732.0" y="512.0" class="note" text-anchor="end">at 0.92: 0 false hits; same-meaning pairs reused 1 of 1</text>
-<text x="24.0" y="696.0" class="note" text-anchor="start">Guard pairs: 6 of 9 blocked by the section/number rule, 3 below the threshold, 0 reused. Pairs written by Claude are reported apart and never counted as a hit rate.</text>
+<text x="24.0" y="696.0" class="note" text-anchor="start">Guard pairs: 7 of 11 blocked by the section/number rule, 4 below the threshold, 0 reused. Pairs written by Claude are reported apart and never counted as a hit rate.</text>
 <text x="24.0" y="714.0" class="note" text-anchor="start">Source: scripts/tune_semcache.py -&gt; data/eval/semcache_threshold.json; chart: scripts/plot_semcache.py. Hover a dot to see its pair.</text>
 </svg>

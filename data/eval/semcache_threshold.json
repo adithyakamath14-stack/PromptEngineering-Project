@@ -1491,7 +1491,25 @@
    "question_b": "What does the Second Schedule of the Drugs and Cosmetics Act list?",
    "written_by": "Claude",
    "similarity": 0.9046,
-   "guards_match": true,
+   "guards_match": false,
+   "reused": false
+  },
+  {
+   "kind": "guard",
+   "question_a": "What did the Patents (Amendment) Rules, 2024 change?",
+   "question_b": "What did the Patents (Second Amendment) Rules, 2024 change?",
+   "written_by": "Claude",
+   "similarity": 0.9545,
+   "guards_match": false,
+   "reused": false
+  },
+  {
+   "kind": "guard",
+   "question_a": "What does the first proviso of a rule mean?",
+   "question_b": "What does the second proviso of a rule mean?",
+   "written_by": "Claude",
+   "similarity": 0.8913,
+   "guards_match": false,
    "reused": false
   },
   {

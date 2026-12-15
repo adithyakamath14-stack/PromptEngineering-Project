@@ -108,7 +108,7 @@ A pair gets a reused answer only if similarity >= 0.92 AND the same sections, ru
 |---|---|---|---|
 | Different evaluation questions (must not be reused) | 3,239 | 0.891 (Q36 / Q77) | **0** |
 | Same meaning in the evaluation set (Q38 / Q66, GST rate) | 1 | 0.960 | 1 |
-| Differ only in a section, rule, form or number (written by Claude; must not be reused) | 9 | 0.957 | **0**: 6 blocked by the section/number rule, 3 below 0.92 |
+| Differ only in the provision or a number (written by Claude; must not be reused) | 11 | 0.957 | **0**: 7 blocked by the section/number rule, 4 below 0.92 |
 | Demo rewordings (written by Claude; illustration, not a hit rate) | 6 | 0.994 | 5 ("What is the TKDL…" scored 0.712 and is asked again) |
 
 | Threshold | 0.80 | 0.83 | 0.86 | 0.88 | 0.90 | 0.92 | 0.96 |
@@ -117,10 +117,13 @@ A pair gets a reused answer only if similarity >= 0.92 AND the same sections, ru
 | False hits, similarity only | 19 | 4 | 2 | 1 | 0 | 0 | 0 |
 | Same-meaning pairs reused | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 0 / 1 |
 
-- Six of the nine guard pairs score 0.926–0.957: on similarity alone they would get each other's answer
-  ("Section 3(p)" vs "3(j)", "Rule 24B" vs "24C", "Form 24D" vs "25D", "10 years" vs "15/20 years").
-- **Gap found:** "First Schedule" vs "Second Schedule" is not seen by the section/number rule (no digit, no
-  "Schedule I"); the pair scores 0.905 and is stopped only by the threshold, a margin of 0.015.
+- Seven of the eleven guard pairs score 0.926–0.957: on similarity alone they would get each other's answer
+  ("Section 3(p)" vs "3(j)", "Rule 24B" vs "24C", "Form 24D" vs "25D", "10 years" vs "15/20 years",
+  "Patents (Amendment) Rules, 2024" vs "(Second Amendment) Rules, 2024", i.e. IP-007 vs IP-008).
+- **Gap found and fixed (2026-12-15):** ordinals were invisible to the rule. "First Schedule" vs "Second Schedule"
+  (0.905) was stopped only by the threshold, and "(Amendment)" vs "(Second Amendment) Rules, 2024" (0.955) would
+  have been **reused**. The rule now reads first … twelfth and 1st, 2nd … before schedule, chapter, part, proviso,
+  explanation, appendix, annex and amendment; "First Schedule" and "Schedule I" are kept apart (a safe miss).
 - The hit rate on real rewordings is not measured: `data/eval/paraphrases.csv` must be written by the team.
 
 ## 8. Not tested

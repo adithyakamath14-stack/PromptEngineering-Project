@@ -100,7 +100,7 @@ def spread(xs: list[float], step: float = 7.0) -> list[float]:
     off, prev, k = [0.0] * len(xs), None, 0
     for i in order:
         k = k + 1 if prev is not None and xs[i] - prev < 9 else 0
-        off[i] = 0.0 if k == 0 else (step if k % 2 else -step)
+        off[i] = (k + 1) // 2 * step * (1 if k % 2 else -1)       # 0, +7, -7, +14, -14 ...
         prev = xs[i]
     return off
 
@@ -149,7 +149,7 @@ def render(d: dict) -> str:
          f"{neg['below_near']:,} pairs below {neg['near_from']:.2f} not drawn"),
         ("Same meaning", "eval Q38 and Q66" + (f"; {len(team)} team paraphrases" if team else ""),
          "team paraphrases: not written yet" if not team else "must be reused"),
-        ("Only a section or number differs", f"{len(guard)} pairs written by Claude", "must not be reused"),
+        ("Only the provision or number differs", f"{len(guard)} pairs written by Claude", "must not be reused"),
         ("Demo rewordings", f"{len(demo)} pairs written by Claude", "illustration, not a measurement"),
     ]
     for i, (name, sub1, sub2) in enumerate(rows):

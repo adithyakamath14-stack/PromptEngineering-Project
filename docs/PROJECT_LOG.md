@@ -250,13 +250,13 @@ Who did what:
 
 ### Phase 2 — 2026-12-15 — Semantic cache validation chart (branch feature/pruning)
 Done:
-- `scripts/plot_semcache.py` draws `docs/img/semcache_validation.svg` (plain SVG, no plotting library; hover a dot for its pair) from `data/eval/semcache_threshold.json`; PNG for slides rendered with headless Chrome. `scripts/tune_semcache.py` now keeps every different-question pair from 0.70 up and measures `data/eval/semcache_cases.csv`: 9 "guard" pairs that differ only in a section, rule, form or number, and 6 demo rewordings, all written by Claude and reported apart (never a hit rate). Every provision named in the guard pairs exists in the corpus (checked against chunk section labels).
+- `scripts/plot_semcache.py` draws `docs/img/semcache_validation.svg` (plain SVG, no plotting library; hover a dot for its pair) from `data/eval/semcache_threshold.json`; PNG for slides rendered with headless Chrome. `scripts/tune_semcache.py` now keeps every different-question pair from 0.70 up and measures `data/eval/semcache_cases.csv`: 11 "guard" pairs that differ only in the provision or a number, and 6 demo rewordings, all written by Claude and reported apart (never a hit rate). Every provision named in the guard pairs exists in the corpus (checked against chunk section labels).
 - `tests/conftest.py` sets `SEMCACHE=false` and `PRUNE_MODE=off` before the app loads: with the switches on in a developer's `.env`, one API test got a semantic-cache hit (0.946) from the previous test question and failed.
 Numbers:
-- 3,239 different-question pairs: highest 0.891, 0 reused at 0.92 (0 from 0.90). Q38/Q66 0.960, reused. Guard pairs: 0 of 9 reused (6 blocked by the rule at 0.926–0.957, 3 below 0.92). Demo: 5 of 6 reused; "What is the TKDL and who can access it?" 0.712.
-- 493 Python tests (6 new), ruff clean.
+- 3,239 different-question pairs: highest 0.891, 0 reused at 0.92 (0 from 0.90). Q38/Q66 0.960, reused. Guard pairs: 0 of 11 reused (7 blocked by the rule at 0.926–0.957, 4 below 0.92). Demo: 5 of 6 reused; "What is the TKDL and who can access it?" 0.712.
 Problems:
-- "First Schedule" vs "Second Schedule" (AYUSH-001) is invisible to the section/number rule; 0.905, stopped only by the threshold. Not fixed (changes cache behaviour; owner to decide).
+- Ordinals were invisible to the section/number rule: "First Schedule" vs "Second Schedule" (AYUSH-001) 0.905, stopped only by the threshold; "Patents (Amendment) Rules, 2024" vs "Patents (Second Amendment) Rules, 2024" (IP-007 vs IP-008) 0.955 and "first proviso to Section 3" vs "second proviso" 0.934 would have been reused. Fixed with the owner's approval: `legal_refs` reads first…twelfth / 1st, 2nd… before schedule, chapter, part, proviso, explanation, appendix, annex, amendment; "First" = "1st" = id 1, "Schedule I" stays "i" (kept apart: a safe miss). The proviso pair in the cases file is now generic ("of a rule", 0.891) so that it names no provision we have not checked. Eval-set numbers unchanged.
+- 503 Python tests (16 new), ruff clean.
 Not done:
 - Hit rate on team-written paraphrases (`data/eval/paraphrases.csv` still empty).
 

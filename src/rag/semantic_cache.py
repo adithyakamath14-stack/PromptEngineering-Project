@@ -4,7 +4,8 @@ A repeated or reworded question gets an earlier checked answer, with no LLM call
 when ALL of these hold:
   - the two questions' bge embeddings have cosine similarity >= threshold;
   - they name the same legal references ("Section 3(p)", "Rule 158B", "Article 17", "Schedule T", "Form 24D",
-    bare "3(p)") - an embedding model sees "Section 3(p)" and "Section 3(j)" as nearly the same text;
+    bare "3(p)", and ordinals: "First Schedule", "second proviso", "(Second Amendment) Rules") - an embedding
+    model sees "Section 3(p)" and "Section 3(j)" as nearly the same text;
   - they contain the same numbers ("10 years" vs "20 years");
   - every other request field is identical (jurisdiction, category, language, mode, top_k, product);
   - the index has not changed since the answer was stored (chunks.jsonl size and time).
@@ -50,6 +51,15 @@ RE_REF = re.compile(r"(?i:\b(?:(" + "|".join(ABBREVIATIONS) + r")\.|("
                     + "|".join(sorted(map(re.escape, KINDS), key=len, reverse=True)) + r")\b\.?))"
                     r"\s*(" + _ID + r")")
 RE_BARE = re.compile(r"\b(\d+[A-Za-z]?(?:\s*\(\s*[0-9A-Za-z]{1,5}\s*\))+)")   # "3(p)", "10(4)(d)"
+# Ordinal before the kind, with no digit to catch: "First Schedule", "second proviso", "(Fifth Amendment) Rules".
+# "First" and "1st" give the same id; "Schedule I" stays "i", so the two forms never share an answer (a safe miss).
+ORDINALS = {w: str(i) for i, w in enumerate(
+    "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth".split(), start=1)}
+ORDINAL_KINDS = {"schedule": "schedule", "schedules": "schedule", "chapter": "chapter", "part": "part",
+                 "proviso": "proviso", "explanation": "explanation", "appendix": "appendix", "annex": "annex",
+                 "annexure": "annex", "amendment": "amendment"}
+RE_ORDINAL = re.compile(r"(?i)\b(" + "|".join(ORDINALS) + r"|\d{1,2}(?:st|nd|rd|th))\s+("
+                        + "|".join(sorted(ORDINAL_KINDS, key=len, reverse=True)) + r")\b")
 RE_NUMBER = re.compile(r"\d+(?:\.\d+)?")
 
 
@@ -64,6 +74,8 @@ def legal_refs(text: str) -> frozenset[tuple[str, str]]:
             for m in RE_REF.finditer(text)}
     rest = RE_REF.sub(" ", text)                       # a bare "3(p)" not already part of "Section 3(p)"
     refs |= {("ref", _norm_id(m.group(1))) for m in RE_BARE.finditer(rest)}
+    refs |= {(ORDINAL_KINDS[m.group(2).lower()], ORDINALS.get(m.group(1).lower()) or m.group(1)[:-2])
+             for m in RE_ORDINAL.finditer(text)}
     return frozenset(refs)
 
 

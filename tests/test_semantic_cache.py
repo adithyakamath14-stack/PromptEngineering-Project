@@ -36,6 +36,13 @@ def cache(threshold=0.9, size=10, version=lambda: "v1"):
     ("Is a 3(p) invention allowed?", {("ref", "3(p)")}),
     ("Section 10(4)(d) of the Act", {("section", "10(4)(d)")}),
     ("Which section of the Act applies to the company's 2 products?", set()),
+    ("What does the First Schedule list?", {("schedule", "1")}),
+    ("What does the 2nd schedule list?", {("schedule", "2")}),
+    ("What did the Patents (Second Amendment) Rules, 2024 change?", {("amendment", "2")}),
+    ("What did the Drugs (Fifth Amendment) Rules change?", {("amendment", "5")}),
+    ("What does the second proviso to Section 3 say?", {("proviso", "2"), ("section", "3")}),
+    ("Is Schedule I the same as the First Schedule?", {("schedule", "i"), ("schedule", "1")}),
+    ("Who filed the first application?", set()),
     ("How long is a trademark valid?", set()),
 ])
 def test_legal_refs(text, expected):
@@ -67,6 +74,20 @@ def test_different_section_misses_even_with_no_similarity_threshold():
     c.store("What does Section 3(p) of the Patents Act exclude?", CTX, ANSWER)
     assert c.lookup("What does Section 3(j) of the Patents Act exclude?", CTX) is None
     assert c.lookup("What does Section 3(p) of the Patents Act exclude?", CTX) is not None
+
+
+@pytest.mark.parametrize("stored, asked", [
+    ("What does the First Schedule of the Drugs and Cosmetics Act list?",
+     "What does the Second Schedule of the Drugs and Cosmetics Act list?"),
+    ("What did the Patents (Amendment) Rules, 2024 change?",
+     "What did the Patents (Second Amendment) Rules, 2024 change?"),
+    ("What does the first proviso of a rule mean?", "What does the second proviso of a rule mean?"),
+])
+def test_different_ordinal_misses_even_with_no_similarity_threshold(stored, asked):
+    c = cache(threshold=0.0)
+    c.store(stored, CTX, ANSWER)
+    assert c.lookup(asked, CTX) is None
+    assert c.lookup(stored, CTX) is not None
 
 
 def test_reference_written_differently_still_hits():

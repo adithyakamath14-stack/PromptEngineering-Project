@@ -57,6 +57,7 @@ def test_summary_counts_guard_pairs():
 def test_spread_separates_close_dots_only():
     assert plot.spread([10.0, 100.0]) == [0.0, 0.0]
     assert plot.spread([10.0, 14.0, 18.0]) == [0.0, 7.0, -7.0]
+    assert plot.spread([10.0, 11.0, 12.0, 13.0]) == [0.0, 7.0, -7.0, 14.0]
 
 
 def test_main_refuses_old_file_and_writes_new_one(tmp_path, monkeypatch):

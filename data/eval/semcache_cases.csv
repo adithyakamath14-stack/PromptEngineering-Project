@@ -8,6 +8,8 @@ guard,What is Form 24D of the Drugs Rules used for?,What is Form 25D of the Drug
 guard,Can a registered design be protected for 10 years?,Can a registered design be protected for 15 years?,Claude
 guard,Is a trademark registration valid for 10 years in India?,Is a trademark registration valid for 20 years in India?,Claude
 guard,What does the First Schedule of the Drugs and Cosmetics Act list?,What does the Second Schedule of the Drugs and Cosmetics Act list?,Claude
+guard,"What did the Patents (Amendment) Rules, 2024 change?","What did the Patents (Second Amendment) Rules, 2024 change?",Claude
+guard,What does the first proviso of a rule mean?,What does the second proviso of a rule mean?,Claude
 demo,What licence do I need to manufacture an Ayurvedic medicine for sale in India?,Which licence is needed to manufacture an Ayurvedic medicine for sale in India?,Claude
 demo,What licence do I need to manufacture an Ayurvedic medicine for sale in India?,What licence do I need to make an Ayurvedic medicine to sell in India?,Claude
 demo,Can a new combination of known herbal ingredients be patented if it shows a synergistic effect?,Is a new combination of known herbal ingredients patentable if it has a synergistic effect?,Claude
