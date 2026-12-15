@@ -97,6 +97,19 @@ Contract: `docs/SRS.md` §6 (`POST /analyze`), FR-D. Without the web page:
 python -m src.rag.describe path/to/description.pdf
 ```
 
+## Saving Gemini tokens (optional, Phase 2)
+Two switches in `.env`, both off by default (with them off the app behaves exactly as on Day 25):
+```
+PRUNE_MODE=embed     # send only the sentences of each passage that match the question
+SEMCACHE=true        # reuse a checked answer for a question with the same meaning
+```
+- **Pruning** (`src/rag/prune.py`) never drops a proviso or exception ("Provided that", "subject to", "except", "unless", "notwithstanding", "Explanation"), the heading sentence, list items of a kept rule, or sentences with numbers from the question, and sends everything when more than 90% would go. Citations can only point to the pages sent. Measured on 20 questions: prompt tokens −15.6% per request, same answers and refusals, about 1–1.6 s of extra time on a laptop CPU.
+- **Semantic cache** (`src/rag/semantic_cache.py`) reuses an answer only when the questions are at least 0.92 similar AND name the same sections/rules and numbers AND every other setting matches ("Section 3(p)" never gets the answer for "Section 3(j)"). Only checked answers are kept, in memory, without the question text.
+- Each answer shows "Context: X → Y tokens (−Z%)" or that it was reused; the Ask page shows the tokens saved this session.
+- Measure again: `python scripts/measure_pruning.py` (no Gemini), `python scripts/quick_check_pruning.py` (40 Gemini requests), `python scripts/tune_semcache.py` (no Gemini).
+
+Both features use **bge-small-en-v1.5** by BAAI (MIT licence, https://huggingface.co/BAAI/bge-small-en-v1.5), the embedding model the retriever already loads: no extra download.
+
 ## Hindi
 The answer language switch (top of the page) also turns the classification, benefit-sharing and PDF report text into
 Hindi from `frontend/src/lib/hindi.json`. It has not been read by a Hindi speaker. `tests/test_hindi_guided.py` fails

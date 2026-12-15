@@ -1,6 +1,6 @@
 # Software Requirements Specification — IP-SAKTI Sahayak
-Problem Statement: SIH26045 (`docs/PROBLEM_STATEMENT.md`) · Version 2.0 (2026-11-29, D-053)
-History: v1.0 Day 1 draft; v1.1 Day 10 added `hybrid` mode (D-036); v2.0 widened scope to the full problem statement.
+Problem Statement: SIH26045 (`docs/PROBLEM_STATEMENT.md`) · Version 2.1 (2026-12-15, D-107)
+History: v1.0 Day 1 draft; v1.1 Day 10 added `hybrid` mode (D-036); v2.0 widened scope to the full problem statement; v2.1 optional `tokens` and `cache` fields in the `/ask` response (Phase 2, both absent with the default settings).
 Items marked *planned* are requirements that are not implemented yet; see `docs/PROJECT_LOG.md` for status.
 
 ## 1. Introduction

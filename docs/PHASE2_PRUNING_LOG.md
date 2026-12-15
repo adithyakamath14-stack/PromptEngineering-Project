@@ -95,11 +95,12 @@ One function used by the pipeline: `prune(question, passages, mode) -> (passages
   - Keep the section/rule heading line of a passage.
   - Keep sentences with numbers that match numbers in the question.
   - If pruning removes more than a set share (e.g. 90%) of all text for a question, send the unpruned passages instead (a safety valve).
+  - Added 2026-12-15: keep list items "(b) …; (c) …" that follow a kept sentence (cutting the conditions of EU-001 Article 16a made Gemini refuse Q36).
 - Keep sentence order inside a passage. Join kept sentences with " … " so the model can see text was cut.
 - `stats`: tokens before, tokens after, sentences kept/removed, pruning time in ms.
 - The bge-small model is the one the retriever already loaded (no second copy).
 
-### 5.3 "Prune then widen" (optional, measured on Day 30)
+### 5.3 "Prune then widen" (optional, measured on Day 30) — NOT BUILT (cut for the deadline, 2026-12-15)
 Pruning frees up space. Try retrieving **more** passages (e.g. top-10 instead of top-5) and pruning them, so Gemini sees **more pages for the same or fewer tokens**. This targets our Day-25 weakness: most false refusals came from retrieval misses and missing neighbouring pages. Setting: `PRUNE_WIDEN_K` (default = current top_k).
 
 ### 5.4 Semantic cache: `src/rag/semantic_cache.py`
@@ -118,16 +119,16 @@ Use the real numbers Gemini reports (prompt and output token counts in the respo
 
 ### 5.6 Config (`.env.example`)
 ```
-PRUNE_MODE=off            # off | embed
-PRUNE_EMBED_THRESHOLD=0.5 # bge sentence-similarity cut-off (tune)
-PRUNE_WIDEN_K=            # empty = same as top_k
+PRUNE_MODE=off             # off | embed
+PRUNE_EMBED_THRESHOLD=0.7  # chosen 2026-12-15: 0.3-0.5 cut almost nothing, 0.75 lost an answer (Q36)
+PRUNE_MAX_CUT=0.9          # safety valve: send everything if more would be cut
 SEMCACHE=false
 SEMCACHE_THRESHOLD=0.92
 SEMCACHE_MAX=500
 ```
 
 ### 5.7 API and UI (additive only; update SRS to v2.1 first)
-- `/ask` response, new optional fields: `route` (`cache` | `llm`), `tokens` `{prompt, output, prompt_before_pruning}`, `prune_mode`.
+- Built (SRS v2.1, D-107): `/ask` has `tokens` `{prompt, prompt_before_pruning}` only when pruning ran, and `cache` `{kind: "semantic", similarity}` only on a semantic-cache hit; both are absent otherwise, so the Day-25 response is unchanged. (`route` and `prune_mode` were not added.)
 - Citation objects may add `kept_sentences` (the text Gemini actually saw).
 - UI:
   - A small line under each answer: "Context reduced 1,840 → 610 tokens (−67%)" or "From cache: 0 tokens".
@@ -200,13 +201,13 @@ Also report: the cache hit rate on paraphrases and wrong hits (target 0); how of
 ### Status
 | Item | Value |
 |---|---|
-| Phase 2 day | 27 / 31 |
+| Phase 2 | reduced scope done 2026-12-15 (pruning, token line, semantic cache); full evaluation, widen, greyed-out sentences not done |
 | Branch | feature/pruning |
-| Embed pruning go / no-go | — |
-| Main pruning mode | `embed` (D-P2-06) |
-| Embed threshold / s per question | — |
-| Median prompt tokens: Day 25 → now | — |
-| Cache threshold / paraphrase hit rate | — |
+| Embed pruning go / no-go | NO-GO on the 25% target (15.6% per request); kept as an option at the conservative threshold (§7) |
+| Main pruning mode | `embed` (D-P2-06), off by default |
+| Embed threshold / s per question | 0.7 / about 1.0–1.6 s of pruning on a laptop CPU |
+| Median prompt tokens: off → embed (20-question check) | 2,458 → 2,072 (Gemini's count) |
+| Cache threshold / paraphrase hit rate | 0.92 / not measured (paraphrases not yet written by the team) |
 
 ### Daily entries
 ```
@@ -242,3 +243,14 @@ Findings (stop conditions):
 - **Remote code:** no shell commands, no file writes, no direct network calls, no `nltk.download`. But `Provence.__init__` loads its tokenizer with `AutoTokenizer.from_pretrained(config._name_or_path)`, i.e. from the Hub by repository name **without our pinned revision** (a network call to the latest version). Fix if used: load from a local snapshot of the pinned revision with `HF_HUB_OFFLINE=1`.
 Numbers:
 - Gemini calls: 0. Nothing downloaded except four small text files (licence, code, config, card).
+
+### 2026-12-15 — Reduced scope: embed pruning, quick check, token line, semantic cache
+Done (details and all numbers in docs/PROJECT_LOG.md, two Phase 2 entries of 2026-12-15):
+- `src/rag/prune.py` with the regex splitter and the safety rules of §5.2 (plus list items), in the pipeline behind `PRUNE_MODE`; `scripts/measure_pruning.py` (81 questions, local estimate); `scripts/quick_check_pruning.py` (20 questions with Gemini).
+- `tokens` in `/ask` and the "Context: X → Y tokens (−Z%)" line; "tokens saved this session" in the Ask page.
+- `src/rag/semantic_cache.py` behind `SEMCACHE`; `scripts/tune_semcache.py`.
+Numbers:
+- Estimate, 81 questions: median cut 0.0% / 0.0% / 2.7% / 8.7% / 16.2% / 19.0% at 0.3 / 0.4 / 0.5 / 0.6 / 0.7 / 0.75; valve fired once (Q37).
+- Gemini, 20 questions, off vs 0.7: same answered/refused (14/16, 4/4); invalid first citations 2 vs 0; prompt tokens −15.6% per request (−22.8% in total, regenerations included); median time 5.6 s vs 6.9 s.
+- Cache: 0 false hits from 0.90 on 3,240 pairs of different questions; "Section 3(j)" vs "3(p)" scored 0.954 and missed only because legal references must match.
+Not done: full 81-question Gemini evaluation and §8 table, "prune then widen", greyed-out removed sentences, paraphrase hit rate (team to write `data/eval/paraphrases.csv`), manual re-read of the 27 Day-25 answers, slides.
